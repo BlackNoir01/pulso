@@ -76,3 +76,12 @@ dialog:has(.edit21)>.stack,dialog:has(.tiles21)>.stack{gap:10px}
 dialog:has(.edit21)>.stack>.primary,dialog:has(.tiles21)>.stack>.primary{position:sticky;bottom:0;z-index:2}
 @media(max-width:370px){dialog .options21 .tileFace span{font-size:.89rem}.tile21 .tileFace span{font-size:.875rem}}
 dialog:has(.edit21),dialog:has(.tiles21){scrollbar-gutter:stable}
+
+.roomAccess{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px;color:#d6cfef;text-align:center;font-size:.85rem;line-height:1.4;margin:4px auto}
+.roomAccess strong{display:inline-flex;align-items:center;gap:7px;color:#65efbe}
+.roomAccess strong:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.roomAccess .pending{color:#ffdc41}
+.roomAccess .down{color:#ff9ca9}
+.roomAccess button.plain{font-size:inherit;min-height:40px;padding:6px 10px}
+.browserHelp .storeLink{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:14px;background:#ffdc41;color:#201341;font-weight:800;padding:10px 16px;text-decoration:none}
+.browserHelp .storeLink:focus-visible{outline:3px solid white;outline-offset:3px}

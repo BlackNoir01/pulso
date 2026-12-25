@@ -79,15 +79,15 @@ class Room {
     directFailures = 0;
     collisions = 0;
     peerOptions;
-    constructor(rules, notify, code = '', name = '', opts = options(), restore=null, probe=false) {
+    constructor(rules, notify, code = '', name = '', opts = options(), restore=null) {
         this.host = !code;
+        this.restored = !!restore;
         this.game = new game_ts_1.Game(rules);
         this.notify = notify;
         this.code = restore?.code || code || (0, game_ts_1.random)(6, game_ts_1.codeChars);
         this.peerOptions = opts;
         this.name = clean(name);
-        this.probe = probe && !this.host;
-        if (!this.host && !this.probe) {
+        if (!this.host) {
             this.tv=location.hash.startsWith('#tv=')?location.hash.slice(4):''
             this.token = this.tv ? game_ts_1.random(32) : read('token:' + code) || (0, game_ts_1.random)(32);
             if(!this.tv)save('token:' + code, this.token);
@@ -163,6 +163,7 @@ class Room {
                 return;
             this.trace.registered = true;
             if (this.host) {
+                this.offline = false;
                 clearTimeout(this.watchdog);
                 clearTimeout(this.retry);
                 this.retry = undefined;
@@ -235,12 +236,6 @@ class Room {
                         log.channel = true;
                         log.hostBuild ??= trace.hostBuild;
                         this.trace = log;
-                        if (this.probe) {
-                            this.probePassed = true;
-                            this.stop();
-                            this.notify();
-                            return;
-                        }
                         void log.sample(pc, true).then(() => { if (current())
                             this.notify(); });
                         this.arm(8000);
@@ -329,6 +324,13 @@ class Room {
                     c.close();
                 return;
             }
+            // A receipt proves the signaling service can deliver offers to this room.
+            // It does not require ICE to work or create a player.
+            if (this.check && c.peer === this.check.id) {
+                this.cancelCheck();
+                this.show('');
+                return c.close();
+            }
             this.accept(c);
             // Only reply to the requesting player, never to a target supplied in metadata.
             if (c.metadata?.allowReturn === true && c.metadata.pulsoIce === 'normal' && /^pulsoplayer-[a-f0-9]{24}$/.test(c.peer)) {
@@ -354,7 +356,7 @@ class Room {
         p.on('error', e => {
             if (!valid())
                 return;
-            if (this.host && e.type === 'unavailable-id' && !this.connected && this.collisions++ < 4) {
+            if (this.host && e.type === 'unavailable-id' && !this.connected && !this.restored && this.collisions++ < 4) {
                 this.code = (0, game_ts_1.random)(6, game_ts_1.codeChars);
                 this.init();
                 return;
@@ -377,13 +379,55 @@ class Room {
                 this.again('signal-lost');
         });
     }
+    cancelCheck() {
+        const check = this.check;
+        this.check = undefined;
+        if (!check) return;
+        clearTimeout(check.timer);
+        check.peer?.destroy();
+    }
+    resume() {
+        if (this.stopped || this.paused) return;
+        this.offline = false;
+        if (!this.host || !this.connected) {
+            if (this.retry) this.retryNow();
+            return;
+        }
+        if (this.busy || this.check) return;
+        if (!this.peer?.open || this.peer.disconnected || this.peer.destroyed)
+            return this.retryNow();
+        clearTimeout(this.retry);
+        this.retry = undefined;
+        const check = this.check = { id: 'pulsocheck-' + game_ts_1.random(24) };
+        const failed = () => {
+            if (this.check !== check) return;
+            this.cancelCheck();
+            // Keep existing data channels alive while renewing registration.
+            if (this.peer?.open) this.peer.disconnect();
+            this.retryNow();
+        };
+        this.show('Comprobando el acceso a la sala…');
+        check.timer = setTimeout(failed, 8000);
+        try {
+            const tester = check.peer = new peerjs_1.Peer(check.id, this.peerOptions);
+            tester.on('error', failed);
+            tester.on('open', () => {
+                if (this.check !== check) return;
+                try {
+                    const channel = tester.connect('pulso-v9-' + this.code, {serialization:'json'});
+                    if (!channel) return failed();
+                    channel.on('error', failed);
+                } catch { failed(); }
+            });
+        } catch { failed(); }
+    }
     retryNow() {
         if (this.stopped || this.busy)
             return;
         clearTimeout(this.retry);
         this.retry = undefined;
         if (this.host && this.connected) {
-            if (this.peer?.open) {
+            if (this.peer?.open && !this.peer.destroyed && !this.peer.disconnected) {
                 this.show('');
                 return;
             }
@@ -409,6 +453,7 @@ class Room {
     again(type) {
         if (this.stopped || this.retry || this.paused || (!this.busy && !this.connected))
             return;
+        this.cancelCheck();
         clearTimeout(this.watchdog);
         clearInterval(this.inspect);
         this.trace.read(this.conn?.peerConnection);
@@ -424,7 +469,9 @@ class Room {
         }
         this.attempts++;
         this.busy = false;
-        if (!ongoing && (this.attempts >= 3 || /^(WEB-|SIG-04)/.test(entry.error.code))) {
+        const waitingForHost = !this.host && /^SALA-0[12]$/.test(entry.error.code);
+        const limit = (waitingForHost && !this.directFailures) || (this.restored && type === 'unavailable-id') ? 7 : 3;
+        if (!ongoing && (this.attempts >= limit || /^(WEB-|SIG-04)/.test(entry.error.code))) {
             this.paused = true;
             const peer = this.peer;
             this.peer = undefined;
@@ -434,7 +481,8 @@ class Room {
         }
         const delay = Math.min(6000, 1400 * this.attempts);
         this.retry = setTimeout(() => { this.retry = undefined; this.retryNow(); }, delay);
-        this.show(entry.error.title + '. Reintentando…' + (this.host && this.connected ? ' Los jugadores conectados pueden seguir jugando.' : ''));
+        this.show(waitingForHost ? 'Pide al anfitrión que vuelva a Pulso y mantenga la pantalla encendida. Reintentando…' :
+            entry.error.title + '. Reintentando…' + (this.host && this.connected ? ' Los jugadores conectados pueden seguir jugando.' : ''));
     }
     fail(reason) {
         this.terminal = true;
@@ -592,16 +640,23 @@ class Room {
     ping(l, t) { l.sent = t; send(l.c, { type: 'ping', sent: t }); }
     tick() {
         const t = now();
+        const resumed = t - this.lastTick > 5000;
+        this.lastTick = t;
         if (this.host) {
             if (this.game.tick(t) || this.progressPending)
                 this.broadcast();
             for (const l of this.links.values()) {
-                if (t - l.last > 9500)
+                if (resumed) {
+                    l.last = t;
+                    this.ping(l, t);
+                } else if (t - l.last > 9500)
                     l.c.close();
                 else if (t - l.sent > (l.samples.length < 3 ? 450 : 2200))
                     this.ping(l, t);
             }
         }
+        else if (this.connected && resumed)
+            this.last = t;
         else if (this.connected && t - this.last > 10000)
             this.again('heartbeat');
     }
@@ -633,6 +688,7 @@ class Room {
         if (this.stopped)
             return;
         this.stopped = true;
+        this.cancelCheck();
         clearInterval(this.ticker);
         clearInterval(this.inspect);
         clearTimeout(this.retry);

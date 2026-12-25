@@ -194,7 +194,7 @@ function _1(c,l){for(var s=0;s<l.length;s++){const u=l[s];if(typeof u!="string"&
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
- */const D2=[["path",{d:"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z",key:"1xq2db"}]],Io=Se("zap",D2),U2=["Señalización","Anfitrión","Enlace directo","Entrada a la sala"],km="Prueba «Comprobar servicio» aquí y luego con datos móviles. Revisa si una VPN, un filtro de red o una extensión de Safari interfiere.",Hm="Pide al anfitrión que mantenga la sala abierta en primer plano y confirma el código con su QR actual.",Qm="Usen la misma red Wi-Fi normal, sin aislamiento de clientes. Si persiste, prueben ambos con el punto de acceso de un tercer celular.";function q2(c,l){var u,o,d,p,v,h,g,S,y,C,E;const s=(R,D,L,W)=>({code:R,title:D,help:L,phase:W});if(c==="browser-incompatible"||c==="no-rtc")return s("WEB-01","WebRTC no está disponible","Abre el enlace directamente en Safari o Chrome actualizado. Evita el navegador interno de otra aplicación.",0);if(c==="no-ws")return s("WEB-02","El navegador no ofrece WebSocket","Abre el enlace en Safari o Chrome actualizado.",0);if(c==="invalid-key"||c==="invalid-id"||c==="ssl-unavailable")return s("SIG-04","El servicio rechazó la configuración","Copia el informe para revisar la configuración de Pulso.",0);if(c==="unavailable-id")return s("SIG-05","Identificador ocupado","El servicio ya está usando ese identificador. Espera unos segundos y reintenta.",0);if(c==="peer-unavailable")return s("SALA-01","No se encontró la sala",Hm,1);if(c==="signal-lost"||c==="network"||c.startsWith("socket-")||c==="server-error"||l.phase===0)return l.online?l.registered?s("SIG-03","Se interrumpió la señalización",km,0):l.wsOpen||c==="server-error"?s("SIG-02","El servicio no confirmó el registro","El servidor respondió, pero no completó el registro. Espera unos segundos y compara la prueba de servicio en otra red.",0):s("SIG-01","No se pudo contactar con el servicio","La web abrió, pero falta conectar con PeerServer. "+km,0):s("RED-01","El navegador indica que no hay red","Comprueba que puedas abrir otras páginas y vuelve a intentarlo.",0);if(c==="heartbeat"||l.joined)return s("P2P-04","Se perdió el contacto con el anfitrión","Vuelve a la pestaña del juego en ambos equipos. Pulso intentará recuperar tu lugar y tus puntos.",3);if(l.channel)return s("SALA-03","La sala no confirmó tu entrada","El canal directo llegó a abrirse. Pide al anfitrión que vuelva a la pestaña de Pulso y reintenta.",3);if(l.answer&&l.ice!=="connected"&&l.ice!=="completed"){if(l.gathering==="complete"&&((u=l.local)==null?void 0:u.total)===0)return s("ICE-03","Este navegador no mostró rutas de conexión","Abre el enlace directamente en Safari o Chrome. Prueba otra red con el anfitrión y revisa si usas una VPN o un filtro de red.",2);if(((o=l.remote)==null?void 0:o.total)===0&&l.ice==="new")return s("ICE-04","No se ven rutas del anfitrión","Asegúrense de que ambos hayan recargado Pulso antes de crear la sala. Si persiste, intercambien los roles para comparar.",2)}return l.ice==="failed"||c==="negotiation-failed"?s("ICE-01","Falló el enlace entre dispositivos",Qm,2):l.ice==="connected"||l.ice==="completed"?s("P2P-03","El canal de datos no se abrió","Hubo conexión de red, pero el canal de juego no quedó listo. Abre el enlace en el navegador y reintenta.",2):c==="webrtc"||!l.offer&&!l.answer?s("P2P-01","No se completó la negociación WebRTC","Abre Pulso en Safari o Chrome actualizado y mantén los dos navegadores activos. Copia el informe si vuelve a pasar.",l.answer?2:1):l.answer?(d=l.stats)!=null&&d.sent&&l.stats.received===0&&!l.stats.success&&!((v=(p=l.lan)==null?void 0:p.stats)!=null&&v.received)&&!((g=(h=l.lan)==null?void 0:h.stats)!=null&&g.success)&&!((y=(S=l.reverse)==null?void 0:S.stats)!=null&&y.received)&&!((E=(C=l.reverse)==null?void 0:C.stats)!=null&&E.success)?s("ICE-05","Las pruebas de conexión quedaron sin respuesta","El anfitrión respondió al buscar la sala. Prueben los dos en el punto de acceso de un tercer celular para comparar la conexión directa.",2):s("ICE-02","El anfitrión respondió, pero falta la conexión directa",Qm,2):s("SALA-02","El anfitrión no respondió a tiempo",Hm,1)}function L2(c){var u,o,d;const l=/iPhone|iPad|iPod/.test(c)?"iOS "+(((o=(u=/OS ([\d_]+)/.exec(c))==null?void 0:u[1])==null?void 0:o.replaceAll("_","."))||""):/Android/.test(c)?"Android "+(((d=/Android ([\d.]+)/.exec(c))==null?void 0:d[1])||""):"Otro sistema";if(l.startsWith("iOS")&&/\bBrave\b/i.test(c))return"Brave · iOS (consultar versión en Ajustes)";const s=/(CriOS|FxiOS|EdgiOS|Edg|Firefox|Chrome|Version)\/([\d.]+)/.exec(c);return l.startsWith("iOS")&&(s==null?void 0:s[1])==="Version"&&Number.parseInt(s[2])>=26?"Safari "+s[2]+" · iOS sin confirmar (consultar Ajustes)":l+" · "+(s?(s[1]==="Version"&&c.includes("Safari/")?"Safari":s[1])+" "+s[2]:"Navegador sin identificar")}class ji{mode="normal";local;remote;stunErrors=new Set;stats;hostBuild;route;reverse;lan;sampling=!1;async sample(l,s=!1){if(!((this.sampling||this.channel)&&!s||!l.getStats)){this.sampling=!0;try{const u=await l.getStats();this.stats=A1(u),s&&(this.route=k2(u))}catch{}finally{this.sampling=!1}}}start=performance.now();phase=0;wsError=!1;wsOpen=!1;wsClose;registered=!1;offer=!1;answer=!1;ice="—";gathering="—";channel=!1;joined=!1;rtcWarning=!1;online=typeof navigator>"u"||navigator.onLine!==!1;clock(){return Math.round(performance.now()-this.start)}watch(l){var u,o,d,p;const s=(u=l.socket)==null?void 0:u._socket;(o=s==null?void 0:s.addEventListener)==null||o.call(s,"error",()=>{this.wsError=!0}),(d=s==null?void 0:s.addEventListener)==null||d.call(s,"open",()=>{this.wsOpen=!0}),(p=s==null?void 0:s.addEventListener)==null||p.call(s,"close",v=>{this.wsClose=v.code})}read(l){var s,u,o,d,p,v;if(l){if(this.local=Um((s=l.localDescription)==null?void 0:s.sdp)??this.local,this.remote=Um((u=l.remoteDescription)==null?void 0:u.sdp)??this.remote,l.iceConnectionState&&l.iceConnectionState!=="closed"&&(this.ice=l.iceConnectionState),l.iceGatheringState&&(this.gathering=l.iceGatheringState),this.mode==="inverso"){this.offer=((o=l.remoteDescription)==null?void 0:o.type)==="offer"||this.offer,this.answer=((d=l.localDescription)==null?void 0:d.type)==="answer"||this.answer;return}((p=l.localDescription)==null?void 0:p.type)==="offer"&&(this.offer=!0),(((v=l.remoteDescription)==null?void 0:v.type)==="answer"||["checking","connected","completed"].includes(this.ice))&&(this.answer=!0,this.phase===1&&(this.phase=2))}}entry(l){this.online=typeof navigator>"u"||navigator.onLine!==!1;const s=q2(l,this),u=this.clock(),o=this.answer?{...this,lan:this.lan?{...this.lan}:void 0,reverse:this.reverse?{...this.reverse}:void 0}:this;return{error:s,type:l,duration:u,trace:o}}}const Ua=c=>c?"sí":"no";function _r(c){return c?"Pares "+c.pairs+" · locales "+c.local+" · exitosos "+c.success+`
+ */const D2=[["path",{d:"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z",key:"1xq2db"}]],Io=Se("zap",D2),U2=["Señalización","Anfitrión","Enlace directo","Entrada a la sala"],km="Compara la conexión con Wi-Fi y datos móviles. Revisa si una VPN, un filtro de red o una extensión de Safari interfiere.",Hm="Pide al anfitrión que mantenga la sala abierta en primer plano y confirma el código con su QR actual.",Qm="Usen la misma red Wi-Fi normal, sin aislamiento de clientes. Si persiste, prueben ambos con el punto de acceso de un tercer celular.";function q2(c,l){var u,o,d,p,v,h,g,S,y,C,E;const s=(R,D,L,W)=>({code:R,title:D,help:L,phase:W});if(c==="browser-incompatible"||c==="no-rtc")return s("WEB-01","WebRTC no está disponible","Abre el enlace directamente en Safari o Chrome actualizado. Evita el navegador interno de otra aplicación.",0);if(c==="no-ws")return s("WEB-02","El navegador no ofrece WebSocket","Abre el enlace en Safari o Chrome actualizado.",0);if(c==="invalid-key"||c==="invalid-id"||c==="ssl-unavailable")return s("SIG-04","El servicio rechazó la configuración","Copia el informe para revisar la configuración de Pulso.",0);if(c==="unavailable-id")return s("SIG-05","Identificador ocupado","El servicio ya está usando ese identificador. Espera unos segundos y reintenta.",0);if(c==="peer-unavailable")return s("SALA-01","No se encontró la sala",Hm,1);if(c==="signal-lost"||c==="network"||c.startsWith("socket-")||c==="server-error"||l.phase===0)return l.online?l.registered?s("SIG-03","Se interrumpió la señalización",km,0):l.wsOpen||c==="server-error"?s("SIG-02","El servicio no confirmó el registro","El servidor respondió, pero no completó el registro. Espera unos segundos y compara la prueba de servicio en otra red.",0):s("SIG-01","No se pudo contactar con el servicio","La web abrió, pero falta conectar con PeerServer. "+km,0):s("RED-01","El navegador indica que no hay red","Comprueba que puedas abrir otras páginas y vuelve a intentarlo.",0);if(c==="heartbeat"||l.joined)return s("P2P-04","Se perdió el contacto con el anfitrión","Vuelve a la pestaña del juego en ambos equipos. Pulso intentará recuperar tu lugar y tus puntos.",3);if(l.channel)return s("SALA-03","La sala no confirmó tu entrada","El canal directo llegó a abrirse. Pide al anfitrión que vuelva a la pestaña de Pulso y reintenta.",3);if(l.answer&&l.ice!=="connected"&&l.ice!=="completed"){if(l.gathering==="complete"&&((u=l.local)==null?void 0:u.total)===0)return s("ICE-03","Este navegador no mostró rutas de conexión","Abre el enlace directamente en Safari o Chrome. Prueba otra red con el anfitrión y revisa si usas una VPN o un filtro de red.",2);if(((o=l.remote)==null?void 0:o.total)===0&&l.ice==="new")return s("ICE-04","No se ven rutas del anfitrión","Asegúrense de que ambos hayan recargado Pulso antes de crear la sala. Si persiste, intercambien los roles para comparar.",2)}return l.ice==="failed"||c==="negotiation-failed"?s("ICE-01","Falló el enlace entre dispositivos",Qm,2):l.ice==="connected"||l.ice==="completed"?s("P2P-03","El canal de datos no se abrió","Hubo conexión de red, pero el canal de juego no quedó listo. Abre el enlace en el navegador y reintenta.",2):c==="webrtc"||!l.offer&&!l.answer?s("P2P-01","No se completó la negociación WebRTC","Abre Pulso en Safari o Chrome actualizado y mantén los dos navegadores activos. Copia el informe si vuelve a pasar.",l.answer?2:1):l.answer?(d=l.stats)!=null&&d.sent&&l.stats.received===0&&!l.stats.success&&!((v=(p=l.lan)==null?void 0:p.stats)!=null&&v.received)&&!((g=(h=l.lan)==null?void 0:h.stats)!=null&&g.success)&&!((y=(S=l.reverse)==null?void 0:S.stats)!=null&&y.received)&&!((E=(C=l.reverse)==null?void 0:C.stats)!=null&&E.success)?s("ICE-05","Las pruebas de conexión quedaron sin respuesta","El anfitrión respondió al buscar la sala. Prueben los dos en el punto de acceso de un tercer celular para comparar la conexión directa.",2):s("ICE-02","El anfitrión respondió, pero falta la conexión directa",Qm,2):s("SALA-02","El anfitrión no respondió a tiempo",Hm,1)}function L2(c){var u,o,d;const l=/iPhone|iPad|iPod/.test(c)?"iOS "+(((o=(u=/OS ([\d_]+)/.exec(c))==null?void 0:u[1])==null?void 0:o.replaceAll("_","."))||""):/Android/.test(c)?"Android "+(((d=/Android ([\d.]+)/.exec(c))==null?void 0:d[1])||""):"Otro sistema";if(l.startsWith("iOS")&&/\bBrave\b/i.test(c))return"Brave · iOS (consultar versión en Ajustes)";const s=/(CriOS|FxiOS|EdgiOS|Edg|Firefox|Chrome|Version)\/([\d.]+)/.exec(c);return l.startsWith("iOS")&&(s==null?void 0:s[1])==="Version"&&Number.parseInt(s[2])>=26?"Safari "+s[2]+" · iOS sin confirmar (consultar Ajustes)":l+" · "+(s?(s[1]==="Version"&&c.includes("Safari/")?"Safari":s[1])+" "+s[2]:"Navegador sin identificar")}class ji{mode="normal";local;remote;stunErrors=new Set;stats;hostBuild;route;reverse;lan;sampling=!1;async sample(l,s=!1){if(!((this.sampling||this.channel)&&!s||!l.getStats)){this.sampling=!0;try{const u=await l.getStats();this.stats=A1(u),s&&(this.route=k2(u))}catch{}finally{this.sampling=!1}}}start=performance.now();phase=0;wsError=!1;wsOpen=!1;wsClose;registered=!1;offer=!1;answer=!1;ice="—";gathering="—";channel=!1;joined=!1;rtcWarning=!1;online=typeof navigator>"u"||navigator.onLine!==!1;clock(){return Math.round(performance.now()-this.start)}watch(l){var u,o,d,p;const s=(u=l.socket)==null?void 0:u._socket;(o=s==null?void 0:s.addEventListener)==null||o.call(s,"error",()=>{this.wsError=!0}),(d=s==null?void 0:s.addEventListener)==null||d.call(s,"open",()=>{this.wsOpen=!0}),(p=s==null?void 0:s.addEventListener)==null||p.call(s,"close",v=>{this.wsClose=v.code})}read(l){var s,u,o,d,p,v;if(l){if(this.local=Um((s=l.localDescription)==null?void 0:s.sdp)??this.local,this.remote=Um((u=l.remoteDescription)==null?void 0:u.sdp)??this.remote,l.iceConnectionState&&l.iceConnectionState!=="closed"&&(this.ice=l.iceConnectionState),l.iceGatheringState&&(this.gathering=l.iceGatheringState),this.mode==="inverso"){this.offer=((o=l.remoteDescription)==null?void 0:o.type)==="offer"||this.offer,this.answer=((d=l.localDescription)==null?void 0:d.type)==="answer"||this.answer;return}((p=l.localDescription)==null?void 0:p.type)==="offer"&&(this.offer=!0),(((v=l.remoteDescription)==null?void 0:v.type)==="answer"||["checking","connected","completed"].includes(this.ice))&&(this.answer=!0,this.phase===1&&(this.phase=2))}}entry(l){this.online=typeof navigator>"u"||navigator.onLine!==!1;const s=q2(l,this),u=this.clock(),o=this.answer?{...this,lan:this.lan?{...this.lan}:void 0,reverse:this.reverse?{...this.reverse}:void 0}:this;return{error:s,type:l,duration:u,trace:o}}}const Ua=c=>c?"sí":"no";function _r(c){return c?"Pares "+c.pairs+" · locales "+c.local+" · exitosos "+c.success+`
 Pruebas enviadas `+(c.sent??"—")+" · recibidas "+(c.incoming??"—")+" · respuestas "+(c.received??"—"):"Sin estadísticas de pares"}function B2(c){const{trace:l,error:s,type:u,duration:o}=c;return[s.code+" · "+u+" · "+o+" ms","Red según navegador "+Ua(l.online)+" · WS "+(l.wsOpen?"abierto":"sin confirmar")+(l.wsError?" · error WS":"")+(l.wsClose?" · cierre "+l.wsClose:""),"Registro "+Ua(l.registered)+" · Oferta "+Ua(l.offer)+" · Respuesta "+Ua(l.answer),"ICE "+l.ice+" · Recolección "+l.gathering+" · Canal "+Ua(l.channel)+(l.rtcWarning?" · aviso WebRTC":""),...l.offer||l.answer?[qr(l.hostBuild),"Modo "+l.mode+(l.stunErrors.size?" · Error STUN "+[...l.stunErrors].join(", "):""),"Aquí · "+zi(l.local),"Anfitrión · "+zi(l.remote),_r(l.stats)]:[],...l.lan?["Prueba LAN · ICE "+l.lan.ice+" · Respuesta "+Ua(l.lan.answer),"Aquí · "+zi(l.lan.local),"Anfitrión · "+zi(l.lan.remote),_r(l.lan.stats)]:[],...l.reverse?["Enlace de vuelta · ICE "+l.reverse.ice+" · Respuesta "+Ua(l.reverse.answer),_r(l.reverse.stats)]:[]].join(`
 `)}function p0(c,l,s){return["Pulso · Conexión v"+Rt+" · "+l,L2(navigator.userAgent),"Servicio "+s+" · "+new Date().toISOString(),...c.map(B2)].join(`
 `)}function qr(c){return c?"Anfitrión v"+c+(c===Rt?" · Misma versión":" · Versiones distintas"):"Versión del anfitrión sin confirmar"}function k2(c){let l,s;c.forEach(d=>{d.type==="transport"&&d.selectedCandidatePairId&&(l=d.selectedCandidatePairId),d.type==="candidate-pair"&&d.state==="succeeded"&&(d.nominated||d.selected)&&(s=d.id)});const u=c.get(l||s||"");if(!u)return;const o=d=>{var v;const p=(v=c.get(d))==null?void 0:v.candidateType;return["host","srflx","prflx","relay"].includes(p)?p:"—"};return o(u.localCandidateId)+" ↔ "+o(u.remoteCandidateId)}function H2(c,l){return[p0([],"Jugador conectado",l),qr(c.hostBuild),"Modo "+c.mode+" · Ruta "+(c.route||"sin datos"),"Aquí · "+zi(c.local),"Anfitrión · "+zi(c.remote),_r(c.stats)].join(`
@@ -296,8 +296,8 @@ exports.selectedRoute = selectedRoute;
 exports.connectedReport = connectedReport;
 const ice_ts_1 = require("./ice.ts");
 exports.stages = ['Señalización', 'Anfitrión', 'Enlace directo', 'Entrada a la sala'];
-const serviceHelp = 'Prueba «Comprobar servicio» aquí y luego con datos móviles. Revisa si una VPN, un filtro de red o una extensión de Safari interfiere.';
-const roomHelp = 'Pide al anfitrión que mantenga la sala abierta en primer plano y confirma el código con su QR actual.';
+const serviceHelp = 'Compara la conexión con Wi-Fi y datos móviles. Revisa si una VPN, un filtro de red o una extensión de Safari interfiere.';
+const roomHelp = 'Pide al anfitrión que vuelva a Pulso, mantenga la pantalla encendida y espere a que aparezca «Sala disponible». Confirma el código con su QR actual.';
 const directHelp = 'Usen la misma red Wi-Fi normal, sin aislamiento de clientes. Si persiste, prueben ambos con el punto de acceso de un tercer celular.';
 function explain(type, t) {
     const issue = (code, title, help, phase) => ({ code, title, help, phase });
@@ -452,11 +452,11 @@ function summary(entry) {
     ].join('\n');
 }
 function report(entries, role, service) {
-    return ['Pulso · Conexión v2.3' + ' · ' + role, browserLabel(navigator.userAgent),
+    return ['Pulso · Conexión v2.31' + ' · ' + role, browserLabel(navigator.userAgent),
         'Servicio ' + service + ' · ' + new Date().toISOString(), ...entries.map(summary)].join('\n');
 }
 function hostVersion(remote) {
-    return remote ? 'Anfitrión v' + (remote===23?'2.3':remote===22?'2.2':remote===21?'2.1':remote===17?'1.17':remote===16?'1.16':remote===15?'1.15':remote===14?'1.14':remote===13?'1.13':remote===12?'1.12':remote===11?'1.11':remote===10?'1.10':remote) + (remote === ice_ts_1.build ? ' · Misma versión' : ' · Versiones distintas') : 'Versión del anfitrión sin confirmar';
+    return remote ? 'Anfitrión v' + (remote===231?'2.31':remote===24?'2.4':remote===23?'2.3':remote===22?'2.2':remote===21?'2.1':remote===17?'1.17':remote===16?'1.16':remote===15?'1.15':remote===14?'1.14':remote===13?'1.13':remote===12?'1.12':remote===11?'1.11':remote===10?'1.10':remote) + (remote === ice_ts_1.build ? ' · Misma versión' : ' · Versiones distintas') : 'Versión del anfitrión sin confirmar';
 }
 function selectedRoute(stats) {
     let id, chosen;
@@ -513,7 +513,7 @@ function LinkDetails({ r }) {
     const [text, setText] = (0, react_1.useState)('');
     const t = r.trace;
     return (0, jsx_runtime_1.jsxs)("details", { className: "linkDetails", onToggle: e => { if (e.currentTarget.open)
-            setText((0, connection_ts_1.connectedReport)(t, r.service)); }, children: [(0, jsx_runtime_1.jsxs)("summary", { children: ["Detalles de conexi\u00F3n \u00B7 v2.3"] }), (0, jsx_runtime_1.jsx)("p", { children: (0, connection_ts_1.hostVersion)(t.hostBuild) }), (0, jsx_runtime_1.jsx)("p", { children: t.mode === 'inverso' ? 'Enlace iniciado por el anfitrión' : t.mode === 'LAN' ? 'Enlace local' : 'Enlace iniciado por el jugador' }), text && (0, jsx_runtime_1.jsx)(CopyReport, { value: text })] });
+            setText((0, connection_ts_1.connectedReport)(t, r.service)); }, children: [(0, jsx_runtime_1.jsxs)("summary", { children: ["Detalles de conexi\u00F3n \u00B7 v2.31"] }), (0, jsx_runtime_1.jsx)("p", { children: (0, connection_ts_1.hostVersion)(t.hostBuild) }), (0, jsx_runtime_1.jsx)("p", { children: t.mode === 'inverso' ? 'Enlace iniciado por el anfitrión' : t.mode === 'LAN' ? 'Enlace local' : 'Enlace iniciado por el jugador' }), text && (0, jsx_runtime_1.jsx)(CopyReport, { value: text })] });
 }
 function ServiceCheck({ room, auto = false }) {
     const [results, save] = (0, react_1.useState)([]);
@@ -532,12 +532,30 @@ function ServiceCheck({ room, auto = false }) {
     const extra = results.map((r, i) => (i ? 'Prueba anterior' : 'Última prueba') + ' · ' + (r.ok ? 'Registro correcto en ' + r.ms + ' ms' : r.entry.error.code + ' · ' + r.entry.type)).join('\n');
     const entries = [...failures, ...results.flatMap(r => r.ok ? [] : [r.entry])];
     const text = (0, connection_ts_1.report)(entries, room ? (room.host ? 'Anfitrión' : 'Jugador') : 'Prueba sin sala', service) + (extra ? '\n' + extra : '');
-    return (0, jsx_runtime_1.jsxs)("div", { className: "serviceCheck", children: [(0, jsx_runtime_1.jsxs)("button", { disabled: busy, onClick: test, children: [busy ? (0, jsx_runtime_1.jsx)(lucide_react_1.LoaderCircle, { className: "spin" }) : (0, jsx_runtime_1.jsx)(lucide_react_1.Activity, {}), busy ? 'Comprobando…' : current ? 'Repetir prueba' : 'Comprobar servicio'] }), current && !busy && (0, jsx_runtime_1.jsxs)("div", { className: 'serviceResult ' + (current.ok ? 'pass' : ''), role: "status", children: [current.ok ? (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)("strong", { children: ["Servicio accesible \u00B7 ", current.ms, " ms"] }), (0, jsx_runtime_1.jsx)("p", { children: "El registro funcion\u00F3. Falta comprobar el enlace con el anfitri\u00F3n al entrar a la sala." })] }) : (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)("strong", { children: [current.entry.error.code, " \u00B7 ", current.entry.error.title] }), (0, jsx_runtime_1.jsx)("p", { children: current.entry.error.phase === 0 && current.entry.error.code.startsWith('SIG-') ? 'Repite con datos móviles. Si solo falla en Wi-Fi, revisa los filtros de esa red. Si falla en ambos, compara con otro dispositivo.' : current.entry.error.help })] }), results.length > 1 && (0, jsx_runtime_1.jsx)("small", { children: extra.split('\n')[1] })] }), (current || failures.length > 0) && (0, jsx_runtime_1.jsx)(CopyReport, { value: text })] });
+    return (0, jsx_runtime_1.jsxs)("div", { className: "serviceCheck", children: [!room && (0, jsx_runtime_1.jsxs)("button", { disabled: busy, onClick: test, children: [busy ? (0, jsx_runtime_1.jsx)(lucide_react_1.LoaderCircle, { className: "spin" }) : (0, jsx_runtime_1.jsx)(lucide_react_1.Activity, {}), busy ? 'Comprobando…' : current ? 'Repetir prueba' : 'Comprobar servicio'] }), current && !busy && (0, jsx_runtime_1.jsxs)("div", { className: 'serviceResult ' + (current.ok ? 'pass' : ''), role: "status", children: [current.ok ? (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)("strong", { children: ["Servicio accesible \u00B7 ", current.ms, " ms"] }), (0, jsx_runtime_1.jsx)("p", { children: "El registro funcion\u00F3. Falta comprobar el enlace con el anfitri\u00F3n al entrar a la sala." })] }) : (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)("strong", { children: [current.entry.error.code, " \u00B7 ", current.entry.error.title] }), (0, jsx_runtime_1.jsx)("p", { children: current.entry.error.phase === 0 && current.entry.error.code.startsWith('SIG-') ? 'Repite con datos móviles. Si solo falla en Wi-Fi, revisa los filtros de esa red. Si falla en ambos, compara con otro dispositivo.' : current.entry.error.help })] }), results.length > 1 && (0, jsx_runtime_1.jsx)("small", { children: extra.split('\n')[1] })] }), (current || failures.length > 0) && (0, jsx_runtime_1.jsx)(CopyReport, { value: text })] });
 }
 function ServicePage() {
     return (0, jsx_runtime_1.jsxs)("div", { className: "app diag", children: [(0, jsx_runtime_1.jsxs)("header", { children: [(0, jsx_runtime_1.jsxs)("div", { className: "brand", children: [(0, jsx_runtime_1.jsx)("img", { src: "./bolt.svg", alt: "" }), "Pulso"] }), (0, jsx_runtime_1.jsxs)("a", { className: "help", href: location.pathname, children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Gamepad2, {}), "Volver al juego"] })] }), (0, jsx_runtime_1.jsx)("main", { className: "room narrow", children: (0, jsx_runtime_1.jsxs)("section", { className: "card stack center connection", children: [(0, jsx_runtime_1.jsxs)("div", { className: "eyebrow tools", children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Wifi, {}), " Prueba sin sala"] }), (0, jsx_runtime_1.jsx)("h2", { children: "Conexi\u00F3n con Pulso" }), (0, jsx_runtime_1.jsx)("p", { children: "Comprueba si este navegador puede registrarse en el servicio que presenta a los jugadores. No necesitas otro celular." }), (0, jsx_runtime_1.jsx)(ServiceCheck, { auto: true }), (0, jsx_runtime_1.jsx)("p", { className: "muted", children: "Para comparar, prueba primero con Wi-Fi y luego con datos m\u00F3viles sin cerrar esta p\u00E1gina. El tiempo de registro es distinto del ping del juego." })] }) })] });
 }
+function needsBrowserHelp(entry) {
+    return entry.error.phase === 2 || entry.error.code === 'WEB-01' || entry.error.code === 'P2P-01';
+}
+function browserStore(nav) {
+    const ua = nav.userAgent || '';
+    const ios = /iPhone|iPad|iPod/i.test(ua) || (nav.platform === 'MacIntel' && nav.maxTouchPoints > 1);
+    const android = /Android/i.test(ua) || nav.userAgentData?.platform === 'Android';
+    if (!ios && !android) return null;
+    // Chromium browsers may also advertise Chrome. Prefer explicit brand identifiers.
+    const chrome = /CriOS\//.test(ua) || (android && /Chrome\//.test(ua) &&
+        !/EdgA|OPR|Opera|SamsungBrowser|;\s*wv\b|Brave/i.test(ua) && !nav.brave);
+    const name = chrome ? 'Firefox' : 'Chrome';
+    if (ios) return {name, store:'App Store', href:'https://apps.apple.com/app/id' + (chrome ? '989804926' : '535886823')};
+    return {name, store:'Google Play', href:'https://play.google.com/store/apps/details?id=' +
+        (chrome ? 'org.mozilla.firefox' : 'com.android.chrome')};
+}
 function SwitchBrowser({ room }) {
+    const app = browserStore(navigator);
+    const jsx = jsx_runtime_1.jsx;
     const [copied, setCopied] = (0, react_1.useState)(false), [manual, setManual] = (0, react_1.useState)(false);
     const url = new URL(location.href);
     url.searchParams.set('sala', room.code);
@@ -551,7 +569,17 @@ function SwitchBrowser({ room }) {
             setManual(true);
         }
     }
-    return (0, jsx_runtime_1.jsxs)("div", { className: "serviceCheck", children: [(0, jsx_runtime_1.jsxs)("button", { onClick: copy, children: [copied ? (0, jsx_runtime_1.jsx)(lucide_react_1.Check, {}) : (0, jsx_runtime_1.jsx)(lucide_react_1.Copy, {}), copied ? 'Enlace copiado' : 'Copiar enlace de la sala'] }), manual && (0, jsx_runtime_1.jsx)("input", { "aria-label": "Enlace de la sala", value: url.href, readOnly: true, onFocus: e => e.currentTarget.select() }), (0, jsx_runtime_1.jsx)("small", { children: "Prueba otro navegador actualizado (Chrome, Firefox o Safari). El enlace intenta entrar con una identidad nueva. Si ambos usan Wi-Fi de invitados, prueben la red principal. Si aparece un permiso de red local para Pulso, revisa si está bloqueado." })] });
+    return (0, jsx_runtime_1.jsxs)("div", {className:'serviceCheck browserHelp',children:[
+        jsx('strong',{children:'Prueba otro navegador'}),
+        jsx('small',{children:'Una VPN, un proxy o una red de invitados pueden impedir el enlace. Si puedes, prueba la red principal en ambos equipos.'}),
+        jsx('small',{children:app ? 'Copia el enlace y pégalo en ' + app.name + '. Si ya lo tienes, ábrelo directamente.' :
+            'Copia el enlace y pégalo en otro navegador actualizado, como Chrome o Firefox.'}),
+        jsx('button',{onClick:copy,children:copied?'Enlace copiado':'Copiar enlace de la sala'}),
+        manual && jsx('input',{'aria-label':'Enlace de la sala',value:url.href,readOnly:true,onFocus:e=>e.currentTarget.select()}),
+        app && jsx('a',{className:'storeLink',href:app.href,target:'_blank',rel:'noopener noreferrer',
+            children:'Descargar ' + app.name + ' en ' + app.store}),
+        jsx('small',{children:'Al cambiar de navegador entrarás como un jugador nuevo.'})
+    ]});
 }
 function ConnectionView({ r, leave }) {
     const last = r.failures.at(-1);
@@ -561,7 +589,7 @@ function ConnectionView({ r, leave }) {
     const phase = failure?.error.phase ?? r.trace.phase;
     const count = r.host ? 1 : r.probe ? 3 : 4;
     const retryLabel = r.paused ? 'Reintentar conexión' : 'Reintentar ahora';
-    return (0, jsx_runtime_1.jsx)("main", { className: "room narrow", children: (0, jsx_runtime_1.jsxs)("section", { className: "card stack center connection", children: [(0, jsx_runtime_1.jsxs)("div", { className: "eyebrow tools", children: [failure ? (0, jsx_runtime_1.jsx)(lucide_react_1.WifiOff, {}) : (0, jsx_runtime_1.jsx)(lucide_react_1.LoaderCircle, { className: "spin" }), r.probe ? 'Probar conexión sin entrar' : r.host ? 'Crear sala' : r.board ? 'Recuperar partida' : 'Entrar a la sala'] }), (0, jsx_runtime_1.jsx)("h2", { "aria-live": "polite", children: failure?.error.title ?? r.status }), failure && (0, jsx_runtime_1.jsxs)("div", { className: "errorBadge", children: [failure.error.code, " \u00B7 ", failure.type] }), (0, jsx_runtime_1.jsx)("div", { className: "stages", "aria-label": failure ? 'Último intento fallido' : 'Progreso de conexión', children: connection_ts_1.stages.slice(0, count).map((label, i) => (0, jsx_runtime_1.jsxs)("div", { className: i < phase ? 'passed' : i === phase && failure ? 'failed' : '', children: [(0, jsx_runtime_1.jsx)("span", { children: label }), (0, jsx_runtime_1.jsx)("b", { children: i < phase ? 'Listo' : i > phase ? 'Pendiente' : failure ? 'Falló' : 'En curso' })] }, label)) }), !r.host && (0, jsx_runtime_1.jsxs)("small", { children: ["Pulso v2.3", r.trace.answer ? ' · ' + (0, connection_ts_1.hostVersion)(r.trace.hostBuild) : ''] }), !r.host && r.trace.answer && r.trace.hostBuild !== ice_ts_1.build && (0, jsx_runtime_1.jsx)("small", { children: "Antes de una nueva partida, abran la misma versi\u00F3n de Pulso en ambos equipos y usen el nuevo QR." }), r.busy && (0, jsx_runtime_1.jsxs)("small", { role: "status", children: ["Intento ", r.attempt, " \u00B7 Mant\u00E9n abierta esta pantalla."] }), failure && (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("p", { children: failure.error.help }), (0, jsx_runtime_1.jsx)("small", { role: "status", children: r.paused ? 'Pausa tras ' + r.attempt + ' intento' + (r.attempt === 1 ? '' : 's') : 'Intento ' + r.attempt + ' · Reintento automático en breve' }), phase === 2 && (0, jsx_runtime_1.jsx)("small", { children: r.paused ? 'Copia el informe para comparar las rutas de ambos equipos.' : 'Pulso probará otras formas de conexión directa. Mantén abierta esta pantalla.' }), (0, jsx_runtime_1.jsxs)("button", { className: "primary", onClick: () => r.retryNow(), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.RotateCcw, {}), retryLabel] })] }), last && (last.error.phase === 2 || last.type === 'no-rtc') && !r.host && !r.board && !r.tv && !location.hash.startsWith('#tv=') && (0, jsx_runtime_1.jsx)(SwitchBrowser, { room: r }), last && (0, jsx_runtime_1.jsx)(ServiceCheck, { room: r }), (0, jsx_runtime_1.jsx)("button", { className: "plain", onClick: leave, children: last && !r.host ? 'Volver y revisar el código' : 'Cancelar' })] }) });
+    return (0, jsx_runtime_1.jsx)("main", { className: "room narrow", children: (0, jsx_runtime_1.jsxs)("section", { className: "card stack center connection", children: [(0, jsx_runtime_1.jsxs)("div", { className: "eyebrow tools", children: [failure ? (0, jsx_runtime_1.jsx)(lucide_react_1.WifiOff, {}) : (0, jsx_runtime_1.jsx)(lucide_react_1.LoaderCircle, { className: "spin" }), r.host ? 'Crear sala' : r.board ? 'Recuperar partida' : 'Entrar a la sala'] }), (0, jsx_runtime_1.jsx)("h2", { "aria-live": "polite", children: failure?.error.title ?? r.status }), failure && (0, jsx_runtime_1.jsxs)("div", { className: "errorBadge", children: [failure.error.code, " \u00B7 ", failure.type] }), (0, jsx_runtime_1.jsx)("div", { className: "stages", "aria-label": failure ? 'Último intento fallido' : 'Progreso de conexión', children: connection_ts_1.stages.slice(0, count).map((label, i) => (0, jsx_runtime_1.jsxs)("div", { className: i < phase ? 'passed' : i === phase && failure ? 'failed' : '', children: [(0, jsx_runtime_1.jsx)("span", { children: label }), (0, jsx_runtime_1.jsx)("b", { children: i < phase ? 'Listo' : i > phase ? 'Pendiente' : failure ? 'Falló' : 'En curso' })] }, label)) }), !r.host && (0, jsx_runtime_1.jsxs)("small", { children: ["Pulso v2.31", r.trace.answer ? ' · ' + (0, connection_ts_1.hostVersion)(r.trace.hostBuild) : ''] }), !r.host && r.trace.answer && r.trace.hostBuild !== ice_ts_1.build && (0, jsx_runtime_1.jsx)("small", { children: "Antes de una nueva partida, abran la misma versi\u00F3n de Pulso en ambos equipos y usen el nuevo QR." }), r.busy && (0, jsx_runtime_1.jsxs)("small", { role: "status", children: ["Intento ", r.attempt, " \u00B7 Mant\u00E9n abierta esta pantalla."] }), failure && (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("p", { children: failure.error.help }), (0, jsx_runtime_1.jsx)("small", { role: "status", children: r.paused ? 'Pausa tras ' + r.attempt + ' intento' + (r.attempt === 1 ? '' : 's') : 'Intento ' + r.attempt + ' · Reintento automático en breve' }), phase === 2 && (0, jsx_runtime_1.jsx)("small", { children: r.paused ? 'Copia el informe para comparar las rutas de ambos equipos.' : 'Pulso probará otras formas de conexión directa. Mantén abierta esta pantalla.' }), (0, jsx_runtime_1.jsxs)("button", { className: "primary", onClick: () => r.retryNow(), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.RotateCcw, {}), retryLabel] })] }), last && needsBrowserHelp(last) && !r.host && !r.board && !r.tv && !location.hash.startsWith('#tv=') && (0, jsx_runtime_1.jsx)(SwitchBrowser, { room: r }), last && (0, jsx_runtime_1.jsx)(ServiceCheck, { room: r }), (0, jsx_runtime_1.jsx)("button", { className: "plain", onClick: leave, children: last && !r.host ? 'Volver y revisar el código' : 'Cancelar' })] }) });
 }
 function SignalWarning({ r }) {
     return (0, jsx_runtime_1.jsxs)("div", { className: "warning signalBanner", role: "status", children: [r.status, r.failures.length > 0 && (0, jsx_runtime_1.jsxs)("details", { children: [(0, jsx_runtime_1.jsx)("summary", { children: "Diagn\u00F3stico de conexi\u00F3n" }), (0, jsx_runtime_1.jsx)(ServiceCheck, { room: r })] })] });
@@ -1265,7 +1293,7 @@ exports.routes = routes;
 exports.describe = describe;
 exports.summarizePairs = summarizePairs;
 exports.google = 'stun:stun.l.google.com:19302';
-exports.build = 23;
+exports.build = 231;
 const alternate = 'stun:stun.cloudflare.com:3478';
 function readBuild(version) {
     return typeof version === 'number' && Number.isInteger(version) && version > 0 && version < 10000 ? version : undefined;
@@ -1783,30 +1811,28 @@ function Modal({ title, close, children }) {
 function Choices({ values, value, set, suffix = '', prefix = '' }) {
     return (0, jsx_runtime_1.jsx)("div", { className: "choices", children: values.map(v => (0, jsx_runtime_1.jsxs)("button", { type: "button", "aria-pressed": v === value, onClick: () => set(v), children: values===seconds && v===60 ? '1 min' : [v ? prefix : '', v, suffix] }, v)) });
 }
+function HostAccess({net, lobby}) {
+    const offline = net.offline || navigator.onLine === false;
+    const down = offline || net.retry || net.peer?.destroyed;
+    const pending = net.check || net.busy || !net.peer?.open;
+    const label = offline ? 'Sin red' : down ? 'Acceso interrumpido' :
+        pending ? 'Verificando acceso…' : 'Sala disponible';
+    return H('aside',{className:'roomAccess',children:[
+        H('strong',{role:'status',className:down?'down':pending?'pending':'ready',children:label}),
+        lobby && H('span',{children:'Mantén Pulso visible y la pantalla encendida para recibir jugadores.'}),
+        down && H('span',{children:offline?'Vuelve a conectarte a Internet.':'Reintentando con el mismo código…'}),
+        down && !offline && H('button',{type:'button',className:'plain',disabled:!!net.check || net.busy,
+            onClick:()=>net.resume(),children:'Recuperar acceso'})
+    ]});
+}
 function Home({ start }) {
     const [join, switchTo] = (0, react_1.useState)(!!location.search&&!!invite);
     const [rules] = (0, react_1.useState)(preferences);
     const [code, setCode] = (0, react_1.useState)(invite.slice(0, 6)), [name, setName] = (0, react_1.useState)((0, net_ts_1.read)('name'));
-    const [probe, setProbe] = R.useState(null);
-    const [, redraw] = R.useReducer(n => n + 1, 0);
-    R.useEffect(() => () => probe?.stop(), [probe]);
-    if (probe) {
-        const leave = () => { probe.stop(); setProbe(null); };
-        if (!probe.probePassed)
-            return H(ConnectionView_tsx_1.ConnectionView, { r: probe, leave });
-        return H('main', {className:'room narrow', children:H('section', {
-            className:'card stack center', children:[
-                H('h2',{children:'Conexión directa comprobada'}),
-                H('p',{children:'Se abrió el canal con la sala ' + code + '. Aún no ocupas una plaza. La sala confirmará tu entrada cuando te unas.'}),
-                H('button',{className:'primary',onClick:leave,children:'Volver para unirme'})
-            ]
-        })});
-    }
-    const checkRoom = () => setProbe(new net_ts_1.Room(rules, redraw, code, '', undefined, null, true));
     return (0, jsx_runtime_1.jsxs)("main", { className: "home", children: [(0, jsx_runtime_1.jsxs)("section", { className: "hero", children: [(0, jsx_runtime_1.jsxs)("h1", { children: ["\u00A1Pulsa ", (0, jsx_runtime_1.jsx)("em", { children: "primero!" })] }), (0, jsx_runtime_1.jsx)("img", { src: "./buzzer.svg", alt: "", draggable: "false" })] }), (0, jsx_runtime_1.jsxs)("section", { className: "setup", children: [(0, jsx_runtime_1.jsx)("div", { className: "card stack", children: !join ? (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("h2", { children: "\u00BFC\u00F3mo quieres jugar?" }), (0, jsx_runtime_1.jsxs)("button", { className: "primary", onClick: () => start(rules), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Crown, {}), "Crear sala"] }), (0, jsx_runtime_1.jsxs)("button", { className: "join", onClick: () => switchTo(true), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Users, {}), "Unirme a una sala"] })] }) : (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)("div", { className: "row", children: [(0, jsx_runtime_1.jsx)("h2", { children: "Unirme a la sala" }), (0, jsx_runtime_1.jsx)("button", { className: "plain", onClick: () => switchTo(false), children: "Volver" })] }), (0, jsx_runtime_1.jsxs)("form", { className: "stack", onSubmit: e => { e.preventDefault(); if (valid(code) && name.trim()) {
                                         (0, net_ts_1.save)('name', name.trim());
                                         start(rules, code, name.trim());
-                                    } }, children: [(0, jsx_runtime_1.jsxs)("label", { children: [(0, jsx_runtime_1.jsxs)("span", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.UserRound, {}), "Tu nombre"] }), (0, jsx_runtime_1.jsx)("input", { required: true, maxLength: 18, placeholder: "Escribe tu nombre", value: name, onChange: e => setName(e.target.value), autoComplete: "nickname" })] }), (0, jsx_runtime_1.jsxs)("label", { children: [(0, jsx_runtime_1.jsxs)("span", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Gamepad2, {}), "C\u00F3digo de sala"] }), (0, jsx_runtime_1.jsx)("input", { className: "code", required: true, maxLength: 6, placeholder: "ABC123", autoCapitalize: "characters", autoComplete: "off", spellCheck: "false", value: code, onChange: e => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6)) })] }), (0, jsx_runtime_1.jsx)("p", { className: "muted", children: code && !valid(code) ? 'Usa 6 letras o números, sin I, O, 0 ni 1.' : 'Pide el código de 6 caracteres al anfitrión.' }), (0, jsx_runtime_1.jsxs)("button", { className: "primary", disabled: !valid(code) || !name.trim(), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Gamepad2, {}), "Unirme a la sala"] }), H('button',{type:'button',disabled:!valid(code),onClick:checkRoom,children:'Probar conexión sin entrar'})] })] }) }), (0, jsx_runtime_1.jsxs)("div", { className: "wifi", children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Wifi, {}), "Usen la misma Wi-Fi · Sin cuenta"] })] })] });
+                                    } }, children: [(0, jsx_runtime_1.jsxs)("label", { children: [(0, jsx_runtime_1.jsxs)("span", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.UserRound, {}), "Tu nombre"] }), (0, jsx_runtime_1.jsx)("input", { required: true, maxLength: 18, placeholder: "Escribe tu nombre", value: name, onChange: e => setName(e.target.value), autoComplete: "nickname" })] }), (0, jsx_runtime_1.jsxs)("label", { children: [(0, jsx_runtime_1.jsxs)("span", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Gamepad2, {}), "C\u00F3digo de sala"] }), (0, jsx_runtime_1.jsx)("input", { className: "code", required: true, maxLength: 6, placeholder: "ABC123", autoCapitalize: "characters", autoComplete: "off", spellCheck: "false", value: code, onChange: e => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6)) })] }), (0, jsx_runtime_1.jsx)("p", { className: "muted", children: code && !valid(code) ? 'Usa 6 letras o números, sin I, O, 0 ni 1.' : 'Pide el código de 6 caracteres al anfitrión.' }), (0, jsx_runtime_1.jsxs)("button", { className: "primary", disabled: !valid(code) || !name.trim(), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Gamepad2, {}), "Unirme a la sala"] })] })] }) }), (0, jsx_runtime_1.jsxs)("div", { className: "wifi", children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Wifi, {}), "Usen la misma Wi-Fi · Sin cuenta"] })] })] });
 }
 function capacity(c){return questions_json_1.default.filter(x=>c===categories[0]||x.category===c).length}
 function Bars({ ms }) {
@@ -1846,7 +1872,7 @@ function Lobby({ r, b }) {
     const s = b.rules;
     if (!r.host && s.category === probe_ts_1.diagnosticCategory)
         return (0, jsx_runtime_1.jsx)("main", { className: "room narrow", children: (0, jsx_runtime_1.jsxs)("section", { className: "card stack center", children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Signal, { className: "trophy" }), (0, jsx_runtime_1.jsx)("h2", { children: "Midiendo la latencia" }), (0, jsx_runtime_1.jsx)("p", { children: "Mant\u00E9n esta pantalla abierta durante unos 33 segundos. El resultado aparecer\u00E1 en el celular del anfitri\u00F3n." })] }) });
-    return (0, jsx_runtime_1.jsxs)("main", { className: "room grid", children: [(0, jsx_runtime_1.jsx)("section", { className: "card stack center", children: r.host ? (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { className: "eyebrow", children: "C\u00F3digo de sala" }), (0, jsx_runtime_1.jsx)("h2", { className: "bigcode", children: r.code })] }), location.protocol === "file:" ? (0, jsx_runtime_1.jsx)("p", { children: "Abre Pulso v2.3 en cada dispositivo e ingresa este c\u00F3digo." }) : (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(qrcode_react_1.QRCodeSVG, { value: link, level: "M", size: 160, marginSize: 4, fgColor: "#100d24", title: 'Invitación a la sala ' + r.code }), (0, jsx_runtime_1.jsxs)("div", { className: "actions", children: [(0, jsx_runtime_1.jsxs)("button", { onClick: () => share(), children: [copied ? (0, jsx_runtime_1.jsx)(lucide_react_1.Check, {}) : (0, jsx_runtime_1.jsx)(lucide_react_1.Copy, {}), copied ? 'Copiado' : 'Copiar enlace'] }), !!navigator.share && (0, jsx_runtime_1.jsxs)("button", { onClick: () => share(true), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Share2, {}), "Compartir"] })] }), manual && (0, jsx_runtime_1.jsx)("input", { "aria-label": "Enlace de invitaci\u00F3n", readOnly: true, onFocus: e => e.currentTarget.select(), value: link }), (0, jsx_runtime_1.jsx)("p", { children: "Escanea el QR para unirte." })] })] }) : (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("h2", { children: "\u00A1Ya est\u00E1s dentro!" }), editing ? (0, jsx_runtime_1.jsxs)("form", { className: "actions", onSubmit: e => { e.preventDefault(); if (name.trim()) {
+    return (0, jsx_runtime_1.jsxs)("main", { className: "room grid", children: [(0, jsx_runtime_1.jsx)("section", { className: "card stack center", children: r.host ? (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { className: "eyebrow", children: "C\u00F3digo de sala" }), (0, jsx_runtime_1.jsx)("h2", { className: "bigcode", children: r.code })] }), location.protocol === "file:" ? (0, jsx_runtime_1.jsx)("p", { children: "Abre Pulso v2.31 en cada dispositivo e ingresa este c\u00F3digo." }) : (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(qrcode_react_1.QRCodeSVG, { value: link, level: "M", size: 160, marginSize: 4, fgColor: "#100d24", title: 'Invitación a la sala ' + r.code }), (0, jsx_runtime_1.jsxs)("div", { className: "actions", children: [(0, jsx_runtime_1.jsxs)("button", { onClick: () => share(), children: [copied ? (0, jsx_runtime_1.jsx)(lucide_react_1.Check, {}) : (0, jsx_runtime_1.jsx)(lucide_react_1.Copy, {}), copied ? 'Copiado' : 'Copiar enlace'] }), !!navigator.share && (0, jsx_runtime_1.jsxs)("button", { onClick: () => share(true), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Share2, {}), "Compartir"] })] }), manual && (0, jsx_runtime_1.jsx)("input", { "aria-label": "Enlace de invitaci\u00F3n", readOnly: true, onFocus: e => e.currentTarget.select(), value: link }), (0, jsx_runtime_1.jsx)("p", { children: "Escanea el QR para unirte." })] })] }) : (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("h2", { children: "\u00A1Ya est\u00E1s dentro!" }), editing ? (0, jsx_runtime_1.jsxs)("form", { className: "actions", onSubmit: e => { e.preventDefault(); if (name.trim()) {
                                 r.rename(name);
                                 edit(false);
                             } }, children: [(0, jsx_runtime_1.jsx)("input", { "aria-label": "Nombre", autoFocus: true, maxLength: 18, value: name, onChange: e => setName(e.target.value) }), (0, jsx_runtime_1.jsx)("button", { disabled: !name.trim(), children: "Guardar" })] }) : (0, jsx_runtime_1.jsxs)("button", { onClick: () => edit(true), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Pencil, {}), me?.name] }), (0, jsx_runtime_1.jsx)("p", { children: "Espera a que el anfitri\u00F3n inicie la partida." })] }) }), (0, jsx_runtime_1.jsxs)("section", { className: "card stack", children: [(0, jsx_runtime_1.jsx)("h2", { children: "Sala de espera" }), (0, jsx_runtime_1.jsxs)("div", { className: "summary", children: [(0, jsx_runtime_1.jsx)("strong", { children: s.category }), H('small',{children:b.mode+' · '+(levels[s.level]||'Mixta')}), (0, jsx_runtime_1.jsxs)("p", { children: [s.rounds, " rondas \u00B7 ", game_ts_1.defaults.buzzSeconds+' s', ' para pulsar · ', s.seconds===60?'1 min':s.seconds+' s', ' para responder'] }), (0, jsx_runtime_1.jsxs)("details", { children: [(0, jsx_runtime_1.jsx)("summary", { children: "Ver reglas" }), (0, jsx_runtime_1.jsxs)("p", { children: ["Acierto +2 · Con comodín +1 \u00B7 Salida en falso \u2212", s.penalty, " \u00B7 Empate ", s.tie, " ms"] }), (0, jsx_runtime_1.jsx)("p", { children: (s.enabled ?? game_ts_1.allAids).length ? 'Hasta ' + Math.min(s.limit ?? 4, (s.enabled ?? game_ts_1.allAids).length) + ' ayudas por jugador · ' + (s.enabled ?? game_ts_1.allAids).map(k => game_ts_1.aids[k]).join(', ') : 'Sin comodines' })] })] }), r.host && (0, jsx_runtime_1.jsxs)("button", { onClick: () => configure(true), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.SlidersHorizontal, {}), "Configurar partida"] }), !r.host&&H('div',{className:'host21',children:[H(Face,{p:b.hostProfile}),'Anfitrión']}), (r.host||me)&&H(Tool,{title:'Mi avatar',icon:H(Face,{p:r.host?b.hostProfile:me}),help:'Cada combinación es única. Si el color está ocupado se propone otro libre.',children:H(Profile,{r,me:r.host?b.hostProfile:me})}),config && (0, jsx_runtime_1.jsx)(Rules, { r: r, close: () => configure(false) }), (0, jsx_runtime_1.jsx)(Players, { r: r, b: b }), r.host && (0, jsx_runtime_1.jsxs)("button", { disabled: !b.players.some(p => p.online), className: "primary", onClick: () => { r.game.start(questions_json_1.default); r.broadcast(); }, children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Play, {}), "Iniciar partida"] }),r.host&&H('div',{className:'tools21',children:[H(Tool,{title:'Pantalla de TV',icon:H(lucide_react_1.Radio,{}),help:'Escanea este QR desde otra pantalla para mostrar la partida y el marcador. Comparte el enlace solo con espectadores.',children:H(TVLink,{r,b})}),H(ReportTool,{r,b})]})] })] });
@@ -2049,9 +2075,28 @@ function App() {
             e.returnValue = true;
         } };
         wake();
-        document.addEventListener('visibilitychange', wake);
+        const resume = () => {
+            if (document.visibilityState !== 'visible') return;
+            if (!lock || lock.released) wake();
+            if (navigator.onLine !== false) r.net.resume();
+        };
+        const offline = () => {
+            if (!r.host) return;
+            r.net.cancelCheck();
+            r.net.offline = true;
+            r.net.notify();
+        };
+        const restored = e => { if (e.persisted) resume(); };
+        document.addEventListener('visibilitychange', resume);
+        window.addEventListener('pageshow', restored);
+        window.addEventListener('online', resume);
+        window.addEventListener('offline', offline);
         window.addEventListener('beforeunload', protect);
-        return () => { stale = true; void lock?.release(); document.removeEventListener('visibilitychange', wake); window.removeEventListener('beforeunload', protect); };
+        return () => { stale = true; void lock?.release(); document.removeEventListener('visibilitychange', resume);
+            window.removeEventListener('pageshow', restored);
+            window.removeEventListener('online', resume);
+            window.removeEventListener('offline', offline);
+            window.removeEventListener('beforeunload', protect); };
     }, [r]);
     const b = r?.b;
     R.useEffect(()=>{
@@ -2068,8 +2113,8 @@ function App() {
         if (b?.stage === 'result')
             tone(b.winner ? 1120 : 240, .28);
     }, [b?.stage, b?.active]);
-    return (0, jsx_runtime_1.jsxs)("div", { className: "app", children: [(0, jsx_runtime_1.jsxs)("header", { children: [(0, jsx_runtime_1.jsxs)("div", { className: "brand", children: [(0, jsx_runtime_1.jsx)("img", { src: "./bolt.svg", alt: "" }), "Pulso",jsx_runtime_1.jsx("span",{className:"versionTag",children:"v2.3"})] }), (0, jsx_runtime_1.jsxs)("div", { className: "tools", children: [jsx_runtime_1.jsx(Fullscreen,{}), r && (0, jsx_runtime_1.jsx)("strong", { className: "roomcode", children: r.code }), (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": sound ? 'Silenciar' : 'Activar sonido', onClick: () => { unlock(); (0, net_ts_1.save)('sound', sound ? 'off' : 'on'); mute(!sound); if (!sound)
-                                    tone(700); }, children: sound ? (0, jsx_runtime_1.jsx)(lucide_react_1.Volume2, {}) : (0, jsx_runtime_1.jsx)(lucide_react_1.VolumeX, {}) }), (0, jsx_runtime_1.jsxs)("button", { className: "help", "aria-label": "C\u00F3mo jugar", onClick: () => show('help'), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.CircleHelp, {}), (0, jsx_runtime_1.jsx)("span", { children: "C\u00F3mo jugar" })] }), r && (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": "Salir de la sala", onClick: () => r.connected ? show('leave') : leave(), children: (0, jsx_runtime_1.jsx)(lucide_react_1.LogOut, {}) })] })] }), !r ? (0, jsx_runtime_1.jsx)(Home, { start: start }) : !b || !r.connected ? H(ConnectionView_tsx_1.ConnectionView,{r:r.net,leave}) : (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [r.error&&H('div',{className:'warning',children:r.error}),b.spectator&&b.stage==='lobby'?H(Scene,{r,b}):b.stage === 'lobby' ? (0, jsx_runtime_1.jsx)(Lobby, { r: r, b: b }) : (0, jsx_runtime_1.jsx)(Round, { r: r, b: b })] }), modal === 'help' && (0, jsx_runtime_1.jsxs)(Modal, { title: "C\u00F3mo jugar", close: () => show(''), children: [(0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Crown, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Crea una sala." }), " Comparte el QR o el c\u00F3digo y ajusta las reglas. Para reducir el retraso, usen la misma red Wi-Fi."] }), (0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Hand, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Espera la se\u00F1al." }), " El anfitri\u00F3n lee la pregunta. Toca el pulsador cuando la pantalla se ponga verde. Si te adelantas, pierdes el turno y se aplica la penalizaci\u00F3n."] }), (0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Zap, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Responde en voz alta." }), " Quien pulsa primero responde primero. Pide el comodín en voz alta. El anfitrión lo selecciona y el reloj se pausa mientras elige. El anfitrión lee las alternativas. La llamada da 45 segundos para consultar a alguien y luego sigue el tiempo restante."] }), (0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Trophy, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Suma puntos." }), " El anfitri\u00F3n marca \u00ABCorrecto\u00BB para sumar 2 puntos (1 con comodín) o \u00ABSiguiente\u00BB para pasar al siguiente. Si se acaba el tiempo, el turno pasa solo."] }), (0, jsx_runtime_1.jsx)("p", { className: "muted", children: 'La partida se conecta directamente con el anfitrión. Mantén su pantalla encendida y Pulso en primer plano. Necesitan internet para conectar.' }), H(Theme,{}), H('p',{children:'Los tiempos de pulsación dependen de la conexión. El robo se activa durante tres segundos tras un fallo. Si hay empate al final, solo juegan los líderes.'}), (0, jsx_runtime_1.jsx)("button", { className: "primary", onClick: () => show(''), children: "Entendido" })] }), modal === 'leave' && (0, jsx_runtime_1.jsxs)(Modal, { title: r?.host ? '¿Cerrar la sala?' : '¿Salir de la sala?', close: () => show(''), children: [(0, jsx_runtime_1.jsx)("p", { children: r?.host ? 'Todos se desconectarán y se perderá el marcador.' : 'Puedes volver con el mismo navegador y código mientras la sala siga abierta.' }), (0, jsx_runtime_1.jsx)("button", { className: "primary", onClick: leave, children: r?.host ? 'Cerrar sala' : 'Salir' }), (0, jsx_runtime_1.jsx)("button", { onClick: () => show(''), children: "Cancelar" })] })] });
+    return (0, jsx_runtime_1.jsxs)("div", { className: "app", children: [(0, jsx_runtime_1.jsxs)("header", { children: [(0, jsx_runtime_1.jsxs)("div", { className: "brand", children: [(0, jsx_runtime_1.jsx)("img", { src: "./bolt.svg", alt: "" }), "Pulso",jsx_runtime_1.jsx("span",{className:"versionTag",children:"v2.31"})] }), (0, jsx_runtime_1.jsxs)("div", { className: "tools", children: [jsx_runtime_1.jsx(Fullscreen,{}), r && (0, jsx_runtime_1.jsx)("strong", { className: "roomcode", children: r.code }), (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": sound ? 'Silenciar' : 'Activar sonido', onClick: () => { unlock(); (0, net_ts_1.save)('sound', sound ? 'off' : 'on'); mute(!sound); if (!sound)
+                                    tone(700); }, children: sound ? (0, jsx_runtime_1.jsx)(lucide_react_1.Volume2, {}) : (0, jsx_runtime_1.jsx)(lucide_react_1.VolumeX, {}) }), (0, jsx_runtime_1.jsxs)("button", { className: "help", "aria-label": "C\u00F3mo jugar", onClick: () => show('help'), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.CircleHelp, {}), (0, jsx_runtime_1.jsx)("span", { children: "C\u00F3mo jugar" })] }), r && (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": "Salir de la sala", onClick: () => r.connected ? show('leave') : leave(), children: (0, jsx_runtime_1.jsx)(lucide_react_1.LogOut, {}) })] })] }), !r ? (0, jsx_runtime_1.jsx)(Home, { start: start }) : !b || !r.connected ? H(ConnectionView_tsx_1.ConnectionView,{r:r.net,leave}) : (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [r.host && H(HostAccess,{net:r.net,lobby:b.stage==='lobby'}),r.error&&H('div',{className:'warning',children:r.error}),b.spectator&&b.stage==='lobby'?H(Scene,{r,b}):b.stage === 'lobby' ? (0, jsx_runtime_1.jsx)(Lobby, { r: r, b: b }) : (0, jsx_runtime_1.jsx)(Round, { r: r, b: b })] }), modal === 'help' && (0, jsx_runtime_1.jsxs)(Modal, { title: "C\u00F3mo jugar", close: () => show(''), children: [(0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Crown, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Crea una sala." }), " Comparte el QR o el c\u00F3digo y ajusta las reglas. Para reducir el retraso, usen la misma red Wi-Fi."] }), (0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Hand, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Espera la se\u00F1al." }), " El anfitri\u00F3n lee la pregunta. Toca el pulsador cuando la pantalla se ponga verde. Si te adelantas, pierdes el turno y se aplica la penalizaci\u00F3n."] }), (0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Zap, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Responde en voz alta." }), " Quien pulsa primero responde primero. Pide el comodín en voz alta. El anfitrión lo selecciona y el reloj se pausa mientras elige. El anfitrión lee las alternativas. La llamada da 45 segundos para consultar a alguien y luego sigue el tiempo restante."] }), (0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Trophy, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Suma puntos." }), " El anfitri\u00F3n marca \u00ABCorrecto\u00BB para sumar 2 puntos (1 con comodín) o \u00ABSiguiente\u00BB para pasar al siguiente. Si se acaba el tiempo, el turno pasa solo."] }), (0, jsx_runtime_1.jsx)("p", { className: "muted", children: 'La partida se conecta directamente con el anfitrión. Mantén su pantalla encendida y Pulso en primer plano. Necesitan internet para conectar.' }), H(Theme,{}), H('p',{children:'Los tiempos de pulsación dependen de la conexión. El robo se activa durante tres segundos tras un fallo. Si hay empate al final, solo juegan los líderes.'}), (0, jsx_runtime_1.jsx)("button", { className: "primary", onClick: () => show(''), children: "Entendido" })] }), modal === 'leave' && (0, jsx_runtime_1.jsxs)(Modal, { title: r?.host ? '¿Cerrar la sala?' : '¿Salir de la sala?', close: () => show(''), children: [(0, jsx_runtime_1.jsx)("p", { children: r?.host ? 'Todos se desconectarán y se perderá el marcador.' : 'Puedes volver con el mismo navegador y código mientras la sala siga abierta.' }), (0, jsx_runtime_1.jsx)("button", { className: "primary", onClick: leave, children: r?.host ? 'Cerrar sala' : 'Salir' }), (0, jsx_runtime_1.jsx)("button", { onClick: () => show(''), children: "Cancelar" })] })] });
 }
 
 function ReportTool({r,b}){return H(Tool,{title:'Reportadas · '+b.reports.length,icon:H(lucide_react_1.Flag,{}),help:'Revisa las preguntas reportadas. Puedes excluirlas de próximas salas en este dispositivo.',children:H(Reports,{r,b})})}
@@ -2164,15 +2209,15 @@ class Room {
     directFailures = 0;
     collisions = 0;
     peerOptions;
-    constructor(rules, notify, code = '', name = '', opts = options(), restore=null, probe=false) {
+    constructor(rules, notify, code = '', name = '', opts = options(), restore=null) {
         this.host = !code;
+        this.restored = !!restore;
         this.game = new game_ts_1.Game(rules);
         this.notify = notify;
         this.code = restore?.code || code || (0, game_ts_1.random)(6, game_ts_1.codeChars);
         this.peerOptions = opts;
         this.name = clean(name);
-        this.probe = probe && !this.host;
-        if (!this.host && !this.probe) {
+        if (!this.host) {
             this.tv=location.hash.startsWith('#tv=')?location.hash.slice(4):''
             this.token = this.tv ? game_ts_1.random(32) : read('token:' + code) || (0, game_ts_1.random)(32);
             if(!this.tv)save('token:' + code, this.token);
@@ -2248,6 +2293,7 @@ class Room {
                 return;
             this.trace.registered = true;
             if (this.host) {
+                this.offline = false;
                 clearTimeout(this.watchdog);
                 clearTimeout(this.retry);
                 this.retry = undefined;
@@ -2320,12 +2366,6 @@ class Room {
                         log.channel = true;
                         log.hostBuild ??= trace.hostBuild;
                         this.trace = log;
-                        if (this.probe) {
-                            this.probePassed = true;
-                            this.stop();
-                            this.notify();
-                            return;
-                        }
                         void log.sample(pc, true).then(() => { if (current())
                             this.notify(); });
                         this.arm(8000);
@@ -2414,6 +2454,13 @@ class Room {
                     c.close();
                 return;
             }
+            // A receipt proves the signaling service can deliver offers to this room.
+            // It does not require ICE to work or create a player.
+            if (this.check && c.peer === this.check.id) {
+                this.cancelCheck();
+                this.show('');
+                return c.close();
+            }
             this.accept(c);
             // Only reply to the requesting player, never to a target supplied in metadata.
             if (c.metadata?.allowReturn === true && c.metadata.pulsoIce === 'normal' && /^pulsoplayer-[a-f0-9]{24}$/.test(c.peer)) {
@@ -2439,7 +2486,7 @@ class Room {
         p.on('error', e => {
             if (!valid())
                 return;
-            if (this.host && e.type === 'unavailable-id' && !this.connected && this.collisions++ < 4) {
+            if (this.host && e.type === 'unavailable-id' && !this.connected && !this.restored && this.collisions++ < 4) {
                 this.code = (0, game_ts_1.random)(6, game_ts_1.codeChars);
                 this.init();
                 return;
@@ -2462,13 +2509,55 @@ class Room {
                 this.again('signal-lost');
         });
     }
+    cancelCheck() {
+        const check = this.check;
+        this.check = undefined;
+        if (!check) return;
+        clearTimeout(check.timer);
+        check.peer?.destroy();
+    }
+    resume() {
+        if (this.stopped || this.paused) return;
+        this.offline = false;
+        if (!this.host || !this.connected) {
+            if (this.retry) this.retryNow();
+            return;
+        }
+        if (this.busy || this.check) return;
+        if (!this.peer?.open || this.peer.disconnected || this.peer.destroyed)
+            return this.retryNow();
+        clearTimeout(this.retry);
+        this.retry = undefined;
+        const check = this.check = { id: 'pulsocheck-' + game_ts_1.random(24) };
+        const failed = () => {
+            if (this.check !== check) return;
+            this.cancelCheck();
+            // Keep existing data channels alive while renewing registration.
+            if (this.peer?.open) this.peer.disconnect();
+            this.retryNow();
+        };
+        this.show('Comprobando el acceso a la sala…');
+        check.timer = setTimeout(failed, 8000);
+        try {
+            const tester = check.peer = new peerjs_1.Peer(check.id, this.peerOptions);
+            tester.on('error', failed);
+            tester.on('open', () => {
+                if (this.check !== check) return;
+                try {
+                    const channel = tester.connect('pulso-v9-' + this.code, {serialization:'json'});
+                    if (!channel) return failed();
+                    channel.on('error', failed);
+                } catch { failed(); }
+            });
+        } catch { failed(); }
+    }
     retryNow() {
         if (this.stopped || this.busy)
             return;
         clearTimeout(this.retry);
         this.retry = undefined;
         if (this.host && this.connected) {
-            if (this.peer?.open) {
+            if (this.peer?.open && !this.peer.destroyed && !this.peer.disconnected) {
                 this.show('');
                 return;
             }
@@ -2494,6 +2583,7 @@ class Room {
     again(type) {
         if (this.stopped || this.retry || this.paused || (!this.busy && !this.connected))
             return;
+        this.cancelCheck();
         clearTimeout(this.watchdog);
         clearInterval(this.inspect);
         this.trace.read(this.conn?.peerConnection);
@@ -2509,7 +2599,9 @@ class Room {
         }
         this.attempts++;
         this.busy = false;
-        if (!ongoing && (this.attempts >= 3 || /^(WEB-|SIG-04)/.test(entry.error.code))) {
+        const waitingForHost = !this.host && /^SALA-0[12]$/.test(entry.error.code);
+        const limit = (waitingForHost && !this.directFailures) || (this.restored && type === 'unavailable-id') ? 7 : 3;
+        if (!ongoing && (this.attempts >= limit || /^(WEB-|SIG-04)/.test(entry.error.code))) {
             this.paused = true;
             const peer = this.peer;
             this.peer = undefined;
@@ -2519,7 +2611,8 @@ class Room {
         }
         const delay = Math.min(6000, 1400 * this.attempts);
         this.retry = setTimeout(() => { this.retry = undefined; this.retryNow(); }, delay);
-        this.show(entry.error.title + '. Reintentando…' + (this.host && this.connected ? ' Los jugadores conectados pueden seguir jugando.' : ''));
+        this.show(waitingForHost ? 'Pide al anfitrión que vuelva a Pulso y mantenga la pantalla encendida. Reintentando…' :
+            entry.error.title + '. Reintentando…' + (this.host && this.connected ? ' Los jugadores conectados pueden seguir jugando.' : ''));
     }
     fail(reason) {
         this.terminal = true;
@@ -2677,16 +2770,23 @@ class Room {
     ping(l, t) { l.sent = t; send(l.c, { type: 'ping', sent: t }); }
     tick() {
         const t = now();
+        const resumed = t - this.lastTick > 5000;
+        this.lastTick = t;
         if (this.host) {
             if (this.game.tick(t) || this.progressPending)
                 this.broadcast();
             for (const l of this.links.values()) {
-                if (t - l.last > 9500)
+                if (resumed) {
+                    l.last = t;
+                    this.ping(l, t);
+                } else if (t - l.last > 9500)
                     l.c.close();
                 else if (t - l.sent > (l.samples.length < 3 ? 450 : 2200))
                     this.ping(l, t);
             }
         }
+        else if (this.connected && resumed)
+            this.last = t;
         else if (this.connected && t - this.last > 10000)
             this.again('heartbeat');
     }
@@ -2718,6 +2818,7 @@ class Room {
         if (this.stopped)
             return;
         this.stopped = true;
+        this.cancelCheck();
         clearInterval(this.ticker);
         clearInterval(this.inspect);
         clearTimeout(this.retry);

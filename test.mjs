@@ -2,6 +2,34 @@ import {readFileSync} from 'node:fs'
 import {EventEmitter} from 'node:events'
 import assert from 'node:assert/strict'
 const source=readFileSync('docs/assets/pulso10.js','utf8')
+// Exercise the same browser detection and error filters shipped to the client.
+{
+ const start=source.indexOf('function needsBrowserHelp(')
+ const end=source.indexOf('function SwitchBrowser(',start)
+ const {browserStore,needsBrowserHelp}=new Function(source.slice(start,end)+';return {browserStore,needsBrowserHelp}')()
+ const cases=[
+  ['Android Chrome/140','org.mozilla.firefox'],
+  ['Android Chrome/140 OPR/95','com.android.chrome'],
+  ['Android Chrome/140 EdgA/130','com.android.chrome'],
+  ['Android Firefox/130','com.android.chrome'],
+  ['iPhone Safari/604','535886823'],
+  ['iPhone CriOS/140','989804926'],
+  ['iPad FxiOS/130','535886823']
+ ]
+ for(const [userAgent,id] of cases){
+   const app=browserStore({userAgent})
+   const base=userAgent.startsWith('Android')?'https://play.google.com/store/apps/details?id=':'https://apps.apple.com/app/id'
+   assert.equal(app.href,base+id)
+ }
+ assert.equal(browserStore({platform:'MacIntel',maxTouchPoints:5}).store,'App Store')
+ assert.equal(browserStore({userAgent:'Windows Chrome/141'}),null)
+ for(const [code,phase,expected] of [['WEB-01',0,true],['ICE-03',2,true],['P2P-01',1,true],['SALA-01',1,false],['SIG-01',0,false]]){
+   assert.equal(needsBrowserHelp({error:{code,phase}}),expected)
+ }
+ assert.doesNotMatch(source,/Simular bloqueo|Simular anfitrión|Probar conexión sin entrar/)
+ assert.match(source,/exports.build = 231;/)
+ console.log('OK: v2.31 mobile store links and WebRTC error filters')
+}
 const bank=JSON.parse(source.split('"./questions.json":').pop().slice(0,-3))
 let time=100000,host,peers,code
 const game={},net={}
@@ -17,26 +45,81 @@ load('game',game);load('net',net)
  channel.send = () => sent++
  channel.open = true
  class Peer extends EventEmitter {
+   constructor(id,opts){super();this.id=id;this.opts=opts}
+   disconnect(){this.disconnected=true;this.open=false;this.emit('disconnected')}
+   reconnect(){this.disconnected=false;this.restarts=(this.restarts||0)+1}
    socket = new EventEmitter()
    connect(id) { assert.equal(id, 'pulso-v9-ABC123'); return channel }
    destroy() { this.destroyed = true }
  }
  const modules = {
    'peerjs': {Peer}, './game.ts': game,
-   './connection.ts': {Trace: class { watch(){} read(){} }},
+   './connection.ts': {Trace: class {
+     watch(){} read(){} async sample(){}
+     entry(type){return {type,error:{code:type==='peer-unavailable'?'SALA-01':'SIG-03',phase:1,title:type}}}
+   }},
    './ice.ts': {retryMode:()=> 'normal', enableGroupedIce(){}}
  }
  const client = {}
  const body = source.split('modules["./net.ts"]=(exports,require)=>{')[1].split('\n};\nmodules[')[0]
- new Function('exports','require','RTCPeerConnection','WebSocket',body)(client,k=>modules[k],class {},class {})
- const probe = new client.Room(game.defaults,()=>{},'ABC123','',{},null,true)
+ new Function('exports','require','RTCPeerConnection','WebSocket','location',body)(client,k=>modules[k],class {},class {},{hash:''})
+ const joining = new client.Room(game.defaults,()=>{},'ABC123','Test',{})
  try {
-   probe.peer.emit('open')
+   joining.peer.emit('open')
    channel.emit('open')
-   assert.ok(probe.probePassed && probe.stopped && probe.peer.destroyed)
-   assert.equal(sent,0)
-   console.log('OK: direct channel probe without joining')
- } finally { probe.stop() }
+   assert.equal(sent,1)
+   assert.equal(joining.trace.phase,3)
+   console.log('OK: direct channel greeting')
+ } finally { joining.stop() }
+ const room = new client.Room(game.defaults,()=>{},'','',{})
+ try {
+   const original=room.code, p=room.peer
+   p.open=true
+   p.emit('open')
+   room.resume()
+   const check=room.check
+   room.resume()
+   assert.equal(room.check,check)
+   let closed=false
+   p.emit('connection',{peer:check.id,close(){closed=true}})
+   assert.ok(closed && check.peer.destroyed && !room.check)
+   assert.equal(room.links.size,0)
+   room.resume()
+   room.check.peer.emit('error',new Error('unreachable'))
+   assert.equal(p.restarts,1)
+   assert.equal(room.peer,p)
+   assert.ok(room.busy && !room.retry)
+   p.open=true
+   p.emit('open')
+   assert.equal(room.code,original)
+   assert.ok(!room.busy && room.connected)
+   p.disconnect()
+   room.resume()
+   assert.equal(p.restarts,2)
+   assert.equal(room.code,original)
+   p.open=true
+   p.emit('open')
+   const l={last:-20000,c:{open:true,send(m){assert.equal(m.type,'ping')},close(){assert.fail('premature close')}}}
+   room.links.set('test',l)
+   room.lastTick=-20000
+   room.tick()
+   room.links.clear()
+   assert.ok(l.last>=0)
+   room.resume()
+   const tester=room.check.peer
+   room.stop()
+   assert.ok(tester.destroyed)
+   console.log('OK: host signaling check, reconnect, stable code and heartbeat grace')
+ } finally {room.stop()}
+ const waiting = new client.Room(game.defaults,()=>{},'ABC123','',{})
+ try {
+   for(let i=1;i<=7;i++){
+     waiting.peer.emit('error',{type:'peer-unavailable'})
+     assert.equal(waiting.paused,i===7)
+     if(i<7) waiting.retryNow()
+   }
+   console.log('OK: seven bounded attempts for unavailable host')
+ } finally {waiting.stop()}
 }
 net.Room.prototype.init=function(){clearInterval(this.ticker);this.connected=this.host}
 const Direct=new Function('net_ts_1','game_ts_1','saveLocal','sessionStorage','watchTV',source.split('class Direct {').length===2?'return class Direct {'+source.split('class Direct {')[1].split('function label(')[0]:'')(net,game,()=>{},{setItem(){},removeItem(){}},'')

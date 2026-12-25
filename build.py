@@ -11,7 +11,7 @@ s=s[:i]+src('extra.js')+"""
 const teamName=['Coral','Turquesa']
 questions_json_1.default.push(...extra)
 """+src('cloud.js')+'\n'+src('panel.js')+'\n'+src('main.js')+'\n'+s[j:]
-s=s.replace('exports.build = 17;', 'exports.build = 23;').replace("remote===17?", "remote===23?'2.3':remote===22?'2.2':remote===21?'2.1':remote===17?").replace('v1.17','v2.3')
+s=s.replace('exports.build = 17;', 'exports.build = 231;').replace("remote===17?", "remote===231?'2.31':remote===24?'2.4':remote===23?'2.3':remote===22?'2.2':remote===21?'2.1':remote===17?").replace('v1.17','v2.31')
 a=s.index('"./questions.json":[')+len('"./questions.json":')
 bank=json.loads(src('bank.json'))
 for x in bank:
