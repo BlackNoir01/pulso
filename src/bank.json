@@ -1,0 +1,3302 @@
+[
+ {
+  "category": "Perú",
+  "q": "¿Cuál es la capital de la región de Loreto?",
+  "a": "Iquitos",
+  "wrong": [
+   "Pucallpa",
+   "Tarapoto",
+   "Moyobamba"
+  ],
+  "hint": "Se llega por río o por avión desde Lima.",
+  "level": 2
+ },
+ {
+  "category": "Perú",
+  "q": "¿Qué civilización construyó Machu Picchu?",
+  "a": "La inca",
+  "wrong": [
+   "La moche",
+   "La nazca",
+   "La chimú"
+  ],
+  "hint": "Su imperio se llamó Tahuantinsuyo.",
+  "level": 0
+ },
+ {
+  "category": "Perú",
+  "q": "¿En qué región está la ciudadela de Chan Chan?",
+  "a": "La Libertad",
+  "wrong": [
+   "Lambayeque",
+   "Piura",
+   "Áncash"
+  ],
+  "hint": "Su capital es Trujillo.",
+  "level": 2
+ },
+ {
+  "category": "Perú",
+  "q": "¿Qué moneda se usa actualmente en el Perú?",
+  "a": "El sol",
+  "wrong": [
+   "El peso",
+   "El real",
+   "El sucre"
+  ],
+  "hint": "También da nombre a una estrella.",
+  "level": 0
+ },
+ {
+  "category": "Perú",
+  "q": "¿Qué escritor peruano ganó el Nobel de Literatura en 2010?",
+  "a": "Mario Vargas Llosa",
+  "wrong": [
+   "César Vallejo",
+   "Julio Ramón Ribeyro",
+   "Alfredo Bryce Echenique"
+  ],
+  "hint": "Escribió La ciudad y los perros.",
+  "level": 1
+ },
+ {
+  "category": "Perú",
+  "q": "¿Qué país comparte el lago Titicaca con el Perú?",
+  "a": "Bolivia",
+  "wrong": [
+   "Chile",
+   "Brasil",
+   "Ecuador"
+  ],
+  "hint": "Su sede de gobierno es La Paz.",
+  "level": 0
+ },
+ {
+  "category": "Perú",
+  "q": "¿Qué animal aparece en la parte superior izquierda del escudo peruano, visto de frente?",
+  "a": "La vicuña",
+  "wrong": [
+   "La llama",
+   "La alpaca",
+   "La taruca"
+  ],
+  "hint": "Es un camélido silvestre de lana muy fina.",
+  "level": 0
+ },
+ {
+  "category": "Perú",
+  "q": "¿A qué ciudad peruana se le llama la Ciudad Blanca?",
+  "a": "Arequipa",
+  "wrong": [
+   "Cusco",
+   "Trujillo",
+   "Ayacucho"
+  ],
+  "hint": "Está al pie del Misti.",
+  "level": 0
+ },
+ {
+  "category": "Perú",
+  "q": "¿En qué mes se celebra el Inti Raymi en Cusco?",
+  "a": "Junio",
+  "wrong": [
+   "Julio",
+   "Mayo",
+   "Agosto"
+  ],
+  "hint": "Coincide con el inicio del invierno austral.",
+  "level": 2
+ },
+ {
+  "category": "Perú",
+  "q": "¿Qué dos colores tiene la bandera peruana?",
+  "a": "Rojo y blanco",
+  "wrong": [
+   "Rojo y amarillo",
+   "Blanco y azul",
+   "Verde y blanco"
+  ],
+  "hint": "Un color se repite en los extremos y el otro ocupa el centro.",
+  "level": 0
+ },
+ {
+  "category": "Perú",
+  "q": "¿Qué río cruza el centro histórico de Lima?",
+  "a": "El Rímac",
+  "wrong": [
+   "El Chillón",
+   "El Mantaro",
+   "El Santa"
+  ],
+  "hint": "Su nombre significa hablador.",
+  "level": 1
+ },
+ {
+  "category": "Perú",
+  "q": "¿Qué tubérculo es la base de la causa limeña?",
+  "a": "La papa",
+  "wrong": [
+   "La yuca",
+   "El camote",
+   "El olluco"
+  ],
+  "hint": "Se suele usar la variedad amarilla.",
+  "level": 0
+ },
+ {
+  "category": "Perú",
+  "q": "¿Qué océano baña las costas del Perú?",
+  "a": "El Pacífico",
+  "wrong": [
+   "El Atlántico",
+   "El Índico",
+   "El Ártico"
+  ],
+  "hint": "Su nombre alude a la calma.",
+  "level": 0
+ },
+ {
+  "category": "Perú",
+  "q": "¿Cuál es la montaña más alta del Perú?",
+  "a": "El Huascarán",
+  "wrong": [
+   "El Misti",
+   "El Ausangate",
+   "El Alpamayo"
+  ],
+  "hint": "Está en la Cordillera Blanca, en Áncash.",
+  "level": 2
+ },
+ {
+  "category": "Perú",
+  "q": "¿Qué instrumento de percusión peruano se toca sentado sobre él?",
+  "a": "El cajón",
+  "wrong": [
+   "El bombo",
+   "El bongó",
+   "El güiro"
+  ],
+  "hint": "Tiene forma de caja de madera.",
+  "level": 0
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Cuántos lados tiene un hexágono?",
+  "a": "Seis",
+  "wrong": [
+   "Cinco",
+   "Siete",
+   "Ocho"
+  ],
+  "hint": "Son dos triángulos si sumas todos sus lados.",
+  "level": 0
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿En qué país se encuentra la Torre de Pisa?",
+  "a": "Italia",
+  "wrong": [
+   "Grecia",
+   "Francia",
+   "España"
+  ],
+  "hint": "Su península tiene forma de bota.",
+  "level": 0
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Quién pintó la Mona Lisa?",
+  "a": "Leonardo da Vinci",
+  "wrong": [
+   "Miguel Ángel",
+   "Rafael",
+   "Botticelli"
+  ],
+  "hint": "También pintó La última cena.",
+  "level": 0
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Cuál es el océano más grande del planeta?",
+  "a": "El Pacífico",
+  "wrong": [
+   "El Índico",
+   "El Atlántico",
+   "El Ártico"
+  ],
+  "hint": "Separa América de Asia.",
+  "level": 0
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Qué idioma se habla oficialmente en Brasil?",
+  "a": "Portugués",
+  "wrong": [
+   "Español",
+   "Italiano",
+   "Francés"
+  ],
+  "hint": "También lo hablan en Lisboa.",
+  "level": 0
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Cuál es la capital de Canadá?",
+  "a": "Ottawa",
+  "wrong": [
+   "Toronto",
+   "Montreal",
+   "Vancouver"
+  ],
+  "hint": "Está en Ontario, en la frontera con Quebec.",
+  "level": 2
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Cuántos minutos hay en tres horas y media?",
+  "a": "210",
+  "wrong": [
+   "180",
+   "230",
+   "240"
+  ],
+  "hint": "Suma media hora a 180 minutos.",
+  "level": 1
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Qué metal precioso tiene el símbolo Au?",
+  "a": "Oro",
+  "wrong": [
+   "Plata",
+   "Platino",
+   "Cobre"
+  ],
+  "hint": "Su nombre en latín era aurum.",
+  "level": 0
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Quién escribió Don Quijote de la Mancha?",
+  "a": "Miguel de Cervantes",
+  "wrong": [
+   "Lope de Vega",
+   "Francisco de Quevedo",
+   "Tirso de Molina"
+  ],
+  "hint": "Lo apodaban el manco de Lepanto.",
+  "level": 1
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿De qué país es capital Tokio?",
+  "a": "Japón",
+  "wrong": [
+   "China",
+   "Corea del Sur",
+   "Tailandia"
+  ],
+  "hint": "Su bandera tiene un círculo rojo.",
+  "level": 0
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Qué pieza de ajedrez se mueve en forma de L?",
+  "a": "El caballo",
+  "wrong": [
+   "El alfil",
+   "La torre",
+   "La reina"
+  ],
+  "hint": "Puede saltar sobre otras piezas.",
+  "level": 0
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Cuántos días tiene un año bisiesto?",
+  "a": "366",
+  "wrong": [
+   "364",
+   "365",
+   "367"
+  ],
+  "hint": "Febrero tiene un día más.",
+  "level": 0
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Qué número representa la letra X en números romanos?",
+  "a": "Diez",
+  "wrong": [
+   "Cinco",
+   "Cincuenta",
+   "Cien"
+  ],
+  "hint": "Equivale a dos veces V.",
+  "level": 0
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿En qué continente se encuentra Kenia?",
+  "a": "África",
+  "wrong": [
+   "Asia",
+   "Oceanía",
+   "Europa"
+  ],
+  "hint": "También alberga el Sahara.",
+  "level": 0
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Cuál es la raíz cuadrada de 144?",
+  "a": "12",
+  "wrong": [
+   "11",
+   "13",
+   "14"
+  ],
+  "hint": "Es la cantidad de meses de un año.",
+  "level": 0
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿Cómo se llama el vaquero de Toy Story?",
+  "a": "Woody",
+  "wrong": [
+   "Jessie",
+   "Buzz",
+   "Andy"
+  ],
+  "hint": "Es el sheriff del grupo.",
+  "level": 0
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿En qué ciudad ficticia viven Los Simpson?",
+  "a": "Springfield",
+  "wrong": [
+   "Shelbyville",
+   "Quahog",
+   "South Park"
+  ],
+  "hint": "El pueblo vecino es Shelbyville.",
+  "level": 0
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿Cómo se llama el ogro verde que vive en un pantano y tiene un amigo burro?",
+  "a": "Shrek",
+  "wrong": [
+   "Fiona",
+   "Farquaad",
+   "Burro"
+  ],
+  "hint": "Su nombre también es el título de la película.",
+  "level": 0
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿Qué superhéroe protege Ciudad Gótica?",
+  "a": "Batman",
+  "wrong": [
+   "Superman",
+   "Flash",
+   "Aquaman"
+  ],
+  "hint": "Su símbolo es un murciélago.",
+  "level": 0
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿En qué película de Pixar los sentimientos de Riley son protagonistas?",
+  "a": "Intensamente o Del revés",
+  "wrong": [
+   "Elementos",
+   "Soul",
+   "Red"
+  ],
+  "hint": "Alegría está al mando de la consola.",
+  "level": 0
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿Quién es el hermano de Luigi en la película de los hermanos fontaneros?",
+  "a": "Mario",
+  "wrong": [
+   "Toad",
+   "Wario",
+   "Yoshi"
+  ],
+  "hint": "Lleva una gorra roja.",
+  "level": 0
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿Qué personaje de Star Wars es el padre de Luke Skywalker?",
+  "a": "Darth Vader o Anakin Skywalker",
+  "wrong": [
+   "Obi-Wan Kenobi",
+   "Han Solo",
+   "Palpatine"
+  ],
+  "hint": "Lleva una máscara negra y respira de forma muy particular.",
+  "level": 1
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿En qué colegio de magia estudia Harry Potter?",
+  "a": "Hogwarts",
+  "wrong": [
+   "Beauxbatons",
+   "Durmstrang",
+   "Ilvermorny"
+  ],
+  "hint": "Una de sus casas es Gryffindor.",
+  "level": 0
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿Qué animal es Simba en El rey león?",
+  "a": "Un león",
+  "wrong": [
+   "Un tigre",
+   "Un leopardo",
+   "Un guepardo"
+  ],
+  "hint": "Los machos suelen tener melena.",
+  "level": 0
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿Qué director dirigió Titanic y Avatar?",
+  "a": "James Cameron",
+  "wrong": [
+   "Steven Spielberg",
+   "Ridley Scott",
+   "Christopher Nolan"
+  ],
+  "hint": "También dirigió Terminator 2.",
+  "level": 2
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿Cómo se llama el muñeco de nieve de Frozen?",
+  "a": "Olaf",
+  "wrong": [
+   "Sven",
+   "Kristoff",
+   "Hans"
+  ],
+  "hint": "Le encantan los abrazos cálidos.",
+  "level": 0
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿En qué serie aparece el personaje de Walter White?",
+  "a": "Breaking Bad",
+  "wrong": [
+   "The Wire",
+   "Ozark",
+   "Los Soprano"
+  ],
+  "hint": "Su título usa símbolos de la tabla periódica.",
+  "level": 1
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿En qué país se desarrolla la película Coco?",
+  "a": "México",
+  "wrong": [
+   "España",
+   "Perú",
+   "Colombia"
+  ],
+  "hint": "Se inspira en el Día de Muertos.",
+  "level": 0
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿Qué tipo de pez es Nemo?",
+  "a": "Pez payaso",
+  "wrong": [
+   "Pez ángel",
+   "Pez globo",
+   "Pez cirujano"
+  ],
+  "hint": "Vive entre anémonas y tiene franjas naranjas y blancas.",
+  "level": 0
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿Qué actor interpreta a Iron Man en la película de 2008?",
+  "a": "Robert Downey Jr.",
+  "wrong": [
+   "Chris Evans",
+   "Mark Ruffalo",
+   "Chris Hemsworth"
+  ],
+  "hint": "También interpretó a Sherlock Holmes junto a Jude Law.",
+  "level": 1
+ },
+ {
+  "category": "Deportes",
+  "q": "¿Cuántos jugadores por equipo empiezan un partido de fútbol en cancha reglamentaria?",
+  "a": "Once",
+  "wrong": [
+   "Nueve",
+   "Diez",
+   "Doce"
+  ],
+  "hint": "Cuenta diez jugadores de campo y un arquero.",
+  "level": 0
+ },
+ {
+  "category": "Deportes",
+  "q": "¿En qué deporte se compite en Wimbledon?",
+  "a": "Tenis",
+  "wrong": [
+   "Golf",
+   "Críquet",
+   "Rugby"
+  ],
+  "hint": "Se juega con raqueta sobre césped.",
+  "level": 0
+ },
+ {
+  "category": "Deportes",
+  "q": "¿Cuántos aros hay en el símbolo olímpico?",
+  "a": "Cinco",
+  "wrong": [
+   "Cuatro",
+   "Seis",
+   "Siete"
+  ],
+  "hint": "Tres arriba y dos abajo.",
+  "level": 1
+ },
+ {
+  "category": "Deportes",
+  "q": "¿Qué país ganó el Mundial de fútbol masculino de 2022?",
+  "a": "Argentina",
+  "wrong": [
+   "Francia",
+   "Brasil",
+   "Croacia"
+  ],
+  "hint": "La selección vestía de celeste y blanco.",
+  "level": 0
+ },
+ {
+  "category": "Deportes",
+  "q": "¿Cuántos puntos vale un tiro libre convertido en básquet?",
+  "a": "Uno",
+  "wrong": [
+   "Dos",
+   "Tres",
+   "Cuatro"
+  ],
+  "hint": "Es la anotación de menor valor.",
+  "level": 0
+ },
+ {
+  "category": "Deportes",
+  "q": "¿En qué deporte se utiliza un volante en lugar de una pelota?",
+  "a": "Bádminton",
+  "wrong": [
+   "Tenis",
+   "Squash",
+   "Pádel"
+  ],
+  "hint": "El proyectil suele tener plumas.",
+  "level": 2
+ },
+ {
+  "category": "Deportes",
+  "q": "¿Cuántos jugadores de un equipo de vóley de sala están en la cancha?",
+  "a": "Seis",
+  "wrong": [
+   "Cinco",
+   "Siete",
+   "Ocho"
+  ],
+  "hint": "Tres delanteros y tres zagueros.",
+  "level": 1
+ },
+ {
+  "category": "Deportes",
+  "q": "¿En qué deporte se usa un bate y se recorren cuatro bases?",
+  "a": "Béisbol",
+  "wrong": [
+   "Críquet",
+   "Hockey",
+   "Golf"
+  ],
+  "hint": "Un jonrón permite completar la vuelta.",
+  "level": 1
+ },
+ {
+  "category": "Deportes",
+  "q": "¿En qué país nació Lionel Messi?",
+  "a": "Argentina",
+  "wrong": [
+   "Uruguay",
+   "España",
+   "Paraguay"
+  ],
+  "hint": "Nació en Rosario, Santa Fe.",
+  "level": 0
+ },
+ {
+  "category": "Deportes",
+  "q": "¿Qué color tiene la tarjeta de expulsión en fútbol?",
+  "a": "Rojo",
+  "wrong": [
+   "Amarillo",
+   "Verde",
+   "Azul"
+  ],
+  "hint": "Es el color de la luz que indica detenerse.",
+  "level": 0
+ },
+ {
+  "category": "Deportes",
+  "q": "¿Qué distancia en metros tiene una vuelta a una pista olímpica por el carril interior?",
+  "a": "400 metros",
+  "wrong": [
+   "200 metros",
+   "300 metros",
+   "500 metros"
+  ],
+  "hint": "Dos vueltas suman 800 metros.",
+  "level": 2
+ },
+ {
+  "category": "Deportes",
+  "q": "¿Qué deporte practicó profesionalmente Michael Jordan en los Chicago Bulls?",
+  "a": "Básquetbol",
+  "wrong": [
+   "Béisbol",
+   "Fútbol americano",
+   "Hockey"
+  ],
+  "hint": "Se juega con dos aros elevados.",
+  "level": 1
+ },
+ {
+  "category": "Deportes",
+  "q": "¿Qué nadador estadounidense ganó ocho oros en Pekín 2008?",
+  "a": "Michael Phelps",
+  "wrong": [
+   "Ryan Lochte",
+   "Mark Spitz",
+   "Caeleb Dressel"
+  ],
+  "hint": "Lo apodaron el tiburón de Baltimore.",
+  "level": 2
+ },
+ {
+  "category": "Deportes",
+  "q": "¿Cuántos minutos dura un partido de fútbol sin añadir descuentos ni prórroga?",
+  "a": "90 minutos",
+  "wrong": [
+   "60 minutos",
+   "80 minutos",
+   "100 minutos"
+  ],
+  "hint": "Se juegan dos tiempos de 45.",
+  "level": 0
+ },
+ {
+  "category": "Deportes",
+  "q": "¿Cuántas ruedas tiene una bicicleta de competición convencional?",
+  "a": "Dos",
+  "wrong": [
+   "Una",
+   "Tres",
+   "Cuatro"
+  ],
+  "hint": "El prefijo bi indica la cantidad.",
+  "level": 1
+ },
+ {
+  "category": "Música",
+  "q": "¿Cuántas cuerdas tiene una guitarra clásica estándar?",
+  "a": "Seis",
+  "wrong": [
+   "Cuatro",
+   "Cinco",
+   "Siete"
+  ],
+  "hint": "Hay tres pares de clavijas.",
+  "level": 0
+ },
+ {
+  "category": "Música",
+  "q": "¿Qué banda británica cantó Bohemian Rhapsody?",
+  "a": "Queen",
+  "wrong": [
+   "The Beatles",
+   "Pink Floyd",
+   "The Who"
+  ],
+  "hint": "Su vocalista fue Freddie Mercury.",
+  "level": 1
+ },
+ {
+  "category": "Música",
+  "q": "¿De qué país es Shakira?",
+  "a": "Colombia",
+  "wrong": [
+   "Ecuador",
+   "Venezuela",
+   "México"
+  ],
+  "hint": "Nació en Barranquilla.",
+  "level": 0
+ },
+ {
+  "category": "Música",
+  "q": "¿Qué instrumento tiene teclas blancas, negras y pedales y puede ser de cola?",
+  "a": "El piano",
+  "wrong": [
+   "El órgano",
+   "El acordeón",
+   "El clavecín"
+  ],
+  "hint": "Sus martillos golpean cuerdas.",
+  "level": 0
+ },
+ {
+  "category": "Música",
+  "q": "¿Cuál es la primera nota de la escala de do mayor?",
+  "a": "Do",
+  "wrong": [
+   "Re",
+   "Mi",
+   "Sol"
+  ],
+  "hint": "En la notación anglosajona es C.",
+  "level": 0
+ },
+ {
+  "category": "Música",
+  "q": "¿Qué cantante era conocido como el Rey del Pop?",
+  "a": "Michael Jackson",
+  "wrong": [
+   "Prince",
+   "Elvis Presley",
+   "George Michael"
+  ],
+  "hint": "Popularizó el paso moonwalk.",
+  "level": 0
+ },
+ {
+  "category": "Música",
+  "q": "¿De qué ciudad inglesa surgieron los Beatles?",
+  "a": "Liverpool",
+  "wrong": [
+   "Londres",
+   "Mánchester",
+   "Birmingham"
+  ],
+  "hint": "Es una ciudad portuaria junto al río Mersey.",
+  "level": 2
+ },
+ {
+  "category": "Música",
+  "q": "¿Qué cantante puertorriqueño lanzó el álbum Un verano sin ti?",
+  "a": "Bad Bunny",
+  "wrong": [
+   "Ozuna",
+   "Rauw Alejandro",
+   "Daddy Yankee"
+  ],
+  "hint": "Su nombre artístico hace referencia a un conejo.",
+  "level": 1
+ },
+ {
+  "category": "Música",
+  "q": "¿Qué cantante española publicó el álbum Motomami?",
+  "a": "Rosalía",
+  "wrong": [
+   "Aitana",
+   "Lola Índigo",
+   "Ana Mena"
+  ],
+  "hint": "También publicó El mal querer.",
+  "level": 2
+ },
+ {
+  "category": "Música",
+  "q": "¿Cuántos integrantes tuvo el grupo original de los hermanos Jonas como banda principal?",
+  "a": "Tres",
+  "wrong": [
+   "Dos",
+   "Cuatro",
+   "Cinco"
+  ],
+  "hint": "Se llaman Nick, Joe y Kevin.",
+  "level": 1
+ },
+ {
+  "category": "Música",
+  "q": "¿Qué instrumento de cuerda se apoya bajo la barbilla y se toca con arco, más pequeño que la viola?",
+  "a": "El violín",
+  "wrong": [
+   "El violonchelo",
+   "El contrabajo",
+   "El arpa"
+  ],
+  "hint": "Es el más agudo de su familia en la orquesta.",
+  "level": 0
+ },
+ {
+  "category": "Música",
+  "q": "¿Qué cantante británica lanzó el álbum 21?",
+  "a": "Adele",
+  "wrong": [
+   "Dua Lipa",
+   "Amy Winehouse",
+   "Jessie J"
+  ],
+  "hint": "También lanzó los álbumes 19 y 25.",
+  "level": 1
+ },
+ {
+  "category": "Música",
+  "q": "¿Qué grupo surcoreano lanzó el sencillo Dynamite en 2020?",
+  "a": "BTS",
+  "wrong": [
+   "EXO",
+   "BLACKPINK",
+   "Stray Kids"
+  ],
+  "hint": "Tiene siete miembros y su nombre se abrevia en tres letras.",
+  "level": 0
+ },
+ {
+  "category": "Música",
+  "q": "¿Quién compuso la Novena Sinfonía que incluye el Himno a la alegría?",
+  "a": "Beethoven",
+  "wrong": [
+   "Mozart",
+   "Bach",
+   "Haydn"
+  ],
+  "hint": "Compuso Para Elisa.",
+  "level": 2
+ },
+ {
+  "category": "Música",
+  "q": "¿Qué género musical se asocia con Bob Marley?",
+  "a": "Reggae",
+  "wrong": [
+   "Ska",
+   "Calipso",
+   "Salsa"
+  ],
+  "hint": "Es un ritmo jamaicano con acentos a contratiempo.",
+  "level": 1
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Qué planeta es conocido como el planeta rojo?",
+  "a": "Marte",
+  "wrong": [
+   "Venus",
+   "Mercurio",
+   "Júpiter"
+  ],
+  "hint": "Es el cuarto planeta desde el Sol.",
+  "level": 0
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Qué órgano bombea la sangre en el cuerpo humano?",
+  "a": "El corazón",
+  "wrong": [
+   "El hígado",
+   "El pulmón",
+   "El riñón"
+  ],
+  "hint": "Tiene dos aurículas y dos ventrículos.",
+  "level": 0
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Cuántos huesos tiene normalmente un ser humano adulto?",
+  "a": "206",
+  "wrong": [
+   "196",
+   "216",
+   "226"
+  ],
+  "hint": "Son seis más que dos centenas.",
+  "level": 2
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Cuál es el satélite natural de la Tierra?",
+  "a": "La Luna",
+  "wrong": [
+   "Europa",
+   "Titán",
+   "Fobos"
+  ],
+  "hint": "Su aspecto cambia en fases cada mes.",
+  "level": 0
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Cómo se llama el proceso por el que las plantas usan luz para producir azúcares?",
+  "a": "Fotosíntesis",
+  "wrong": [
+   "Respiración",
+   "Germinación",
+   "Transpiración"
+  ],
+  "hint": "La clorofila capta la energía necesaria.",
+  "level": 0
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Cuál es el planeta más grande del sistema solar?",
+  "a": "Júpiter",
+  "wrong": [
+   "Saturno",
+   "Neptuno",
+   "Urano"
+  ],
+  "hint": "Tiene una gran mancha roja.",
+  "level": 0
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Qué gas es el más abundante en la atmósfera terrestre?",
+  "a": "Nitrógeno",
+  "wrong": [
+   "Oxígeno",
+   "Argón",
+   "Dióxido de carbono"
+  ],
+  "hint": "Representa cerca del 78 % del aire seco.",
+  "level": 2
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Qué parte del átomo tiene carga negativa?",
+  "a": "El electrón",
+  "wrong": [
+   "El protón",
+   "El neutrón",
+   "El núcleo"
+  ],
+  "hint": "Se encuentra alrededor del núcleo.",
+  "level": 2
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿A qué temperatura en grados Celsius se congela el agua pura a presión normal?",
+  "a": "Cero grados",
+  "wrong": [
+   "Diez grados",
+   "Cien grados",
+   "Menos diez grados"
+  ],
+  "hint": "Es el punto que separa valores positivos y negativos en esta escala.",
+  "level": 0
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Cuál es el animal más grande del planeta?",
+  "a": "La ballena azul",
+  "wrong": [
+   "El tiburón ballena",
+   "La orca",
+   "El elefante africano"
+  ],
+  "hint": "Es un cetáceo del color del océano.",
+  "level": 0
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Cuántas patas tiene una araña?",
+  "a": "Ocho",
+  "wrong": [
+   "Seis",
+   "Diez",
+   "Doce"
+  ],
+  "hint": "Tiene cuatro pares.",
+  "level": 0
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Qué fuerza mantiene a los planetas en órbita alrededor del Sol?",
+  "a": "La gravedad",
+  "wrong": [
+   "El magnetismo",
+   "La fricción",
+   "La tensión"
+  ],
+  "hint": "También hace caer objetos al suelo.",
+  "level": 0
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Qué elemento tiene como símbolo químico la letra O?",
+  "a": "Oxígeno",
+  "wrong": [
+   "Osmio",
+   "Oro",
+   "Ozono"
+  ],
+  "hint": "Es el gas que usamos para respirar.",
+  "level": 0
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Cuál es la estrella más cercana a la Tierra?",
+  "a": "El Sol",
+  "wrong": [
+   "Sirio",
+   "Próxima Centauri",
+   "Vega"
+  ],
+  "hint": "Ilumina el día.",
+  "level": 0
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Qué instrumento se usa para medir la presión atmosférica?",
+  "a": "El barómetro",
+  "wrong": [
+   "El termómetro",
+   "El higrómetro",
+   "El anemómetro"
+  ],
+  "hint": "Su nombre comparte raíz con una unidad de presión.",
+  "level": 2
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Qué mineral de Minecraft necesitas para fabricar una mesa de encantamientos, además de obsidiana y un libro?",
+  "a": "Diamante",
+  "wrong": [
+   "Esmeralda",
+   "Hierro",
+   "Lapislázuli"
+  ],
+  "hint": "Necesitas dos gemas de color celeste.",
+  "level": 0
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Qué compañía creó la consola PlayStation?",
+  "a": "Sony",
+  "wrong": [
+   "Nintendo",
+   "Sega",
+   "Microsoft"
+  ],
+  "hint": "También creó el Walkman.",
+  "level": 0
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Qué personaje amarillo de los videojuegos come puntos y evita fantasmas en un laberinto?",
+  "a": "Pac-Man",
+  "wrong": [
+   "Kirby",
+   "Q*bert",
+   "Bomberman"
+  ],
+  "hint": "Su boca se abre y se cierra al avanzar.",
+  "level": 0
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Qué estudio desarrolló Elden Ring?",
+  "a": "FromSoftware",
+  "wrong": [
+   "Capcom",
+   "Square Enix",
+   "Bethesda"
+  ],
+  "hint": "También desarrolló Dark Souls.",
+  "level": 2
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿De qué color es el erizo Sonic?",
+  "a": "Azul",
+  "wrong": [
+   "Rojo",
+   "Verde",
+   "Morado"
+  ],
+  "hint": "Comparte color con el cielo despejado.",
+  "level": 0
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Qué juego de bloques tiene enemigos llamados creepers?",
+  "a": "Minecraft",
+  "wrong": [
+   "Terraria",
+   "Roblox",
+   "Fortnite"
+  ],
+  "hint": "Su protagonista clásico se llama Steve.",
+  "level": 0
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Cómo se llama el protagonista que suele rescatar a Zelda?",
+  "a": "Link",
+  "wrong": [
+   "Zelda",
+   "Ganondorf",
+   "Epona"
+  ],
+  "hint": "Empuña la Espada Maestra.",
+  "level": 1
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Qué tipo de Pokémon es Pikachu?",
+  "a": "Eléctrico",
+  "wrong": [
+   "Fuego",
+   "Normal",
+   "Planta"
+  ],
+  "hint": "Su cola tiene forma de rayo.",
+  "level": 1
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿En qué videojuego los jugadores saltan de un autobús de batalla?",
+  "a": "Fortnite",
+  "wrong": [
+   "Apex Legends",
+   "PUBG",
+   "Free Fire"
+  ],
+  "hint": "El vehículo vuela gracias a un globo.",
+  "level": 0
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Qué compañía creó la consola Xbox?",
+  "a": "Microsoft",
+  "wrong": [
+   "Sony",
+   "Nintendo",
+   "Sega"
+  ],
+  "hint": "También desarrolla Windows.",
+  "level": 1
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Qué juego de deducción social enfrenta a tripulantes e impostores en una nave?",
+  "a": "Among Us",
+  "wrong": [
+   "Fall Guys",
+   "Overcooked",
+   "Human Fall Flat"
+  ],
+  "hint": "Hay reuniones de emergencia y tareas.",
+  "level": 0
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Cuántos jugadores tiene cada equipo en una partida competitiva estándar de Valorant?",
+  "a": "Cinco",
+  "wrong": [
+   "Cuatro",
+   "Seis",
+   "Siete"
+  ],
+  "hint": "Diez personas se dividen en dos equipos iguales.",
+  "level": 2
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿En qué saga aparece el dios de la guerra Kratos?",
+  "a": "God of War",
+  "wrong": [
+   "Devil May Cry",
+   "Darksiders",
+   "Prince of Persia"
+  ],
+  "hint": "El título en inglés se traduce como Dios de la guerra.",
+  "level": 1
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿En qué videojuego se marcan goles con autos impulsados por cohetes?",
+  "a": "Rocket League",
+  "wrong": [
+   "Trackmania",
+   "Mario Kart",
+   "Forza Horizon"
+  ],
+  "hint": "Mezcla fútbol con vehículos que pueden volar.",
+  "level": 1
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Cómo se llama el reino en el que vive la princesa Peach?",
+  "a": "Reino Champiñón",
+  "wrong": [
+   "Reino Flor",
+   "Reino de Hyrule",
+   "Reino de Sarasaland"
+  ],
+  "hint": "Los Toad son sus habitantes más conocidos.",
+  "level": 1
+ },
+ {
+  "category": "Perú",
+  "q": "¿En qué ciudad está el barrio de San Blas conocido por sus artesanos incas y coloniales?",
+  "a": "Cusco",
+  "hint": "Fue capital del Tahuantinsuyo.",
+  "wrong": [
+   "Tacna",
+   "Chiclayo",
+   "Piura"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Perú",
+  "q": "¿Qué cultura construyó Chan Chan?",
+  "a": "Chimú",
+  "hint": "Su capital estaba cerca de Trujillo.",
+  "wrong": [
+   "Nazca",
+   "Chavín",
+   "Paracas"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Perú",
+  "q": "¿Qué río atraviesa el cañón del Colca?",
+  "a": "Colca",
+  "hint": "Comparte nombre con el cañón.",
+  "wrong": [
+   "Mantaro",
+   "Urubamba",
+   "Marañón"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Perú",
+  "q": "¿Qué ciudad es conocida como la Capital de la Amistad del Perú?",
+  "a": "Chiclayo",
+  "hint": "Es capital de Lambayeque.",
+  "wrong": [
+   "Lima",
+   "Huancayo",
+   "Ica"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Perú",
+  "q": "¿Qué poeta peruano escribió Trilce?",
+  "a": "César Vallejo",
+  "hint": "Nació en Santiago de Chuco.",
+  "wrong": [
+   "José María Eguren",
+   "Javier Heraud",
+   "Martín Adán"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Perú",
+  "q": "¿Qué departamento tiene como capital a Huaraz?",
+  "a": "Áncash",
+  "hint": "Alberga la Cordillera Blanca.",
+  "wrong": [
+   "Junín",
+   "Pasco",
+   "Puno"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Perú",
+  "q": "¿Qué ave aparece junto a la llama en muchas imágenes del cañón del Colca y planea con alas de hasta tres metros?",
+  "a": "Cóndor andino",
+  "hint": "Tiene un collar de plumas blancas.",
+  "wrong": [
+   "Gallito de las rocas",
+   "Pelícano",
+   "Colibrí"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Perú",
+  "q": "¿Qué instrumento andino reúne tubos de caña de distintas longitudes?",
+  "a": "Zampoña",
+  "hint": "Es una flauta de Pan.",
+  "wrong": [
+   "Quena",
+   "Charango",
+   "Arpa"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Perú",
+  "q": "¿Qué sitio arqueológico de Amazonas es famoso por sus construcciones circulares de los chachapoyas?",
+  "a": "Kuélap",
+  "hint": "Está en la provincia de Luya.",
+  "wrong": [
+   "Caral",
+   "Pachacámac",
+   "Sacsayhuamán"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Perú",
+  "q": "¿Qué escritor peruano creó a Paco Yunque?",
+  "a": "César Vallejo",
+  "hint": "También escribió Los heraldos negros.",
+  "wrong": [
+   "Julio Ramón Ribeyro",
+   "Ricardo Palma",
+   "José María Arguedas"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Qué número representa la letra L en números romanos?",
+  "a": "50",
+  "hint": "Es la mitad de C.",
+  "wrong": [
+   "10",
+   "100",
+   "500"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Qué pieza de ajedrez se mueve únicamente en diagonal tantas casillas libres como quiera?",
+  "a": "Alfil",
+  "hint": "Nunca cambia de color de casilla.",
+  "wrong": [
+   "Caballo",
+   "Torre",
+   "Reina"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Qué idioma se habla mayoritariamente en Austria?",
+  "a": "Alemán",
+  "hint": "También se habla en Berlín.",
+  "wrong": [
+   "Francés",
+   "Italiano",
+   "Húngaro"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Qué artista pintó La noche estrellada?",
+  "a": "Vincent van Gogh",
+  "hint": "También pintó girasoles.",
+  "wrong": [
+   "Pablo Picasso",
+   "Claude Monet",
+   "Salvador Dalí"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Cuántos lados tiene un dodecágono?",
+  "a": "12",
+  "hint": "Son tantos como meses del año.",
+  "wrong": [
+   "10",
+   "14",
+   "20"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Quién escribió Frankenstein?",
+  "a": "Mary Shelley",
+  "hint": "Era hija de Mary Wollstonecraft.",
+  "wrong": [
+   "Jane Austen",
+   "Virginia Woolf",
+   "Agatha Christie"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Qué metal da nombre a las bodas de 25 años?",
+  "a": "Plata",
+  "hint": "Su símbolo es Ag.",
+  "wrong": [
+   "Oro",
+   "Cobre",
+   "Platino"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Qué letra griega sigue a alfa?",
+  "a": "Beta",
+  "hint": "También nombra una versión de prueba.",
+  "wrong": [
+   "Gamma",
+   "Delta",
+   "Omega"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Qué disciplina estudia las monedas y medallas?",
+  "a": "Numismática",
+  "hint": "Su nombre empieza por N.",
+  "wrong": [
+   "Filatelia",
+   "Heráldica",
+   "Paleografía"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Cultura general",
+  "q": "¿Qué instrumento permite orientarse con una aguja imantada?",
+  "a": "Brújula",
+  "hint": "Indica el norte magnético.",
+  "wrong": [
+   "Sextante",
+   "Astrolabio",
+   "Telescopio"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿En qué ciudad transcurre principalmente Friends?",
+  "a": "Nueva York",
+  "hint": "Los protagonistas viven en Manhattan.",
+  "wrong": [
+   "Chicago",
+   "Boston",
+   "Seattle"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿Qué director hizo El viaje de Chihiro?",
+  "a": "Hayao Miyazaki",
+  "hint": "Cofundó Studio Ghibli.",
+  "wrong": [
+   "Akira Kurosawa",
+   "Makoto Shinkai",
+   "Satoshi Kon"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿Cómo se llama el robot que compacta basura en una película de Pixar?",
+  "a": "WALL-E",
+  "hint": "Su compañera se llama EVA.",
+  "wrong": [
+   "R2-D2",
+   "Baymax",
+   "Optimus Prime"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿Qué actor interpretó a Jack en Titanic?",
+  "a": "Leonardo DiCaprio",
+  "hint": "También protagonizó El renacido.",
+  "wrong": [
+   "Brad Pitt",
+   "Matt Damon",
+   "Tom Hanks"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿Qué color tiene el ogro protagonista de Shrek?",
+  "a": "Verde",
+  "hint": "Es el color de una esmeralda.",
+  "wrong": [
+   "Azul",
+   "Rojo",
+   "Amarillo"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿Qué serie tiene un pueblo llamado Hawkins?",
+  "a": "Stranger Things",
+  "hint": "Tiene un mundo paralelo llamado el Otro Lado.",
+  "wrong": [
+   "Dark",
+   "Lost",
+   "The Office"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿Qué película de Pixar transcurre en una fábrica de sustos?",
+  "a": "Monsters, Inc.",
+  "hint": "Sus protagonistas son Mike y Sulley.",
+  "wrong": [
+   "Cars",
+   "Ratatouille",
+   "Up"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿Qué actor interpretó a Neo en Matrix?",
+  "a": "Keanu Reeves",
+  "hint": "También interpretó a John Wick.",
+  "wrong": [
+   "Tom Cruise",
+   "Will Smith",
+   "Hugh Jackman"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿De qué país es la película Parásitos de Bong Joon-ho?",
+  "a": "Corea del Sur",
+  "hint": "Su capital es Seúl.",
+  "wrong": [
+   "China",
+   "Japón",
+   "Tailandia"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Cine y series",
+  "q": "¿Qué animal es Remy en Ratatouille?",
+  "a": "Rata",
+  "hint": "Es un roedor de cola larga.",
+  "wrong": [
+   "Conejo",
+   "Gato",
+   "Ardilla"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Deportes",
+  "q": "¿Cuántos aros tiene el símbolo olímpico?",
+  "a": "5",
+  "hint": "Son tantos como dedos en una mano.",
+  "wrong": [
+   "4",
+   "6",
+   "7"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Deportes",
+  "q": "¿En qué deporte se utiliza un florete?",
+  "a": "Esgrima",
+  "hint": "Se practica en una pista con máscara.",
+  "wrong": [
+   "Hockey",
+   "Polo",
+   "Lacrosse"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Deportes",
+  "q": "¿Cuántos puntos vale un triple en baloncesto?",
+  "a": "3",
+  "hint": "Uno más que una canasta normal.",
+  "wrong": [
+   "1",
+   "2",
+   "4"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Deportes",
+  "q": "¿Sobre qué superficie se juega Wimbledon?",
+  "a": "Césped",
+  "hint": "Es una superficie vegetal.",
+  "wrong": [
+   "Arcilla",
+   "Cemento",
+   "Arena"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Deportes",
+  "q": "¿Qué país ganó el Mundial masculino de fútbol de 2010?",
+  "a": "España",
+  "hint": "Iniesta marcó en la final.",
+  "wrong": [
+   "Países Bajos",
+   "Alemania",
+   "Brasil"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Deportes",
+  "q": "¿Cuántas pruebas componen el decatlón?",
+  "a": "10",
+  "hint": "El prefijo es el mismo que en década.",
+  "wrong": [
+   "7",
+   "8",
+   "12"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Deportes",
+  "q": "¿Qué deporte tiene un estilo llamado mariposa?",
+  "a": "Natación",
+  "hint": "También incluye el estilo espalda.",
+  "wrong": [
+   "Gimnasia",
+   "Patinaje",
+   "Remo"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Deportes",
+  "q": "¿En qué deporte se disputa el Tour de Francia?",
+  "a": "Ciclismo",
+  "hint": "El líder viste de amarillo.",
+  "wrong": [
+   "Atletismo",
+   "Automovilismo",
+   "Esquí"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Deportes",
+  "q": "¿Qué país representa la selección de rugby conocida como All Blacks?",
+  "a": "Nueva Zelanda",
+  "hint": "Sus jugadores hacen una haka.",
+  "wrong": [
+   "Australia",
+   "Sudáfrica",
+   "Irlanda"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Deportes",
+  "q": "¿Cuántos metros mide una maratón oficial?",
+  "a": "42195",
+  "hint": "Supera por poco los 42 km.",
+  "wrong": [
+   "40000",
+   "42000",
+   "42500"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Música",
+  "q": "¿Cuántas líneas tiene un pentagrama?",
+  "a": "5",
+  "hint": "El prefijo también aparece en pentágono.",
+  "wrong": [
+   "4",
+   "6",
+   "8"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Música",
+  "q": "¿Qué instrumento tiene teclas y un fuelle que se abre y se cierra?",
+  "a": "Acordeón",
+  "hint": "Es habitual en el vallenato.",
+  "wrong": [
+   "Órgano",
+   "Clavecín",
+   "Xilófono"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Música",
+  "q": "¿De qué país es la banda Soda Stereo?",
+  "a": "Argentina",
+  "hint": "Se formó en Buenos Aires.",
+  "wrong": [
+   "Chile",
+   "México",
+   "Uruguay"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Música",
+  "q": "¿Qué compositor escribió Las cuatro estaciones?",
+  "a": "Antonio Vivaldi",
+  "hint": "Era un violinista veneciano.",
+  "wrong": [
+   "Mozart",
+   "Bach",
+   "Chopin"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Música",
+  "q": "¿Cómo se llama la voz femenina más aguda de la clasificación coral habitual?",
+  "a": "Soprano",
+  "hint": "Suele cantar la línea superior.",
+  "wrong": [
+   "Contralto",
+   "Mezzosoprano",
+   "Tenor"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Música",
+  "q": "¿Qué instrumento de cuerda se toca normalmente de pie y es más grande que el violonchelo?",
+  "a": "Contrabajo",
+  "hint": "Tiene el registro más grave de la sección de cuerdas habitual.",
+  "wrong": [
+   "Viola",
+   "Violín",
+   "Mandolina"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Música",
+  "q": "¿En qué país nació el grupo ABBA?",
+  "a": "Suecia",
+  "hint": "Su capital es Estocolmo.",
+  "wrong": [
+   "Noruega",
+   "Dinamarca",
+   "Finlandia"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Música",
+  "q": "¿Qué aparato marca pulsos regulares para practicar el ritmo?",
+  "a": "Metrónomo",
+  "hint": "Puede tener un péndulo.",
+  "wrong": [
+   "Afinador",
+   "Amplificador",
+   "Micrófono"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Música",
+  "q": "¿Qué cantante fue apodada la Reina de la Salsa?",
+  "a": "Celia Cruz",
+  "hint": "Nació en La Habana.",
+  "wrong": [
+   "Selena",
+   "Gloria Estefan",
+   "Chavela Vargas"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Música",
+  "q": "¿Qué instrumento de viento tiene una vara deslizante en su versión más conocida?",
+  "a": "Trombón",
+  "hint": "La vara cambia la longitud del tubo.",
+  "wrong": [
+   "Trompeta",
+   "Clarinete",
+   "Oboe"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Qué elemento tiene el símbolo Fe?",
+  "a": "Hierro",
+  "hint": "Es el principal componente del acero.",
+  "wrong": [
+   "Flúor",
+   "Francio",
+   "Fósforo"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Qué planeta tiene el día sideral más largo del sistema solar?",
+  "a": "Venus",
+  "hint": "Es el segundo desde el Sol.",
+  "wrong": [
+   "Marte",
+   "Mercurio",
+   "Urano"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Qué parte de la célula eucariota alberga la mayor parte del ADN?",
+  "a": "Núcleo",
+  "hint": "Está rodeado por una envoltura doble.",
+  "wrong": [
+   "Ribosoma",
+   "Lisosoma",
+   "Vacuola"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Qué unidad mide la resistencia eléctrica?",
+  "a": "Ohmio",
+  "hint": "Se representa con omega mayúscula.",
+  "wrong": [
+   "Voltio",
+   "Amperio",
+   "Vatio"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Cómo se llama el paso directo de sólido a gas?",
+  "a": "Sublimación",
+  "hint": "Ocurre con el hielo seco.",
+  "wrong": [
+   "Fusión",
+   "Condensación",
+   "Solidificación"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Qué órgano produce la bilis?",
+  "a": "Hígado",
+  "hint": "La vesícula la almacena.",
+  "wrong": [
+   "Estómago",
+   "Riñón",
+   "Bazo"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Qué partícula del núcleo tiene carga positiva?",
+  "a": "Protón",
+  "hint": "Su cantidad determina el número atómico.",
+  "wrong": [
+   "Neutrón",
+   "Electrón",
+   "Fotón"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Cuál es la unidad básica de longitud del Sistema Internacional?",
+  "a": "Metro",
+  "hint": "Equivale a cien centímetros.",
+  "wrong": [
+   "Litro",
+   "Gramo",
+   "Segundo"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Qué galaxia contiene nuestro sistema solar?",
+  "a": "Vía Láctea",
+  "hint": "Su nombre alude a la leche.",
+  "wrong": [
+   "Andrómeda",
+   "Triángulo",
+   "Sombrero"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Ciencia",
+  "q": "¿Qué mineral ocupa el nivel 1 de la escala de Mohs?",
+  "a": "Talco",
+  "hint": "Se puede rayar con la uña.",
+  "wrong": [
+   "Cuarzo",
+   "Yeso",
+   "Calcita"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Qué empresa creó la consola Dreamcast?",
+  "a": "Sega",
+  "hint": "También creó la Mega Drive.",
+  "wrong": [
+   "Nintendo",
+   "Sony",
+   "Atari"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Qué juego de bloques tiene piezas llamadas tetrominós?",
+  "a": "Tetris",
+  "hint": "Se eliminan líneas completas.",
+  "wrong": [
+   "Portal",
+   "Pong",
+   "Terraria"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Cómo se llama el hermano de Mario?",
+  "a": "Luigi",
+  "hint": "Suele vestir de verde.",
+  "wrong": [
+   "Yoshi",
+   "Toad",
+   "Bowser"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Qué género de videojuegos se abrevia RPG?",
+  "a": "Rol",
+  "hint": "Los personajes suelen ganar experiencia y niveles.",
+  "wrong": [
+   "Carreras",
+   "Estrategia en tiempo real",
+   "Plataformas"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Qué objeto se usa para capturar Pokémon en los juegos clásicos?",
+  "a": "Poké Ball",
+  "hint": "Su modelo básico es rojo y blanco.",
+  "wrong": [
+   "Poción",
+   "Caramelo raro",
+   "Piedra lunar"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Qué juego de Valve usa un dispositivo que conecta dos superficies mediante portales?",
+  "a": "Portal",
+  "hint": "Lo supervisa GLaDOS.",
+  "wrong": [
+   "Half-Life",
+   "Left 4 Dead",
+   "Dota 2"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Qué estudio desarrolló League of Legends?",
+  "a": "Riot Games",
+  "hint": "También desarrolló Valorant.",
+  "wrong": [
+   "Valve",
+   "Blizzard",
+   "Epic Games"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿En qué saga se coleccionan fósiles para el museo de Sócrates y se pagan deudas a Tom Nook?",
+  "a": "Animal Crossing",
+  "hint": "Sus vecinos son animales.",
+  "wrong": [
+   "Los Sims",
+   "Stardew Valley",
+   "Pikmin"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Cómo se llama el protagonista de la saga de videojuegos de The Witcher en sus tres primeras entregas?",
+  "a": "Geralt de Rivia",
+  "hint": "Lo apodan el Lobo Blanco.",
+  "wrong": [
+   "Ezio Auditore",
+   "Arthur Morgan",
+   "Nathan Drake"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Videojuegos",
+  "q": "¿Qué consola portátil de Nintendo usaba dos pantallas y salió en 2004?",
+  "a": "Nintendo DS",
+  "hint": "Sus iniciales aluden a dos pantallas.",
+  "wrong": [
+   "Game Boy Color",
+   "Game Gear",
+   "PSP"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Cuál es la capital de Australia?",
+  "a": "Canberra",
+  "hint": "Está entre Sídney y Melbourne.",
+  "wrong": [
+   "Budapest",
+   "Rabat",
+   "Lisboa"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Qué ciudad portuguesa está junto a la desembocadura del Tajo?",
+  "a": "Lisboa",
+  "hint": "Tiene una torre llamada Belém.",
+  "wrong": [
+   "Rabat",
+   "Quito",
+   "Budapest"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Qué capital europea está dividida en Buda y Pest por el Danubio?",
+  "a": "Budapest",
+  "hint": "Las dos mitades forman su nombre.",
+  "wrong": [
+   "Canberra",
+   "Rabat",
+   "Quito"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Cuál es la capital de Marruecos?",
+  "a": "Rabat",
+  "hint": "Empieza por R y está junto al Atlántico.",
+  "wrong": [
+   "Quito",
+   "Lisboa",
+   "Canberra"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Qué capital sudamericana se alza a los pies del volcán Pichincha?",
+  "a": "Quito",
+  "hint": "Está en Ecuador.",
+  "wrong": [
+   "Lisboa",
+   "Budapest",
+   "Rabat"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Qué país alberga la ciudad de Petra?",
+  "a": "Jordania",
+  "hint": "Su capital es Amán.",
+  "wrong": [
+   "Marruecos",
+   "Italia",
+   "Japón"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Geografía",
+  "q": "¿En qué país se encuentra el monte Fuji?",
+  "a": "Japón",
+  "hint": "Es un archipiélago de Asia oriental.",
+  "wrong": [
+   "Italia",
+   "Bolivia",
+   "Jordania"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Qué país tiene forma de bota en el mapa de Europa?",
+  "a": "Italia",
+  "hint": "Incluye Sicilia.",
+  "wrong": [
+   "Marruecos",
+   "Bolivia",
+   "Jordania"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Geografía",
+  "q": "¿En qué país se encuentra el salar de Uyuni?",
+  "a": "Bolivia",
+  "hint": "Comparte el Titicaca con Perú.",
+  "wrong": [
+   "Jordania",
+   "Marruecos",
+   "Italia"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Geografía",
+  "q": "¿En qué país está la ciudad de Marrakech?",
+  "a": "Marruecos",
+  "hint": "Está en el noroeste africano.",
+  "wrong": [
+   "Italia",
+   "Jordania",
+   "Japón"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Qué río atraviesa París?",
+  "a": "Sena",
+  "hint": "Pasa junto a Notre Dame.",
+  "wrong": [
+   "Danubio",
+   "Tíber",
+   "Nilo"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Qué río atraviesa Londres?",
+  "a": "Támesis",
+  "hint": "Pasa por debajo del Tower Bridge.",
+  "wrong": [
+   "Danubio",
+   "Nilo",
+   "Tíber"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Qué río atraviesa El Cairo?",
+  "a": "Nilo",
+  "hint": "Desemboca en el Mediterráneo.",
+  "wrong": [
+   "Támesis",
+   "Danubio",
+   "Sena"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Qué río atraviesa Roma?",
+  "a": "Tíber",
+  "hint": "Según la leyenda, allí encontraron a Rómulo y Remo.",
+  "wrong": [
+   "Sena",
+   "Danubio",
+   "Támesis"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Qué río desemboca en el mar Negro tras pasar por Viena?",
+  "a": "Danubio",
+  "hint": "Un vals lo describe como azul.",
+  "wrong": [
+   "Támesis",
+   "Tíber",
+   "Nilo"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Qué cordillera recorre el oeste de Sudamérica?",
+  "a": "Andes",
+  "hint": "Incluye el Aconcagua.",
+  "wrong": [
+   "Alpes",
+   "Pirineos",
+   "Urales"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Qué cordillera contiene el Everest?",
+  "a": "Himalaya",
+  "hint": "Se extiende por Nepal.",
+  "wrong": [
+   "Alpes",
+   "Urales",
+   "Pirineos"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Qué montañas separan España y Francia?",
+  "a": "Pirineos",
+  "hint": "Andorra está entre ellas.",
+  "wrong": [
+   "Himalaya",
+   "Urales",
+   "Andes"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Qué cordillera europea incluye el monte Cervino?",
+  "a": "Alpes",
+  "hint": "Es famosa por el esquí en Suiza.",
+  "wrong": [
+   "Pirineos",
+   "Urales",
+   "Andes"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Qué montes se usan como frontera convencional entre Europa y Asia en Rusia?",
+  "a": "Urales",
+  "hint": "Su nombre empieza con U.",
+  "wrong": [
+   "Pirineos",
+   "Alpes",
+   "Andes"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Qué isla al sur de la India tiene como ciudad principal a Colombo?",
+  "a": "Sri Lanka",
+  "hint": "Antes se llamaba Ceilán.",
+  "wrong": [
+   "Groenlandia",
+   "Islandia",
+   "Sicilia"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Qué isla africana es famosa por sus lémures?",
+  "a": "Madagascar",
+  "hint": "Está frente a Mozambique.",
+  "wrong": [
+   "Islandia",
+   "Sri Lanka",
+   "Sicilia"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Cuál es la isla más grande del mundo, excluyendo continentes?",
+  "a": "Groenlandia",
+  "hint": "Gran parte está cubierta de hielo.",
+  "wrong": [
+   "Sicilia",
+   "Islandia",
+   "Madagascar"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Qué isla europea tiene como capital Reikiavik?",
+  "a": "Islandia",
+  "hint": "Es conocida por sus géiseres.",
+  "wrong": [
+   "Sri Lanka",
+   "Madagascar",
+   "Sicilia"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Geografía",
+  "q": "¿Qué isla italiana está justo frente a la punta de la bota?",
+  "a": "Sicilia",
+  "hint": "Allí está el Etna.",
+  "wrong": [
+   "Islandia",
+   "Sri Lanka",
+   "Groenlandia"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Historia",
+  "q": "¿En qué año cayó el Muro de Berlín?",
+  "a": "1989",
+  "hint": "Fue el último año de los ochenta.",
+  "wrong": [
+   "1821",
+   "1789",
+   "1896"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Historia",
+  "q": "¿En qué año llegó el ser humano a la Luna por primera vez?",
+  "a": "1969",
+  "hint": "Fue durante la misión Apolo 11, a finales de los sesenta.",
+  "wrong": [
+   "1989",
+   "1896",
+   "1821"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Historia",
+  "q": "¿En qué año comenzó la Revolución francesa?",
+  "a": "1789",
+  "hint": "Un siglo antes de inaugurarse la torre Eiffel.",
+  "wrong": [
+   "1896",
+   "1821",
+   "1969"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Historia",
+  "q": "¿En qué año se proclamó la independencia del Perú en Lima?",
+  "a": "1821",
+  "hint": "El bicentenario fue en 2021.",
+  "wrong": [
+   "1789",
+   "1896",
+   "1989"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Historia",
+  "q": "¿En qué año se celebraron los primeros Juegos Olímpicos modernos?",
+  "a": "1896",
+  "hint": "Fue cuatro años antes de 1900.",
+  "wrong": [
+   "1989",
+   "1969",
+   "1821"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Historia",
+  "q": "¿Quién fue el primer emperador romano?",
+  "a": "Augusto",
+  "hint": "Antes fue conocido como Octavio.",
+  "wrong": [
+   "Alejandro Magno",
+   "Luis XIV",
+   "Napoleón Bonaparte"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Historia",
+  "q": "¿Qué líder macedonio fue alumno de Aristóteles?",
+  "a": "Alejandro Magno",
+  "hint": "Fundó Alejandría en Egipto.",
+  "wrong": [
+   "Aníbal",
+   "Luis XIV",
+   "Napoleón Bonaparte"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Historia",
+  "q": "¿Qué general cartaginés cruzó los Alpes con elefantes?",
+  "a": "Aníbal",
+  "hint": "Su apellido era Barca.",
+  "wrong": [
+   "Napoleón Bonaparte",
+   "Augusto",
+   "Luis XIV"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Historia",
+  "q": "¿Qué gobernante francés fue exiliado a Santa Elena?",
+  "a": "Napoleón Bonaparte",
+  "hint": "Fue derrotado en Waterloo.",
+  "wrong": [
+   "Aníbal",
+   "Alejandro Magno",
+   "Luis XIV"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Historia",
+  "q": "¿Qué rey de Francia fue conocido como el Rey Sol?",
+  "a": "Luis XIV",
+  "hint": "Hizo de Versalles su corte.",
+  "wrong": [
+   "Alejandro Magno",
+   "Napoleón Bonaparte",
+   "Aníbal"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Historia",
+  "q": "¿Qué civilización construyó Chichén Itzá?",
+  "a": "Maya",
+  "hint": "Se desarrolló en la península de Yucatán.",
+  "wrong": [
+   "Sumeria",
+   "Romana",
+   "Egipcia"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Historia",
+  "q": "¿Qué pueblo fundó Tenochtitlan?",
+  "a": "Mexica",
+  "hint": "También se conoce como azteca.",
+  "wrong": [
+   "Maya",
+   "Romana",
+   "Egipcia"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Historia",
+  "q": "¿Qué civilización levantó las pirámides de Guiza?",
+  "a": "Egipcia",
+  "hint": "Sus reyes eran faraones.",
+  "wrong": [
+   "Sumeria",
+   "Romana",
+   "Maya"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Historia",
+  "q": "¿Qué civilización construyó el Coliseo?",
+  "a": "Romana",
+  "hint": "Usaba el latín.",
+  "wrong": [
+   "Egipcia",
+   "Mexica",
+   "Sumeria"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Historia",
+  "q": "¿Qué cultura mesopotámica desarrolló la escritura cuneiforme más antigua?",
+  "a": "Sumeria",
+  "hint": "Entre sus ciudades estaba Uruk.",
+  "wrong": [
+   "Egipcia",
+   "Romana",
+   "Mexica"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Historia",
+  "q": "¿Quién fue la primera mujer en recibir un Nobel?",
+  "a": "Marie Curie",
+  "hint": "Investigó el radio y el polonio.",
+  "wrong": [
+   "Valentina Tereshkova",
+   "Amelia Earhart",
+   "Victoria"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Historia",
+  "q": "¿Quién fue la primera mujer en viajar al espacio?",
+  "a": "Valentina Tereshkova",
+  "hint": "Viajó en la Vostok 6.",
+  "wrong": [
+   "Marie Curie",
+   "Amelia Earhart",
+   "Cleopatra"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Historia",
+  "q": "¿Qué aviadora cruzó sola el Atlántico en 1932?",
+  "a": "Amelia Earhart",
+  "hint": "Su nombre de pila empieza por A.",
+  "wrong": [
+   "Marie Curie",
+   "Victoria",
+   "Valentina Tereshkova"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Historia",
+  "q": "¿Qué reina británica dio nombre a una época del siglo XIX?",
+  "a": "Victoria",
+  "hint": "Su nombre también significa triunfo.",
+  "wrong": [
+   "Cleopatra",
+   "Valentina Tereshkova",
+   "Amelia Earhart"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Historia",
+  "q": "¿Qué reina de Egipto se alió con Marco Antonio?",
+  "a": "Cleopatra",
+  "hint": "Fue la séptima soberana de su nombre.",
+  "wrong": [
+   "Amelia Earhart",
+   "Victoria",
+   "Valentina Tereshkova"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Historia",
+  "q": "¿Qué ciudad quedó sepultada por el Vesubio junto con Herculano?",
+  "a": "Pompeya",
+  "hint": "Su nombre comienza con P.",
+  "wrong": [
+   "Filadelfia",
+   "París",
+   "Cusco"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Historia",
+  "q": "¿En qué ciudad se firmó la Declaración de Independencia de Estados Unidos en 1776?",
+  "a": "Filadelfia",
+  "hint": "Allí se conserva la Campana de la Libertad.",
+  "wrong": [
+   "Pompeya",
+   "Constantinopla",
+   "París"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Historia",
+  "q": "¿Qué ciudad fue la capital del Imperio bizantino durante la mayor parte de su historia?",
+  "a": "Constantinopla",
+  "hint": "Hoy es Estambul.",
+  "wrong": [
+   "Cusco",
+   "Filadelfia",
+   "París"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Historia",
+  "q": "¿En qué ciudad se construyó la torre Eiffel para la exposición de 1889?",
+  "a": "París",
+  "hint": "La atraviesa el Sena.",
+  "wrong": [
+   "Filadelfia",
+   "Cusco",
+   "Pompeya"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Historia",
+  "q": "¿Qué ciudad fue la capital del Imperio inca?",
+  "a": "Cusco",
+  "hint": "Allí se encuentra el Coricancha.",
+  "wrong": [
+   "Constantinopla",
+   "Filadelfia",
+   "París"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué mamífero es capaz de volar activamente con alas propias?",
+  "a": "Murciélago",
+  "hint": "Muchas especies usan ecolocalización.",
+  "wrong": [
+   "Guepardo",
+   "Jirafa",
+   "Ornitorrinco"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué mamífero australiano tiene pico de pato y pone huevos?",
+  "a": "Ornitorrinco",
+  "hint": "Sus patas son palmeadas.",
+  "wrong": [
+   "Murciélago",
+   "Guepardo",
+   "Koala"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Animales",
+  "q": "¿Cuál es el animal terrestre más alto?",
+  "a": "Jirafa",
+  "hint": "Tiene el cuello muy largo.",
+  "wrong": [
+   "Guepardo",
+   "Koala",
+   "Murciélago"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué felino terrestre alcanza la mayor velocidad en carreras cortas?",
+  "a": "Guepardo",
+  "hint": "Tiene dos líneas oscuras bajo los ojos.",
+  "wrong": [
+   "Jirafa",
+   "Murciélago",
+   "Ornitorrinco"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué marsupial se alimenta principalmente de hojas de eucalipto?",
+  "a": "Koala",
+  "hint": "Vive en árboles australianos.",
+  "wrong": [
+   "Ornitorrinco",
+   "Jirafa",
+   "Guepardo"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué ave puede volar hacia atrás de manera sostenida?",
+  "a": "Colibrí",
+  "hint": "Se alimenta de néctar.",
+  "wrong": [
+   "Avestruz",
+   "Búho",
+   "Pingüino"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Animales",
+  "q": "¿Cuál es el ave viva de mayor tamaño?",
+  "a": "Avestruz",
+  "hint": "Corre por las llanuras africanas.",
+  "wrong": [
+   "Flamenco",
+   "Búho",
+   "Colibrí"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué ave antártica tiene una especie llamada emperador?",
+  "a": "Pingüino",
+  "hint": "Usa sus alas para nadar.",
+  "wrong": [
+   "Búho",
+   "Colibrí",
+   "Flamenco"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué ave rosa filtra su alimento con un pico curvado?",
+  "a": "Flamenco",
+  "hint": "A menudo descansa sobre una pata.",
+  "wrong": [
+   "Pingüino",
+   "Búho",
+   "Colibrí"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué ave nocturna con discos faciales tiene una especie llamada real con penachos en la cabeza?",
+  "a": "Búho",
+  "hint": "Se asocia con la sabiduría.",
+  "wrong": [
+   "Flamenco",
+   "Avestruz",
+   "Colibrí"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué animal marino tiene ocho brazos y tres corazones?",
+  "a": "Pulpo",
+  "hint": "Puede expulsar tinta.",
+  "wrong": [
+   "Caballito de mar",
+   "Tiburón ballena",
+   "Narval"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué pez con cabeza de perfil equino tiene machos que incuban los huevos en una bolsa?",
+  "a": "Caballito de mar",
+  "hint": "Su cabeza recuerda a un equino.",
+  "wrong": [
+   "Narval",
+   "Tiburón ballena",
+   "Pulpo"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué roedor semiacuático es conocido por construir diques en ríos?",
+  "a": "Castor",
+  "hint": "Tiene una cola plana.",
+  "wrong": [
+   "Narval",
+   "Caballito de mar",
+   "Pulpo"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué cetáceo ártico tiene un largo colmillo en espiral?",
+  "a": "Narval",
+  "hint": "Lo apodan unicornio del mar.",
+  "wrong": [
+   "Castor",
+   "Tiburón ballena",
+   "Pulpo"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué pez enorme se alimenta por filtración y tiene manchas blancas?",
+  "a": "Tiburón ballena",
+  "hint": "Es el pez más grande del mundo.",
+  "wrong": [
+   "Narval",
+   "Caballito de mar",
+   "Castor"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué insecto fabrica miel en colmenas?",
+  "a": "Abeja",
+  "hint": "Transporta polen entre flores.",
+  "wrong": [
+   "Luciérnaga",
+   "Hormiga",
+   "Mantis religiosa"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué insecto empieza su vida de larva como oruga y suele tener alas coloridas cubiertas de escamas?",
+  "a": "Mariposa",
+  "hint": "Pasa por una crisálida.",
+  "wrong": [
+   "Mantis religiosa",
+   "Hormiga",
+   "Luciérnaga"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué insecto puede levantar muchas veces su peso y vive en un hormiguero?",
+  "a": "Hormiga",
+  "hint": "Forma largas filas para transportar comida.",
+  "wrong": [
+   "Abeja",
+   "Mariposa",
+   "Luciérnaga"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué insecto tiene patas delanteras plegadas como si rezara?",
+  "a": "Mantis religiosa",
+  "hint": "Su nombre alude a esa postura.",
+  "wrong": [
+   "Mariposa",
+   "Abeja",
+   "Luciérnaga"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué insecto produce destellos de luz en el abdomen?",
+  "a": "Luciérnaga",
+  "hint": "Su brillo se aprecia de noche.",
+  "wrong": [
+   "Mantis religiosa",
+   "Hormiga",
+   "Abeja"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué reptil tiene ojos que pueden moverse de forma independiente y lengua proyectable?",
+  "a": "Camaleón",
+  "hint": "Puede cambiar de color.",
+  "wrong": [
+   "Ajolote",
+   "Dragón de Komodo",
+   "Tortuga"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué anfibio mexicano conserva branquias externas de adulto?",
+  "a": "Ajolote",
+  "hint": "Es originario de Xochimilco.",
+  "wrong": [
+   "Dragón de Komodo",
+   "Rana",
+   "Tortuga"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué reptil tiene un caparazón unido a su columna vertebral?",
+  "a": "Tortuga",
+  "hint": "La de Galápagos puede ser gigante.",
+  "wrong": [
+   "Ajolote",
+   "Camaleón",
+   "Rana"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Animales",
+  "q": "¿Cuál es el lagarto vivo de mayor tamaño?",
+  "a": "Dragón de Komodo",
+  "hint": "Habita en islas de Indonesia.",
+  "wrong": [
+   "Camaleón",
+   "Rana",
+   "Tortuga"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Animales",
+  "q": "¿Qué anfibio suele saltar y comienza su vida acuática como renacuajo, con piel lisa y patas largas?",
+  "a": "Rana",
+  "hint": "Croa junto a los estanques.",
+  "wrong": [
+   "Camaleón",
+   "Tortuga",
+   "Dragón de Komodo"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Qué legumbre es la base del hummus tradicional?",
+  "a": "Garbanzo",
+  "hint": "También se utiliza para preparar falafel.",
+  "wrong": [
+   "Maíz",
+   "Papa",
+   "Palta"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Qué fruto es la base del guacamole?",
+  "a": "Palta",
+  "hint": "También se llama aguacate.",
+  "wrong": [
+   "Garbanzo",
+   "Arroz",
+   "Maíz"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Qué cereal se utiliza en un risotto clásico?",
+  "a": "Arroz",
+  "hint": "Arborio es una de sus variedades.",
+  "wrong": [
+   "Palta",
+   "Papa",
+   "Maíz"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Qué tubérculo es la base de los ñoquis italianos más comunes?",
+  "a": "Papa",
+  "hint": "Es originario de los Andes.",
+  "wrong": [
+   "Palta",
+   "Arroz",
+   "Garbanzo"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Qué grano se muele para elaborar tortillas mexicanas tradicionales nixtamalizadas?",
+  "a": "Maíz",
+  "hint": "Crece en mazorcas.",
+  "wrong": [
+   "Papa",
+   "Garbanzo",
+   "Arroz"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿De qué país procede la paella valenciana?",
+  "a": "España",
+  "hint": "Valencia está en su costa mediterránea.",
+  "wrong": [
+   "Tailandia",
+   "Italia",
+   "Corea del Sur"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿En qué país se originó la pizza napolitana?",
+  "a": "Italia",
+  "hint": "Nápoles está en el sur de este país.",
+  "wrong": [
+   "Perú",
+   "España",
+   "Corea del Sur"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Qué país es conocido por el kimchi de col fermentada y el bibimbap?",
+  "a": "Corea del Sur",
+  "hint": "Su capital es Seúl.",
+  "wrong": [
+   "Italia",
+   "España",
+   "Tailandia"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿De qué país es típico el pad thai?",
+  "a": "Tailandia",
+  "hint": "Su capital es Bangkok.",
+  "wrong": [
+   "España",
+   "Perú",
+   "Corea del Sur"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿En qué país nació el ceviche al estilo limeño?",
+  "a": "Perú",
+  "hint": "Su capital es Lima.",
+  "wrong": [
+   "Corea del Sur",
+   "España",
+   "Tailandia"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Qué especia obtenida de estigmas de flores da color a la paella tradicional?",
+  "a": "Azafrán",
+  "hint": "También se llama oro rojo.",
+  "wrong": [
+   "Cúrcuma",
+   "Anís estrellado",
+   "Canela"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Qué hierba aromática da su color al pesto genovés clásico?",
+  "a": "Albahaca",
+  "hint": "También acompaña al tomate y la mozzarella.",
+  "wrong": [
+   "Azafrán",
+   "Canela",
+   "Cúrcuma"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Qué especia se obtiene de la corteza de un árbol y se vende en ramas enrolladas?",
+  "a": "Canela",
+  "hint": "Aromatiza el arroz con leche.",
+  "wrong": [
+   "Anís estrellado",
+   "Cúrcuma",
+   "Albahaca"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Qué especia tiene forma de pequeña estrella de ocho puntas y sabor anisado?",
+  "a": "Anís estrellado",
+  "hint": "Su nombre describe su forma.",
+  "wrong": [
+   "Azafrán",
+   "Albahaca",
+   "Canela"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Qué rizoma de pulpa naranja aporta color amarillo al curry?",
+  "a": "Cúrcuma",
+  "hint": "Su pigmento se llama curcumina.",
+  "wrong": [
+   "Azafrán",
+   "Anís estrellado",
+   "Canela"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Qué postre italiano lleva mascarpone y bizcochos empapados en café?",
+  "a": "Tiramisú",
+  "hint": "Suele cubrirse con cacao en polvo.",
+  "wrong": [
+   "Suspiro a la limeña",
+   "Mazamorra morada",
+   "Picarones"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Qué postre peruano lleva una base de manjar de yemas coronada con merengue?",
+  "a": "Suspiro a la limeña",
+  "hint": "Su nombre evoca una exhalación.",
+  "wrong": [
+   "Tiramisú",
+   "Crème brûlée",
+   "Mazamorra morada"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Qué postre francés consiste en una crema con una capa crujiente de azúcar quemada?",
+  "a": "Crème brûlée",
+  "hint": "Su nombre significa crema quemada en francés.",
+  "wrong": [
+   "Tiramisú",
+   "Picarones",
+   "Suspiro a la limeña"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Qué dulce peruano consiste en aros fritos de zapallo y camote con miel de chancaca?",
+  "a": "Picarones",
+  "hint": "Su forma recuerda a una dona.",
+  "wrong": [
+   "Crème brûlée",
+   "Tiramisú",
+   "Suspiro a la limeña"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Qué postre peruano se prepara con maíz morado y se sirve junto al arroz con leche en un combinado?",
+  "a": "Mazamorra morada",
+  "hint": "Tiene el mismo color que la chicha morada.",
+  "wrong": [
+   "Tiramisú",
+   "Suspiro a la limeña",
+   "Crème brûlée"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Qué técnica consiste en cocinar un alimento con el vapor del agua sin sumergirlo?",
+  "a": "Cocción al vapor",
+  "hint": "Puede hacerse en una cesta de bambú.",
+  "wrong": [
+   "Fermentación",
+   "Baño María",
+   "Gratinado"
+  ],
+  "level": 1
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Cómo se llama cocinar alimentos sumergidos en aceite caliente?",
+  "a": "Fritura",
+  "hint": "Se usa para hacer papas crujientes.",
+  "wrong": [
+   "Baño María",
+   "Gratinado",
+   "Cocción al vapor"
+  ],
+  "level": 0
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Qué técnica consiste en dorar la superficie de un plato con calor superior?",
+  "a": "Gratinado",
+  "hint": "Se usa para crear una costra de queso.",
+  "wrong": [
+   "Baño María",
+   "Fritura",
+   "Cocción al vapor"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Cómo se llama la técnica de cocinar un recipiente dentro de otro con agua caliente?",
+  "a": "Baño María",
+  "hint": "Es habitual al preparar flan.",
+  "wrong": [
+   "Fritura",
+   "Gratinado",
+   "Cocción al vapor"
+  ],
+  "level": 2
+ },
+ {
+  "category": "Gastronomía",
+  "q": "¿Qué proceso permite que la levadura haga crecer la masa de pan?",
+  "a": "Fermentación",
+  "hint": "Se produce dióxido de carbono.",
+  "wrong": [
+   "Baño María",
+   "Cocción al vapor",
+   "Gratinado"
+  ],
+  "level": 1
+ }
+]
