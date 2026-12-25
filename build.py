@@ -10,8 +10,8 @@ i=s.index('const categories = [game_ts_1.defaults.category');j=s.index('const di
 s=s[:i]+src('extra.js')+"""
 const teamName=['Coral','Turquesa']
 questions_json_1.default.push(...extra)
-"""+src('cloud.js')+'\n'+src('panel.js')+'\n'+src('main.js')+'\n'+s[j:]
-s=s.replace('exports.build = 17;', 'exports.build = 231;').replace("remote===17?", "remote===231?'2.31':remote===24?'2.4':remote===23?'2.3':remote===22?'2.2':remote===21?'2.1':remote===17?").replace('v1.17','v2.31')
+"""+src('cloud.js')+'\n'+src('panel.js')+'\n'+src('offline.js')+'\n'+src('main.js')+'\n'+s[j:]
+s=s.replace('exports.build = 17;', 'exports.build = 24;').replace("remote===17?", "remote===231?'2.31':remote===24?'2.4':remote===23?'2.3':remote===22?'2.2':remote===21?'2.1':remote===17?").replace('v1.17','v2.4')
 a=s.index('"./questions.json":[')+len('"./questions.json":')
 bank=json.loads(src('bank.json'))
 for x in bank:
@@ -23,7 +23,7 @@ for f in P('client').rglob('*'):
  if not f.is_file():continue
  b=f.read_bytes()
  if f.suffix=='.js':b=s.encode()
- if f.suffix=='.css':b+=src('style.css').encode()
+ if f.suffix=='.css':b+=(src('style.css')+src('offline.css')).encode()
  assets['/'+f.relative_to('client').as_posix()]=[{'js':'text/javascript; charset=utf-8','css':'text/css','html':'text/html; charset=utf-8','svg':'image/svg+xml','woff':'font/woff','woff2':'font/woff2'}[f.suffix[1:]],base64.b64encode(b).decode()]
 dest=P('dist/server');dest.mkdir(parents=True,exist_ok=True)
 code=src('server.js')+'\nconst assets='+json.dumps(assets)+';\n'
@@ -33,6 +33,8 @@ shutil.copy('.openai/hosting.json','dist/.openai/hosting.json')
 shutil.copytree('drizzle','dist/.openai/drizzle',dirs_exist_ok=True)
 
 # GitHub Pages: distribución estática reproducible.
+P('docs').mkdir(exist_ok=True)
+shutil.copy('src/sw.js','docs/sw.js')
 for name, (_, data) in assets.items():
     target=P("docs") / name.lstrip("/")
     target.parent.mkdir(parents=True,exist_ok=True)

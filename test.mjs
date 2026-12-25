@@ -27,8 +27,8 @@ const source=readFileSync('docs/assets/pulso10.js','utf8')
    assert.equal(needsBrowserHelp({error:{code,phase}}),expected)
  }
  assert.doesNotMatch(source,/Simular bloqueo|Simular anfitrión|Probar conexión sin entrar/)
- assert.match(source,/exports.build = 231;/)
- console.log('OK: v2.31 mobile store links and WebRTC error filters')
+ assert.match(source,/exports.build = 24;/)
+ console.log('OK: v2.4 mobile store links and WebRTC error filters')
 }
 const bank=JSON.parse(source.split('"./questions.json":').pop().slice(0,-3))
 let time=100000,host,peers,code
@@ -223,3 +223,32 @@ unique()
 assert.equal(host.b.players[1].color,profile.color)
 assert.equal(host.b.players[1].face,'🐙')
 console.log('OK: 32 players + host, collisions, same animal and same color')
+{
+ const LocalParty=new Function('game_ts_1',source.slice(source.indexOf('class LocalParty'),source.indexOf("if ('serviceWorker'"))+';return LocalParty')(game)
+ for(const count of [1,3]){
+  const rules=game.rules({seconds:5,rounds:2,enabled:count===1?[]:['letter'],decider:false})
+  const players=['Ana','Luis','Leo'].slice(0,count).map(id=>({id,name:id,online:true}))
+  const g=new LocalParty({b:{rules,players}})
+  g.begin(1);g.advance(1);g.select('Ana',10)
+  assert.equal(g.b.deadline,5010)
+  g.tick(5010)
+  if(count===3){
+   assert.equal(g.b.stage,'read')
+   g.select('Ana',5011)
+   assert.equal(g.b.active,'')
+   g.select('Leo',5020)
+   g.pass(5030)
+   g.select('Luis',5040)
+   g.chooseAid('Luis',5050)
+   g.resolveAid('letter',10060)
+   g.correct(10080)
+   assert.equal(g.player('Luis').score,1)
+  }
+  assert.equal(g.b.stage,'result')
+  g.advance(11000);g.select('Ana',11001);g.correct(11002)
+  assert.equal(g.player('Ana').score,2)
+  g.advance(11003)
+  assert.equal(g.b.stage,'final')
+ }
+ console.log('OK: offline timer, manual turns, aids, scores and end')
+}
