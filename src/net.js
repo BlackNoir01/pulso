@@ -79,14 +79,15 @@ class Room {
     directFailures = 0;
     collisions = 0;
     peerOptions;
-    constructor(rules, notify, code = '', name = '', opts = options(), restore=null) {
+    constructor(rules, notify, code = '', name = '', opts = options(), restore=null, probe=false) {
         this.host = !code;
         this.game = new game_ts_1.Game(rules);
         this.notify = notify;
         this.code = restore?.code || code || (0, game_ts_1.random)(6, game_ts_1.codeChars);
         this.peerOptions = opts;
         this.name = clean(name);
-        if (!this.host) {
+        this.probe = probe && !this.host;
+        if (!this.host && !this.probe) {
             this.tv=location.hash.startsWith('#tv=')?location.hash.slice(4):''
             this.token = this.tv ? game_ts_1.random(32) : read('token:' + code) || (0, game_ts_1.random)(32);
             if(!this.tv)save('token:' + code, this.token);
@@ -234,6 +235,12 @@ class Room {
                         log.channel = true;
                         log.hostBuild ??= trace.hostBuild;
                         this.trace = log;
+                        if (this.probe) {
+                            this.probePassed = true;
+                            this.stop();
+                            this.notify();
+                            return;
+                        }
                         void log.sample(pc, true).then(() => { if (current())
                             this.notify(); });
                         this.arm(8000);

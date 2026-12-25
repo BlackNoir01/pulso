@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {EventEmitter} from 'node:events'
 import assert from 'node:assert/strict'
-const source=readFileSync('/tmp/client2.js','utf8')
+const source=readFileSync('docs/assets/pulso10.js','utf8')
 const bank=JSON.parse(source.split('"./questions.json":').pop().slice(0,-3))
 let time=100000,host,peers,code
 const game={},net={}
@@ -10,6 +10,34 @@ function load(name,output){
  new Function('exports','require','performance','location',data)(output,k=>({'./game.ts':game,'./questions.json':bank,'./connection.ts':{Trace:class{}},'./ice.ts':{prepareAnswer(){}}})[k],{now:()=>time},{protocol:'https:',hash:''})
 }
 load('game',game);load('net',net)
+// Exercise the real client connection path before replacing init for gameplay tests.
+{
+ const channel = new EventEmitter()
+ let sent = 0
+ channel.send = () => sent++
+ channel.open = true
+ class Peer extends EventEmitter {
+   socket = new EventEmitter()
+   connect(id) { assert.equal(id, 'pulso-v9-ABC123'); return channel }
+   destroy() { this.destroyed = true }
+ }
+ const modules = {
+   'peerjs': {Peer}, './game.ts': game,
+   './connection.ts': {Trace: class { watch(){} read(){} }},
+   './ice.ts': {retryMode:()=> 'normal', enableGroupedIce(){}}
+ }
+ const client = {}
+ const body = source.split('modules["./net.ts"]=(exports,require)=>{')[1].split('\n};\nmodules[')[0]
+ new Function('exports','require','RTCPeerConnection','WebSocket',body)(client,k=>modules[k],class {},class {})
+ const probe = new client.Room(game.defaults,()=>{},'ABC123','',{},null,true)
+ try {
+   probe.peer.emit('open')
+   channel.emit('open')
+   assert.ok(probe.probePassed && probe.stopped && probe.peer.destroyed)
+   assert.equal(sent,0)
+   console.log('OK: direct channel probe without joining')
+ } finally { probe.stop() }
+}
 net.Room.prototype.init=function(){clearInterval(this.ticker);this.connected=this.host}
 const Direct=new Function('net_ts_1','game_ts_1','saveLocal','sessionStorage','watchTV',source.split('class Direct {').length===2?'return class Direct {'+source.split('class Direct {')[1].split('function label(')[0]:'')(net,game,()=>{},{setItem(){},removeItem(){}},'')
 async function call(i,action='poll',params={}){
