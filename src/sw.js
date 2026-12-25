@@ -1,5 +1,5 @@
-const version='pulso-2.4-1'
-const files=['./','./index.html','./bolt.svg','./buzzer.svg','./assets/pulso10.css','./assets/pulso10.js',
+const version='pulso-2.4-2'
+const files=['./','./index.html','./bolt.svg','./buzzer.svg','./assets/pulso10.css?v=24','./assets/pulso10.js?v=24',
  './assets/barlow-condensed-latin-900-italic-BRE8F-lA.woff2','./assets/nunito-sans-latin-wght-normal-BWQ3gi2K.woff2']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
@@ -14,6 +14,6 @@ self.addEventListener('fetch',e=>{
  const url=new URL(e.request.url)
  if(e.request.method!=='GET'||!url.href.startsWith(self.registration.scope))return
  url.search=''
- if(!files.some(path=>new URL(path,self.registration.scope).href===url.href))return
- e.respondWith(caches.open(version).then(async cache=>(await cache.match(url.href))||fetch(e.request)))
+ if(!files.some(path=>new URL(path,self.registration.scope).pathname===url.pathname))return
+ e.respondWith(caches.open(version).then(async cache=>(await cache.match(url.href,{ignoreSearch:true}))||fetch(e.request)))
 })
