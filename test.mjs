@@ -27,8 +27,8 @@ const source=readFileSync('docs/assets/pulso10.js','utf8')
    assert.equal(needsBrowserHelp({error:{code,phase}}),expected)
  }
  assert.doesNotMatch(source,/Simular bloqueo|Simular anfitrión|Probar conexión sin entrar/)
- assert.match(source,/exports.build = 24;/)
- console.log('OK: v2.4 mobile store links and WebRTC error filters')
+ assert.match(source,/exports.build = 241;/)
+ console.log('OK: v2.41 mobile store links and WebRTC error filters')
 }
 const bank=JSON.parse(source.split('"./questions.json":').pop().slice(0,-3))
 let time=100000,host,peers,code
@@ -251,4 +251,28 @@ console.log('OK: 32 players + host, collisions, same animal and same color')
   assert.equal(g.b.stage,'final')
  }
  console.log('OK: offline timer, manual turns, aids, scores and end')
+ for(const mode of ['classic','life','team','clock','cut']){
+  const rules=game.rules({mode,minutes:1,rounds:10,decider:false,seconds:5,level:1,cats:['Mis preguntas'],
+    custom:Array.from({length:10},(_,i)=>({q:'Local '+i,a:'Sí',level:1}))})
+  const players=['A','B','C'].map(id=>({id,name:id,online:true}))
+  const g=new LocalParty({b:{rules,players}})
+  g.begin(1);g.advance(1)
+  assert.equal(g.b.answer,'Sí')
+  assert.equal(g.cards.length,10)
+  if(mode==='clock'){
+   g.tick(60001);assert.equal(g.b.stage,'final');continue
+  }
+  for(let n=0;n<5;n++){
+   const t=10+n*100
+   g.select('A',t)
+   if(mode==='life'&&n>=3)assert.equal(g.b.active,'')
+   else g.pass(t+1)
+   g.select('B',t+2)
+   g.correct(t+3)
+   g.advance(t+4)
+  }
+  if(mode==='life'||mode==='cut')assert.equal(g.eligible(g.player('A')),false)
+  if(mode==='team')assert.equal(g.player('A').team,g.player('C').team)
+ }
+ console.log('OK: offline settings, custom bank, timer, teams and eliminations')
 }

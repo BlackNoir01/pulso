@@ -49,11 +49,16 @@ function Tool({title,icon,children,help}){
  return H('div',{className:'tool21',children:[button([icon,title],()=>set(true),'toolBtn'),open&&H(Modal,{title,close,children:[
  H('div',{className:'helper21',children:[button('?',()=>hint(!info),'ask21',{'aria-label':'Ayuda de '+title,'aria-expanded':info}),info&&H('p',{children:help})]}),children,button('Listo',close,'primary')]})]})
 }
-function Rules({r,close}){
+function Rules({r,close,local,saveOffline}){
+ const solo=local==='quick'
+ const options=solo?{free:'Libre',classic:'Clásico',clock:'Contrarreloj'}:modes
+ const explain=solo?{free:'Avanza sin límite de rondas. Al agotar el banco empieza un nuevo bloque.',classic:'Lee las preguntas y respuestas durante las rondas elegidas.',clock:'Juega hasta que termine el tiempo total o se agoten las rondas.'}:
+ local?{...descriptions,life:'Cada participante empieza con tres vidas. Fallar o agotar el tiempo cuesta una vida.',cut:'Cada cinco rondas se elimina a quien tenga menos puntos. En igualdad cuentan los aciertos y después el orden de registro.',team:'Los nombres se reparten por turnos entre Coral y Turquesa. Gana el equipo con más puntos.'}:descriptions
  const [s,change]=R.useState(r.b.rules),[page,go]=R.useState(-1),[tip,show]=R.useState(-1),[err,error]=R.useState('')
- const set=x=>{change({...s,...x});error('')}
+ const set=x=>{change({...s,...x,...(s.mode==='free'&&'rounds' in x?{mode:'classic'}:{}),...(x.mode==='free'?{rounds:10}:{})});error('')}
  const changePage=i=>{go(i);show(-1)}
  const flags={golden:'Pregunta dorada ×2',doubleLast:'Última ronda ×2',bonus:'Tres aciertos seguidos +1',steal:'Robo tras un fallo',decider:'Desempate por el primer lugar'}
+ if(local)delete flags.steal
  const active=k=>s[k]??(k==='decider'),n=Object.keys(flags).filter(active).length
  const a=s.enabled,c=s.cats,count=available(s),valid=Number.isInteger(s.rounds)&&s.rounds>0&&s.rounds<=400
  const data=[
@@ -66,30 +71,45 @@ function Rules({r,close}){
  ['Comodines',a.length+' de '+game_ts_1.allAids.length,'Hand','Cada ayuda se usa una vez por jugador y solo una por pregunta. Con ayuda, acertar vale 1 punto.'],
  ['Reglas avanzadas',s.penalty===1&&s.tie===10?'Estándar':'A medida','SlidersHorizontal','Ajusta salidas en falso, empates técnicos y tus preguntas.'],
  ['Mis preguntas','','Pencil','Crea preguntas y guárdalas en este navegador.']]
+ if(local){
+  data[0][1]=options[s.mode]
+  data[0][3]='Elige cómo avanza la partida.'
+  data[3][3]='Elige premios y una pregunta de desempate para los líderes.'
+  data[5][3]=solo?'El reloj comienza al mostrar la pregunta.':'El reloj comienza al elegir quién responde.'
+  if(solo&&s.mode==='free')data[4][1]='Sin límite'
+  if(solo)data[6][3]='Selecciona las ayudas que puedes leer en voz alta. Una por pregunta.'
+  data[7]=data[8]
+  data[7][1]=s.custom.length+' guardadas'
+ }
  const choices=tiles22
- const one=(k,list,suffix='')=>choices(list.map(x=>[x,x+suffix]),v=>s[k]===v,v=>set({[k]:v}))
+ const one=(k,list,suffix='')=>choices(list.map(x=>[x,x+suffix]),v=>s[k]===v&&s.mode!=='free',v=>set({[k]:v}))
  const toggle=(list,v)=>list.includes(v)?list.filter(x=>x!==v):[...list,v]
  const ask=i=>button('?',()=>show(tip===i?-1:i),'ask21',{'aria-label':'Ayuda de '+data[i][0],'aria-expanded':tip===i})
  const help=tip>=0&&H('p',{className:'tip21',role:'status',children:data[tip][3]})
  const details=()=>{
  switch(page){
- case 0:return [choices(Object.entries(modes),k=>s.mode===k,mode=>set({mode})),H('p',{children:descriptions[s.mode]}),s.mode==='clock'&&label('Duración de partida'),s.mode==='clock'&&one('minutes',[1,2,3,5,10],' min')]
+ case 0:return [choices(Object.entries(options).filter(([k])=>!local||k!=='bet'),k=>s.mode===k,mode=>set({mode})),H('p',{children:explain[s.mode]}),s.mode==='clock'&&label('Duración de partida'),s.mode==='clock'&&one('minutes',[1,2,3,5,10],' min')]
  case 1:return choices([[-1,'Mixta'],...levels.map((v,i)=>[i,v])],k=>(s.level??-1)===k,level=>set({level}))
  case 2:return [choices(['Todas',...categories.slice(1),'Mis preguntas','Crear preguntas'].map(k=>[k,k]),k=>k==='Todas'?!c.length:c.includes(k),k=>k==='Crear preguntas'?changePage(8):set({cats:k==='Todas'?[]:toggle(c,k)}))]
  case 3:return choices(Object.entries(flags),active,k=>set({[k]:!active(k)}))
- case 4:return [one('rounds',[5,10,15,20]),label('Otra cantidad (1 a 400)'),H('input',{type:'number','aria-label':'Rondas',inputMode:'numeric',min:1,max:400,value:s.rounds,onFocus:e=>e.target.select(),onChange:e=>set({rounds:e.target.value===''?'':+e.target.value})})]
- case 5:return [choices(seconds.map(k=>[k,k===60?'1 min':k+' s']),k=>s.seconds===k,seconds=>set({seconds})),H('p',{children:'El pulsador se abre durante 5 s.'})]
- case 6:return [choices(Object.entries(game_ts_1.aids),k=>a.includes(k),k=>set({enabled:toggle(a,k)})),a.length?label('Máximo por jugador'):label('Sin comodines'),!!a.length&&choices(a.map((_,i)=>[i+1,i+1]),v=>v===Math.min(a.length,s.limit??4),limit=>set({limit}))]
- case 7:return [label('Penalización por adelantarse'),choices(penalties.map(v=>[v,(v?'−':'')+v+(v===1?' pt':' pts')]),v=>s.penalty===v,penalty=>set({penalty})),H('small',{children:'Adelantarse siempre deja al jugador fuera de la ronda.'}),label('Margen de empate técnico'),one('tie',ties,' ms'),H('small',{children:'Con 0 ms gana la primera pulsación que llega.'}),choices([['Mis preguntas','Mis preguntas · '+s.custom.length]],()=>false,()=>changePage(8))]
+ case 4:return [solo&&s.mode==='free'&&label('Elegir rondas activa el modo Clásico.'),one('rounds',[5,10,15,20]),label('Otra cantidad (1 a 400)'),H('input',{type:'number','aria-label':'Rondas',inputMode:'numeric',min:1,max:400,value:s.mode==='free'?'':s.rounds,onFocus:e=>e.target.select(),onChange:e=>set({rounds:e.target.value===''?'':+e.target.value})})]
+ case 5:return [choices(seconds.map(k=>[k,k===60?'1 min':k+' s']),k=>s.seconds===k,seconds=>set({seconds})),!local&&H('p',{children:'El pulsador se abre durante 5 s.'})]
+ case 6:return [choices(Object.entries(game_ts_1.aids),k=>a.includes(k),k=>set({enabled:toggle(a,k)})),a.length?label(solo?'Una ayuda por pregunta':'Máximo por jugador'):label('Sin comodines'),!solo&&!!a.length&&choices(a.map((_,i)=>[i+1,i+1]),v=>v===Math.min(a.length,s.limit??4),limit=>set({limit}))]
+ case 7:if(local)return H(Settings,{rules:s,set})
+ return [label('Penalización por adelantarse'),choices(penalties.map(v=>[v,(v?'−':'')+v+(v===1?' pt':' pts')]),v=>s.penalty===v,penalty=>set({penalty})),H('small',{children:'Adelantarse siempre deja al jugador fuera de la ronda.'}),label('Margen de empate técnico'),one('tie',ties,' ms'),H('small',{children:'Con 0 ms gana la primera pulsación que llega.'}),choices([['Mis preguntas','Mis preguntas · '+s.custom.length]],()=>false,()=>changePage(8))]
  case 8:return H(Settings,{rules:s,set})
  }}
  const main=page===-1
  return H(Modal,{title:main?'Configurar partida':data[page][0],close:main?close:()=>changePage(-1),children:[
- main?H('div',{className:'tiles21',children:data.slice(0,8).flatMap(([title,value,icon],i)=>[H('div',{className:'tile21 t'+i,children:[
+ main?H('div',{className:'tiles21',children:data.slice(0,8).flatMap(([title,value,icon],i)=>solo&&i===3?[]:[H('div',{className:'tile21 t'+i,children:[
  button([icon&&H(lucide_react_1[icon],{}),H('strong',{children:value}),H('span',{children:title})],()=>changePage(i),'tileFace'),
- ask(i)]},title),i%2===1&&tip>=i-1&&tip<=i&&help])}):H('div',{className:'stack edit21',children:[ask(page),help,details()]},page),
- H('small',{className:'count21',role:'status',children:err||(!valid?'Elige de 1 a 400 rondas':!count?'Sin preguntas. Revisa los filtros.':count+' preguntas disponibles'+(count<s.rounds?' · '+count+' rondas':''))}),
+ ask(i)]},title),local?tip===i&&help:i%2===1&&tip>=i-1&&tip<=i&&help])}):H('div',{className:'stack edit21',children:[ask(page),help,details()]},page),
+ H('small',{className:'count21',role:'status',children:err||(!valid?'Elige de 1 a 400 rondas':!count?'Sin preguntas. Revisa los filtros.':count+' preguntas disponibles'+(s.mode!=='free'&&count<s.rounds?' · '+count+' rondas':''))}),
  main?button('Guardar cambios',()=>{const rules={...s,tieConfigured:true,phaseTimeConfigured:true}
+ if(local){
+  try{saveOffline(rules);close()}catch(e){error(e.message)}
+  return
+ }
  if(!r.call('config',{rules}))return error(r.error)
  saveLocal('rules',JSON.stringify(r.b.rules));close()},'primary',{disabled:!count||!valid}):button('Volver a la configuración',()=>changePage(-1),'primary')
  ]},page)

@@ -5,3 +5,8 @@
 .localRow>*{flex:1 1 110px;min-width:0}
 .localGame button{white-space:normal;overflow-wrap:anywhere;height:auto;min-height:46px}
 .localClock{text-align:center;font-size:clamp(32px,9vw,48px);color:#66f5cb;font-variant-numeric:tabular-nums}
+.localAnswer{padding:12px 16px;border-radius:16px;border:1px solid #65ebc94d;background:#65ebc912}
+.localAnswer small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8df7db}
+.localAnswer h2{margin:4px 0 0;color:#c0ffef;line-height:1.22}
+.localGame dialog .tileFace{height:100%}
+.localGame dialog .ask21{min-height:0}

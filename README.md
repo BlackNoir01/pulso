@@ -1,11 +1,13 @@
-# Pulso v2.4
+# Pulso v2.41
 [ Jugar en GitHub Pages ](https://blacknoir01.github.io/pulso/)
 ## Jugar sin conexión
 Abre el juego con internet y espera el aviso de disponibilidad en «Jugar sin conexión». Vuelve desde la misma dirección y navegador. La caché guarda el juego, no la partida.
 
-- Pregunta rápida inicia el reloj al mostrar cada pregunta.
-- Con participantes admite de 2 a 32 nombres. El reloj empieza al seleccionar a quien pulsó. Tras un fallo o al agotarse el tiempo elige otro nombre. Cada acierto suma 2 puntos, o 1 con ayuda. Los empates se mantienen.
+- Pregunta rápida muestra la respuesta desde el inicio. Permite jugar libremente, por rondas o contrarreloj. El anfitrión puede leer una ayuda por pregunta. Elegir rondas desde Libre activa Clásico.
+- Con participantes admite de 2 a 32 nombres. El reloj empieza al seleccionar a quien pulsó. Tras un fallo o al agotarse el tiempo elige otro nombre. Cada acierto suma 2 puntos, o 1 con ayuda. Puedes activar una pregunta de desempate.
 - Al actualizar los recursos web, cambia la versión de caché en src/sw.js antes de compilar.
+
+Los dos modos locales guardan ajustes separados y comparten un banco local de preguntas personalizadas. Con participantes también hay equipos, muerte súbita, eliminación y premios especiales. No se miden pulsaciones, adelantos ni empates técnicos.
 
 ## Juego en línea
 
