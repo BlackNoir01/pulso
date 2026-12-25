@@ -1,4 +1,4 @@
-# Pulso v2.41
+# Pulso v2.42
 [ Jugar en GitHub Pages ](https://blacknoir01.github.io/pulso/)
 ## Jugar sin conexión
 Abre el juego con internet y espera el aviso de disponibilidad en «Jugar sin conexión». Vuelve desde la misma dirección y navegador. La caché guarda el juego, no la partida.

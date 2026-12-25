@@ -91,10 +91,15 @@ function Offline({exit}) {
     const back=()=>{play(null);setMode('menu');warn('')}
     if(mode==='menu')return page(panel(
         title('Sin conexión'),note('Un solo teléfono para toda la partida.'),
-        primary('Pregunta rápida',()=>start(true)),
-        note('Pregunta y respuesta visibles desde el inicio. Sin marcador.'),
-        note(summary('quick')),btn('Configurar pregunta rápida',()=>configure('quick')),
-        error&&note(error),
+        el('section',[
+            el('div',[
+                primary('Pregunta rápida',()=>start(true)),
+                button(H(lucide_react_1.SlidersHorizontal,{'aria-hidden':true}),()=>configure('quick'),'quickSettings',
+                    {'aria-label':'Configurar pregunta rápida',title:'Configurar pregunta rápida'})
+            ],{className:'quickActions'}),
+            note('Pregunta y respuesta visibles desde el inicio. Sin marcador.'),
+            note(summary('quick')),error&&note(error)
+        ],{className:'quickMode','aria-label':'Pregunta rápida'}),
         btn('Con participantes',()=>setMode('players'),'join'),
         note('Elige quién pulsó primero y califica cada respuesta.'),
         
