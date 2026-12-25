@@ -1803,7 +1803,7 @@ function Offline({exit}) {
         },200)
         return ()=>clearInterval(timer)
     },[game])
-    R.useEffect(()=>window.scrollTo(0,0),[b?.round,b?.stage,b?.active])
+    R.useEffect(()=>{window.scrollTo(0,0)},[b?.round,b?.stage,b?.active])
     function start(single) {
         unlock()
         const rules=game_ts_1.rules({seconds,rounds:single?400:rounds,enabled:single||!aids?[]:game_ts_1.allAids,decider:false})
