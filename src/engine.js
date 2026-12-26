@@ -3,6 +3,8 @@ const clean=(s,n=22)=>typeof s==='string'?s.trim().slice(0,n):''
 function rules(input={}){
  const r={...exports.defaults,...input}
  if(![5,10,15,30,60].includes(r.seconds)||![0,10,15,30,50].includes(r.tie)||![0,1,2].includes(r.penalty))fail('Revisa las reglas')
+ r.network=['auto','direct','relay'].includes(r.network)?r.network:'auto'
+ r.credit=[0,15,30,50].includes(r.credit)?r.credit:0
  r.buzzSeconds=5
  r.mode=Object.hasOwn(modes,r.mode)?r.mode:'classic'
  r.minutes=[1,2,3,5,10].includes(r.minutes)?r.minutes:3
@@ -98,11 +100,11 @@ class Party extends Game {
  }
  end(){this.limit=0;this.undo=null;for(const p of this.b.players)p.bench=false;super.end();this.b.awards=awardList(this.b.players);this.b.podium=finalTable(this.b)}
  options(id){return super.options(id).filter(k=>k!=='choices'||this.card.wrong?.length===3).filter(k=>k!=='hint'||this.card.hint)}
- hit(id,turn,gate,now){
+ hit(id,turn,gate,now,credit=0){
  let p=this.player(id);if(!p||!live(p))return false
- const ok=super.hit(id,turn,gate,now)
+ const ok=super.hit(id,turn,gate,now,credit)
  if(ok&&!gate)this.life(p)
- if(ok&&gate){const s=this.stats(p);s.fast=Math.min(s.fast??Infinity,Math.round(now-this.b.started))}
+ if(ok&&gate){const s=this.stats(p);s.fast=Math.min(s.fast??Infinity,Math.max(0,Math.round(now-this.b.started-credit)))}
  return ok
  }
  life(p){if(this.b.rules.mode==='life'&&!this.duel&&--p.lives<=0)p.out=this.b.round}

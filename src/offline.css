@@ -5,7 +5,10 @@
 .localRow>*{flex:1 1 110px;min-width:0}
 .localGame button{white-space:normal;overflow-wrap:anywhere;height:auto;min-height:46px}
 .localClock{text-align:center;font-size:clamp(32px,9vw,48px);color:#66f5cb;font-variant-numeric:tabular-nums}
-.localAnswer{padding:12px 16px;border-radius:16px;border:1px solid #65ebc94d;background:#65ebc912}
+.localAnswer{display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;border:1px solid #65ebc94d;background:#65ebc912}
+.localAnswer button{padding:0;display:grid;place-items:center;color:#baffed;background:#163f43;border:1px solid #65ebc980;border-radius:14px}
+.localGame .participants{background:linear-gradient(#8050df,#6731c6);color:white;border:1px solid #ba99ff;border-radius:16px;box-shadow:0 5px #421c85}
+.localGame .participants:active{transform:translateY(3px);box-shadow:0 2px #421c85}
 .localAnswer small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8df7db}
 .localAnswer h2{margin:4px 0 0;color:#c0ffef;line-height:1.22}
 .localGame dialog .tileFace{height:100%}
@@ -13,6 +16,6 @@
 
 .quickMode{display:grid;gap:10px;padding-bottom:18px;border-bottom:1px solid #ffffff26}
 .quickActions{display:grid;grid-template-columns:minmax(0,1fr) 50px;gap:6px}
-.quickActions .primary{min-width:0;padding-inline:8px;border-radius:18px 8px 8px 18px}
-.quickActions .quickSettings{display:grid;place-items:center;padding:0;border-radius:8px 18px 18px 8px;background:#493078;color:white;border:1px solid #a38cde}
+.quickActions .primary{min-width:0;padding-inline:8px;border-radius:16px}
+.quickActions .quickSettings{display:grid;place-items:center;padding:0;border-radius:16px;background:#493078;color:white;border:1px solid #a38cde}
 .quickActions .quickSettings:hover{background:#644599}

@@ -85,3 +85,8 @@ dialog:has(.edit21),dialog:has(.tiles21){scrollbar-gutter:stable}
 .roomAccess button.plain{font-size:inherit;min-height:40px;padding:6px 10px}
 .browserHelp .storeLink{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:14px;background:#ffdc41;color:#201341;font-weight:800;padding:10px 16px;text-decoration:none}
 .browserHelp .storeLink:focus-visible{outline:3px solid white;outline-offset:3px}
+
+button.signalInfo{display:inline-flex;background:transparent;box-shadow:none;padding:4px;min-height:28px;width:auto;border:0}
+.installPulso{display:grid;text-align:center;gap:6px}
+.installPulso button.plain{font-size:.9rem;min-height:34px;padding:5px;background:transparent;box-shadow:none;color:#ded6ff}
+.installPulso small{line-height:1.4}

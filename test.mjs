@@ -2,6 +2,22 @@ import {readFileSync} from 'node:fs'
 import {EventEmitter} from 'node:events'
 import assert from 'node:assert/strict'
 const source=readFileSync('docs/assets/pulso10.js','utf8')
+{
+ const code=source.slice(source.indexOf('function LocalAnswer('),source.indexOf('function Offline('))
+ let visible
+ const R={useState:initial=>[visible??initial,value=>{visible=value}]}
+ const LocalAnswer=new Function('R','H',code+';return LocalAnswer')(R,(tag,props)=>props)
+ assert.equal(LocalAnswer({answer:'Perú',quick:true}).children[1]['aria-label'],'Ocultar respuesta')
+ const render=()=>LocalAnswer({answer:'Perú'})
+ assert.doesNotMatch(JSON.stringify(render()),/Perú/)
+ assert.equal(render().children[1]['aria-label'],'Mostrar respuesta')
+ render().children[1].onClick()
+ assert.equal(render().children[0].children[1].children,'Perú')
+ assert.equal(render().children[1]['aria-label'],'Ocultar respuesta')
+ render().children[1].onClick()
+ assert.doesNotMatch(JSON.stringify(render()),/Perú/)
+ console.log('OK: offline answer visibility toggle')
+}
 // Exercise the same browser detection and error filters shipped to the client.
 {
  const start=source.indexOf('function needsBrowserHelp(')
@@ -27,8 +43,8 @@ const source=readFileSync('docs/assets/pulso10.js','utf8')
    assert.equal(needsBrowserHelp({error:{code,phase}}),expected)
  }
  assert.doesNotMatch(source,/Simular bloqueo|Simular anfitrión|Probar conexión sin entrar/)
- assert.match(source,/exports.build = 242;/)
- console.log('OK: v2.42 mobile store links and WebRTC error filters')
+ assert.match(source,/exports.build = 250;/)
+ console.log('OK: v2.5 mobile store links and WebRTC error filters')
 }
 const bank=JSON.parse(source.split('"./questions.json":').pop().slice(0,-3))
 let time=100000,host,peers,code
@@ -276,3 +292,33 @@ console.log('OK: 32 players + host, collisions, same animal and same color')
  }
  console.log('OK: offline settings, custom bank, timer, teams and eliminations')
 }
+
+{
+ const relay=readFileSync('src/relay.js','utf8').replace("const turnEndpoint = ''","const turnEndpoint = '/turn'")
+ let ttl=0
+ const fake=async()=>Response.json({ttl,iceServers:[{urls:['turn:turn.cloudflare.com:3478'],username:'temporary',credential:'sample'}]})
+ const {creditFor,requestRelay}=new Function('exports','fetch',relay+';return {creditFor,requestRelay}')({},fake)
+ await assert.rejects(requestRelay(),e=>e==='TURN-02')
+ ttl=1800
+ assert.equal((await requestRelay()).iceTransportPolicy,'relay')
+ const samples=[60,60,60].map(rtt=>({rtt,time:10}))
+ assert.equal(creditFor(samples,100,0),0)
+ assert.equal(creditFor(samples,100,15),15)
+ assert.equal(creditFor(samples,100,50),30)
+ assert.equal(creditFor(samples,10100,50),0)
+ assert.equal(creditFor([...samples,{rtt:200,time:10}],100,50),0)
+ for(const [cap,stage] of [[0,'judge'],[30,'tie']]){
+  const g=new game.Game(game.rules({tie:10,credit:cap}))
+  const b=g.b
+  b.players=['a','b'].map(id=>({id,online:true,score:0}))
+  b.stage='read'
+  g.open(100)
+  assert(g.hit('a',b.turn,b.gate,300))
+  assert.equal(g.hit('b',b.turn,b.gate,b.deadline,30),false)
+  assert(g.hit('b',b.turn,b.gate,330,creditFor(samples,330,cap)))
+  g.tick(331)
+  assert.equal(b.stage,stage)
+ }
+ console.log('OK: TTL, RTT, jitter, límite y empate compensado')
+}
+await import('./turn/test.mjs')

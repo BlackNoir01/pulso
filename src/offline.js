@@ -21,7 +21,65 @@ class LocalParty extends game_ts_1.Party {
     }
 }
 if ('serviceWorker' in navigator && location.protocol!=='file:')
-    navigator.serviceWorker.register('./sw.js').catch(()=>{})
+    navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+        const check=()=>{
+            if(reg.waiting&&navigator.serviceWorker.controller){
+                updateReady=true
+                window.dispatchEvent(new Event('pulso-install'))
+            }
+        }
+        check()
+        reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',check))
+        document.addEventListener('visibilitychange',()=>{
+            if(!document.hidden)reg.update().catch(()=>{})
+        })
+    }).catch(()=>{})
+
+let installEvent,updateReady=false,installed=navigator.standalone||matchMedia('(display-mode: standalone)').matches
+window.addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault()
+    installEvent=e
+    window.dispatchEvent(new Event('pulso-install'))
+})
+window.addEventListener('appinstalled',()=>{
+    installed=true
+    window.dispatchEvent(new Event('pulso-install'))
+})
+function InstallPulso(){
+    const [,refresh]=R.useReducer(n=>n+1,0)
+    const [help,setHelp]=R.useState(false)
+    R.useEffect(()=>{
+        window.addEventListener('pulso-install',refresh)
+        return ()=>window.removeEventListener('pulso-install',refresh)
+    },[])
+    const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
+    return H('div',{className:'installPulso',children:[
+        updateReady&&H('small',{role:'status',children:'Nueva versión disponible. Al terminar, cierra todas las ventanas de Pulso y vuelve a abrirlo.'}),
+        !installed&&H('button',{type:'button',className:'plain',onClick:async()=>{
+            if(!installEvent)return setHelp(!help)
+            const prompt=installEvent
+            installEvent=null
+            try{await prompt.prompt()}catch{setHelp(true)}
+        },children:'Instalar Pulso'}),
+        !installed&&help&&H('small',{children:apple?'En Safari, toca Compartir → Añadir a pantalla de inicio → Añadir.':'En el menú del navegador busca Instalar aplicación o Añadir a pantalla de inicio. También puedes jugar aquí.'})
+    ]})
+}
+
+function LocalAnswer({answer,quick=false}) {
+    const [visible,toggle]=R.useState(quick)
+    const label=visible?'Ocultar respuesta':'Mostrar respuesta'
+    const icon=H('svg',{viewBox:'0 0 24 24',width:24,height:24,fill:'none',stroke:'currentColor',
+        strokeWidth:2,strokeLinecap:'round','aria-hidden':true,children:[
+            H('path',{d:'M2 12Q12 -4 22 12Q12 28 2 12Z'}),
+            H('circle',{cx:12,cy:12,r:3}),
+            visible&&H('path',{d:'M3 3L21 21'})
+        ]})
+    return H('div',{className:'localAnswer',children:[
+        H('div',{children:[H('small',{children:'Respuesta'}),
+            H('h2',{'aria-live':'polite',children:visible?answer:'••••••'})]}),
+        H('button',{type:'button','aria-label':label,title:label,onClick:()=>toggle(!visible),children:icon})
+    ]})
+}
 
 function Offline({exit}) {
     const [mode,setMode]=R.useState('menu'), [names,roster]=R.useState([])
@@ -97,10 +155,10 @@ function Offline({exit}) {
                 button(H(lucide_react_1.SlidersHorizontal,{'aria-hidden':true}),()=>configure('quick'),'quickSettings',
                     {'aria-label':'Configurar pregunta rápida',title:'Configurar pregunta rápida'})
             ],{className:'quickActions'}),
-            note('Pregunta y respuesta visibles desde el inicio. Sin marcador.'),
+            note('Toca el ojo para ocultar la respuesta. Sin marcador.'),
             note(summary('quick')),error&&note(error)
         ],{className:'quickMode','aria-label':'Pregunta rápida'}),
-        btn('Con participantes',()=>setMode('players'),'join'),
+        btn('Con participantes',()=>setMode('players'),'participants'),
         note('Elige quién pulsó primero y califica cada respuesta.'),
         
         note(ready?'Listo para jugar sin internet en este navegador.':'Para volver sin internet, espera a que termine la descarga.'),
@@ -137,7 +195,8 @@ function Offline({exit}) {
     const scores=!quick&&panel(title(final?'Resultado final':'Posiciones'),
         ...standings.sort((a,c)=>(c.out||1e6)-(a.out||1e6)||c.score-a.score).map(p=>
             el('div',[p.name+(p.out?' · Fuera':life?' · ♥ '+p.lives:''),el('strong',p.score+' pts')],{className:'row'})))
-    if(final)return page(quick?panel(title('Fin de partida'),note(b.round+' preguntas'),title(b.question),note('Respuesta · '+b.answer)):scores,
+    const answer=H(LocalAnswer,{answer:b.answer,quick},b.turn)
+    if(final)return page(quick?panel(title('Fin de partida'),note(b.round+' preguntas'),title(b.question),answer):scores,
         primary(quick?'Jugar otra vez':'Revancha',()=>start(quick)),btn(quick?'Volver': 'Editar participantes',quick?back:()=>play(null)),btn('Volver al inicio',exit))
     const next=action(t=>{
         if(quick)game.used.clear()
@@ -156,7 +215,7 @@ function Offline({exit}) {
         [title(b.done.length?'¿Quién sigue?':'¿Quién pulsó primero?'),
          row(...b.players.filter(p=>game.eligible(p)).map(p=>primary(p.name+(team?' · '+teamName[p.team]:''),action(t=>game.select(p.id,t)))))]:result?
         quick?[note('Tiempo agotado'),primary(nextLabel,next)]:[note(b.winner?game.player(b.winner).name+' · +'+b.points+' pts':b.note),
-         title(b.answer),primary(b.duel?'Finalizar':b.round===b.rules.rounds?'Ver resultados':'Siguiente pregunta',next)]:
+         primary(b.duel?'Finalizar':b.round===b.rules.rounds?'Ver resultados':'Siguiente pregunta',next)]:
         [!quick&&title(active.name),
          el('strong',(calling?'Llamada · ':'')+left+' s',{className:'localClock'}),
          b.help&&note([game_ts_1.aids[b.help.kind],...b.help.values].join(' · ')),
@@ -171,7 +230,7 @@ function Offline({exit}) {
         !!game.limit&&note('Partida · '+Math.floor(total/60)+':'+String(total%60).padStart(2,'0')),
         b.picture&&H(Picture,{pic:b.picture}),
         title(b.question),
-        quick&&el('div',[el('small','Respuesta'),title(b.answer)],{className:'localAnswer'}),
+        answer,
         ...controls,
         !quick&&!paused&&!result&&btn('Cerrar pregunta',action(()=>game.finish('Sin aciertos')),'plain')),
         scores,btn('Salir',()=>{if(quick||confirm('¿Salir y borrar los puntos?'))back()},'plain'))

@@ -1,9 +1,18 @@
-# Pulso v2.42
+# Pulso v2.5
 [ Jugar en GitHub Pages ](https://blacknoir01.github.io/pulso/)
+## Instalación y conexión
+
+Usa **Instalar Pulso** o juega desde el navegador. En iPhone abre Safari, toca Compartir y elige Añadir a pantalla de inicio. Cierra todas las ventanas del juego al terminar para aplicar actualizaciones.
+
+En **Configurar partida → Reglas avanzadas**, elige Automático, Competitivo o Compatibilidad. Toca las barras de un jugador para consultar su ping y ruta. La compensación es opcional y está desactivada por defecto.
+
+**TURN queda desactivado en esta distribución.** Automático conserva los reintentos directos. Compatibilidad necesita el Worker y autorización previa por el riesgo de cobros. Consulta [la guía de v2.5](Pulso_v2.5.md) para configurar y comprobar la cuota preventiva de 50 GB.
+
 ## Jugar sin conexión
 Abre el juego con internet y espera el aviso de disponibilidad en «Jugar sin conexión». Vuelve desde la misma dirección y navegador. La caché guarda el juego, no la partida.
 
-- Pregunta rápida muestra la respuesta desde el inicio. Permite jugar libremente, por rondas o contrarreloj. El anfitrión puede leer una ayuda por pregunta. Elegir rondas desde Libre activa Clásico.
+- Pregunta rápida empieza con la respuesta visible y Con participantes la oculta. Toca el ojo para mostrarla o volver a ocultarla.
+- Pregunta rápida permite jugar libremente, por rondas o contrarreloj. El anfitrión puede leer una ayuda por pregunta. Elegir rondas desde Libre activa Clásico.
 - Con participantes admite de 2 a 32 nombres. El reloj empieza al seleccionar a quien pulsó. Tras un fallo o al agotarse el tiempo elige otro nombre. Cada acierto suma 2 puntos, o 1 con ayuda. Puedes activar una pregunta de desempate.
 - Al actualizar los recursos web, cambia la versión de caché en src/sw.js antes de compilar.
 

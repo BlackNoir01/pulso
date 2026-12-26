@@ -198,7 +198,7 @@ class Game {
         b.deadline = now + exports.defaults.buzzSeconds * 1000;
         b.note = '';
     }
-    hit(id, turn, gate, now) {
+    hit(id, turn, gate, now, credit = 0) {
         const b = this.b, p = this.player(id);
         if (b.paused !== undefined || !p?.online || turn !== b.turn || b.early.includes(id) || b.done.includes(id) || b.queue.some(h => h.id === id))
             return false;
@@ -210,6 +210,7 @@ class Game {
         }
         if (b.stage !== 'open' || !b.gate || gate !== b.gate || now >= b.deadline || (b.tied.length && !b.tied.includes(id)))
             return false;
+        now -= credit;
         this.stats(p).count++;
         this.stats(p).sum += Math.max(0, now - b.started);
         b.queue.push({ id, ms: Math.max(0, now - b.started), group: this.group });b.queue.sort((a,c)=>a.ms-c.ms);

@@ -96,7 +96,14 @@ function Rules({r,close,local,saveOffline}){
  case 5:return [choices(seconds.map(k=>[k,k===60?'1 min':k+' s']),k=>s.seconds===k,seconds=>set({seconds})),!local&&H('p',{children:'El pulsador se abre durante 5 s.'})]
  case 6:return [choices(Object.entries(game_ts_1.aids),k=>a.includes(k),k=>set({enabled:toggle(a,k)})),a.length?label(solo?'Una ayuda por pregunta':'Máximo por jugador'):label('Sin comodines'),!solo&&!!a.length&&choices(a.map((_,i)=>[i+1,i+1]),v=>v===Math.min(a.length,s.limit??4),limit=>set({limit}))]
  case 7:if(local)return H(Settings,{rules:s,set})
- return [label('Penalización por adelantarse'),choices(penalties.map(v=>[v,(v?'−':'')+v+(v===1?' pt':' pts')]),v=>s.penalty===v,penalty=>set({penalty})),H('small',{children:'Adelantarse siempre deja al jugador fuera de la ronda.'}),label('Margen de empate técnico'),one('tie',ties,' ms'),H('small',{children:'Con 0 ms gana la primera pulsación que llega.'}),choices([['Mis preguntas','Mis preguntas · '+s.custom.length]],()=>false,()=>changePage(8))]
+ return [label('Conexión de nuevos jugadores'),
+ choices([['auto','Automático'],['direct','Competitivo'],['relay','Compatibilidad']],v=>v===(s.network||'auto'),network=>set({network})),
+ H('small',{children:s.network==='direct'?'Solo conexión directa.':s.network==='relay'?'Requiere TURN para entrar.':'Primero directa. Si falla, intenta TURN para ese jugador.'}),
+ !net_ts_1.turnEnabled&&H('small',{children:'TURN no está habilitado. Usa Automático o Competitivo.'}),
+ label('Compensación máxima de latencia'),
+ choices([['0','Sin ajuste'],['15','15 ms'],['30','30 ms'],['50','50 ms']],v=>+v===(s.credit||0),credit=>set({credit:+credit})),
+ H('small',{children:'Descuenta hasta medio ping estable. No cambia el plazo para pulsar.'}),
+ label('Penalización por adelantarse'),choices(penalties.map(v=>[v,(v?'−':'')+v+(v===1?' pt':' pts')]),v=>s.penalty===v,penalty=>set({penalty})),H('small',{children:'Adelantarse siempre deja al jugador fuera de la ronda.'}),label('Margen de empate técnico'),one('tie',ties,' ms'),H('small',{children:'Con 0 ms gana la pulsación con menor tiempo ajustado.'}),choices([['Mis preguntas','Mis preguntas · '+s.custom.length]],()=>false,()=>changePage(8))]
  case 8:return H(Settings,{rules:s,set})
  }}
  const main=page===-1
@@ -110,6 +117,7 @@ function Rules({r,close,local,saveOffline}){
   try{saveOffline(rules);close()}catch(e){error(e.message)}
   return
  }
+ if(rules.network==='relay'&&!net_ts_1.turnEnabled)return error('TURN no está habilitado. Elige Automático o Competitivo.')
  if(!r.call('config',{rules}))return error(r.error)
  saveLocal('rules',JSON.stringify(r.b.rules));close()},'primary',{disabled:!count||!valid}):button('Volver a la configuración',()=>changePage(-1),'primary')
  ]},page)

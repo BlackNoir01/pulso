@@ -1,10 +1,9 @@
-const version='pulso-2.42-1'
-const files=['./','./index.html','./bolt.svg','./buzzer.svg','./assets/pulso10.css?v=2421','./assets/pulso10.js?v=2421',
+const version='pulso-2.5-1'
+const files=['./','./manifest.webmanifest','./apple.png','./icon192.png','./icon512.png','./index.html','./bolt.svg','./buzzer.svg','./assets/pulso10.css?v=2501','./assets/pulso10.js?v=2501',
  './assets/barlow-condensed-latin-900-italic-BRE8F-lA.woff2','./assets/nunito-sans-latin-wght-normal-BWQ3gi2K.woff2']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
  await cache.addAll(files.map(path=>new Request(path,{cache:'reload'})))
- await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  for(const key of await caches.keys())if(key.startsWith('pulso-')&&key!==version)await caches.delete(key)
