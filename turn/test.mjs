@@ -7,6 +7,7 @@ let bytes=50e9,issued=0,status=200
 const original=globalThis.fetch
 try{
  globalThis.fetch=async (url,opts)=>{
+  assert.equal(opts.redirect,'manual')
   if(url.endsWith('/graphql')){
    assert.equal(opts.headers.Authorization,'Bearer analytics-test')
    return Response.json({data:{viewer:{accounts:[{callsTurnUsageAdaptiveGroups:[{sum:{egressBytes:bytes}}]}]}}})
@@ -25,6 +26,8 @@ try{
  const res=await call()
  assert.match(res.headers.get('cache-control'),/no-store/)
  assert.deepEqual((await res.json()).iceServers[0].urls,['turn:turn.cloudflare.com:3478'])
+ status=302
+ assert.equal((await (await call()).json()).code,'TURN-01')
  status=403
  assert.equal((await (await call()).json()).code,'TURN-03')
  globalThis.fetch=async()=>{throw Error('offline')}

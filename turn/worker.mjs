@@ -9,8 +9,8 @@ function reply(status,code,data){
  }})
 }
 async function post(url,token,body){
- const res=await fetch(url,{method:'POST',redirect:'error',headers:{
-  Authorization:'Bearer '+token,'Content-Type':'application/json'
+ const res=await fetch(url,{method:'POST',redirect:'manual',headers:{
+  Authorization:'Bearer '+token.trim(),'Content-Type':'application/json'
  },body:JSON.stringify(body)})
  if(res.status===401||res.status===403)throw 'TURN-03'
  if(res.status===429)throw 'TURN-06'
