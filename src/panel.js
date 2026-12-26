@@ -56,6 +56,14 @@ function Rules({r,close,local,saveOffline}){
  local?{...descriptions,life:'Cada participante empieza con tres vidas. Fallar o agotar el tiempo cuesta una vida.',cut:'Cada cinco rondas se elimina a quien tenga menos puntos. En igualdad cuentan los aciertos y después el orden de registro.',team:'Los nombres se reparten por turnos entre Coral y Turquesa. Gana el equipo con más puntos.'}:descriptions
  const [s,change]=R.useState(r.b.rules),[page,go]=R.useState(-1),[tip,show]=R.useState(-1),[err,error]=R.useState('')
  const set=x=>{change({...s,...x,...(s.mode==='free'&&'rounds' in x?{mode:'classic'}:{}),...(x.mode==='free'?{rounds:10}:{})});error('')}
+ const [relayStatus,relayResult]=R.useState(null)
+ const requiresRelay=!local&&s.network==='relay'
+ R.useEffect(()=>{
+  if(!requiresRelay){relayResult(null);return}
+  let current=true
+  net_ts_1.checkRelay().then(message=>{if(current)relayResult(message)})
+  return ()=>{current=false}
+ },[requiresRelay])
  const changePage=i=>{go(i);show(-1)}
  const flags={golden:'Pregunta dorada ×2',doubleLast:'Última ronda ×2',bonus:'Tres aciertos seguidos +1',steal:'Robo tras un fallo',decider:'Desempate por el primer lugar'}
  if(local)delete flags.steal
@@ -99,7 +107,7 @@ function Rules({r,close,local,saveOffline}){
  return [label('Conexión de nuevos jugadores'),
  choices([['auto','Automático'],['direct','Competitivo'],['relay','Compatibilidad']],v=>v===(s.network||'auto'),network=>set({network})),
  H('small',{children:s.network==='direct'?'Solo conexión directa.':s.network==='relay'?'Requiere TURN para entrar.':'Primero directa. Si falla, intenta TURN para ese jugador.'}),
- !net_ts_1.turnEnabled&&H('small',{children:'TURN no está habilitado. Usa Automático o Competitivo.'}),
+ requiresRelay&&H('small',{role:'status',children:relayStatus===null?'Comprobando TURN…':relayStatus||'TURN disponible.'}),
  label('Compensación máxima de latencia'),
  choices([['0','Sin ajuste'],['15','15 ms'],['30','30 ms'],['50','50 ms']],v=>+v===(s.credit||0),credit=>set({credit:+credit})),
  H('small',{children:'Descuenta hasta medio ping estable. No cambia el plazo para pulsar.'}),
@@ -111,14 +119,14 @@ function Rules({r,close,local,saveOffline}){
  main?H('div',{className:'tiles21',children:data.slice(0,8).flatMap(([title,value,icon],i)=>solo&&i===3?[]:[H('div',{className:'tile21 t'+i,children:[
  button([icon&&H(lucide_react_1[icon],{}),H('strong',{children:value}),H('span',{children:title})],()=>changePage(i),'tileFace'),
  ask(i)]},title),local?tip===i&&help:i%2===1&&tip>=i-1&&tip<=i&&help])}):H('div',{className:'stack edit21',children:[ask(page),help,details()]},page),
- H('small',{className:'count21',role:'status',children:err||(!valid?'Elige de 1 a 400 rondas':!count?'Sin preguntas. Revisa los filtros.':count+' preguntas disponibles'+(s.mode!=='free'&&count<s.rounds?' · '+count+' rondas':''))}),
+ H('small',{className:'count21',role:'status',children:err||(requiresRelay&&(relayStatus===null?'Comprobando TURN…':relayStatus&&relayStatus+' Elige Automático.'))||(!valid?'Elige de 1 a 400 rondas':!count?'Sin preguntas. Revisa los filtros.':count+' preguntas disponibles'+(s.mode!=='free'&&count<s.rounds?' · '+count+' rondas':''))}),
  main?button('Guardar cambios',()=>{const rules={...s,tieConfigured:true,phaseTimeConfigured:true}
  if(local){
   try{saveOffline(rules);close()}catch(e){error(e.message)}
   return
  }
- if(rules.network==='relay'&&!net_ts_1.turnEnabled)return error('TURN no está habilitado. Elige Automático o Competitivo.')
+ if(requiresRelay&&relayStatus!=='')return
  if(!r.call('config',{rules}))return error(r.error)
- saveLocal('rules',JSON.stringify(r.b.rules));close()},'primary',{disabled:!count||!valid}):button('Volver a la configuración',()=>changePage(-1),'primary')
+ saveLocal('rules',JSON.stringify(r.b.rules));close()},'primary',{disabled:!count||!valid||(requiresRelay&&relayStatus!=='')}):button('Volver a la configuración',()=>changePage(-1),'primary')
  ]},page)
 }

@@ -1,5 +1,5 @@
 // Public HTTPS endpoint only. Never embed a TURN key or bearer token.
-const turnEndpoint = ''
+const turnEndpoint = 'https://pulso-turn.blacknoir01-pulso.workers.dev/turn'
 exports.turnEnabled = !!turnEndpoint
 const turnMessages = {
  'TURN-01':'El servicio de retransmisión no está disponible.',
@@ -9,6 +9,7 @@ const turnMessages = {
  'TURN-05':'No se pudo establecer la conexión retransmitida.',
  'TURN-06':'Demasiados intentos. Espera un minuto.'
 }
+// No permanent credentials or storage. Every new negotiation gets a fresh TTL.
 async function requestRelay(){
  if(!turnEndpoint) throw 'TURN-01'
  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),6000)
@@ -17,9 +18,20 @@ async function requestRelay(){
   const data=await res.json()
   if(!res.ok)throw Object.hasOwn(turnMessages,data.code)?data.code:'TURN-01'
   const servers=data.iceServers?.filter(s=>s.username&&s.credential&&Array.isArray(s.urls)&&s.urls.every(u=>/^turns?:turn\.cloudflare\.com:/.test(u))&&s.urls.length)
-  if(!servers?.length||!Number.isFinite(data.ttl)||data.ttl<60)throw 'TURN-02'
+  if(!servers?.length||!Number.isFinite(data.ttl)||data.ttl<60||data.ttl>1800)throw 'TURN-02'
   return {iceServers:servers,iceTransportPolicy:'relay'}
  }finally{clearTimeout(timer)}
+}
+exports.checkRelay=async()=>{
+ try{await requestRelay();return ''}
+ catch(code){return turnMessages[code]||turnMessages['TURN-01']}
+}
+function unansweredIce(trace,age){
+ const stats=trace.stats
+ return age>=8000 && trace.answer && trace.mode==='normal' && trace.ice==='checking' &&
+  stats?.sent>0 && stats.received===0 &&
+  [trace,trace.lan,trace.reverse].every(t=>!t?.channel && !t?.stats?.success &&
+   !t?.stats?.incoming && !t?.stats?.received && !['connected','completed'].includes(t?.ice))
 }
 function creditFor(samples,t,cap){
  if(!cap)return 0

@@ -452,11 +452,11 @@ function summary(entry) {
     ].join('\n');
 }
 function report(entries, role, service) {
-    return ['Pulso · Conexión v2.5' + ' · ' + role, browserLabel(navigator.userAgent),
+    return ['Pulso · Conexión v2.51' + ' · ' + role, browserLabel(navigator.userAgent),
         'Servicio ' + service + ' · ' + new Date().toISOString(), ...entries.map(summary)].join('\n');
 }
 function hostVersion(remote) {
-    return remote ? 'Anfitrión v' + (remote===250?'2.5':remote===243?'2.43':remote===242?'2.42':remote===241?'2.41':remote===231?'2.31':remote===24?'2.4':remote===23?'2.3':remote===22?'2.2':remote===21?'2.1':remote===17?'1.17':remote===16?'1.16':remote===15?'1.15':remote===14?'1.14':remote===13?'1.13':remote===12?'1.12':remote===11?'1.11':remote===10?'1.10':remote) + (remote === ice_ts_1.build ? ' · Misma versión' : ' · Versiones distintas') : 'Versión del anfitrión sin confirmar';
+    return remote ? 'Anfitrión v' + (remote===251?'2.51':remote===250?'2.5':remote===243?'2.43':remote===242?'2.42':remote===241?'2.41':remote===231?'2.31':remote===24?'2.4':remote===23?'2.3':remote===22?'2.2':remote===21?'2.1':remote===17?'1.17':remote===16?'1.16':remote===15?'1.15':remote===14?'1.14':remote===13?'1.13':remote===12?'1.12':remote===11?'1.11':remote===10?'1.10':remote) + (remote === ice_ts_1.build ? ' · Misma versión' : ' · Versiones distintas') : 'Versión del anfitrión sin confirmar';
 }
 function selectedRoute(stats) {
     let id, chosen;
@@ -513,7 +513,7 @@ function LinkDetails({ r }) {
     const [text, setText] = (0, react_1.useState)('');
     const t = r.trace;
     return (0, jsx_runtime_1.jsxs)("details", { className: "linkDetails", onToggle: e => { if (e.currentTarget.open)
-            setText((0, connection_ts_1.connectedReport)(t, r.service)); }, children: [(0, jsx_runtime_1.jsxs)("summary", { children: ["Detalles de conexi\u00F3n \u00B7 v2.5"] }), (0, jsx_runtime_1.jsx)("p", { children: (0, connection_ts_1.hostVersion)(t.hostBuild) }), (0, jsx_runtime_1.jsx)("p", { children: t.mode === 'inverso' ? 'Enlace iniciado por el anfitrión' : t.mode === 'LAN' ? 'Enlace local' : 'Enlace iniciado por el jugador' }), text && (0, jsx_runtime_1.jsx)(CopyReport, { value: text })] });
+            setText((0, connection_ts_1.connectedReport)(t, r.service)); }, children: [(0, jsx_runtime_1.jsxs)("summary", { children: ["Detalles de conexi\u00F3n \u00B7 v2.51"] }), (0, jsx_runtime_1.jsx)("p", { children: (0, connection_ts_1.hostVersion)(t.hostBuild) }), (0, jsx_runtime_1.jsx)("p", { children: t.mode === 'inverso' ? 'Enlace iniciado por el anfitrión' : t.mode === 'LAN' ? 'Enlace local' : 'Enlace iniciado por el jugador' }), text && (0, jsx_runtime_1.jsx)(CopyReport, { value: text })] });
 }
 function ServiceCheck({ room, auto = false }) {
     const [results, save] = (0, react_1.useState)([]);
@@ -589,7 +589,7 @@ function ConnectionView({ r, leave }) {
     const phase = failure?.error.phase ?? r.trace.phase;
     const count = r.host ? 1 : r.probe ? 3 : 4;
     const retryLabel = r.paused ? 'Reintentar conexión' : 'Reintentar ahora';
-    return (0, jsx_runtime_1.jsx)("main", { className: "room narrow", children: (0, jsx_runtime_1.jsxs)("section", { className: "card stack center connection", children: [(0, jsx_runtime_1.jsxs)("div", { className: "eyebrow tools", children: [failure ? (0, jsx_runtime_1.jsx)(lucide_react_1.WifiOff, {}) : (0, jsx_runtime_1.jsx)(lucide_react_1.LoaderCircle, { className: "spin" }), r.host ? 'Crear sala' : r.board ? 'Recuperar partida' : 'Entrar a la sala'] }), (0, jsx_runtime_1.jsx)("h2", { "aria-live": "polite", children: failure?.error.title ?? r.status }), (0, jsx_runtime_1.jsx)("div", { className: "stages", "aria-label": failure ? 'Último intento fallido' : 'Progreso de conexión', children: connection_ts_1.stages.slice(0, count).map((label, i) => (0, jsx_runtime_1.jsxs)("div", { className: i < phase ? 'passed' : i === phase && failure ? 'failed' : '', children: [(0, jsx_runtime_1.jsx)("span", { children: label }), (0, jsx_runtime_1.jsx)("b", { children: i < phase ? 'Listo' : i > phase ? 'Pendiente' : failure ? 'Falló' : 'En curso' })] }, label)) }), !r.host && (0, jsx_runtime_1.jsxs)("small", { children: ["Pulso v2.5", r.trace.answer ? ' · ' + (0, connection_ts_1.hostVersion)(r.trace.hostBuild) : ''] }), !r.host && r.trace.answer && r.trace.hostBuild !== ice_ts_1.build && (0, jsx_runtime_1.jsx)("small", { children: "Antes de una nueva partida, abran la misma versi\u00F3n de Pulso en ambos equipos y usen el nuevo QR." }), r.busy && (0, jsx_runtime_1.jsxs)("small", { role: "status", children: ["Intento ", r.attempt, " \u00B7 Mant\u00E9n abierta esta pantalla."] }), failure && (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("p", { children: failure.error.help }), (0, jsx_runtime_1.jsx)("small", { role: "status", children: r.paused ? 'Pausa tras ' + r.attempt + ' intento' + (r.attempt === 1 ? '' : 's') : 'Intento ' + r.attempt + ' · Reintento automático en breve' }), phase === 2 && (0, jsx_runtime_1.jsx)("small", { children: r.paused ? 'Copia el informe para comparar las rutas de ambos equipos.' : 'Pulso probará otra ruta. Mantén abierta esta pantalla.' }), (0, jsx_runtime_1.jsxs)("button", { className: "primary", onClick: () => r.retryNow(), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.RotateCcw, {}), retryLabel] })] }), last && needsBrowserHelp(last) && !r.host && !r.board && !r.tv && !location.hash.startsWith('#tv=') && (0, jsx_runtime_1.jsx)(SwitchBrowser, { room: r }), last && (0, jsx_runtime_1.jsxs)("details", { className:"linkDetails", children:[(0, jsx_runtime_1.jsx)("summary",{children:"Detalles técnicos"}),(0, jsx_runtime_1.jsx)("small",{children:last.error.code}),(0, jsx_runtime_1.jsx)(ServiceCheck, { room: r })] }), (0, jsx_runtime_1.jsx)("button", { className: "plain", onClick: leave, children: last && !r.host ? 'Volver y revisar el código' : 'Cancelar' })] }) });
+    return (0, jsx_runtime_1.jsx)("main", { className: "room narrow", children: (0, jsx_runtime_1.jsxs)("section", { className: "card stack center connection", children: [(0, jsx_runtime_1.jsxs)("div", { className: "eyebrow tools", children: [failure ? (0, jsx_runtime_1.jsx)(lucide_react_1.WifiOff, {}) : (0, jsx_runtime_1.jsx)(lucide_react_1.LoaderCircle, { className: "spin" }), r.host ? 'Crear sala' : r.board ? 'Recuperar partida' : 'Entrar a la sala'] }), (0, jsx_runtime_1.jsx)("h2", { "aria-live": "polite", children: failure?.error.title ?? r.status }), (0, jsx_runtime_1.jsx)("div", { className: "stages", "aria-label": failure ? 'Último intento fallido' : 'Progreso de conexión', children: connection_ts_1.stages.slice(0, count).map((label, i) => (0, jsx_runtime_1.jsxs)("div", { className: i < phase ? 'passed' : i === phase && failure ? 'failed' : '', children: [(0, jsx_runtime_1.jsx)("span", { children: label }), (0, jsx_runtime_1.jsx)("b", { children: i < phase ? 'Listo' : i > phase ? 'Pendiente' : failure ? 'Falló' : 'En curso' })] }, label)) }), !r.host && (0, jsx_runtime_1.jsxs)("small", { children: ["Pulso v2.51", r.trace.answer ? ' · ' + (0, connection_ts_1.hostVersion)(r.trace.hostBuild) : ''] }), !r.host && r.trace.answer && r.trace.hostBuild !== ice_ts_1.build && (0, jsx_runtime_1.jsx)("small", { children: "Antes de una nueva partida, abran la misma versi\u00F3n de Pulso en ambos equipos y usen el nuevo QR." }), r.busy && (0, jsx_runtime_1.jsxs)("small", { role: "status", children: ["Intento ", r.attempt, " \u00B7 Mant\u00E9n abierta esta pantalla."] }), failure && (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("p", { children: failure.error.help }), (0, jsx_runtime_1.jsx)("small", { role: "status", children: r.paused ? 'Pausa tras ' + r.attempt + ' intento' + (r.attempt === 1 ? '' : 's') : 'Intento ' + r.attempt + ' · Reintento automático en breve' }), phase === 2 && (0, jsx_runtime_1.jsx)("small", { children: r.paused ? 'Copia el informe para comparar las rutas de ambos equipos.' : 'Pulso probará otra ruta. Mantén abierta esta pantalla.' }), (0, jsx_runtime_1.jsxs)("button", { className: "primary", onClick: () => r.retryNow(), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.RotateCcw, {}), retryLabel] })] }), last && needsBrowserHelp(last) && !r.host && !r.board && !r.tv && !location.hash.startsWith('#tv=') && (0, jsx_runtime_1.jsx)(SwitchBrowser, { room: r }), last && (0, jsx_runtime_1.jsxs)("details", { className:"linkDetails", children:[(0, jsx_runtime_1.jsx)("summary",{children:"Detalles técnicos"}),(0, jsx_runtime_1.jsx)("small",{children:last.error.code}),(0, jsx_runtime_1.jsx)(ServiceCheck, { room: r })] }), (0, jsx_runtime_1.jsx)("button", { className: "plain", onClick: leave, children: last && !r.host ? 'Volver y revisar el código' : 'Cancelar' })] }) });
 }
 function SignalWarning({ r }) {
     return (0, jsx_runtime_1.jsxs)("div", { className: "warning signalBanner", role: "status", children: [r.status, r.failures.length > 0 && (0, jsx_runtime_1.jsxs)("details", { children: [(0, jsx_runtime_1.jsx)("summary", { children: "Diagn\u00F3stico de conexi\u00F3n" }), (0, jsx_runtime_1.jsx)(ServiceCheck, { room: r })] })] });
@@ -1296,7 +1296,7 @@ exports.routes = routes;
 exports.describe = describe;
 exports.summarizePairs = summarizePairs;
 exports.google = 'stun:stun.l.google.com:19302';
-exports.build = 250;
+exports.build = 251;
 const alternate = 'stun:stun.cloudflare.com:3478';
 function readBuild(version) {
     return typeof version === 'number' && Number.isInteger(version) && version > 0 && version < 10000 ? version : undefined;
@@ -1726,6 +1726,14 @@ function Rules({r,close,local,saveOffline}){
  local?{...descriptions,life:'Cada participante empieza con tres vidas. Fallar o agotar el tiempo cuesta una vida.',cut:'Cada cinco rondas se elimina a quien tenga menos puntos. En igualdad cuentan los aciertos y después el orden de registro.',team:'Los nombres se reparten por turnos entre Coral y Turquesa. Gana el equipo con más puntos.'}:descriptions
  const [s,change]=R.useState(r.b.rules),[page,go]=R.useState(-1),[tip,show]=R.useState(-1),[err,error]=R.useState('')
  const set=x=>{change({...s,...x,...(s.mode==='free'&&'rounds' in x?{mode:'classic'}:{}),...(x.mode==='free'?{rounds:10}:{})});error('')}
+ const [relayStatus,relayResult]=R.useState(null)
+ const requiresRelay=!local&&s.network==='relay'
+ R.useEffect(()=>{
+  if(!requiresRelay){relayResult(null);return}
+  let current=true
+  net_ts_1.checkRelay().then(message=>{if(current)relayResult(message)})
+  return ()=>{current=false}
+ },[requiresRelay])
  const changePage=i=>{go(i);show(-1)}
  const flags={golden:'Pregunta dorada ×2',doubleLast:'Última ronda ×2',bonus:'Tres aciertos seguidos +1',steal:'Robo tras un fallo',decider:'Desempate por el primer lugar'}
  if(local)delete flags.steal
@@ -1769,7 +1777,7 @@ function Rules({r,close,local,saveOffline}){
  return [label('Conexión de nuevos jugadores'),
  choices([['auto','Automático'],['direct','Competitivo'],['relay','Compatibilidad']],v=>v===(s.network||'auto'),network=>set({network})),
  H('small',{children:s.network==='direct'?'Solo conexión directa.':s.network==='relay'?'Requiere TURN para entrar.':'Primero directa. Si falla, intenta TURN para ese jugador.'}),
- !net_ts_1.turnEnabled&&H('small',{children:'TURN no está habilitado. Usa Automático o Competitivo.'}),
+ requiresRelay&&H('small',{role:'status',children:relayStatus===null?'Comprobando TURN…':relayStatus||'TURN disponible.'}),
  label('Compensación máxima de latencia'),
  choices([['0','Sin ajuste'],['15','15 ms'],['30','30 ms'],['50','50 ms']],v=>+v===(s.credit||0),credit=>set({credit:+credit})),
  H('small',{children:'Descuenta hasta medio ping estable. No cambia el plazo para pulsar.'}),
@@ -1781,15 +1789,15 @@ function Rules({r,close,local,saveOffline}){
  main?H('div',{className:'tiles21',children:data.slice(0,8).flatMap(([title,value,icon],i)=>solo&&i===3?[]:[H('div',{className:'tile21 t'+i,children:[
  button([icon&&H(lucide_react_1[icon],{}),H('strong',{children:value}),H('span',{children:title})],()=>changePage(i),'tileFace'),
  ask(i)]},title),local?tip===i&&help:i%2===1&&tip>=i-1&&tip<=i&&help])}):H('div',{className:'stack edit21',children:[ask(page),help,details()]},page),
- H('small',{className:'count21',role:'status',children:err||(!valid?'Elige de 1 a 400 rondas':!count?'Sin preguntas. Revisa los filtros.':count+' preguntas disponibles'+(s.mode!=='free'&&count<s.rounds?' · '+count+' rondas':''))}),
+ H('small',{className:'count21',role:'status',children:err||(requiresRelay&&(relayStatus===null?'Comprobando TURN…':relayStatus&&relayStatus+' Elige Automático.'))||(!valid?'Elige de 1 a 400 rondas':!count?'Sin preguntas. Revisa los filtros.':count+' preguntas disponibles'+(s.mode!=='free'&&count<s.rounds?' · '+count+' rondas':''))}),
  main?button('Guardar cambios',()=>{const rules={...s,tieConfigured:true,phaseTimeConfigured:true}
  if(local){
   try{saveOffline(rules);close()}catch(e){error(e.message)}
   return
  }
- if(rules.network==='relay'&&!net_ts_1.turnEnabled)return error('TURN no está habilitado. Elige Automático o Competitivo.')
+ if(requiresRelay&&relayStatus!=='')return
  if(!r.call('config',{rules}))return error(r.error)
- saveLocal('rules',JSON.stringify(r.b.rules));close()},'primary',{disabled:!count||!valid}):button('Volver a la configuración',()=>changePage(-1),'primary')
+ saveLocal('rules',JSON.stringify(r.b.rules));close()},'primary',{disabled:!count||!valid||(requiresRelay&&relayStatus!=='')}):button('Volver a la configuración',()=>changePage(-1),'primary')
  ]},page)
 }
 
@@ -2143,7 +2151,7 @@ function Lobby({ r, b }) {
     const s = b.rules;
     if (!r.host && s.category === probe_ts_1.diagnosticCategory)
         return (0, jsx_runtime_1.jsx)("main", { className: "room narrow", children: (0, jsx_runtime_1.jsxs)("section", { className: "card stack center", children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Signal, { className: "trophy" }), (0, jsx_runtime_1.jsx)("h2", { children: "Midiendo la latencia" }), (0, jsx_runtime_1.jsx)("p", { children: "Mant\u00E9n esta pantalla abierta durante unos 33 segundos. El resultado aparecer\u00E1 en el celular del anfitri\u00F3n." })] }) });
-    return (0, jsx_runtime_1.jsxs)("main", { className: "room grid", children: [(0, jsx_runtime_1.jsx)("section", { className: "card stack center", children: r.host ? (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { className: "eyebrow", children: "C\u00F3digo de sala" }), (0, jsx_runtime_1.jsx)("h2", { className: "bigcode", children: r.code })] }), location.protocol === "file:" ? (0, jsx_runtime_1.jsx)("p", { children: "Abre Pulso v2.5 en cada dispositivo e ingresa este c\u00F3digo." }) : (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(qrcode_react_1.QRCodeSVG, { value: link, level: "M", size: 160, marginSize: 4, fgColor: "#100d24", title: 'Invitación a la sala ' + r.code }), (0, jsx_runtime_1.jsxs)("div", { className: "actions", children: [(0, jsx_runtime_1.jsxs)("button", { onClick: () => share(), children: [copied ? (0, jsx_runtime_1.jsx)(lucide_react_1.Check, {}) : (0, jsx_runtime_1.jsx)(lucide_react_1.Copy, {}), copied ? 'Copiado' : 'Copiar enlace'] }), !!navigator.share && (0, jsx_runtime_1.jsxs)("button", { onClick: () => share(true), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Share2, {}), "Compartir"] })] }), manual && (0, jsx_runtime_1.jsx)("input", { "aria-label": "Enlace de invitaci\u00F3n", readOnly: true, onFocus: e => e.currentTarget.select(), value: link }), (0, jsx_runtime_1.jsx)("p", { children: "Escanea el QR para unirte." })] })] }) : (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("h2", { children: "\u00A1Ya est\u00E1s dentro!" }), editing ? (0, jsx_runtime_1.jsxs)("form", { className: "actions", onSubmit: e => { e.preventDefault(); if (name.trim()) {
+    return (0, jsx_runtime_1.jsxs)("main", { className: "room grid", children: [(0, jsx_runtime_1.jsx)("section", { className: "card stack center", children: r.host ? (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { className: "eyebrow", children: "C\u00F3digo de sala" }), (0, jsx_runtime_1.jsx)("h2", { className: "bigcode", children: r.code })] }), location.protocol === "file:" ? (0, jsx_runtime_1.jsx)("p", { children: "Abre Pulso v2.51 en cada dispositivo e ingresa este c\u00F3digo." }) : (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(qrcode_react_1.QRCodeSVG, { value: link, level: "M", size: 160, marginSize: 4, fgColor: "#100d24", title: 'Invitación a la sala ' + r.code }), (0, jsx_runtime_1.jsxs)("div", { className: "actions", children: [(0, jsx_runtime_1.jsxs)("button", { onClick: () => share(), children: [copied ? (0, jsx_runtime_1.jsx)(lucide_react_1.Check, {}) : (0, jsx_runtime_1.jsx)(lucide_react_1.Copy, {}), copied ? 'Copiado' : 'Copiar enlace'] }), !!navigator.share && (0, jsx_runtime_1.jsxs)("button", { onClick: () => share(true), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Share2, {}), "Compartir"] })] }), manual && (0, jsx_runtime_1.jsx)("input", { "aria-label": "Enlace de invitaci\u00F3n", readOnly: true, onFocus: e => e.currentTarget.select(), value: link }), (0, jsx_runtime_1.jsx)("p", { children: "Escanea el QR para unirte." })] })] }) : (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("h2", { children: "\u00A1Ya est\u00E1s dentro!" }), editing ? (0, jsx_runtime_1.jsxs)("form", { className: "actions", onSubmit: e => { e.preventDefault(); if (name.trim()) {
                                 r.rename(name);
                                 edit(false);
                             } }, children: [(0, jsx_runtime_1.jsx)("input", { "aria-label": "Nombre", autoFocus: true, maxLength: 18, value: name, onChange: e => setName(e.target.value) }), (0, jsx_runtime_1.jsx)("button", { disabled: !name.trim(), children: "Guardar" })] }) : (0, jsx_runtime_1.jsxs)("button", { onClick: () => edit(true), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Pencil, {}), me?.name] }), (0, jsx_runtime_1.jsx)("p", { children: "Espera a que el anfitri\u00F3n inicie la partida." })] }) }), (0, jsx_runtime_1.jsxs)("section", { className: "card stack", children: [(0, jsx_runtime_1.jsx)("h2", { children: "Sala de espera" }), (0, jsx_runtime_1.jsxs)("div", { className: "summary", children: [(0, jsx_runtime_1.jsx)("strong", { children: s.category }), H('small',{children:b.mode+' · '+(levels[s.level]||'Mixta')}), (0, jsx_runtime_1.jsxs)("p", { children: [s.rounds, " rondas \u00B7 ", game_ts_1.defaults.buzzSeconds+' s', ' para pulsar · ', s.seconds===60?'1 min':s.seconds+' s', ' para responder'] }), (0, jsx_runtime_1.jsxs)("details", { children: [(0, jsx_runtime_1.jsx)("summary", { children: "Ver reglas" }), (0, jsx_runtime_1.jsxs)("p", { children: ["Acierto +2 · Con comodín +1 \u00B7 Salida en falso \u2212", s.penalty, " \u00B7 Empate ", s.tie, " ms"] }), (0, jsx_runtime_1.jsx)("p", { children: (s.enabled ?? game_ts_1.allAids).length ? 'Hasta ' + Math.min(s.limit ?? 4, (s.enabled ?? game_ts_1.allAids).length) + ' ayudas por jugador · ' + (s.enabled ?? game_ts_1.allAids).map(k => game_ts_1.aids[k]).join(', ') : 'Sin comodines' })] })] }), r.host && (0, jsx_runtime_1.jsxs)("button", { onClick: () => configure(true), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.SlidersHorizontal, {}), "Configurar partida"] }), !r.host&&H('div',{className:'host21',children:[H(Face,{p:b.hostProfile}),'Anfitrión']}), (r.host||me)&&H(Tool,{title:'Mi avatar',icon:H(Face,{p:r.host?b.hostProfile:me}),help:'Cada combinación es única. Si el color está ocupado se propone otro libre.',children:H(Profile,{r,me:r.host?b.hostProfile:me})}),config && (0, jsx_runtime_1.jsx)(Rules, { r: r, close: () => configure(false) }), (0, jsx_runtime_1.jsx)(Players, { r: r, b: b }), r.host && (0, jsx_runtime_1.jsxs)("button", { disabled: !b.players.some(p => p.online), className: "primary", onClick: () => { r.game.start(questions_json_1.default); r.broadcast(); }, children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Play, {}), "Iniciar partida"] }),r.host&&H('div',{className:'tools21',children:[H(Tool,{title:'Pantalla de TV',icon:H(lucide_react_1.Radio,{}),help:'Escanea este QR desde otra pantalla para mostrar la partida y el marcador. Comparte el enlace solo con espectadores.',children:H(TVLink,{r,b})}),H(ReportTool,{r,b})]})] })] });
@@ -2384,7 +2392,7 @@ function App() {
         if (b?.stage === 'result')
             tone(b.winner ? 1120 : 240, .28);
     }, [b?.stage, b?.active]);
-    return (0, jsx_runtime_1.jsxs)("div", { className: "app", children: [(0, jsx_runtime_1.jsxs)("header", { children: [(0, jsx_runtime_1.jsxs)("div", { className: "brand", children: [(0, jsx_runtime_1.jsx)("img", { src: "./bolt.svg", alt: "" }), "Pulso",jsx_runtime_1.jsx("span",{className:"versionTag",children:"v2.5"})] }), (0, jsx_runtime_1.jsxs)("div", { className: "tools", children: [jsx_runtime_1.jsx(Fullscreen,{}), r && (0, jsx_runtime_1.jsx)("strong", { className: "roomcode", children: r.code }), (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": sound ? 'Silenciar' : 'Activar sonido', onClick: () => { unlock(); (0, net_ts_1.save)('sound', sound ? 'off' : 'on'); mute(!sound); if (!sound)
+    return (0, jsx_runtime_1.jsxs)("div", { className: "app", children: [(0, jsx_runtime_1.jsxs)("header", { children: [(0, jsx_runtime_1.jsxs)("div", { className: "brand", children: [(0, jsx_runtime_1.jsx)("img", { src: "./bolt.svg", alt: "" }), "Pulso",jsx_runtime_1.jsx("span",{className:"versionTag",children:"v2.51"})] }), (0, jsx_runtime_1.jsxs)("div", { className: "tools", children: [jsx_runtime_1.jsx(Fullscreen,{}), r && (0, jsx_runtime_1.jsx)("strong", { className: "roomcode", children: r.code }), (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": sound ? 'Silenciar' : 'Activar sonido', onClick: () => { unlock(); (0, net_ts_1.save)('sound', sound ? 'off' : 'on'); mute(!sound); if (!sound)
                                     tone(700); }, children: sound ? (0, jsx_runtime_1.jsx)(lucide_react_1.Volume2, {}) : (0, jsx_runtime_1.jsx)(lucide_react_1.VolumeX, {}) }), (0, jsx_runtime_1.jsxs)("button", { className: "help", "aria-label": "C\u00F3mo jugar", onClick: () => show('help'), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.CircleHelp, {}), (0, jsx_runtime_1.jsx)("span", { children: "C\u00F3mo jugar" })] }), r && (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": "Salir de la sala", onClick: () => r.connected ? show('leave') : leave(), children: (0, jsx_runtime_1.jsx)(lucide_react_1.LogOut, {}) })] })] }), !r ? (0, jsx_runtime_1.jsx)(Home, { start: start }) : !b || !r.connected ? H(ConnectionView_tsx_1.ConnectionView,{r:r.net,leave}) : (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [r.host && H(HostAccess,{net:r.net,lobby:b.stage==='lobby'}),r.error&&H('div',{className:'warning',children:r.error}),b.spectator&&b.stage==='lobby'?H(Scene,{r,b}):b.stage === 'lobby' ? (0, jsx_runtime_1.jsx)(Lobby, { r: r, b: b }) : (0, jsx_runtime_1.jsx)(Round, { r: r, b: b })] }), modal === 'help' && (0, jsx_runtime_1.jsxs)(Modal, { title: "C\u00F3mo jugar", close: () => show(''), children: [(0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Crown, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Crea una sala." }), " Comparte el QR o el c\u00F3digo y ajusta las reglas. Para reducir el retraso, usen la misma red Wi-Fi."] }), (0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Hand, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Espera la se\u00F1al." }), " El anfitri\u00F3n lee la pregunta. Toca el pulsador cuando la pantalla se ponga verde. Si te adelantas, pierdes el turno y se aplica la penalizaci\u00F3n."] }), (0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Zap, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Responde en voz alta." }), " Quien pulsa primero responde primero. Pide el comodín en voz alta. El anfitrión lo selecciona y el reloj se pausa mientras elige. El anfitrión lee las alternativas. La llamada da 45 segundos para consultar a alguien y luego sigue el tiempo restante."] }), (0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Trophy, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Suma puntos." }), " El anfitri\u00F3n marca \u00ABCorrecto\u00BB para sumar 2 puntos (1 con comodín) o \u00ABSiguiente\u00BB para pasar al siguiente. Si se acaba el tiempo, el turno pasa solo."] }), (0, jsx_runtime_1.jsx)("p", { className: "muted", children: 'Pulso prioriza la conexión directa con el anfitrión. Mantén su pantalla encendida y Pulso en primer plano. Necesitan internet para conectar.' }), H(Theme,{}), H('p',{children:'Los tiempos de pulsación dependen de la conexión. El robo se activa durante tres segundos tras un fallo. Si hay empate al final, solo juegan los líderes.'}), (0, jsx_runtime_1.jsx)("button", { className: "primary", onClick: () => show(''), children: "Entendido" })] }), modal === 'leave' && (0, jsx_runtime_1.jsxs)(Modal, { title: r?.host ? '¿Cerrar la sala?' : '¿Salir de la sala?', close: () => show(''), children: [(0, jsx_runtime_1.jsx)("p", { children: r?.host ? 'Todos se desconectarán y se perderá el marcador.' : 'Puedes volver con el mismo navegador y código mientras la sala siga abierta.' }), (0, jsx_runtime_1.jsx)("button", { className: "primary", onClick: leave, children: r?.host ? 'Cerrar sala' : 'Salir' }), (0, jsx_runtime_1.jsx)("button", { onClick: () => show(''), children: "Cancelar" })] })] });
 }
 
@@ -2400,7 +2408,7 @@ if (serviceTest)
 
 };
 modules["./net.ts"]=(exports,require)=>{// Public HTTPS endpoint only. Never embed a TURN key or bearer token.
-const turnEndpoint = ''
+const turnEndpoint = 'https://pulso-turn.blacknoir01-pulso.workers.dev/turn'
 exports.turnEnabled = !!turnEndpoint
 const turnMessages = {
  'TURN-01':'El servicio de retransmisión no está disponible.',
@@ -2410,6 +2418,7 @@ const turnMessages = {
  'TURN-05':'No se pudo establecer la conexión retransmitida.',
  'TURN-06':'Demasiados intentos. Espera un minuto.'
 }
+// No permanent credentials or storage. Every new negotiation gets a fresh TTL.
 async function requestRelay(){
  if(!turnEndpoint) throw 'TURN-01'
  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),6000)
@@ -2418,9 +2427,20 @@ async function requestRelay(){
   const data=await res.json()
   if(!res.ok)throw Object.hasOwn(turnMessages,data.code)?data.code:'TURN-01'
   const servers=data.iceServers?.filter(s=>s.username&&s.credential&&Array.isArray(s.urls)&&s.urls.every(u=>/^turns?:turn\.cloudflare\.com:/.test(u))&&s.urls.length)
-  if(!servers?.length||!Number.isFinite(data.ttl)||data.ttl<60)throw 'TURN-02'
+  if(!servers?.length||!Number.isFinite(data.ttl)||data.ttl<60||data.ttl>1800)throw 'TURN-02'
   return {iceServers:servers,iceTransportPolicy:'relay'}
  }finally{clearTimeout(timer)}
+}
+exports.checkRelay=async()=>{
+ try{await requestRelay();return ''}
+ catch(code){return turnMessages[code]||turnMessages['TURN-01']}
+}
+function unansweredIce(trace,age){
+ const stats=trace.stats
+ return age>=8000 && trace.answer && trace.mode==='normal' && trace.ice==='checking' &&
+  stats?.sent>0 && stats.received===0 &&
+  [trace,trace.lan,trace.reverse].every(t=>!t?.channel && !t?.stats?.success &&
+   !t?.stats?.incoming && !t?.stats?.received && !['connected','completed'].includes(t?.ice))
 }
 function creditFor(samples,t,cap){
  if(!cap)return 0
@@ -2762,6 +2782,10 @@ class Room {
                         }
                     }
                     const age = now() - started;
+                    if(this.policy==='auto' && exports.turnEnabled && unansweredIce(trace,age)){
+                        this.again('timeout');
+                        return;
+                    }
                     // Race one local-only offer while the original candidate pairs keep checking.
                     if (trace.mode === 'normal' && !trace.lan && trace.ice === 'checking' && age >= 3800 &&
                         trace.local?.local && trace.remote?.local && active.has(c) && p.open) {
@@ -2989,9 +3013,10 @@ class Room {
             this.show(entry.error.title);
             return;
         }
-        const delay = Math.min(6000, 1400 * this.attempts);
+        const switching=!this.host && iceFailure && !this.relay && this.policy==='auto' && exports.turnEnabled;
+        const delay = switching ? 150 : Math.min(6000, 1400 * this.attempts);
         this.retry = setTimeout(() => { this.retry = undefined; this.retryNow(); }, delay);
-        this.show(waitingForHost ? 'Pide al anfitrión que vuelva a Pulso y mantenga la pantalla encendida. Reintentando…' :
+        this.show(switching?'Sin respuesta directa. Probando TURN…':waitingForHost ? 'Pide al anfitrión que vuelva a Pulso y mantenga la pantalla encendida. Reintentando…' :
             entry.error.title + '. Reintentando…' + (this.host && this.connected ? ' Los jugadores conectados pueden seguir jugando.' : ''));
     }
     fail(reason) {

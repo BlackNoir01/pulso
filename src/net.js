@@ -300,6 +300,10 @@ class Room {
                         }
                     }
                     const age = now() - started;
+                    if(this.policy==='auto' && exports.turnEnabled && unansweredIce(trace,age)){
+                        this.again('timeout');
+                        return;
+                    }
                     // Race one local-only offer while the original candidate pairs keep checking.
                     if (trace.mode === 'normal' && !trace.lan && trace.ice === 'checking' && age >= 3800 &&
                         trace.local?.local && trace.remote?.local && active.has(c) && p.open) {
@@ -527,9 +531,10 @@ class Room {
             this.show(entry.error.title);
             return;
         }
-        const delay = Math.min(6000, 1400 * this.attempts);
+        const switching=!this.host && iceFailure && !this.relay && this.policy==='auto' && exports.turnEnabled;
+        const delay = switching ? 150 : Math.min(6000, 1400 * this.attempts);
         this.retry = setTimeout(() => { this.retry = undefined; this.retryNow(); }, delay);
-        this.show(waitingForHost ? 'Pide al anfitrión que vuelva a Pulso y mantenga la pantalla encendida. Reintentando…' :
+        this.show(switching?'Sin respuesta directa. Probando TURN…':waitingForHost ? 'Pide al anfitrión que vuelva a Pulso y mantenga la pantalla encendida. Reintentando…' :
             entry.error.title + '. Reintentando…' + (this.host && this.connected ? ' Los jugadores conectados pueden seguir jugando.' : ''));
     }
     fail(reason) {

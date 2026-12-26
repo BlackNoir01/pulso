@@ -1,4 +1,4 @@
-# Pulso v2.5
+# Pulso v2.51
 [ Jugar en GitHub Pages ](https://blacknoir01.github.io/pulso/)
 ## Instalación y conexión
 
@@ -6,7 +6,7 @@ Usa **Instalar Pulso** o juega desde el navegador. En iPhone abre Safari, toca C
 
 En **Configurar partida → Reglas avanzadas**, elige Automático, Competitivo o Compatibilidad. Toca las barras de un jugador para consultar su ping y ruta. La compensación es opcional y está desactivada por defecto.
 
-**TURN queda desactivado en esta distribución.** Automático conserva los reintentos directos. Compatibilidad necesita el Worker y autorización previa por el riesgo de cobros. Consulta [la guía de v2.5](Pulso_v2.5.md) para configurar y comprobar la cuota preventiva de 50 GB.
+**TURN en v2.51** usa el Worker de Cloudflare de Pulso. Automático mantiene la ruta directa y prueba TURN cuando falla el enlace. Compatibilidad comprueba si se pueden obtener credenciales antes de guardar. El Worker deniega nuevas emisiones si falta la lectura de consumo o se registran 50 GB en el mes UTC. Consulta [la guía de operación](Pulso_v2.51.md).
 
 ## Jugar sin conexión
 Abre el juego con internet y espera el aviso de disponibilidad en «Jugar sin conexión». Vuelve desde la misma dirección y navegador. La caché guarda el juego, no la partida.

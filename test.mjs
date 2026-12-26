@@ -43,8 +43,8 @@ const source=readFileSync('docs/assets/pulso10.js','utf8')
    assert.equal(needsBrowserHelp({error:{code,phase}}),expected)
  }
  assert.doesNotMatch(source,/Simular bloqueo|Simular anfitrión|Probar conexión sin entrar/)
- assert.match(source,/exports.build = 250;/)
- console.log('OK: v2.5 mobile store links and WebRTC error filters')
+ assert.match(source,/exports.build = 251;/)
+ console.log('OK: v2.51 mobile store links and WebRTC error filters')
 }
 const bank=JSON.parse(source.split('"./questions.json":').pop().slice(0,-3))
 let time=100000,host,peers,code
@@ -294,10 +294,15 @@ console.log('OK: 32 players + host, collisions, same animal and same color')
 }
 
 {
- const relay=readFileSync('src/relay.js','utf8').replace("const turnEndpoint = ''","const turnEndpoint = '/turn'")
+ const relay=readFileSync('src/relay.js','utf8')
  let ttl=0
  const fake=async()=>Response.json({ttl,iceServers:[{urls:['turn:turn.cloudflare.com:3478'],username:'temporary',credential:'sample'}]})
- const {creditFor,requestRelay}=new Function('exports','fetch',relay+';return {creditFor,requestRelay}')({},fake)
+ const {creditFor,requestRelay,unansweredIce}=new Function('exports','fetch',relay+';return {creditFor,requestRelay,unansweredIce}')({},fake)
+ const trace={mode:'normal',answer:true,ice:'checking',stats:{sent:6,received:0}}
+ assert.equal(unansweredIce(trace,7999),false)
+ assert.equal(unansweredIce(trace,8000),true)
+ assert.equal(unansweredIce({...trace,reverse:{stats:{received:1}}},9000),false)
+ assert.equal(unansweredIce({...trace,lan:{ice:'connected'}},9000),false)
  await assert.rejects(requestRelay(),e=>e==='TURN-02')
  ttl=1800
  assert.equal((await requestRelay()).iceTransportPolicy,'relay')
