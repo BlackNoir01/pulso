@@ -114,9 +114,12 @@ function Face({p}){return p?H('span',{className:'face2',style:{background:p.colo
 function TVLink({r,b}){
  const url=location.origin+location.pathname+'?sala='+r.code+'#tv='+b.tvKey
  return popupBody('Pantalla de TV · '+b.watchers+' espectadores',[
- H('small',{children:b.watchers+' espectadores'}),
- H('a',{href:url,target:'_blank',rel:'noopener',children:'Abrir pantalla de TV'}),
- H(qrcode_react_1.QRCodeSVG,{value:url,size:150,marginSize:4}),
+ H('div',{className:'tvInvite',children:[
+  H('small',{role:'status',children:b.watchers===1?'1 espectador':b.watchers+' espectadores'}),
+  H(qrcode_react_1.QRCodeSVG,{value:url,size:240,marginSize:4,level:'M',title:'Código QR para abrir la pantalla de TV'}),
+  H('span',{children:'Escanea el QR para ver la partida y el marcador. Comparte el enlace solo con espectadores.'}),
+  H('a',{href:url,target:'_blank',rel:'noopener',children:'Abrir pantalla de TV'})
+ ]}),
  button('Copiar enlace de TV',async e=>{const t=e.currentTarget;try{await navigator.clipboard.writeText(url);t.textContent='Copiado'}catch{prompt('Enlace',url)}})])
 }
 function Reports({r,b}){

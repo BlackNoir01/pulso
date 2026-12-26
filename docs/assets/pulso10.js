@@ -452,11 +452,11 @@ function summary(entry) {
     ].join('\n');
 }
 function report(entries, role, service) {
-    return ['Pulso · Conexión v2.63' + ' · ' + role, browserLabel(navigator.userAgent),
+    return ['Pulso · Conexión v2.64' + ' · ' + role, browserLabel(navigator.userAgent),
         'Servicio ' + service + ' · ' + new Date().toISOString(), ...entries.map(summary)].join('\n');
 }
 function hostVersion(remote) {
-    return remote ? 'Anfitrión v' + (remote===263?'2.63':remote===262?'2.62':remote===261?'2.61':remote===260?'2.6':remote===252?'2.52':remote===251?'2.51':remote===250?'2.5':remote===243?'2.43':remote===242?'2.42':remote===241?'2.41':remote===231?'2.31':remote===24?'2.4':remote===23?'2.3':remote===22?'2.2':remote===21?'2.1':remote===17?'1.17':remote===16?'1.16':remote===15?'1.15':remote===14?'1.14':remote===13?'1.13':remote===12?'1.12':remote===11?'1.11':remote===10?'1.10':remote) + (remote === ice_ts_1.build ? ' · Misma versión' : ' · Versiones distintas') : 'Versión del anfitrión sin confirmar';
+    return remote ? 'Anfitrión v' + (remote===264?'2.64':remote===263?'2.63':remote===262?'2.62':remote===261?'2.61':remote===260?'2.6':remote===252?'2.52':remote===251?'2.51':remote===250?'2.5':remote===243?'2.43':remote===242?'2.42':remote===241?'2.41':remote===231?'2.31':remote===24?'2.4':remote===23?'2.3':remote===22?'2.2':remote===21?'2.1':remote===17?'1.17':remote===16?'1.16':remote===15?'1.15':remote===14?'1.14':remote===13?'1.13':remote===12?'1.12':remote===11?'1.11':remote===10?'1.10':remote) + (remote === ice_ts_1.build ? ' · Misma versión' : ' · Versiones distintas') : 'Versión del anfitrión sin confirmar';
 }
 function selectedRoute(stats) {
     let id, chosen;
@@ -513,7 +513,7 @@ function LinkDetails({ r }) {
     const [text, setText] = (0, react_1.useState)('');
     const t = r.trace;
     return (0, jsx_runtime_1.jsxs)("details", { className: "linkDetails", onToggle: e => { if (e.currentTarget.open)
-            setText((0, connection_ts_1.connectedReport)(t, r.service)); }, children: [(0, jsx_runtime_1.jsxs)("summary", { children: ["Detalles de conexi\u00F3n \u00B7 v2.63"] }), (0, jsx_runtime_1.jsx)("p", { children: (0, connection_ts_1.hostVersion)(t.hostBuild) }), (0, jsx_runtime_1.jsx)("p", { children: t.mode === 'inverso' ? 'Enlace iniciado por el anfitrión' : t.mode === 'LAN' ? 'Enlace local' : 'Enlace iniciado por el jugador' }), text && (0, jsx_runtime_1.jsx)(CopyReport, { value: text })] });
+            setText((0, connection_ts_1.connectedReport)(t, r.service)); }, children: [(0, jsx_runtime_1.jsxs)("summary", { children: ["Detalles de conexi\u00F3n \u00B7 v2.64"] }), (0, jsx_runtime_1.jsx)("p", { children: (0, connection_ts_1.hostVersion)(t.hostBuild) }), (0, jsx_runtime_1.jsx)("p", { children: t.mode === 'inverso' ? 'Enlace iniciado por el anfitrión' : t.mode === 'LAN' ? 'Enlace local' : 'Enlace iniciado por el jugador' }), text && (0, jsx_runtime_1.jsx)(CopyReport, { value: text })] });
 }
 function ServiceCheck({ room, auto = false }) {
     const [results, save] = (0, react_1.useState)([]);
@@ -625,7 +625,7 @@ function ConnectionView({ r, leave }) {
         last && h('details',{className:'linkDetails',children:[
             h('summary',{children:'Detalles técnicos'}),
             technical && h('p',{children:last.error.title+'. '+last.error.help}),
-            h('small',{children:'Intento '+r.attempt+' · '+last.error.code+' · Pulso v2.63'+
+            h('small',{children:'Intento '+r.attempt+' · '+last.error.code+' · Pulso v2.64'+
                 (r.trace.answer?' · '+connection_ts_1.hostVersion(r.trace.hostBuild):'')}),
             h('div',{className:'stages','aria-label':'Último intento fallido',
                 children:connection_ts_1.stages.slice(0,r.host?1:r.probe?3:4).map((label,i)=>
@@ -1775,7 +1775,7 @@ exports.routes = routes;
 exports.describe = describe;
 exports.summarizePairs = summarizePairs;
 exports.google = 'stun:stun.l.google.com:19302';
-exports.build = 263;
+exports.build = 264;
 const alternate = 'stun:stun.cloudflare.com:3478';
 function readBuild(version) {
     return typeof version === 'number' && Number.isInteger(version) && version > 0 && version < 10000 ? version : undefined;
@@ -2080,9 +2080,12 @@ function Face({p}){return p?H('span',{className:'face2',style:{background:p.colo
 function TVLink({r,b}){
  const url=location.origin+location.pathname+'?sala='+r.code+'#tv='+b.tvKey
  return popupBody('Pantalla de TV · '+b.watchers+' espectadores',[
- H('small',{children:b.watchers+' espectadores'}),
- H('a',{href:url,target:'_blank',rel:'noopener',children:'Abrir pantalla de TV'}),
- H(qrcode_react_1.QRCodeSVG,{value:url,size:150,marginSize:4}),
+ H('div',{className:'tvInvite',children:[
+  H('small',{role:'status',children:b.watchers===1?'1 espectador':b.watchers+' espectadores'}),
+  H(qrcode_react_1.QRCodeSVG,{value:url,size:240,marginSize:4,level:'M',title:'Código QR para abrir la pantalla de TV'}),
+  H('span',{children:'Escanea el QR para ver la partida y el marcador. Comparte el enlace solo con espectadores.'}),
+  H('a',{href:url,target:'_blank',rel:'noopener',children:'Abrir pantalla de TV'})
+ ]}),
  button('Copiar enlace de TV',async e=>{const t=e.currentTarget;try{await navigator.clipboard.writeText(url);t.textContent='Copiado'}catch{prompt('Enlace',url)}})])
 }
 function Reports({r,b}){
@@ -2220,10 +2223,18 @@ function symbol22(k,v){
  if(d)return H('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.8,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true,children:H('path',{d})})
  return H(lucide_react_1[logos22[k]||logos22[v]||'Zap'],{})
 }
+// La opci?n y su resumen comparten color, incluso si cambia el orden en modo local.
+const accents22={classic:'#ffdd53',life:'#ff998b',team:'#68efca',clock:'#ceacff',bet:'#ffbd77',cut:'#8edcff',free:'#8edcff',
+ Mixta:'#ceacff','Fácil':'#68efca',Media:'#ffdd53','Difícil':'#ff998b',Todas:'#8edcff'}
+function tileColor(k){
+ const index=categories.indexOf(k)
+ const color=accents22[k]||(index>0?['#ff998b','#68efca','#ceacff','#ffdd53','#8edcff'][index%5]:k==='Mis preguntas'?'#ffb4df':null)
+ return color?{'--accent':color}:undefined
+}
 function tiles22(list,chosen,fn){
  return H('div',{className:'options21',children:list.map(([k,v],i)=>{
  const numeric=typeof k==='number'&&!levels.includes(v)&&v!=='Mixta'
- return H('div',{className:'tile21 t'+i%8,children:button([
+ return H('div',{className:'tile21 t'+i%8,style:tileColor(levels.includes(v)||v==="Mixta"?v:k),children:button([
  numeric?H('strong',{className:'number22',children:v}):symbol22(k,v),
  !numeric&&H('span',{children:v}),
  chosen(k)&&H('b',{className:'tick22','aria-hidden':true,children:'✓'})
@@ -2235,7 +2246,7 @@ function Tool({title,icon,children,help}){
  const [open,set]=R.useState(false),[info,hint]=R.useState(false)
  const close=()=>{set(false);hint(false)}
  return H('div',{className:'tool21',children:[button([icon,title],()=>set(true),'toolBtn'),open&&H(Modal,{title,close,children:[
- H('div',{className:'helper21',children:[button('?',()=>hint(!info),'ask21',{'aria-label':'Ayuda de '+title,'aria-expanded':info}),info&&H('p',{children:help})]}),children,button('Listo',close,'primary')]})]})
+ help&&H('div',{className:'helper21',children:[button('?',()=>hint(!info),'ask21',{'aria-label':'Ayuda de '+title,'aria-expanded':info}),info&&H('p',{children:help})]}),children,button('Listo',close,'primary')]})]})
 }
 function Rules({r,close,local,saveOffline}){
  const solo=local==='quick'
@@ -2307,7 +2318,7 @@ function Rules({r,close,local,saveOffline}){
  }}
  const main=page===-1
  return H(Modal,{title:main?'Configurar partida':data[page][0],close:main?close:()=>changePage(-1),children:[
- main?H('div',{className:'tiles21',children:data.slice(0,8).flatMap(([title,value,icon],i)=>solo&&i===3?[]:[H('div',{className:'tile21 t'+i,children:[
+ main?H('div',{className:'tiles21',children:data.slice(0,8).flatMap(([title,value,icon],i)=>solo&&i===3?[]:[H('div',{className:'tile21 t'+i,style:tileColor([s.mode,data[1][1],c.length>1?null:c[0]||'Todas'][i]),children:[
  button([i===0?symbol22(s.mode,value):i===1?symbol22(value,value):i===2&&c.length===1?symbol22(c[0],value):icon&&H(lucide_react_1[icon],{}),H('strong',{children:value}),H('span',{children:title})],()=>changePage(i),'tileFace'),
  ask(i)]},title),local?tip===i&&help:i%2===1&&tip>=i-1&&tip<=i&&help])}):H('div',{className:'stack edit21',children:[ask(page),help,details()]},page),
  H('small',{className:'count21',role:'status',children:err||(requiresRelay&&(relayStatus===null?'Comprobando TURN…':relayStatus&&relayStatus+' Elige Automático.'))||(!valid?'Elige de 1 a 400 rondas':!count?'Sin preguntas. Revisa los filtros.':count+' preguntas disponibles'+(s.mode!=='free'&&count<s.rounds?' · '+count+' rondas':''))}),
@@ -2359,7 +2370,7 @@ if ('serviceWorker' in navigator && location.protocol!=='file:')
         })
     }).catch(()=>{})
 
-let installEvent,updateReady=false,installed=navigator.standalone||matchMedia('(display-mode: standalone)').matches
+let installEvent,updateReady=false,installed=navigator.standalone||matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches
 window.addEventListener('beforeinstallprompt',e=>{
     e.preventDefault()
     installEvent=e
@@ -2606,7 +2617,7 @@ function ScanRoom({close,found}) {
                 if(done)return stop()
                 stream.getVideoTracks()[0].onended=()=>error()
                 player.srcObject=stream
-                await Promise.all([player.play(),import('./jsQR.js?v=2631')])
+                await Promise.all([player.play(),import('./jsQR.js?v=2641')])
                 if(done)return
                 const canvas=document.createElement('canvas')
                 canvas.width=canvas.height=480
@@ -2778,7 +2789,7 @@ function Lobby({ r, b }) {
                                 edit(false);
                             } }, children: [(0, jsx_runtime_1.jsx)("input", { "aria-label": "Nombre", autoFocus: true, maxLength: 18, value: name, onChange: e => setName(e.target.value) }), (0, jsx_runtime_1.jsx)("button", { disabled: !name.trim(), children: "Guardar" })] }) : (0, jsx_runtime_1.jsxs)("button", { onClick: () => edit(true), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Pencil, {}), me?.name] }), (0, jsx_runtime_1.jsx)("p", { children: "Espera a que el anfitri\u00F3n inicie la partida." })] }) }), (0, jsx_runtime_1.jsxs)("section", { className: "card stack", children: [(0, jsx_runtime_1.jsx)("h2", { children: "Sala de espera" }), (0, jsx_runtime_1.jsxs)("div", { className: "summary", children: [(0, jsx_runtime_1.jsx)("strong", { children: s.category }), H('small',{children:b.mode+' · '+(levels[s.level]||'Mixta')}), H('dl',{className:'ruleStats',children:[
     ['Rondas',s.rounds],['Pulsar',game_ts_1.defaults.buzzSeconds+' s'],['Responder',s.seconds===60?'1 min':s.seconds+' s']
-].map(([label,value])=>H('div',{children:[H('dt',{children:label}),H('dd',{children:value})]},label))}), (0, jsx_runtime_1.jsxs)("details", { children: [(0, jsx_runtime_1.jsx)("summary", { children: "Ver reglas" }), (0, jsx_runtime_1.jsxs)("p", { children: ["Acierto +2 · Con comodín +1 \u00B7 Salida en falso \u2212", s.penalty, " \u00B7 Empate ", s.tie, " ms"] }), (0, jsx_runtime_1.jsx)("p", { children: (s.enabled ?? game_ts_1.allAids).length ? 'Hasta ' + Math.min(s.limit ?? 4, (s.enabled ?? game_ts_1.allAids).length) + ' ayudas por jugador · ' + (s.enabled ?? game_ts_1.allAids).map(k => game_ts_1.aids[k]).join(', ') : 'Sin comodines' })] })] }), r.host && (0, jsx_runtime_1.jsxs)("button", { onClick: () => configure(true), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.SlidersHorizontal, {}), "Configurar partida"] }), !r.host&&H('div',{className:'host21',children:[H(Face,{p:b.hostProfile}),'Anfitrión']}), (r.host||me)&&H(Tool,{title:'Mi avatar',icon:H(Face,{p:r.host?b.hostProfile:me}),help:'Cada combinación es única. Si el color está ocupado se propone otro libre.',children:H(Profile,{r,me:r.host?b.hostProfile:me})}),config && (0, jsx_runtime_1.jsx)(Rules, { r: r, close: () => configure(false) }), (0, jsx_runtime_1.jsx)(Players, { r: r, b: b }), r.host && (0, jsx_runtime_1.jsxs)("button", { disabled: !b.players.some(p => p.online), className: "primary", onClick: () => { r.game.start(questions_json_1.default); r.broadcast(); }, children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Play, {}), "Iniciar partida"] }),r.host&&H('div',{className:'tools21',children:[H(Tool,{title:'Pantalla de TV',icon:H(lucide_react_1.Radio,{}),help:'Escanea este QR desde otra pantalla para mostrar la partida y el marcador. Comparte el enlace solo con espectadores.',children:H(TVLink,{r,b})}),H(ReportTool,{r,b})]})] })] });
+].map(([label,value])=>H('div',{children:[H('dt',{children:label}),H('dd',{children:value})]},label))}), (0, jsx_runtime_1.jsxs)("details", { children: [(0, jsx_runtime_1.jsx)("summary", { children: "Ver reglas" }), (0, jsx_runtime_1.jsxs)("p", { children: ["Acierto +2 · Con comodín +1 \u00B7 Salida en falso \u2212", s.penalty, " \u00B7 Empate ", s.tie, " ms"] }), (0, jsx_runtime_1.jsx)("p", { children: (s.enabled ?? game_ts_1.allAids).length ? 'Hasta ' + Math.min(s.limit ?? 4, (s.enabled ?? game_ts_1.allAids).length) + ' ayudas por jugador · ' + (s.enabled ?? game_ts_1.allAids).map(k => game_ts_1.aids[k]).join(', ') : 'Sin comodines' })] })] }), r.host && (0, jsx_runtime_1.jsxs)("button", { onClick: () => configure(true), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.SlidersHorizontal, {}), "Configurar partida"] }), !r.host&&H('div',{className:'host21',children:[H(Face,{p:b.hostProfile}),'Anfitrión']}), (r.host||me)&&H(Tool,{title:'Mi avatar',icon:H(Face,{p:r.host?b.hostProfile:me}),help:'Cada combinación es única. Si el color está ocupado se propone otro libre.',children:H(Profile,{r,me:r.host?b.hostProfile:me})}),config && (0, jsx_runtime_1.jsx)(Rules, { r: r, close: () => configure(false) }), (0, jsx_runtime_1.jsx)(Players, { r: r, b: b }), r.host && (0, jsx_runtime_1.jsxs)("button", { disabled: !b.players.some(p => p.online), className: "primary", onClick: () => { r.game.start(questions_json_1.default); r.broadcast(); }, children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Play, {}), "Iniciar partida"] }),r.host&&H('div',{className:'tools21',children:[H(Tool,{title:'Pantalla de TV',icon:H(lucide_react_1.Radio,{}),children:H(TVLink,{r,b})}),H(ReportTool,{r,b})]})] })] });
 }
 function Time({ r, b }) {
     const [, frame] = (0, react_1.useState)(0);
@@ -2931,9 +2942,11 @@ function Fullscreen(){
         try{
             const el=current()?document:document.documentElement;
             const fn=current()?(document.exitFullscreen||document.webkitExitFullscreen):(el.requestFullscreen||el.webkitRequestFullscreen);
-            await fn.call(el);setFull(current());
+            await fn.call(el,current()?undefined:{navigationUI:"hide"});setFull(current());
         }catch{showError(true)}
     }
+    if(!full&&(navigator.standalone||matchMedia('(display-mode: fullscreen)').matches||
+        (matchMedia('(display-mode: standalone)').matches&&!document.fullscreenEnabled)))return null;
     const label=full?'Salir de pantalla completa':'Pantalla completa';
     return h(jsx_runtime_1.Fragment,{children:[
         h('button',{className:'icon','aria-label':label,title:label,onClick:toggle,children:h('svg',{viewBox:'0 0 24 24',width:21,height:21,fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',children:h('path',{d:full?'M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6':'M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6'})})}),
@@ -3033,7 +3046,7 @@ function App() {
         if (b?.stage === 'result')
             tone(b.winner ? 1120 : 240, .28);
     }, [b?.stage, b?.active,b?.preparing,b?.gate]);
-    return (0, jsx_runtime_1.jsxs)("div", { className: "app", children: [(0, jsx_runtime_1.jsxs)("header", { children: [(0, jsx_runtime_1.jsxs)("div", { className: "brand", children: [(0, jsx_runtime_1.jsx)("img", { src: "./bolt.svg", alt: "" }), "Pulso",jsx_runtime_1.jsx("span",{className:"versionTag",children:"v2.63"})] }), (0, jsx_runtime_1.jsxs)("div", { className: "tools", children: [!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches&&jsx_runtime_1.jsx(Fullscreen,{}), r && (0, jsx_runtime_1.jsx)("strong", { className: "roomcode", children: r.code }), (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": sound ? 'Silenciar' : 'Activar sonido', onClick: () => { unlock(); (0, net_ts_1.save)('sound', sound ? 'off' : 'on'); mute(!sound); if (!sound)
+    return (0, jsx_runtime_1.jsxs)("div", { className: "app", children: [(0, jsx_runtime_1.jsxs)("header", { children: [(0, jsx_runtime_1.jsxs)("div", { className: "brand", children: [(0, jsx_runtime_1.jsx)("img", { src: "./bolt.svg", alt: "" }), "Pulso",jsx_runtime_1.jsx("span",{className:"versionTag",children:"v2.64"})] }), (0, jsx_runtime_1.jsxs)("div", { className: "tools", children: [jsx_runtime_1.jsx(Fullscreen,{}), r && (0, jsx_runtime_1.jsx)("strong", { className: "roomcode", children: r.code }), (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": sound ? 'Silenciar' : 'Activar sonido', onClick: () => { unlock(); (0, net_ts_1.save)('sound', sound ? 'off' : 'on'); mute(!sound); if (!sound)
                                     tone(700); }, children: sound ? (0, jsx_runtime_1.jsx)(lucide_react_1.Volume2, {}) : (0, jsx_runtime_1.jsx)(lucide_react_1.VolumeX, {}) }), (0, jsx_runtime_1.jsxs)("button", { className: "help", "aria-label": "C\u00F3mo jugar", onClick: () => show('help'), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.CircleHelp, {}), (0, jsx_runtime_1.jsx)("span", { children: "C\u00F3mo jugar" })] }), r && (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": "Salir de la sala", onClick: () => r.connected ? show('leave') : leave(), children: (0, jsx_runtime_1.jsx)(lucide_react_1.LogOut, {}) })] })] }), notice&&H('div',{className:'endNotice',children:[
         H('span',{role:'status',children:notice}),
         H('button',{type:'button',className:'icon','aria-label':'Cerrar aviso',onClick:()=>setNotice(''),children:H(lucide_react_1.X,{})})

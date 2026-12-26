@@ -1,4 +1,8 @@
-# Pulso v2.63
+# Pulso v2.64
+
+La aplicación instalada solicita pantalla completa. Si aún ves las barras del sistema, cierra todas las ventanas de Pulso y vuelve a abrirla desde el icono. En modo independiente, usa el botón de pantalla completa si el navegador lo admite. La visibilidad de las barras depende del dispositivo y del navegador.
+
+En **Pantalla de TV**, escanea el QR grande desde otro dispositivo o copia el enlace para los espectadores. En **Configurar partida**, el icono y el color de modo, dificultad y categoría coinciden con la opción elegida.
 
 La [v2.63](Pulso_v2.63.md) separa pregunta, estado, reloj y marcador en TV. En la aplicación instalada, los botones respetan las zonas seguras de la pantalla. Al cerrar la ventana del anfitrión, los jugadores disponen de un margen de reconexión antes de volver al inicio.
 

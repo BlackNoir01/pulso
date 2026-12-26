@@ -35,7 +35,7 @@ if ('serviceWorker' in navigator && location.protocol!=='file:')
         })
     }).catch(()=>{})
 
-let installEvent,updateReady=false,installed=navigator.standalone||matchMedia('(display-mode: standalone)').matches
+let installEvent,updateReady=false,installed=navigator.standalone||matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches
 window.addEventListener('beforeinstallprompt',e=>{
     e.preventDefault()
     installEvent=e

@@ -647,11 +647,11 @@ dialog .fold,dialog .summary{background:#17132f;border:1px solid #584d78}
   .app .setup .card{gap:12px}
   .setup .card>button:not(.plain){padding-inline:14px;gap:12px}
 }
-@media(max-width:360px){
-  .app header .tools{gap:3px}
-  .app header:has(.roomcode){flex-wrap:wrap}
+@media(max-width:540px){
+  .app header .tools button.help{width:44px;height:44px;min-height:44px;padding:0;background:#21193c99;border-color:#ffffff40}
+  .app header .help span{display:none}
   .app header:has(.roomcode) .brand{display:none}
-  .app header:has(.roomcode) .tools{width:100%;justify-content:space-between}
+  .app header:has(.roomcode) .tools{width:100%;justify-content:flex-end;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){
   .app *,.app *::before,.app *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
@@ -666,7 +666,16 @@ dialog .fold,dialog .summary{background:#17132f;border:1px solid #584d78}
   padding-bottom:max(12px,calc(env(safe-area-inset-bottom,0px) + 8px))
 }
 .app header{padding-top:max(14px,calc(env(safe-area-inset-top,0px) + 8px));flex-wrap:wrap}
-.app header .tools{margin-left:auto;flex-wrap:wrap}
+.app header .tools{margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.app header .roomcode{order:-1;margin-right:auto}
+.app header .tools button.icon{flex:none;width:44px;height:44px}
+.app .tvInvite{display:grid;justify-items:center;text-align:center;gap:10px}
+.app .tvInvite svg{display:block;width:min(240px,100%,max(164px,39dvh));height:auto;aspect-ratio:1;background:white;border-radius:10px}
+.app .tvInvite span{font-size:.95rem;line-height:1.4;color:#e1dcf5;text-wrap:balance}
+.app .tvInvite a{display:flex;align-items:center;min-height:44px;text-underline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+  .app .tileFace svg{transition:color .18s ease}
+}
 .app .endNotice{position:fixed;z-index:20;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);width:min(450px,90vw);display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 8px 30px #09051699;font-weight:800}
 .endNotice button.icon{flex:none;width:44px;height:44px}
 

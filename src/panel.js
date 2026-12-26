@@ -33,10 +33,18 @@ function symbol22(k,v){
  if(d)return H('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.8,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true,children:H('path',{d})})
  return H(lucide_react_1[logos22[k]||logos22[v]||'Zap'],{})
 }
+// La opci?n y su resumen comparten color, incluso si cambia el orden en modo local.
+const accents22={classic:'#ffdd53',life:'#ff998b',team:'#68efca',clock:'#ceacff',bet:'#ffbd77',cut:'#8edcff',free:'#8edcff',
+ Mixta:'#ceacff','Fácil':'#68efca',Media:'#ffdd53','Difícil':'#ff998b',Todas:'#8edcff'}
+function tileColor(k){
+ const index=categories.indexOf(k)
+ const color=accents22[k]||(index>0?['#ff998b','#68efca','#ceacff','#ffdd53','#8edcff'][index%5]:k==='Mis preguntas'?'#ffb4df':null)
+ return color?{'--accent':color}:undefined
+}
 function tiles22(list,chosen,fn){
  return H('div',{className:'options21',children:list.map(([k,v],i)=>{
  const numeric=typeof k==='number'&&!levels.includes(v)&&v!=='Mixta'
- return H('div',{className:'tile21 t'+i%8,children:button([
+ return H('div',{className:'tile21 t'+i%8,style:tileColor(levels.includes(v)||v==="Mixta"?v:k),children:button([
  numeric?H('strong',{className:'number22',children:v}):symbol22(k,v),
  !numeric&&H('span',{children:v}),
  chosen(k)&&H('b',{className:'tick22','aria-hidden':true,children:'✓'})
@@ -48,7 +56,7 @@ function Tool({title,icon,children,help}){
  const [open,set]=R.useState(false),[info,hint]=R.useState(false)
  const close=()=>{set(false);hint(false)}
  return H('div',{className:'tool21',children:[button([icon,title],()=>set(true),'toolBtn'),open&&H(Modal,{title,close,children:[
- H('div',{className:'helper21',children:[button('?',()=>hint(!info),'ask21',{'aria-label':'Ayuda de '+title,'aria-expanded':info}),info&&H('p',{children:help})]}),children,button('Listo',close,'primary')]})]})
+ help&&H('div',{className:'helper21',children:[button('?',()=>hint(!info),'ask21',{'aria-label':'Ayuda de '+title,'aria-expanded':info}),info&&H('p',{children:help})]}),children,button('Listo',close,'primary')]})]})
 }
 function Rules({r,close,local,saveOffline}){
  const solo=local==='quick'
@@ -120,7 +128,7 @@ function Rules({r,close,local,saveOffline}){
  }}
  const main=page===-1
  return H(Modal,{title:main?'Configurar partida':data[page][0],close:main?close:()=>changePage(-1),children:[
- main?H('div',{className:'tiles21',children:data.slice(0,8).flatMap(([title,value,icon],i)=>solo&&i===3?[]:[H('div',{className:'tile21 t'+i,children:[
+ main?H('div',{className:'tiles21',children:data.slice(0,8).flatMap(([title,value,icon],i)=>solo&&i===3?[]:[H('div',{className:'tile21 t'+i,style:tileColor([s.mode,data[1][1],c.length>1?null:c[0]||'Todas'][i]),children:[
  button([i===0?symbol22(s.mode,value):i===1?symbol22(value,value):i===2&&c.length===1?symbol22(c[0],value):icon&&H(lucide_react_1[icon],{}),H('strong',{children:value}),H('span',{children:title})],()=>changePage(i),'tileFace'),
  ask(i)]},title),local?tip===i&&help:i%2===1&&tip>=i-1&&tip<=i&&help])}):H('div',{className:'stack edit21',children:[ask(page),help,details()]},page),
  H('small',{className:'count21',role:'status',children:err||(requiresRelay&&(relayStatus===null?'Comprobando TURN…':relayStatus&&relayStatus+' Elige Automático.'))||(!valid?'Elige de 1 a 400 rondas':!count?'Sin preguntas. Revisa los filtros.':count+' preguntas disponibles'+(s.mode!=='free'&&count<s.rounds?' · '+count+' rondas':''))}),
