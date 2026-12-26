@@ -208,7 +208,7 @@ class Game {
             p.score -= b.rules.penalty;
             return true;
         }
-        if (b.stage !== 'open' || !b.gate || gate !== b.gate || now >= b.deadline || (b.tied.length && !b.tied.includes(id)))
+        if (b.stage !== 'open' || !b.gate || gate !== b.gate || now < b.started || now >= b.deadline || (b.tied.length && !b.tied.includes(id)))
             return false;
         now -= credit;
         this.stats(p).count++;
@@ -221,6 +221,7 @@ class Game {
         if (b.paused !== undefined)
             return false;
         if (b.stage === 'open') {
+            if(now < b.started)return false;
             const { count, total } = participation(b);
             if (now < b.deadline && count < total)
                 return false;
@@ -313,7 +314,7 @@ function buzzerState(b, id, sent, now) {
         return 'blocked';
     if (b.stage === 'read')
         return 'waiting';
-    if (b.stage === 'open' && b.gate && now < b.deadline)
+    if (b.stage === 'open' && b.gate && now >= b.started && now < b.deadline)
         return 'ready';
     return 'blocked';
 }

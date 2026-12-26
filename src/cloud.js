@@ -21,6 +21,25 @@ class Direct {
  const n=this.net
  if(!n||n.stopped)return
  this.b=this.game.b=this.host?game_ts_1.stateFor(n.game,{id:'host'},true,false,n.room):n.b
+ clearTimeout(this.openTimer)
+ const view=this.b
+ if(view?.stage==='open'&&view.gate&&view.paused===undefined){
+  const remaining=view.started-n.time
+  if((!this.synced||remaining>0)&&this.shownGate!==view.gate){
+   // Keep the previous signal on screen until the common host timestamp.
+   const pending={...view,preparing:true,deadline:0}
+   if(!this.host){
+    pending.stage=view.tied.length?'tie':'read'
+    pending.gate=''
+    if(!view.tv&&!view.tied.length){
+     pending.question=''
+     if(view.picture){pending.picture=null;pending.visualPending=true}
+    }
+   }
+   this.b=this.game.b=pending
+   if(this.synced)this.openTimer=setTimeout(()=>this.refresh(),Math.max(1,Math.ceil(remaining)))
+  }else this.shownGate=view.gate
+ }
  if(this.host&&n.connected){
  const b=this.b,stamp=[b.stage,b.turn,b.round,b.gate,b.active,b.paused,b.queue.length,b.early.length,b.players.map(p=>p.id+p.name+p.online+p.face+p.color).join(),b.reports.length]
  if(this.stamp!==stamp.join()||this.dirty){
@@ -44,7 +63,11 @@ class Direct {
  n.avatarError=ok?'':'Esa combinación ya está en uso. Elige otra.'
  if(ok){saveLocal('face',props.face);saveLocal('color',props.color)}
  }
- else game_ts_1.modify(n.room,n.game,{id:'host'},m,true,n.time)
+ else {
+  const t=n.time
+  if(action==='open'&&['read','tie'].includes(b.stage))m.lead=n.prepareOpening(t)
+  game_ts_1.modify(n.room,n.game,{id:'host'},m,true,t)
+ }
  this.dirty=true;n.broadcast();return true
  }catch(e){this.issue=e.message;this.notify();return false}
  }
@@ -52,7 +75,7 @@ class Direct {
  kick(id){this.net.kick(id)}
  rename(name){this.net.rename(name)}
  broadcast(){}
- stop(){clearTimeout(this.timer);this.net.stop();if(this.host)sessionStorage.removeItem('hostRoom')}
+ stop(){clearTimeout(this.openTimer);clearTimeout(this.timer);this.net.stop();if(this.host)sessionStorage.removeItem('hostRoom')}
 }
 function label(text){return H('div',{className:'label',children:text})}
 function button(text,onClick,cls='',props={}){return H('button',{type:'button',className:cls,onClick,children:text,...props})}

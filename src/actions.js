@@ -79,7 +79,7 @@ function modify(room,g,user,m,host,t){
  if(a==='pause'&&!b.selecting){g.pause(t);return}
  if(a==='aid'&&b.selecting){g.resolveAid(exports.allAids.includes(m.kind)?m.kind:null,t);return}
  if(b.paused!==undefined)return
- if(a==='open')g.open(t)
+ if(a==='open')g.open(t+(m.lead||0))
  if(a==='next'&&b.stage==='result')g.advance(t)
  if(a==='choose'&&b.stage==='judge')g.chooseAid(b.active,t)
  if(['correct','pass','skip'].includes(a)&&!['result','bet'].includes(b.stage)&&b.active===m.active){

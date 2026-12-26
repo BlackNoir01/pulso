@@ -33,13 +33,38 @@ function unansweredIce(trace,age){
   [trace,trace.lan,trace.reverse].every(t=>!t?.channel && !t?.stats?.success &&
    !t?.stats?.incoming && !t?.stats?.received && !['connected','completed'].includes(t?.ice))
 }
+function latency(samples,t){
+ const recent=samples.filter(x=>t>=x.time&&t-x.time<=10000&&x.rtt>=0&&Number.isFinite(x.rtt))
+ const values=recent.map(x=>x.rtt).sort((a,b)=>a-b)
+ const count=values.length
+ if(!count)return {count,rtt:null,jitter:null}
+ const rtt=values[Math.floor(count/2)]
+ // Keep isolated spikes out of the opening time, but reduce credit on unstable links.
+ const jitter=values[count-1]-values[0]
+ const best=recent.reduce((a,b)=>a.rtt<b.rtt?a:b)
+ return {count,rtt,jitter,delta:best.delta}
+}
 function creditFor(samples,t,cap){
- if(!cap)return 0
- const recent=samples.filter(x=>t-x.time<=10000).map(x=>x.rtt).sort((a,b)=>a-b)
- if(recent.length<3)return 0
- const median=recent[Math.floor(recent.length/2)]
- const jitter=recent.at(-1)-recent[0]
- return Math.max(0,Math.min(cap,Math.floor((median-jitter)/2)))
+ const {count,rtt,jitter}=latency(samples,t)
+ if(!cap||count<3)return 0
+ return Math.max(0,Math.min(cap,100,Math.floor((rtt-jitter)/2)))
+}
+function openingLead(board,links,t){
+ const mode=board.rules.syncMode
+ if(mode==='off')return 0
+ const precise=mode==='precise'
+ let lead=0
+ for(const p of board.players){
+  if(!p.online||p.out||p.bench||board.early.includes(p.id)||board.done.includes(p.id)||
+    (board.tied.length&&!board.tied.includes(p.id)))continue
+  const link=links.get(p.id)
+  if(!link)continue
+  const {count,rtt,jitter}=latency(link.samples,t)
+  const margin=precise?75:32
+  const variation=Math.min(precise?90:40,(jitter||0)*(precise?1:0.5))
+  lead=Math.max(lead,(count?rtt/2:100)+margin+variation)
+ }
+ return Math.min(precise?450:250,Math.ceil(lead))
 }
 async function updateRoute(link){
  try{

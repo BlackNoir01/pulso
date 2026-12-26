@@ -43,8 +43,8 @@ const source=readFileSync('docs/assets/pulso10.js','utf8')
    assert.equal(needsBrowserHelp({error:{code,phase}}),expected)
  }
  assert.doesNotMatch(source,/Simular bloqueo|Simular anfitrión|Probar conexión sin entrar/)
- assert.match(source,/exports.build = 251;/)
- console.log('OK: v2.51 mobile store links and WebRTC error filters')
+ assert.match(source,/exports.build = 252;/)
+ console.log('OK: v2.52 mobile store links and WebRTC error filters')
 }
 const bank=JSON.parse(source.split('"./questions.json":').pop().slice(0,-3))
 let time=100000,host,peers,code
@@ -150,7 +150,7 @@ async function call(i,action='poll',params={}){
  const conn=p.net.conn={open:true,send:m=>channel.emit('data',structuredClone(m))}
  channel.open=true;channel.send=m=>p.net.receive(conn,JSON.parse(JSON.stringify(m)))
  host.net.accept(channel)
- conn.send({type:'hello',token:p.net.token,tv:params.tv,name:params.name})
+ conn.send({type:'hello',scheduled:true,token:p.net.token,tv:params.tv,name:params.name})
  assert(p.synced)
  if(i===2){
  p.call('profile',{face:'🐯',color:game.colors[1]})
@@ -158,7 +158,7 @@ async function call(i,action='poll',params={}){
  assert.equal(host.b.players[0].face,'🐯');assert.equal(p.b.hostProfile.face,'🐼')
  assert.equal(p.b.players[0].score,undefined)
  }
- }else if(action==='tap')assert(peers[i].tap(peers[i].b))
+ }else if(action==='tap'){peers[i].refresh(false);assert(peers[i].tap(peers[i].b))}
  else if(!['poll','join'].includes(action))assert(peers[i].call(action,params),host.issue)
  return {id:peers[i].id,board:peers[i].b}
 }
@@ -327,3 +327,53 @@ console.log('OK: 32 players + host, collisions, same animal and same color')
  console.log('OK: TTL, RTT, jitter, límite y empate compensado')
 }
 await import('./turn/test.mjs')
+
+{
+ const body=source.split('modules["./net.ts"]=(exports,require)=>{')[1].split('Object.defineProperty(exports')[0]
+ const {openingLead,latency,creditFor}=new Function('exports','require',body+';return {openingLead,latency,creditFor}')({},()=>({}))
+ const samples=rtt=>[rtt,rtt,rtt].map((v,i)=>({rtt:v,time:100+i,delta:5}))
+ const links=new Map([['a',{samples:samples(10)}],['b',{samples:samples(240)}]])
+ const g=new game.Game(game.rules({credit:100}))
+ const b=g.b
+ b.players=['a','b'].map(id=>({id,score:0,online:true}))
+ b.turn='first'
+ b.stage='read'
+ assert.equal(game.rules({}).credit,50)
+ assert.equal(game.rules({credit:0}).credit,0)
+ assert.equal(game.rules({credit:30}).credit,30)
+ assert.equal(b.rules.syncMode,'auto')
+ assert.equal(openingLead(b,links,200),152)
+ b.rules.syncMode='off'
+ assert.equal(openingLead(b,links,200),0)
+ b.rules.syncMode='precise'
+ assert.equal(openingLead(b,links,200),195)
+ links.get('b').samples=samples(1600)
+ assert.equal(openingLead(b,links,200),450)
+ b.rules.syncMode='auto'
+ assert.equal(openingLead(b,links,200),250)
+ b.tied=['a']
+ assert.equal(openingLead(b,links,200),37)
+ b.tied=[]
+ assert.equal(latency(samples(100),11000).count,0)
+ assert.equal(creditFor(samples(440),200,100),100)
+ assert.equal(creditFor(samples(150),200,25),25)
+ g.open(400)
+ const gate=b.gate
+ assert.equal(game.buzzerState(b,'a','',399),'blocked')
+ assert.equal(g.hit('a',b.turn,gate,399,5),false)
+ assert.equal(game.buzzerState(b,'a','',400),'ready')
+ g.pause(350);g.pause(1350)
+ assert.equal(b.started,1400)
+ assert.equal(b.deadline,6400)
+ assert.equal(g.hit('a',b.turn,gate,1399),false)
+ assert(g.hit('a',b.turn,gate,1605,5))
+ assert(g.hit('b',b.turn,gate,1700,100))
+ assert.deepEqual(b.queue.map(x=>x.ms),[200,200])
+ g.tick(1700)
+ assert.equal(b.stage,'tie')
+ g.open(2000)
+ assert.notEqual(gate,b.gate)
+ assert.equal(g.hit('a',b.turn,gate,2010),false)
+ assert.equal(g.hit('a',b.turn,b.gate,1999),false)
+ console.log('OK: apertura programada, topes, pausa, empate y señales antiguas')
+}

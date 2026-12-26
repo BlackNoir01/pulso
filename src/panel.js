@@ -108,8 +108,11 @@ function Rules({r,close,local,saveOffline}){
  choices([['auto','Automático'],['direct','Competitivo'],['relay','Compatibilidad']],v=>v===(s.network||'auto'),network=>set({network})),
  H('small',{children:s.network==='direct'?'Solo conexión directa.':s.network==='relay'?'Requiere TURN para entrar.':'Primero directa. Si falla, intenta TURN para ese jugador.'}),
  requiresRelay&&H('small',{role:'status',children:relayStatus===null?'Comprobando TURN…':relayStatus||'TURN disponible.'}),
+ label('Sincronización del pulsador'),
+ choices([['off','Desactivada'],['auto','Automática'],['precise','Precisa']],v=>v===(s.syncMode||'auto'),syncMode=>set({syncMode})),
+ H('small',{children:s.syncMode==='off'?'Cada teléfono abre al recibir la señal.':s.syncMode==='precise'?'Reserva hasta 450 ms para redes variables.':'Todos apuntan al mismo instante. Preparación de hasta 250 ms.'}),
  label('Compensación máxima de latencia'),
- choices([['0','Sin ajuste'],['15','15 ms'],['30','30 ms'],['50','50 ms']],v=>+v===(s.credit||0),credit=>set({credit:+credit})),
+ choices([['0','Sin ajuste'],['25','25 ms'],['50','50 ms'],['100','100 ms'],...([15,30].includes(s.credit)?[[String(s.credit),s.credit+' ms']]:[])],v=>+v===(s.credit??50),credit=>set({credit:+credit})),
  H('small',{children:'Descuenta hasta medio ping estable. No cambia el plazo para pulsar.'}),
  label('Penalización por adelantarse'),choices(penalties.map(v=>[v,(v?'−':'')+v+(v===1?' pt':' pts')]),v=>s.penalty===v,penalty=>set({penalty})),H('small',{children:'Adelantarse siempre deja al jugador fuera de la ronda.'}),label('Margen de empate técnico'),one('tie',ties,' ms'),H('small',{children:'Con 0 ms gana la pulsación con menor tiempo ajustado.'}),choices([['Mis preguntas','Mis preguntas · '+s.custom.length]],()=>false,()=>changePage(8))]
  case 8:return H(Settings,{rules:s,set})

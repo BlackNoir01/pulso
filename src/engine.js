@@ -4,7 +4,8 @@ function rules(input={}){
  const r={...exports.defaults,...input}
  if(![5,10,15,30,60].includes(r.seconds)||![0,10,15,30,50].includes(r.tie)||![0,1,2].includes(r.penalty))fail('Revisa las reglas')
  r.network=['auto','direct','relay'].includes(r.network)?r.network:'auto'
- r.credit=[0,15,30,50].includes(r.credit)?r.credit:0
+ r.syncMode=['off','auto','precise'].includes(r.syncMode)?r.syncMode:'auto'
+ r.credit=[0,15,25,30,50,100].includes(r.credit)?r.credit:50
  r.buzzSeconds=5
  r.mode=Object.hasOwn(modes,r.mode)?r.mode:'classic'
  r.minutes=[1,2,3,5,10].includes(r.minutes)?r.minutes:3

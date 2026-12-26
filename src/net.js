@@ -271,7 +271,7 @@ class Room {
                             this.notify(); });
                         this.arm(8000);
                         this.show('Confirmando tu entrada…');
-                        if (!send(link, { type: 'hello', tv:this.tv, face:read('face'),color:read('color'), token: this.token, name: this.name }))
+                        if (!send(link, { type: 'hello', scheduled:true, tv:this.tv, face:read('face'),color:read('color'), token: this.token, name: this.name }))
                             this.again('hello');
                     });
                     link.on('data', m => { if (current() && this.conn === link && log.channel)
@@ -515,6 +515,7 @@ class Room {
         if (!this.host) {
             this.connected = false;
             this.synced = false;
+            this.nextOffset=undefined;
             this.conn = undefined;
         }
         this.attempts++;
@@ -553,7 +554,9 @@ class Room {
             return;
         }
         if (m.type === 'sync') {
-            this.offset = m.delta;
+            // Keep a single local target while a gate is open.
+            if(!this.synced||this.board?.stage!=='open')this.offset=m.delta;
+            else this.nextOffset=m.delta;
             this.synced = true;
             if (this.board) {
                 const me = this.board.players.find(p => p.id === this.id);
@@ -581,6 +584,10 @@ class Room {
         this.trace.joined = true;
         this.failures = [];
         this.directFailures = 0;
+        if(m.board.stage!=='open'&&this.nextOffset!==undefined){
+            this.offset=this.nextOffset;
+            this.nextOffset=undefined;
+        }
         this.board = m.board;
         this.id = m.id;
         this.connected = true;
@@ -640,7 +647,7 @@ class Room {
                 this.identities.set(m.token,id)
                 clearTimeout(limit);
                 const old = this.links.get(id);
-                link = { c, id, tv, last: t, sent: -Infinity, samples: [] };
+                link = { c, id, tv, scheduled:m.scheduled===true, last: t, sent: -Infinity, samples: [] };
                 link.route=c.metadata?.pulsoIce==='TURN'?'TURN':'Directa';
                 this.links.set(id, link);
                 if (old) {
@@ -660,8 +667,8 @@ class Room {
                 link.answered=link.sent;
                 const sample = { time:t, rtt: t - link.sent, delta: (t + m.sent) / 2 - m.at };
                 link.samples = [...link.samples.slice(-5), sample];
-                const best = link.samples.reduce((a, b) => a.rtt < b.rtt ? a : b);
-                const rtt = Math.round(link.samples.map(x => x.rtt).sort((a, b) => a - b)[Math.floor(link.samples.length / 2)]);
+                const best=latency(link.samples,t);
+                const rtt=Math.round(best.rtt);
                 if(p)p.rtt=rtt;send(c, { type: 'sync', delta: best.delta, rtt });
                 this.notify();
             }
@@ -673,7 +680,7 @@ class Room {
             }
             else if (m.type === 'tap') {
                 const advanced = this.game.tick(t);
-                const credit=creditFor(link.samples,t,this.game.b.rules.credit);
+                const credit=link.credit||0;
                 const counted = this.game.hit(p.id, m.turn, m.gate, t,credit);
                 // Broadcast the final order immediately. Coalesce interim counts on the next tick.
                 if (advanced || (counted && (this.game.tick(t) || !m.gate)))
@@ -692,6 +699,27 @@ class Room {
         while (this.game.b.players.some(p => p.id !== id && p.name.toLowerCase() === n.toLowerCase()))
             n = name.slice(0, 14) + ' ' + (++i);
         return n;
+    }
+    prepareOpening(t){
+        const b=this.game.b
+        for(const link of this.links.values()){
+            link.credit=creditFor(link.samples,t,b.rules.credit)
+        }
+        return openingLead(b,this.links,t)
+    }
+    connectionDetails(p){
+        const link=this.links.get(p.id)
+        if(!link)return 'Sin conexión'
+        const t=now(), b=this.game.b
+        const {rtt,jitter,count}=latency(link.samples,t)
+        const credit=b.stage==='open'?link.credit||0:creditFor(link.samples,t,b.rules.credit)
+        const stable=jitter<=15?'Estable':jitter<=45?'Variable':'Inestable'
+        const sync={off:'Desactivada',auto:'Automática',precise:'Precisa'}
+        return [p.name+' · '+link.route,
+            count?'Ping: '+Math.round(rtt)+' ms':'Midiendo ping…',
+            count>=3?'Variación: '+Math.round(jitter)+' ms · '+stable:'Calculando estabilidad…',
+            'Compensación: '+credit+' ms',
+            'Sincronización: '+(sync[b.rules.syncMode]||sync.auto)].join('\n')
     }
     ping(l, t) {
         if(l.c.peerConnection && (!l.checked || t-l.checked>12000)){
@@ -713,8 +741,12 @@ class Room {
                     this.ping(l, t);
                 } else if (t - l.last > 9500)
                     l.c.close();
-                else if (t - l.sent > (l.samples.length < 3 ? 450 : 2200))
-                    this.ping(l, t);
+                else {
+                    // Don't overwrite an outstanding ping on slow connections.
+                    const measuring=['read','tie'].includes(this.game.b.stage)
+                    const interval=l.samples.length<3?450:measuring?900:2200
+                    if(t-l.sent>(l.answered===l.sent?interval:3000))this.ping(l,t)
+                }
             }
         }
         else if (this.connected && resumed)
@@ -724,9 +756,20 @@ class Room {
     }
     broadcast() {
         this.progressPending = false;
-        for (const { id, c,tv } of this.links.values())
-            send(c, { type: 'state', board: game_ts_1.stateFor(this.game,{id},false,tv,this.room), id });
+        for (const link of this.links.values())this.sendBoard(link);
         this.notify();
+    }
+    sendBoard(link){
+        clearTimeout(link.delayed)
+        const {id,c,tv}=link,b=this.game.b
+        if(this.stopped||this.links.get(id)!==link)return
+        // Older clients light up as soon as they receive an open board.
+        const remaining=b.started-now()
+        if(!link.scheduled&&b.stage==='open'&&b.paused===undefined&&remaining>0){
+            link.delayed=setTimeout(()=>this.sendBoard(link),Math.ceil(remaining))
+            return
+        }
+        send(c,{type:'state',board:game_ts_1.stateFor(this.game,{id},false,tv,this.room),id})
     }
     command(m){return send(this.conn,{...m,type:'command'})}
     kick(id) {

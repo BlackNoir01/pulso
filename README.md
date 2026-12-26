@@ -1,10 +1,12 @@
-# Pulso v2.51
+# Pulso v2.52
 [ Jugar en GitHub Pages ](https://blacknoir01.github.io/pulso/)
 ## Instalación y conexión
 
 Usa **Instalar Pulso** o juega desde el navegador. En iPhone abre Safari, toca Compartir y elige Añadir a pantalla de inicio. Cierra todas las ventanas del juego al terminar para aplicar actualizaciones.
 
-En **Configurar partida → Reglas avanzadas**, elige Automático, Competitivo o Compatibilidad. Toca las barras de un jugador para consultar su ping y ruta. La compensación es opcional y está desactivada por defecto.
+En **Configurar partida → Reglas avanzadas**, elige Automático, Competitivo o Compatibilidad. Toca las barras para consultar la ruta, el ping, su variación y la compensación. Las salas nuevas usan sincronización automática y compensación de hasta 50 ms. Se conservan las preferencias guardadas, incluido el ajuste desactivado.
+
+La sincronización prepara la apertura común del pulsador con hasta 250 ms de anticipación en Automática o 450 ms en Precisa. El tiempo para pulsar sigue siendo de cinco segundos. Consulta [la guía de v2.52](Pulso_v2.52.md).
 
 **TURN en v2.51** usa el Worker de Cloudflare de Pulso. Automático mantiene la ruta directa y prueba TURN cuando falla el enlace. Compatibilidad comprueba si se pueden obtener credenciales antes de guardar. El Worker deniega nuevas emisiones si falta la lectura de consumo o se registran 50 GB en el mes UTC. Consulta [la guía de operación](Pulso_v2.51.md).
 
