@@ -85,8 +85,8 @@ function Offline({exit}) {
     const [mode,setMode]=R.useState('menu'), [names,roster]=R.useState([])
     const [draft,edit]=R.useState(''), [dialog,configure]=R.useState('')
     const [settings,update]=R.useState(()=>({
-        quick:stored('quick241',{...game_ts_1.rules(),mode:'free'}),
-        players:stored('players241',game_ts_1.rules({decider:false})),
+        quick:{...game_ts_1.rules(),mode:'free',...stored('quick241',{})},
+        players:{...game_ts_1.rules({decider:false}),...stored('players241',{})},
         custom:stored('localQuestions',preferences().custom||[])
     }))
     function save(input){
@@ -148,7 +148,7 @@ function Offline({exit}) {
     }
     const back=()=>{play(null);setMode('menu');warn('')}
     if(mode==='menu')return page(panel(
-        title('Sin conexión'),note('Un solo teléfono para toda la partida.'),
+        title('Jugar sin conexión'),note('Un teléfono para toda la partida.'),
         el('section',[
             el('div',[
                 primary('Pregunta rápida',()=>start(true)),
@@ -161,7 +161,7 @@ function Offline({exit}) {
         btn('Con participantes',()=>setMode('players'),'participants'),
         note('Elige quién pulsó primero y califica cada respuesta.'),
         
-        note(ready?'Listo para jugar sin internet en este navegador.':'Para volver sin internet, espera a que termine la descarga.'),
+        el('p',ready?'Disponible sin internet en este navegador.':'Espera a que termine la descarga antes de desconectarte.',{className:'cacheNote',role:'status'}),
         btn('Volver al inicio',exit,'plain')))
 
     function add(e){
@@ -196,7 +196,7 @@ function Offline({exit}) {
         ...standings.sort((a,c)=>(c.out||1e6)-(a.out||1e6)||c.score-a.score).map(p=>
             el('div',[p.name+(p.out?' · Fuera':life?' · ♥ '+p.lives:''),el('strong',p.score+' pts')],{className:'row'})))
     const answer=H(LocalAnswer,{answer:b.answer,quick},b.turn)
-    if(final)return page(quick?panel(title('Fin de partida'),note(b.round+' preguntas'),title(b.question),answer):scores,
+    if(final)return page(quick?panel(title('Fin de partida'),note(b.round+' preguntas'),el('h2',b.question,{className:'question'}),answer):scores,
         primary(quick?'Jugar otra vez':'Revancha',()=>start(quick)),btn(quick?'Volver': 'Editar participantes',quick?back:()=>play(null)),btn('Volver al inicio',exit))
     const next=action(t=>{
         if(quick)game.used.clear()
@@ -225,11 +225,11 @@ function Offline({exit}) {
             [primary(nextLabel,next),!!game.options(b.active).length&&btn('Comodín',action(t=>game.chooseAid(b.active,t)),'join')]:
             [row(primary('Correcto',action(t=>game.correct(t))),btn('Incorrecto',action(t=>game.pass(t)))),
              !!game.options(b.active).length&&btn('Comodín',action(t=>game.chooseAid(b.active,t)),'join')])]]
-    return page(panel(note((b.duel?'Desempate':'Pregunta '+b.round+(free?'':' de '+b.rules.rounds))+' · '+b.category),
+    return page(panel(el('p',(b.duel?'Desempate':'Pregunta '+b.round+(free?'':' de '+b.rules.rounds))+' · '+b.category,{className:'roundLabel'}),
         b.banner&&!b.duel&&title(b.banner),
         !!game.limit&&note('Partida · '+Math.floor(total/60)+':'+String(total%60).padStart(2,'0')),
         b.picture&&H(Picture,{pic:b.picture}),
-        title(b.question),
+        el('h2',b.question,{className:'question'}),
         answer,
         ...controls,
         !quick&&!paused&&!result&&btn('Cerrar pregunta',action(()=>game.finish('Sin aciertos')),'plain')),

@@ -1,5 +1,5 @@
-const version='pulso-2.52-1'
-const files=['./','./manifest.webmanifest','./apple.png','./icon192.png','./icon512.png','./index.html','./bolt.svg','./buzzer.svg','./assets/pulso10.css?v=2521','./assets/pulso10.js?v=2521',
+const version='pulso-2.6-2'
+const files=['./','./manifest.webmanifest','./apple.png','./icon192.png','./icon512.png','./index.html','./bolt.svg','./buzzer.svg','./assets/pulso10.css?v=2602','./assets/pulso10.js?v=2602',
  './assets/barlow-condensed-latin-900-italic-BRE8F-lA.woff2','./assets/nunito-sans-latin-wght-normal-BWQ3gi2K.woff2']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)

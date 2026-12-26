@@ -543,3 +543,116 @@ button.signalInfo{display:inline-flex;background:transparent;box-shadow:none;pad
 .quickActions .primary{min-width:0;padding-inline:8px;border-radius:16px}
 .quickActions .quickSettings{display:grid;place-items:center;padding:0;border-radius:16px;background:#493078;color:white;border:1px solid #a38cde}
 .quickActions .quickSettings:hover{background:#644599}
+.puzzleGrid{white-space:pre;text-align:center;flex-basis:100%;font:800 clamp(1.05rem,5vw,1.55rem)/1.25 monospace;margin:auto;font-variant-numeric:tabular-nums}
+ /* Pulso 2.6 · Jerarquía común para las vistas en línea y locales */
+:root{
+  --surface:linear-gradient(145deg,#302451,#1d1836 78%);
+  --line:#ffffff26;
+  --soft:#d0c8e8;
+  --focus:#85f8e2;
+  --radius:20px;
+  --inset:clamp(16px,4vw,28px);
+}
+.app{background:radial-gradient(ellipse at 26% 35%,#402079,transparent 58%),linear-gradient(145deg,#20103f,#100d24 75%)}
+.app header{padding-block:max(16px,env(safe-area-inset-top)) 12px}
+.app .brand .versionTag{position:static;display:inline-block;margin:0 0 0 4px;font:800 .75rem/1.4 'Nunito Sans Variable',sans-serif;color:#d6c9fb;text-transform:none}
+.app header .tools{gap:8px}
+.app header button.icon{width:44px;height:44px;min-height:44px;background:#21193c99;border-color:#ffffff40}
+.app .card,dialog{border:1px solid #68558a;border-radius:var(--radius);background:var(--surface);box-shadow:0 14px 36px #08041f40,inset 0 1px #ffffff0d}
+.app .setup .card,.app .localGame .card{padding:var(--inset);gap:14px}
+.app h2,dialog h2{letter-spacing:-.025em;line-height:1.18;text-wrap:balance}
+.setup h2,.localGame h2:not(.question),dialog h2{font-size:clamp(1.35rem,4.8vw,1.65rem)}
+.app .muted,.app .cacheNote{font-size:.94rem;line-height:1.45;color:var(--soft);font-weight:650}
+.app button.plain,.app .installPulso button.plain{min-height:44px}
+:is(button,input,select,textarea,summary,a):focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.app input:not([type=checkbox],[type=radio],[type=range]),.app select,.app textarea{border-color:#9281ba;background-color:#18132f;border-radius:12px}
+.app input::placeholder,.app textarea::placeholder{color:#beb5d6;opacity:1}
+.app button.primary{border-radius:16px;box-shadow:0 4px 0 #cf8215,0 6px 14px #11092650}
+.app button.primary:active:not(:disabled){box-shadow:0 1px #cf8215;transform:translateY(3px)}
+.setup .card>button:not(.plain){justify-content:flex-start;padding-inline:20px;gap:14px;min-height:56px;margin:0 0 4px;font-size:1.1rem}
+.setup .card>button svg{width:24px;height:24px}
+.setup .join{background:linear-gradient(125deg,#7541cb,#5d36ad);border:1px solid #b592ff;border-radius:16px;box-shadow:0 4px #3d216e}
+.setup .localEntry{background:#201937;border:1px solid #8978ae;border-radius:16px}
+.setup .localEntry svg{color:#cbb4ff}
+.setup .installPulso:not(:empty){border-top:1px solid var(--line);padding-top:6px}
+.setup form.stack{gap:16px}
+.setup #codeHelp{margin-top:-8px}
+.app .connection{padding:clamp(22px,6vw,40px);gap:16px}
+.connection>p:empty{margin:0;line-height:0}
+.connection>svg{width:40px;height:40px;color:#ffb6af}
+.connectingTrack{height:8px;width:min(100%,280px);background:#100d24;border-radius:12px;overflow:hidden;margin:4px auto}
+.connectingTrack:before{content:"";display:block;width:40%;height:100%;border-radius:inherit;background:var(--gold);animation:searchRoom 1.35s ease-in-out infinite alternate}
+@keyframes searchRoom{to{transform:translateX(150%)}}
+.connection .linkDetails{border-top:1px solid var(--line);text-align:left}
+.connection .linkDetails summary{min-height:44px}
+.connection .stages{margin:12px 0}
+.app .bigcode,.roomcode,.clock2,.timer,.player strong,.localGame .row strong,.number22{font-variant-numeric:tabular-nums}
+.app .bigcode{color:var(--gold);letter-spacing:.04em}
+.app .roomAccess{gap:8px 14px;font-size:.92rem}
+.app .roomAccess button.plain{min-height:44px}
+.app .roster h3,.app .standings h3{font-size:1.15rem;letter-spacing:0}
+.app .room .revealPodium{gap:10px;font-variant-numeric:tabular-nums}
+.app .room .revealPodium>div[data-place]{border-radius:14px;gap:8px}
+.app .room .revealPodium>.revealed[data-place="1"]{background:var(--gold);color:#24163c;padding-block:16px}
+.revealPodium b{overflow-wrap:anywhere}
+.revealPodium span{white-space:nowrap;font-weight:900}
+.app .room .play .meta{font-variant-numeric:tabular-nums;gap:8px}
+.app .room .timer{font-variant-numeric:tabular-nums}
+.app .roster .player,.localGame .card>.row{border-top:1px solid var(--line);padding-block:10px;gap:10px}
+.localGame .card>.row strong,.roster .player>.score{color:var(--gold);white-space:nowrap}
+.localGame .card>.row:has(>strong){display:grid;grid-template-columns:minmax(0,1fr) auto}
+.app .question{font-size:clamp(1.4rem,3vw,1.95rem);line-height:1.26;letter-spacing:-.02em;text-wrap:pretty;overflow-wrap:anywhere}
+.app .roundLabel,.app .eyebrow{font-size:.88rem;font-weight:900;letter-spacing:.045em;color:#d8c3ff}
+.app .summary,.app .answer,.app .localAnswer{border-radius:14px;line-height:1.45}
+.app .answer,.app .localAnswer{background:#153639;border:1px solid #59c7ad88;color:#d9fff6}
+.app .answer strong{color:#93f5d9}
+.app .localClock{line-height:1.15;letter-spacing:-.025em}
+.localGame .cacheNote{border-top:1px solid var(--line);padding-top:14px}
+.app .localGame .quickMode{gap:12px;padding-bottom:16px}
+.app .localGame .quickActions{gap:10px}
+.localGame .quickActions .primary{margin:0 0 4px}
+.localGame .quickActions .quickSettings{margin-bottom:4px}
+.app dialog button.ask21{height:38px;min-height:38px;width:38px}
+.app dialog .tiles21 .tileFace{height:auto;min-height:100%;padding:22px 6px 12px}
+.app dialog .tiles21{grid-auto-rows:minmax(112px,auto)}
+.app dialog .tiles21 .tip21{min-height:0;align-self:center}
+.app dialog .tiles21 .tileFace strong{font-size:1.05rem;line-height:1.2}
+.app dialog .tiles21 :is(.t4,.t5) strong{font-size:1.35rem}
+.app dialog .tiles21 .tileFace span{text-wrap:balance}
+.app dialog:has(.tiles21,.edit21){scroll-padding-bottom:84px}
+.ruleStats{margin:12px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.ruleStats>div+div{border-left:1px solid var(--line)}
+.ruleStats dt{color:var(--soft);font-size:.84rem;overflow-wrap:anywhere}
+.ruleStats dd{margin:3px 0 0;color:var(--gold);font-size:1.15rem;font-weight:900;font-variant-numeric:tabular-nums}
+.app .localGame button.participants{min-height:54px;font-size:1.1rem}
+dialog::backdrop{background:#09051dcc}
+dialog .fold,dialog .summary{background:#17132f;border:1px solid #584d78}
+.fold>summary{min-height:48px;line-height:1.4}
+.tiles21 .tileFace,.options21 .tileFace{border-radius:14px;line-height:1.25}
+.tileFace .number22{font-size:1.45rem}
+.tiles21 .tileFace span{font-size:.9rem;line-height:1.35}
+.app .tileFace[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--gold)}
+@media(hover:hover){
+  button:enabled:hover:not(.buzz),summary:hover{filter:brightness(1.12)}
+}
+@media(max-width:480px){
+  .home .hero{max-width:100%;overflow:clip;overflow-clip-margin:8px}
+  .app .home{overflow-x:clip;overflow-clip-margin:8px}
+  .app header .tools{gap:5px}
+  .app .room:not(.grid),.app .localGame{padding-block:12px;margin-block:auto}
+  .app .room .card:not(.connection){padding:16px}
+  .app .home:has(form) .hero{display:none}
+  .app .home:has(form){display:block;margin:auto;width:100%}
+  .app .setup .card{gap:12px}
+  .setup .card>button:not(.plain){padding-inline:14px;gap:12px}
+}
+@media(max-width:360px){
+  .app header .tools{gap:3px}
+  .app header:has(.roomcode){flex-wrap:wrap}
+  .app header:has(.roomcode) .brand{display:none}
+  .app header:has(.roomcode) .tools{width:100%;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){
+  .app *,.app *::before,.app *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .connectingTrack:before{width:100%;background:repeating-linear-gradient(120deg,#ffe16c 0 10px,#af7516 10px 20px)}
+}

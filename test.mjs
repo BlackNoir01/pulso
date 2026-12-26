@@ -3,6 +3,24 @@ import {EventEmitter} from 'node:events'
 import assert from 'node:assert/strict'
 const source=readFileSync('docs/assets/pulso10.js','utf8')
 {
+ const code=source.slice(source.indexOf('function ConnectionView('),source.indexOf('function SignalWarning('))
+ const view=new Function('jsx_runtime_1','react_1','ice_ts_1','connection_ts_1','lucide_react_1','ServiceCheck','needsBrowserHelp',code+';return ConnectionView')(
+  {jsx:(tag,props)=>({tag,...props})},{useState:()=>[false],useEffect:()=>{}},{build:260},
+  {stages:['Señalización','Anfitrión','Enlace directo','Entrada']},{},()=>{},()=>false)
+ const r={failures:[],trace:{},busy:true}
+ const render=()=>JSON.stringify(view({r}))
+ assert.match(render(),/Entrando a la sala/)
+ assert.doesNotMatch(render(),/Señalización|TURN|Detalles técnicos/)
+ r.failures.push({error:{code:'ICE-05',phase:2,title:'Error ICE',help:'Informe'}})
+ assert.match(render(),/Seguimos intentando/)
+ r.paused=true
+ r.busy=false
+ const children=view({r}).children.children.filter(Boolean)
+ assert.match(render(),/Reintentar conexión/)
+ assert.match(JSON.stringify(children.find(x=>x.tag==='details')),/ICE-05/)
+ assert.doesNotMatch(JSON.stringify(children.filter(x=>x.tag!=='details')),/ICE-05|Error ICE/)
+}
+{
  const code=source.slice(source.indexOf('function LocalAnswer('),source.indexOf('function Offline('))
  let visible
  const R={useState:initial=>[visible??initial,value=>{visible=value}]}
@@ -43,8 +61,8 @@ const source=readFileSync('docs/assets/pulso10.js','utf8')
    assert.equal(needsBrowserHelp({error:{code,phase}}),expected)
  }
  assert.doesNotMatch(source,/Simular bloqueo|Simular anfitrión|Probar conexión sin entrar/)
- assert.match(source,/exports.build = 252;/)
- console.log('OK: v2.52 mobile store links and WebRTC error filters')
+ assert.match(source,/exports.build = 260;/)
+ console.log('OK: v2.6 mobile store links and WebRTC error filters')
 }
 const bank=JSON.parse(source.split('"./questions.json":').pop().slice(0,-3))
 let time=100000,host,peers,code
@@ -54,6 +72,38 @@ function load(name,output){
  new Function('exports','require','performance','location',data)(output,k=>({'./game.ts':game,'./questions.json':bank,'./connection.ts':{Trace:class{}},'./ice.ts':{prepareAnswer(){}}})[k],{now:()=>time},{protocol:'https:',hash:''})
 }
 load('game',game);load('net',net)
+{
+ const categories=new Set(bank.map(c=>c.category))
+ assert.equal(categories.size,15)
+ const keys=new Set()
+ for(const c of bank){
+  const key=JSON.stringify([c.q,c.image])
+  assert(!keys.has(key),c.q)
+  keys.add(key)
+  assert([0,1,2].includes(c.level))
+  assert(!/undefined|#inicial/.test(c.q),c.q)
+  assert([c.q,c.a,c.hint,...c.wrong].every(x=>typeof x==='string'&&x.trim()),c.q)
+  assert.equal(c.wrong.length,3,c.q)
+  assert.equal(new Set([c.a,...c.wrong].map(x=>x.trim().toLowerCase())).size,4,c.q)
+ }
+ for(const cat of categories)for(const level of [0,1,2]){
+  const rules=game.rules({cats:[cat],level,rounds:100})
+  const g=new game.Party({b:{rules,players:[{id:'p',online:true,name:'A'}]}})
+  const pool=g.list()
+  assert(new Set(pool.map(c=>c.q)).size>=100,cat+' '+level)
+  assert(pool.every(c=>c.category===cat&&c.level===level))
+  g.begin(0)
+  assert.equal(g.cards.length,100)
+  const seen=new Set()
+  for(let i=1;i<=100;i++){
+   g.advance(i*1000)
+   assert.equal(g.b.round,i)
+   seen.add(JSON.stringify([g.b.question,g.b.picture]))
+  }
+  assert.equal(seen.size,100)
+ }
+ console.log('OK:',bank.length,'preguntas, 45 combinaciones de 100 rondas únicas')
+}
 // Exercise the real client connection path before replacing init for gameplay tests.
 {
  const channel = new EventEmitter()

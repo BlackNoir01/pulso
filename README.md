@@ -1,4 +1,9 @@
-# Pulso v2.52
+# Pulso v2.6
+
+El banco incluye **5.605 preguntas** en 15 categorías. Cada categoría tiene al menos 100 preguntas por dificultad antes de las exclusiones personales. «Mis preguntas» conserva solo las que añadas.
+
+La v2.6 renueva la interfaz y simplifica la espera al crear, entrar o recuperar una sala. Si falla la conexión, abre **Detalles técnicos** para consultar el diagnóstico. Consulta [los cambios y pruebas](Pulso_v2.6.md).
+
 [ Jugar en GitHub Pages ](https://blacknoir01.github.io/pulso/)
 ## Instalación y conexión
 
