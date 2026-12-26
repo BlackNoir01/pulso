@@ -5,7 +5,7 @@ const source=readFileSync('docs/assets/pulso10.js','utf8')
 {
  const code=source.slice(source.indexOf('function ConnectionView('),source.indexOf('function SignalWarning('))
  const view=new Function('jsx_runtime_1','react_1','ice_ts_1','connection_ts_1','lucide_react_1','ServiceCheck','needsBrowserHelp',code+';return ConnectionView')(
-  {jsx:(tag,props)=>({tag,...props})},{useState:()=>[false],useEffect:()=>{}},{build:261},
+  {jsx:(tag,props)=>({tag,...props})},{useState:()=>[false],useEffect:()=>{}},{build:262},
   {stages:['Señalización','Anfitrión','Enlace directo','Entrada']},{},()=>{},()=>false)
  const r={failures:[],trace:{},busy:true}
  const render=()=>JSON.stringify(view({r}))
@@ -61,8 +61,8 @@ const source=readFileSync('docs/assets/pulso10.js','utf8')
    assert.equal(needsBrowserHelp({error:{code,phase}}),expected)
  }
  assert.doesNotMatch(source,/Simular bloqueo|Simular anfitrión|Probar conexión sin entrar/)
- assert.match(source,/exports.build = 261;/)
- console.log('OK: v2.61 mobile store links and WebRTC error filters')
+ assert.match(source,/exports.build = 262;/)
+ console.log('OK: v2.62 mobile store links and WebRTC error filters')
 }
 const bank=JSON.parse(source.split('"./questions.json":').pop().slice(0,-3))
 let time=100000,host,peers,code
@@ -76,7 +76,7 @@ load('game',game);load('net',net)
  const scan=source.slice(source.indexOf('function roomFromQR('),source.indexOf('function ScanRoom('))
  const parse=new Function('valid',scan+';return roomFromQR')(s=>/^[A-Z2-9]{6}$/.test(s))
  const base='https://blacknoir01.github.io/pulso/'
- assert.equal(parse(base+'?sala=ABC234&v=261',base),'ABC234')
+ assert.equal(parse(base+'?sala=ABC234&v=262',base),'ABC234')
  for(const link of ['https://example.org/?sala=ABC234',base+'?sala=X',base+'?sala=ABC234#tv',base+'?sala=ABC234&sala=ABC234','ABC234'])
   assert.equal(parse(link,base),'')
 }

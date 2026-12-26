@@ -13,7 +13,7 @@ s=s[:i]+src('extra.js')+"""
 const teamName=['Coral','Turquesa']
 
 """+src('cloud.js')+'\n'+src('panel.js')+'\n'+src('offline.js')+'\n'+src('scanner.js')+'\n'+src('main.js')+'\n'+s[j:]
-s=s.replace('exports.build = 17;', 'exports.build = 261;').replace("remote===17?", "remote===261?'2.61':remote===260?'2.6':remote===252?'2.52':remote===251?'2.51':remote===250?'2.5':remote===243?'2.43':remote===242?'2.42':remote===241?'2.41':remote===231?'2.31':remote===24?'2.4':remote===23?'2.3':remote===22?'2.2':remote===21?'2.1':remote===17?").replace('v1.17','v2.61')
+s=s.replace('exports.build = 17;', 'exports.build = 262;').replace("remote===17?", "remote===262?'2.62':remote===261?'2.61':remote===260?'2.6':remote===252?'2.52':remote===251?'2.51':remote===250?'2.5':remote===243?'2.43':remote===242?'2.42':remote===241?'2.41':remote===231?'2.31':remote===24?'2.4':remote===23?'2.3':remote===22?'2.2':remote===21?'2.1':remote===17?").replace('v1.17','v2.62')
 bank,groups=[],[]
 files=sorted(P('src/questions').glob('*.json'))
 categories=[json.loads(file.read_text(encoding='utf8')) for file in files]

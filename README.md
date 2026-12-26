@@ -1,6 +1,6 @@
-# Pulso v2.61
+# Pulso v2.62
 
-En **Unirme a una sala**, pulsa **Escanear QR** o escribe el código. El lector procesa la imagen en tu dispositivo. Cuando el anfitrión pulsa **Cerrar sala**, los jugadores conectados vuelven al inicio. Consulta [los cambios y pruebas de la v2.61](Pulso_v2.61.md).
+En **Unirme a una sala**, escribe tu nombre o usa el que tienes guardado. Pulsa **Escanear QR** para entrar directamente. Si escaneas primero, el código se conserva y puedes escribir tu nombre y pulsar Intro. También puedes ingresar el código manualmente. El lector procesa la imagen en tu dispositivo. Cuando el anfitrión pulsa **Cerrar sala**, los jugadores conectados vuelven al inicio. Consulta [los cambios y pruebas de la v2.61](Pulso_v2.61.md).
 
 El banco incluye **5.605 preguntas** en 15 categorías. Cada categoría tiene al menos 100 preguntas por dificultad antes de las exclusiones personales. «Mis preguntas» conserva solo las que añadas.
 

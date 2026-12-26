@@ -44,7 +44,7 @@ function ScanRoom({close,found}) {
                 if(done)return stop()
                 stream.getVideoTracks()[0].onended=()=>error()
                 player.srcObject=stream
-                await Promise.all([player.play(),import('./jsQR.js?v=2611')])
+                await Promise.all([player.play(),import('./jsQR.js?v=2621')])
                 if(done)return
                 const canvas=document.createElement('canvas')
                 canvas.width=canvas.height=480
