@@ -42,7 +42,7 @@ function ConnectionView({ r, leave }) {
         last && h('details',{className:'linkDetails',children:[
             h('summary',{children:'Detalles técnicos'}),
             technical && h('p',{children:last.error.title+'. '+last.error.help}),
-            h('small',{children:'Intento '+r.attempt+' · '+last.error.code+' · Pulso v2.6'+
+            h('small',{children:'Intento '+r.attempt+' · '+last.error.code+' · Pulso v2.61'+
                 (r.trace.answer?' · '+connection_ts_1.hostVersion(r.trace.hostBuild):'')}),
             h('div',{className:'stages','aria-label':'Último intento fallido',
                 children:connection_ts_1.stages.slice(0,r.host?1:r.probe?3:4).map((label,i)=>

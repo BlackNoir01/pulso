@@ -1,6 +1,10 @@
-# Pulso v2.6
+# Pulso v2.61
+
+En **Unirme a una sala**, pulsa **Escanear QR** o escribe el código. El lector procesa la imagen en tu dispositivo. Cuando el anfitrión pulsa **Cerrar sala**, los jugadores conectados vuelven al inicio. Consulta [los cambios y pruebas de la v2.61](Pulso_v2.61.md).
 
 El banco incluye **5.605 preguntas** en 15 categorías. Cada categoría tiene al menos 100 preguntas por dificultad antes de las exclusiones personales. «Mis preguntas» conserva solo las que añadas.
+
+Para editar el contenido abre [el archivo de cada categoría](src/questions/README.md). Pulso alterna formatos y espacia temas y respuestas repetidas incluso al elegir una sola categoría.
 
 La v2.6 renueva la interfaz y simplifica la espera al crear, entrar o recuperar una sala. Si falla la conexión, abre **Detalles técnicos** para consultar el diagnóstico. Consulta [los cambios y pruebas](Pulso_v2.6.md).
 

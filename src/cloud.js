@@ -19,7 +19,14 @@ class Direct {
  get error(){return this.connected?this.issue:this.net.status}
  refresh(redraw=true){
  const n=this.net
- if(!n||n.stopped)return
+ if(!n)return
+ if(n.terminal){
+  clearTimeout(this.openTimer)
+  this.b=this.game.b=undefined
+  if(redraw)this.notify()
+  return
+ }
+ if(n.stopped)return
  this.b=this.game.b=this.host?game_ts_1.stateFor(n.game,{id:'host'},true,false,n.room):n.b
  clearTimeout(this.openTimer)
  const view=this.b
@@ -115,7 +122,7 @@ function TVLink({r,b}){
 function Reports({r,b}){
  return popupBody('Preguntas reportadas · '+b.reports.length,[
  !b.reports.length&&H('p',{children:'No hay preguntas reportadas.'}),
- ...b.reports.map(x=>H('div',{children:[H('b',{children:x.q}),H('p',{children:x.by+' · '+x.reason}),button('Excluir en próximas salas',()=>{saveLocal('blocked',JSON.stringify([...new Set([...stored('blocked',[]),x.q])]));r.call('dismiss',{q:x.q})}),button('Descartar',()=>r.call('dismiss',{q:x.q}),'plain')]},x.q)),
+ ...b.reports.map(x=>H('div',{children:[H('b',{children:x.prompt||x.q}),H('p',{children:x.by+' · '+x.reason}),button('Excluir en próximas salas',()=>{saveLocal('blocked',JSON.stringify([...new Set([...stored('blocked',[]),x.q])]));r.call('dismiss',{q:x.q})}),button('Descartar',()=>r.call('dismiss',{q:x.q}),'plain')]},x.q)),
  button('Restablecer preguntas excluidas',e=>{saveLocal('blocked','[]');e.currentTarget.textContent='Restablecidas'},'plain')])
 }
 function Report({r}){

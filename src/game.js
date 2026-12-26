@@ -177,7 +177,7 @@ class Game {
         if (b.round === this.resetAt)
             this.pool.forEach(c => this.seen.delete(c.q));
         this.seen.add(card.q);
-        this.b = { ...empty(b.rules), round: b.round + 1, players: b.players, stage: 'read', turn: (0, exports.random)(), question: card.q, answer: card.a, category: card.category };
+        this.b = { ...empty(b.rules), round: b.round + 1, players: b.players, stage: 'read', turn: (0, exports.random)(), question: card.prompt || card.q, answer: card.a, category: card.category };
         this.group = 0;
         this.tail = [];
     }

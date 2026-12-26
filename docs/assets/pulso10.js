@@ -452,11 +452,11 @@ function summary(entry) {
     ].join('\n');
 }
 function report(entries, role, service) {
-    return ['Pulso · Conexión v2.6' + ' · ' + role, browserLabel(navigator.userAgent),
+    return ['Pulso · Conexión v2.61' + ' · ' + role, browserLabel(navigator.userAgent),
         'Servicio ' + service + ' · ' + new Date().toISOString(), ...entries.map(summary)].join('\n');
 }
 function hostVersion(remote) {
-    return remote ? 'Anfitrión v' + (remote===260?'2.6':remote===252?'2.52':remote===251?'2.51':remote===250?'2.5':remote===243?'2.43':remote===242?'2.42':remote===241?'2.41':remote===231?'2.31':remote===24?'2.4':remote===23?'2.3':remote===22?'2.2':remote===21?'2.1':remote===17?'1.17':remote===16?'1.16':remote===15?'1.15':remote===14?'1.14':remote===13?'1.13':remote===12?'1.12':remote===11?'1.11':remote===10?'1.10':remote) + (remote === ice_ts_1.build ? ' · Misma versión' : ' · Versiones distintas') : 'Versión del anfitrión sin confirmar';
+    return remote ? 'Anfitrión v' + (remote===261?'2.61':remote===260?'2.6':remote===252?'2.52':remote===251?'2.51':remote===250?'2.5':remote===243?'2.43':remote===242?'2.42':remote===241?'2.41':remote===231?'2.31':remote===24?'2.4':remote===23?'2.3':remote===22?'2.2':remote===21?'2.1':remote===17?'1.17':remote===16?'1.16':remote===15?'1.15':remote===14?'1.14':remote===13?'1.13':remote===12?'1.12':remote===11?'1.11':remote===10?'1.10':remote) + (remote === ice_ts_1.build ? ' · Misma versión' : ' · Versiones distintas') : 'Versión del anfitrión sin confirmar';
 }
 function selectedRoute(stats) {
     let id, chosen;
@@ -513,7 +513,7 @@ function LinkDetails({ r }) {
     const [text, setText] = (0, react_1.useState)('');
     const t = r.trace;
     return (0, jsx_runtime_1.jsxs)("details", { className: "linkDetails", onToggle: e => { if (e.currentTarget.open)
-            setText((0, connection_ts_1.connectedReport)(t, r.service)); }, children: [(0, jsx_runtime_1.jsxs)("summary", { children: ["Detalles de conexi\u00F3n \u00B7 v2.6"] }), (0, jsx_runtime_1.jsx)("p", { children: (0, connection_ts_1.hostVersion)(t.hostBuild) }), (0, jsx_runtime_1.jsx)("p", { children: t.mode === 'inverso' ? 'Enlace iniciado por el anfitrión' : t.mode === 'LAN' ? 'Enlace local' : 'Enlace iniciado por el jugador' }), text && (0, jsx_runtime_1.jsx)(CopyReport, { value: text })] });
+            setText((0, connection_ts_1.connectedReport)(t, r.service)); }, children: [(0, jsx_runtime_1.jsxs)("summary", { children: ["Detalles de conexi\u00F3n \u00B7 v2.61"] }), (0, jsx_runtime_1.jsx)("p", { children: (0, connection_ts_1.hostVersion)(t.hostBuild) }), (0, jsx_runtime_1.jsx)("p", { children: t.mode === 'inverso' ? 'Enlace iniciado por el anfitrión' : t.mode === 'LAN' ? 'Enlace local' : 'Enlace iniciado por el jugador' }), text && (0, jsx_runtime_1.jsx)(CopyReport, { value: text })] });
 }
 function ServiceCheck({ room, auto = false }) {
     const [results, save] = (0, react_1.useState)([]);
@@ -625,7 +625,7 @@ function ConnectionView({ r, leave }) {
         last && h('details',{className:'linkDetails',children:[
             h('summary',{children:'Detalles técnicos'}),
             technical && h('p',{children:last.error.title+'. '+last.error.help}),
-            h('small',{children:'Intento '+r.attempt+' · '+last.error.code+' · Pulso v2.6'+
+            h('small',{children:'Intento '+r.attempt+' · '+last.error.code+' · Pulso v2.61'+
                 (r.trace.answer?' · '+connection_ts_1.hostVersion(r.trace.hostBuild):'')}),
             h('div',{className:'stages','aria-label':'Último intento fallido',
                 children:connection_ts_1.stages.slice(0,r.host?1:r.probe?3:4).map((label,i)=>
@@ -872,7 +872,7 @@ class Game {
         if (b.round === this.resetAt)
             this.pool.forEach(c => this.seen.delete(c.q));
         this.seen.add(card.q);
-        this.b = { ...empty(b.rules), round: b.round + 1, players: b.players, stage: 'read', turn: (0, exports.random)(), question: card.q, answer: card.a, category: card.category };
+        this.b = { ...empty(b.rules), round: b.round + 1, players: b.players, stage: 'read', turn: (0, exports.random)(), question: card.prompt || card.q, answer: card.a, category: card.category };
         this.group = 0;
         this.tail = [];
     }
@@ -1014,47 +1014,6 @@ function buzzerState(b, id, sent, now) {
     return 'blocked';
 }
 
-const extra=[
-['Anime','¿Cómo se llama el cómic japonés?','Manga','Manhwa','Cómic franco-belga','Webtoon'],
-['Anime','¿Qué país es la cuna del anime?','Japón','Corea del Sur','China','India'],
-['Anime','¿Qué es un seiyū?','Actor de voz','Guionista','Dibujante','Productor'],
-['Anime','¿Qué término designa la canción de apertura de un anime?','Opening','Ending','OVA','Omake'],
-['Anime','¿Qué estudio produjo El viaje de Chihiro?','Studio Ghibli','Madhouse','Bones','Trigger'],
-['Anime','¿Qué significa el género mecha?','Robots y máquinas','Deportes','Cocina','Misterio'],
-['Anime','¿Qué significa isekai en español?','Otro mundo','Vida cotidiana','Futuro','Héroe'],
-['Anime','¿Qué director creó la película Your Name?','Makoto Shinkai','Mamoru Hosoda','Satoshi Kon','Isao Takahata'],
-['Anime','¿Qué es un episodio de relleno en una adaptación?','Contenido añadido a la historia original','El capítulo final','Un avance','Un doblaje'],
-['Anime','¿Qué término japonés describe la animación de movimiento muy elaborado?','Sakuga','Shōjo','Josei','Omake'],
-['Fútbol','¿Cuántos jugadores tiene cada equipo en cancha al comenzar un partido reglamentario completo?','11','9','10','12'],
-['Fútbol','¿Cuántos minutos dura el tiempo reglamentario de un partido adulto sin añadidos?','90','60','80','100'],
-['Fútbol','¿Qué tarjeta indica expulsión?','Roja','Verde','Amarilla','Azul'],
-['Fútbol','¿A cuántos metros del arco está el punto penal?','11','10','12','9'],
-['Fútbol','¿Qué país ganó el Mundial masculino de 2022?','Argentina','Francia','Brasil','Alemania'],
-['Fútbol','¿Qué selección ganó el primer Mundial masculino en 1930?','Uruguay','Brasil','Argentina','Italia'],
-['Fútbol','¿Qué jugador peruano es apodado el Depredador?','Paolo Guerrero','Claudio Pizarro','Jefferson Farfán','Teófilo Cubillas'],
-['Fútbol','¿Qué selección ganó la Eurocopa masculina de 2016?','Portugal','España','Italia','Alemania'],
-['Fútbol','¿Qué club ganó la primera Copa Libertadores en 1960?','Peñarol','Boca Juniors','Santos','Olimpia'],
-['Fútbol','¿Quién marcó el gol de la final del Mundial masculino de 2010?','Andrés Iniesta','David Villa','Xavi','Fernando Torres'],
-['Internet','¿Qué significa el emoji de un corazón en muchas redes sociales?','Me gusta','Bloquear','Silenciar','Descargar'],
-['Internet','¿Qué símbolo se usa para iniciar un hashtag?','#','@','&','%'],
-['Internet','¿Qué es un meme de internet?','Una idea que se comparte y transforma','Un antivirus','Una conexión','Un dominio'],
-['Internet','¿Cómo se llama una emisión de video en directo?','Streaming en vivo','Pódcast grabado','Blog','Foro'],
-['Internet','¿Qué significan las siglas DM en redes sociales?','Mensaje directo','Dato móvil','Descarga manual','Dominio mayor'],
-['Internet','¿Qué formato de imagen animada tiene tres letras y comienza por G?','GIF','PNG','JPG','SVG'],
-['Internet','¿En qué año se publicó el primer video de YouTube?','2005','2003','2007','2009'],
-['Internet','¿Cómo se tituló el primer video de YouTube?','Me at the zoo','Hello world','My first video','Welcome'],
-['Internet','¿Qué significa AMA en una entrevista abierta en Reddit?','Ask Me Anything','All My Answers','A Media App','Another Music Album'],
-['Internet','¿Qué término describe una broma que redirige a un videoclip de Rick Astley?','Rickroll','Clickwrap','Baitcast','Doomscrolling']
-].map(([category,q,a,...wrong],i)=>({category,q,a,wrong,hint:'Empieza por '+a[0]+' y tiene '+a.length+' caracteres.',level:Math.floor(i%10/4)}))
-const visuals=[
-['🇵🇪','Perú'],['🇯🇵','Japón'],['🇧🇷','Brasil'],['🇨🇦','Canadá'],['🇺🇾','Uruguay'],['🇰🇷','Corea del Sur'],['🇬🇷','Grecia'],['🇿🇦','Sudáfrica'],['🇳🇵','Nepal'],['🇧🇹','Bután'],
-['♞','Caballo'],['♜','Torre'],['♝','Alfil'],['♛','Reina'],['♚','Rey'],['♟','Peón'],
-['⚡ PULSO','Pulso'],['♻','Reciclaje'],['☮','Paz'],['☢','Radiactividad'],['☣','Riesgo biológico']]
-visuals.forEach(([image,a],i)=>{
- const group=i<10?0:i<16?1:2;
- const wrong=visuals.filter((v,k)=>k!==i&&(k<10?0:k<16?1:2)===group).slice(0,3).map(v=>v[1])
- extra.push({category:'Visuales',image:i===16?'logo':image,q:['¿A qué país pertenece esta bandera?','¿Qué pieza de ajedrez muestra esta silueta?','¿Qué representa este símbolo?'][group],a,wrong,hint:'Tiene '+a.length+' letras.',level:i%3})
-})
 const modes={classic:'Clásico',life:'Muerte súbita',team:'Equipos',clock:'Contrarreloj',bet:'Apuesta',cut:'Eliminación'}
 const descriptions={classic:'Gana quien sume más puntos.',life:'Tres vidas. Un error o una salida en falso cuesta una vida. Gana el último en pie.',team:'Dos equipos equilibrados por orden de entrada. Se suman los puntos de sus integrantes.',clock:'Consigue más puntos antes de que acabe el tiempo o se agoten las rondas.',bet:'Arriesga hasta 3 de tus puntos antes de cada pregunta. Si aciertas sumas la apuesta. Si no, la pierdes.',cut:'Cada cinco rondas sale quien tenga menos puntos. Si hay empate, sale quien tenga menos aciertos o peor tiempo medio.'}
 const avatars=['🦊','🐼','🐸','🐯','🐙','🦁','🐱','🦉','🐨','🐧','🐵','🦄']
@@ -1067,2404 +1026,480 @@ const badges2=[
  ['Cometa','M15 27 L35 5 L55 27 L35 49 Z M35 5 V49 Q48 54 35 65 M15 27 H55'],
  ['Ancla','M35 20 V59 M21 30 H49 M9 40 Q35 77 61 40 M9 40 V51 M61 40 V51 M27 13 A8 8 0 1 0 43 13 A8 8 0 1 0 27 13']
 ]
-badges2.forEach(([a],i)=>extra.push({category:'Visuales',q:'¿Qué representa este logotipo?',a,wrong:badges2.map(x=>x[0]).filter(x=>x!==a),image:'badge'+i,level:0,hint:'Empieza por '+a[0]}))
 
 const bank=require("./questions.json")
-// El módulo de juego y la interfaz comparten el mismo array de preguntas.
-bank.push(...extra)
-function expandCatalog(){
- // Cada fila contiene una referencia y datos independientes. Las opciones
- // proceden de la misma columna. El orden final se mezcla al usar el comodín.
- function group(category,templates,data){
-  const rows=data.trim().split('\n').map(line=>line.trim().split('|'))
-  templates.forEach((pattern,index)=>{
-   if(!pattern)return
-   // Un patrón simple sigue el orden fácil, media y difícil. Los patrones
-   // explícitos permiten invertir la pregunta o saltar una columna vacía.
-   const [level,text,col=index+1,required]=Array.isArray(pattern)?pattern:[index,pattern]
-   const choices=[...new Set(rows.map(row=>row[col]).filter(Boolean))]
-   rows.forEach((row,i)=>{
-    const a=row[col]
-    if(!a||(required!=null&&!row[required]))return
-    const q=text.replace(/#(inicial|\d?)/g,(_,n)=>n==='inicial'?a[0]:row[+n])
-    const alternatives=choices.filter(v=>v!==a&&!q.includes('«'+v+'»'))
-    const similar=text.includes('#inicial')?alternatives.filter(v=>v[0]===a[0]):[]
-    const others=similar.length>=3?similar:alternatives
-    const wrong=[0,1,2].map(j=>others[(i*7+j)%others.length])
-    const clue=row.slice(1).find((v,k)=>v&&v!==a&&!q.includes(v)&&!v.includes(a)&&!a.includes(v)&&templates[k])
-    const hint=clue&&isNaN(+clue)&&isNaN(+a)?'Otro dato relacionado: '+clue+'.':
-      /^\d+$/.test(a)?'Está entre '+Math.max(0,+a-2-i%6)+' y '+(+a+7-i%6)+'.':
-      'Empieza por '+a[0]+' y tiene '+Array.from(a.replace(/ /g,'')).length+' caracteres sin espacios.'
-    bank.push({category,level,q,a,wrong,hint})
-   })
-  })
- }
- const football=(t,d)=>group('Fútbol',t,d)
- football(['¿Qué selección ganó el Mundial masculino de #?','¿Qué selección fue subcampeona del Mundial masculino de #?','¿Quién dirigió a la selección campeona del Mundial masculino de #?'],`
-1930||Argentina|Alberto Suppici
-1934|Italia|Checoslovaquia|Vittorio Pozzo
-1938|Italia|Hungría|Vittorio Pozzo
-1950|Uruguay|Brasil|Juan López Fontana
-1954|Alemania Federal|Hungría|Sepp Herberger
-1958|Brasil|Suecia|Vicente Feola
-1962|Brasil|Checoslovaquia|Aymoré Moreira
-1966|Inglaterra|Alemania Federal|Alf Ramsey
-1970|Brasil|Italia|Mário Zagallo
-1974|Alemania Federal|Países Bajos|Helmut Schön
-1978|Argentina|Países Bajos|César Luis Menotti
-1982|Italia|Alemania Federal|Enzo Bearzot
-1986|Argentina|Alemania Federal|Carlos Bilardo
-1990|Alemania Federal|Argentina|Franz Beckenbauer
-1994|Brasil|Italia|Carlos Alberto Parreira
-1998|Francia|Brasil|Aimé Jacquet
-2002|Brasil|Alemania|Luiz Felipe Scolari
-2006|Italia|Francia|Marcello Lippi
-2010|España|Países Bajos|Vicente del Bosque
-2014|Alemania|Argentina|Joachim Löw
-2018|Francia|Croacia|Didier Deschamps
-2022||Francia|Lionel Scaloni`)
- football(['¿Qué país representó # en el fútbol internacional absoluto?','¿Con qué club debutó # en la máxima categoría de la liga de su país natal?','¿En qué ciudad nació el futbolista #?'],`
-Lionel Messi|Argentina||Rosario
-Cristiano Ronaldo|Portugal|Sporting de Portugal|Funchal
-Diego Maradona|Argentina|Argentinos Juniors|Lanús
-Pelé|Brasil||Três Corações
-Neymar|Brasil|Santos|Mogi das Cruzes
-Luis Suárez (nacido en 1987)|Uruguay|Nacional|Salto
-Edinson Cavani|Uruguay|Danubio|Salto
-Zinedine Zidane|Francia|Cannes|Marsella
-Kylian Mbappé|Francia|Mónaco|París
-Thierry Henry|Francia|Mónaco|Les Ulis
-Ronaldinho|Brasil|Grêmio|Porto Alegre
-Ronaldo Nazário|Brasil|Cruzeiro|Río de Janeiro
-Kaká|Brasil|São Paulo|Brasilia
-Luka Modrić|Croacia|Dinamo Zagreb|Zadar
-Paolo Guerrero|Perú||Lima
-Claudio Pizarro|Perú|Deportivo Pesquero|Callao
-Jefferson Farfán|Perú|Alianza Lima|Lima
-Teófilo Cubillas|Perú|Alianza Lima|Lima
-Roberto Baggio|Italia|Fiorentina|Caldogno
-Gianluigi Buffon|Italia|Parma|Carrara
-Francesco Totti|Italia|Roma|Roma
-Andrés Iniesta|España|Barcelona|Fuentealbilla
-Xavi Hernández|España|Barcelona|Terrassa
-Iker Casillas|España|Real Madrid|Móstoles
-Sergio Ramos|España|Sevilla|Camas
-Fernando Torres|España|Atlético de Madrid|Fuenlabrada
-David Beckham|Inglaterra|Manchester United|Londres
-Wayne Rooney|Inglaterra|Everton|Liverpool
-Steven Gerrard|Inglaterra|Liverpool|Whiston
-Erling Haaland|Noruega||Leeds
-Johan Cruyff|Países Bajos|Ajax|Ámsterdam
-Marco van Basten|Países Bajos|Ajax|Utrecht
-Robert Lewandowski|Polonia|Lech Poznań|Varsovia
-Mohamed Salah|Egipto|Al Mokawloon|Nagrig
-Didier Drogba|Costa de Marfil||Abiyán
-Samuel Eto’o|Camerún||Duala`)
- football(['¿De qué país es el club de fútbol #?','¿En qué ciudad tiene su sede el club #?','¿En qué año se fundó el club #?'],`
-Boca Juniors|Argentina|Buenos Aires|1905
-River Plate|Argentina|Buenos Aires|1901
-Newell’s Old Boys|Argentina|Rosario|1903
-Estudiantes de La Plata|Argentina||1905
-Alianza Lima|Perú||1901
-Universitario de Deportes|Perú|Lima|1924
-Sporting Cristal|Perú|Lima|1955
-Melgar|Perú|Arequipa|1915
-Cienciano|Perú|Cusco|1901
-Flamengo|Brasil|Río de Janeiro|1895
-Palmeiras|Brasil|São Paulo|1914
-Corinthians|Brasil|São Paulo|1910
-Grêmio|Brasil|Porto Alegre|1903
-Cruzeiro|Brasil|Belo Horizonte|1921
-Colo-Colo|Chile|Santiago|1925
-Atlético Nacional|Colombia|Medellín|1947
-Millonarios|Colombia|Bogotá|1946
-Olimpia de Paraguay||Asunción|1902
-Emelec|Ecuador|Guayaquil|1929
-Pumas UNAM|México|Ciudad de México|1954
-Juventus|Italia|Turín|1897
-Inter de Milán|Italia||1908
-Lazio|Italia|Roma|1900
-Fiorentina|Italia|Florencia|1926
-Ajax|Países Bajos|Ámsterdam|1900
-Feyenoord|Países Bajos|Róterdam|1908
-Benfica|Portugal|Lisboa|1904
-Sporting de Portugal||Lisboa|1906
-Celtic|Escocia|Glasgow|1887
-Arsenal FC|Inglaterra|Londres|1886
-Chelsea FC|Inglaterra|Londres|1905
-Everton FC|Inglaterra|Liverpool|1878
-Aston Villa|Inglaterra|Birmingham|1874
-Real Betis|España|Sevilla|1907
-Real Sociedad|España|San Sebastián|1909
-Athletic Club|España|Bilbao|1898
-Villarreal CF|España||1923
-Bayern de Múnich|Alemania||1900
-Borussia Dortmund|Alemania||1909
-Paris Saint-Germain|Francia||1970
-Olympique de Lyon|Francia||1950
-Galatasaray|Turquía|Estambul|1905`)
- football(['¿Quién ganó la final de la Champions masculina de #?','¿Qué equipo perdió la final de la Champions masculina de #?','¿Qué ciudad recibió la final de la Champions masculina de #?'],`
-1999|Manchester United|Bayern de Múnich|Barcelona
-2003|AC Milan|Juventus|Mánchester
-2004|Porto|Mónaco|Gelsenkirchen
-2005|Liverpool|AC Milan|Estambul
-2006|Barcelona|Arsenal|París (Saint-Denis)
-2007|AC Milan|Liverpool|Atenas
-2008|Manchester United|Chelsea|Moscú
-2009|Barcelona|Manchester United|Roma
-2010|Inter de Milán|Bayern de Múnich|Madrid
-2011|Barcelona|Manchester United|Londres
-2012|Chelsea|Bayern de Múnich|Múnich
-2013|Bayern de Múnich|Borussia Dortmund|Londres
-2014|Real Madrid|Atlético de Madrid|Lisboa
-2015|Barcelona|Juventus|Berlín
-2016|Real Madrid|Atlético de Madrid|Milán
-2017|Real Madrid|Juventus|Cardiff
-2018|Real Madrid|Liverpool|Kiev
-2019|Liverpool|Tottenham|Madrid
-2020|Bayern de Múnich|Paris Saint-Germain|Lisboa
-2021|Chelsea|Manchester City|Oporto
-2022|Real Madrid|Liverpool|París (Saint-Denis)
-2023|Manchester City|Inter de Milán|Estambul
-2024|Real Madrid|Borussia Dortmund|Londres`)
- // País, continente, capital y moneda. Los nombres en español son los de uso habitual.
- const world=`Argentina|América|Buenos Aires|Peso argentino|ar
-Bolivia|América|Sucre|Boliviano|bo
-Brasil|América|Brasilia|Real|br
-Canadá|América|Ottawa|Dólar canadiense|ca
-Chile|América|Santiago|Peso chileno|cl
-Colombia|América|Bogotá|Peso colombiano|co
-Costa Rica|América|San José|Colón costarricense|cr
-Cuba|América|La Habana|Peso cubano|cu
-Ecuador|América|Quito|Dólar estadounidense|ec
-Guatemala|América|Ciudad de Guatemala|Quetzal|gt
-Honduras|América|Tegucigalpa|Lempira|hn
-Jamaica|América|Kingston|Dólar jamaicano|jm
-México|América|Ciudad de México|Peso mexicano|mx
-Nicaragua|América|Managua|Córdoba|ni
-Paraguay|América|Asunción|Guaraní|py
-Perú|América|Lima|Sol|pe
-Uruguay|América|Montevideo|Peso uruguayo|uy
-Venezuela|América|Caracas|Bolívar|ve
-Estados Unidos|América|Washington D. C.|Dólar estadounidense|us
-Haití|América|Puerto Príncipe|Gourde|ht
-Surinam|América|Paramaribo|Dólar surinamés|sr
-Guyana|América|Georgetown|Dólar guyanés|gy
-Belice|América|Belmopán|Dólar beliceño|bz
-República Dominicana|América|Santo Domingo|Peso dominicano|do
-Alemania|Europa|Berlín|Euro|de
-Austria|Europa|Viena|Euro|at
-Bélgica|Europa|Bruselas|Euro|be
-España|Europa|Madrid|Euro|es
-Francia|Europa|París|Euro|fr
-Italia|Europa|Roma|Euro|it
-Portugal|Europa|Lisboa|Euro|pt
-Irlanda|Europa|Dublín|Euro|ie
-Islandia|Europa|Reikiavik|Corona islandesa|is
-Reino Unido|Europa|Londres|Libra esterlina|uk
-Noruega|Europa|Oslo|Corona noruega|no
-Suecia|Europa|Estocolmo|Corona sueca|se
-Dinamarca|Europa|Copenhague|Corona danesa|dk
-Finlandia|Europa|Helsinki|Euro|fi
-Grecia|Europa|Atenas|Euro|gr
-Polonia|Europa|Varsovia|Zloty|pl
-Hungría|Europa|Budapest|Florín húngaro|hu
-Rumanía|Europa|Bucarest|Leu rumano|ro
-Eslovaquia|Europa|Bratislava|Euro|sk
-Eslovenia|Europa|Liubliana|Euro|si
-Croacia|Europa|Zagreb|Euro|hr
-Serbia|Europa|Belgrado|Dinar serbio|rs
-Albania|Europa|Tirana|Lek|al
-Estonia|Europa|Tallin|Euro|ee
-Letonia|Europa|Riga|Euro|lv
-Lituania|Europa|Vilna|Euro|lt
-Ucrania|Europa|Kiev|Grivna|ua
-Chequia|Europa|Praga|Corona checa|cz
-Malta|Europa|La Valeta|Euro|mt
-Australia|Oceanía|Canberra|Dólar australiano|au
-Nueva Zelanda|Oceanía|Wellington|Dólar neozelandés|nz
-Fiyi|Oceanía|Suva|Dólar fiyiano|fj
-Samoa|Oceanía|Apia|Tala|ws
-Tonga|Oceanía|Nukualofa|Paanga|to
-Papúa Nueva Guinea|Oceanía|Puerto Moresby|Kina|pg
-Vanuatu|Oceanía|Port Vila|Vatu|vu
-Japón|Asia|Tokio|Yen|jp
-China|Asia|Pekín|Yuan|cn
-India|Asia|Nueva Delhi|Rupia india|in
-Corea del Sur|Asia|Seúl|Won surcoreano|kr
-Corea del Norte|Asia|Pionyang|Won norcoreano|kp
-Tailandia|Asia|Bangkok|Baht|th
-Vietnam|Asia|Hanói|Dong|vn
-Filipinas|Asia|Manila|Peso filipino|ph
-Camboya|Asia|Nom Pen|Riel|kh
-Laos|Asia|Vientián|Kip|la
-Nepal|Asia|Katmandú|Rupia nepalesa|np
-Bután|Asia|Timbu|Ngultrum|bt
-Mongolia|Asia|Ulán Bator|Tugrik|mn
-Pakistán|Asia|Islamabad|Rupia pakistaní|pk
-Bangladés|Asia|Daca|Taka|bd
-Irak|Asia|Bagdad|Dinar iraquí|iq
-Irán|Asia|Teherán|Rial iraní|ir
-Arabia Saudita|Asia|Riad|Riyal saudí|sa
-Emiratos Árabes Unidos|Asia|Abu Dabi|Dírham emiratí|ae
-Catar|Asia|Doha|Riyal catarí|qa
-Omán|Asia|Mascate|Rial omaní|om
-Líbano|Asia|Beirut|Libra libanesa|lb
-Jordania|Asia|Amán|Dinar jordano|jo
-Uzbekistán|Asia|Taskent|Som uzbeko|uz
-Kirguistán|Asia|Biskek|Som kirguís|kg
-Maldivas|Asia|Malé|Rufiyaa|mv
-Marruecos|África|Rabat|Dírham marroquí|ma
-Argelia|África|Argel|Dinar argelino|dz
-Túnez|África|Túnez|Dinar tunecino|tn
-Libia|África|Trípoli|Dinar libio|ly
-Etiopía|África|Adís Abeba|Birr|et
-Kenia|África|Nairobi|Chelín keniano|ke
-Nigeria|África|Abuya|Naira|ng
-Ghana|África|Acra|Cedi|gh
-Senegal|África|Dakar|Franco CFA de África Occidental|sn
-Angola|África|Luanda|Kwanza|ao
-Mozambique|África|Maputo|Metical|mz
-Madagascar|África|Antananarivo|Ariary|mg
-Uganda|África|Kampala|Chelín ugandés|ug
-Ruanda|África|Kigali|Franco ruandés|rw
-Zambia|África|Lusaka|Kwacha zambiano|zm
-Botsuana|África|Gaborone|Pula|bw
-Namibia|África|Windhoek|Dólar namibio|na
-Camerún|África|Yaundé|Franco CFA de África Central|cm
-Sudán del Sur|África|Yuba|Libra sursudanesa|ss
-Tanzania|África|Dodoma|Chelín tanzano|tz`
- const countries=world.split('\n').map(row=>row.split('|'))
- group('Geografía',['¿En qué continente se encuentra la capital de #?','¿Qué ciudad es la capital de #?',null],world)
- group('Internet',[null, [1,'¿A qué país corresponde el dominio .#?'],[2,'¿Qué capital corresponde al país del dominio .#?']],countries.slice(0,40).map(([name,,capital,,code])=>[code,'',name,capital].join('|')).join('\n'))
- group('Cultura general',[null,[1,'¿Qué moneda se utiliza oficialmente en #?']],countries.filter(r=>r[3]!=='Euro').slice(0,40).map(r=>[r[0],'',r[3]].join('|')).join('\n'))
- group("Anime",["¿Qué personaje o dúo de «#» tiene la inicial #inicial?", "¿Qué estudio animó el inicio de «#» en televisión?", "¿En qué año comenzó a emitirse «#» en Japón?"],`Attack on Titan|Eren Jaeger|Wit Studio|2013
-Death Note|Light Yagami|Madhouse|2006
-Fullmetal Alchemist: Brotherhood|Edward Elric|Bones|2009
-One-Punch Man|Saitama|Madhouse|2015
-Demon Slayer: Kimetsu no Yaiba|Tanjiro Kamado|ufotable|2019
-My Hero Academia|Izuku Midoriya|Bones|2016
-Sword Art Online|Kirito|A-1 Pictures|2012
-Hunter × Hunter (segunda serie de TV)|Gon Freecss|Madhouse|2011
-Naruto|Sasuke Uchiha|Studio Pierrot|2002
-Jujutsu Kaisen|Yuji Itadori|MAPPA|2020
-Tokyo Ghoul|Ken Kaneki|Studio Pierrot|2014
-Steins;Gate|Rintaro Okabe|White Fox|2011
-One Piece|Monkey D. Luffy|Toei Animation|1999
-No Game, No Life|Shiro y Sora|Madhouse|2014
-Re:ZERO -Starting Life in Another World-|Subaru Natsuki|White Fox|2016
-Code Geass: Lelouch of the Rebellion|Lelouch Lamperouge|Sunrise|2006
-Your Lie in April|Kosei Arima|A-1 Pictures|2014
-Toradora!|Taiga Aisaka|J.C.Staff|2008
-Mob Psycho 100|Shigeo Kageyama|Bones|2016
-Noragami|Yato|Bones|2014
-Erased|Satoru Fujinuma|A-1 Pictures|2016
-Akame ga Kill!|Tatsumi y Esdeath|White Fox|2014
-Bleach|Ichigo Kurosaki|Studio Pierrot|2004
-Assassination Classroom|Koro-sensei|Lerche|2015
-The Seven Deadly Sins|Meliodas|A-1 Pictures|2014
-Angel Beats!|Yuzuru Otonashi|P.A. Works|2010
-Haikyu!!|Shoyo Hinata|Production I.G|2014
-KonoSuba: God's Blessing on This Wonderful World!|Kazuma y Aqua|Studio Deen|2016
-The Promised Neverland|Emma y Norman|CloverWorks|2019
-The Future Diary|Yuno Gasai|asread.|2011
-Cowboy Bebop|Spike Spiegel|Sunrise|1998
-Blue Exorcist|Rin Okumura|A-1 Pictures|2011
-Parasyte: The Maxim|Shinichi Izumi|Madhouse|2014
-Chainsaw Man|Denji y Power|MAPPA|2022
-Violet Evergarden|Gilbert Bougainvillea|Kyoto Animation|2018
-Rascal Does Not Dream of Bunny Girl Senpai|Sakuta Azusagawa|CloverWorks|2018
-Dr. Stone|Senku Ishigami|TMS Entertainment|2019
-Kaguya-sama: Love is War|Miyuki Shirogane|A-1 Pictures|2019
-Black Clover|Asta y Yuno|Studio Pierrot|2017
-Death Parade|Decim|Madhouse|2015
-JoJo’s Bizarre Adventure (primera serie de TV)|Jonathan Joestar|David Production|2012
-Vinland Saga|Thorfinn|Wit Studio|2019
-Kill la Kill|Ryuko Matoi|Trigger|2013
-Another|Mei Misaki|P.A. Works|2012
-Gurren Lagann|Simon y Kamina|Gainax|2007
-Soul Eater|Maka Albarn|Bones|2008
-The Rising of the Shield Hero|Naofumi Iwatani|Kinema Citrus|2019
-Charlotte|Yu Otosaka|P.A. Works|2015
-Overlord|Ainz Ooal Gown|Madhouse|2015
-Psycho-Pass|Akane Tsunemori|Production I.G|2012
-Food Wars! Shokugeki no Soma|Soma Yukihira|J.C.Staff|2015
-Anohana: The Flower We Saw That Day|Menma y Jintan|A-1 Pictures|2011
-Horimiya|Kyoko Hori|CloverWorks|2021
-That Time I Got Reincarnated as a Slime|Rimuru Tempest|8bit|2018
-Is It Wrong to Try to Pick Up Girls in a Dungeon?|Bell Cranel|J.C.Staff|2015
-The Devil is a Part-Timer!|Sadao Maou|White Fox|2013
-Kakegurui|Yumeko Jabami|MAPPA|2017
-Mushoku Tensei: Jobless Reincarnation|Rudeus Greyrat|Studio Bind|2021
-Elfen Lied|Lucy y Kouta|Arms|2004
-High School of the Dead|Takashi Komuro|Madhouse|2010
-Fate/Zero|Kiritsugu Emiya|ufotable|2011
-My Teen Romantic Comedy SNAFU|Hachiman Hikigaya|Brain's Base|2013
-Made in Abyss|Riko y Reg|Kinema Citrus|2017
-Bungo Stray Dogs|Atsushi Nakajima|Bones|2016
-Fire Force|Shinra Kusakabe|David Production|2019
-High School DxD|Issei Hyodo|TNK|2012
-Frieren: Beyond Journey's End|Fern y Stark|Madhouse|2023
-Clannad|Tomoya Okazaki|Kyoto Animation|2007
-Bakemonogatari|Koyomi Araragi|Shaft|2009
-Classroom of the Elite|Kiyotaka Ayanokoji|Lerche|2017
-Durarara!!|Celty Sturluson|Brain's Base|2010
-Hyouka|Houtarou Oreki|Kyoto Animation|2012
-Love, Chunibyo & Other Delusions!|Rikka Takanashi|Kyoto Animation|2012
-Seraph of the End: Vampire Reign|Yuichiro Hyakuya|Wit Studio|2015
-Puella Magi Madoka Magica|Homura Akemi|Shaft|2011
-Tokyo Revengers|Takemichi Hanagaki|LIDENFILMS|2021
-My Dress-Up Darling|Marin Kitagawa|CloverWorks|2022
-Monster|Kenzo Tenma|Madhouse|2004
-Samurai Champloo|Mugen y Jin|Manglobe|2004
-Maid Sama!|Misaki Ayuzawa|J.C.Staff|2010
-Miss Kobayashi's Dragon Maid|Tohru y Kanna|Kyoto Animation|2017
-Dragon Ball Z|Goku y Vegeta|Toei Animation|1989
-The Pet Girl of Sakurasou|Sorata Kanda|J.C.Staff|2012
-Kuroko's Basketball|Taiga Kagami|Production I.G|2012
-Deadman Wonderland|Ganta Igarashi|Manglobe|2011
-Terror in Resonance|Nine y Twelve|MAPPA|2014
-Black Butler|Ciel Phantomhive|A-1 Pictures|2008
-Guilty Crown|Shu Ouma|Production I.G|2011
-Nisekoi: False Love|Raku Ichijo|Shaft|2014
-Beyond the Boundary|Mirai Kuriyama|Kyoto Animation|2013
-Goblin Slayer|la Sacerdotisa y el Asesino de Goblins|White Fox|2018
-Ouran High School Host Club|Haruhi Fujioka|Bones|2006
-Solo Leveling|Sung Jinwoo|A-1 Pictures|2024
-Log Horizon|Shiroe y Akatsuki|Satelight|2013
-My Little Monster|Shizuku Mizutani|Brain's Base|2012
-Gintama|Gintoki Sakata|Sunrise|2006
-The Irregular at Magic High School|Tatsuya Shiba|Madhouse|2014
-ReLIFE|Arata Kaizaki|TMS Entertainment|2016`)
- group("Geografía",[[2, "¿Qué país tiene el código internacional de tres letras # (ISO 3166)?"]],`HUN|Hungría
-ROU|Rumanía
-SVK|Eslovaquia
-SVN|Eslovenia
-HRV|Croacia
-SRB|Serbia
-ALB|Albania
-EST|Estonia
-LVA|Letonia
-LTU|Lituania
-UKR|Ucrania
-CZE|Chequia
-MLT|Malta
-AUS|Australia
-NZL|Nueva Zelanda
-FJI|Fiyi
-WSM|Samoa
-TON|Tonga
-PNG|Papúa Nueva Guinea
-VUT|Vanuatu
-JPN|Japón
-CHN|China
-IND|India
-KOR|Corea del Sur
-PRK|Corea del Norte
-THA|Tailandia
-VNM|Vietnam
-PHL|Filipinas
-KHM|Camboya
-LAO|Laos
-NPL|Nepal
-BTN|Bután
-MNG|Mongolia
-PAK|Pakistán
-BGD|Bangladés
-IRQ|Irak
-IRN|Irán
-SAU|Arabia Saudita
-ARE|Emiratos Árabes Unidos
-QAT|Catar
-OMN|Omán`)
- group("Ciencia",["¿Qué elemento químico se representa con el símbolo #?", [1, "¿A qué elemento corresponde el símbolo químico #?"], [2, "¿Cuántos protones tiene un átomo de #4?"], null],`H|Hidrógeno||1|hidrógeno
-He|Helio||2|helio
-Li|Litio||3|litio
-Be||Berilio|4|berilio
-B||Boro|5|boro
-C|Carbono||6|carbono
-N|Nitrógeno||7|nitrógeno
-O|Oxígeno||8|oxígeno
-F|Flúor||9|flúor
-Ne||Neón|10|neón
-Na|Sodio||11|sodio
-Mg|Magnesio||12|magnesio
-Al|Aluminio||13|aluminio
-Si|Silicio||14|silicio
-P|Fósforo||15|fósforo
-S|Azufre||16|azufre
-Cl|Cloro||17|cloro
-Ar||Argón|18|argón
-K|Potasio||19|potasio
-Ca|Calcio||20|calcio
-Sc||Escandio|21|escandio
-Ti||Titanio|22|titanio
-V||Vanadio|23|vanadio
-Cr||Cromo|24|cromo
-Mn||Manganeso|25|manganeso
-Fe|Hierro||26|hierro
-Co||Cobalto|27|cobalto
-Ni|Níquel||28|níquel
-Cu|Cobre||29|cobre
-Zn|Zinc||30|zinc
-Ga||Galio|31|galio
-Ge||Germanio|32|germanio
-As||Arsénico|33|arsénico
-Se||Selenio|34|selenio
-Br||Bromo|35|bromo
-Kr||Criptón|36|criptón
-Rb||Rubidio|37|rubidio
-Sr||Estroncio|38|estroncio
-Y||Itrio|39|itrio
-Zr||Circonio|40|circonio
-Nb||Niobio|41|niobio
-Mo||Molibdeno|42|molibdeno
-Tc||Tecnecio|43|tecnecio
-Ru||Rutenio|44|rutenio
-Rh||Rodio|45|rodio
-Pd||Paladio|46|paladio
-Ag|Plata||47|plata
-Cd||Cadmio|48|cadmio
-In||Indio|49|indio
-Sn|Estaño||50|estaño
-Sb||Antimonio|51|antimonio
-Te||Telurio|52|telurio
-I|Yodo||53|yodo
-Xe||Xenón|54|xenón
-Cs||Cesio|55|cesio
-Ba||Bario|56|bario
-La||Lantano|57|lantano
-Ce||Cerio|58|cerio
-Pr||Praseodimio|59|praseodimio
-Nd||Neodimio|60|neodimio
-Pm||Prometio|61|prometio
-Sm||Samario|62|samario
-Eu||Europio|63|europio
-Gd||Gadolinio|64|gadolinio
-Tb||Terbio|65|terbio
-Dy||Disprosio|66|disprosio
-Ho||Holmio|67|holmio
-Er||Erbio|68|erbio
-Tm||Tulio|69|tulio
-Yb||Iterbio|70|iterbio
-Lu||Lutecio|71|lutecio
-Hf||Hafnio|72|hafnio
-Ta||Tantalio|73|tantalio
-W||Wolframio|74|wolframio
-Re||Renio|75|renio
-Os||Osmio|76|osmio
-Ir||Iridio|77|iridio
-Pt||Platino|78|platino
-Au|Oro||79|oro
-Hg|Mercurio||80|mercurio
-Tl||Talio|81|talio
-Pb|Plomo||82|plomo
-Bi||Bismuto|83|bismuto
-Po||Polonio|84|polonio
-At||Astato|85|astato
-Rn||Radón|86|radón
-Fr||Francio|87|francio
-Ra||Radio|88|radio
-Ac||Actinio|89|actinio
-Th||Torio|90|torio
-Pa||Protactinio|91|protactinio
-U|Uranio||92|uranio
-Np||Neptunio|93|neptunio
-Pu||Plutonio|94|plutonio`)
- group("Deportes",["¿En qué deporte ganó oro olímpico #3 en #?", "¿A qué delegación representó #3 al ganar oro en los Juegos de #?", "Juegos de # · #1. ¿Quién ganó el oro en #4?", null],`2020|Atletismo|Suecia|Armand Duplantis|salto con pértiga (hombres)
-2020|Atletismo|Kenia|Peres Jepchirchir|maratón (mujeres)
-2020|Atletismo|Kenia|Eliud Kipchoge|maratón (hombres)
-2020|Atletismo|Jamaica|Elaine Thompson-Herah|200 m (mujeres)
-2020|Atletismo|Italia|Lamont Marcell Jacobs|100 m (hombres)
-2020|Atletismo|Grecia|Miltiadis Tentoglou|salto de longitud (hombres)
-2020|Atletismo|Estados Unidos|Katie Nageotte|salto con pértiga (mujeres)
-2020|Atletismo|Canadá|Andre De Grasse|200 m (hombres)
-2020|Atletismo|Alemania|Malaika Mihambo|salto de longitud (mujeres)
-2016|Atletismo|Sudáfrica|Wayde van Niekerk|400 m (hombres)
-2016|Atletismo|Kenia|Jemima Sumgong|maratón (mujeres)
-2016|Atletismo|Jamaica|Usain Bolt|200 m (hombres)
-2016|Atletismo|Jamaica|Elaine Thompson|200 m (mujeres)
-2016|Atletismo|Grecia|Aikaterini Stefanidi|salto con pértiga (mujeres)
-2016|Atletismo|Estados Unidos|Tianna Bartoletta|salto de longitud (mujeres)
-2016|Atletismo|Estados Unidos|Jeff Henderson|salto de longitud (hombres)
-2016|Atletismo|España|Ruth Beitía|salto de altura (mujeres)
-2016|Atletismo|Canadá|Derek Drouin|salto de altura (hombres)
-2020|Tenis|Suiza|Belinda Bencic|individual (mujeres)
-2020|Tenis|Alemania|Alexander Zverev|individual (hombres)
-2016|Tenis|Gran Bretaña|Andy Murray|individual (hombres)
-2012|Tenis|Estados Unidos|Serena Williams|individual (mujeres)
-2008|Tenis|Rusia|Yelena Dementyeva|individual (mujeres)
-2008|Tenis|España|Rafael Nadal|individual (hombres)
-2004|Tenis|Bélgica|Justine Henin-Hardenne|individual (mujeres)
-2000|Tenis|Rusia|Yevgeny Kafelnikov|individual (hombres)
-2000|Tenis|Estados Unidos|Venus Williams|individual (mujeres)
-1996|Tenis|Estados Unidos|Lindsay Davenport|individual (mujeres)
-1996|Tenis|Estados Unidos|Andre Agassi|individual (hombres)
-1992|Tenis|Suiza|Marc Rosset|individual (hombres)
-1992|Tenis|Estados Unidos|Jennifer Capriati|individual (mujeres)
-2020|Natación|Gran Bretaña|Adam Peaty|100 m pecho (hombres)
-2020|Natación|Estados Unidos|Lydia Jacoby|100 m pecho (mujeres)
-2020|Natación|Estados Unidos|Caeleb Dressel|50 m libres (hombres)
-2020|Natación|China|Zhang Yufei|200 m mariposa (mujeres)
-2020|Natación|Australia|Emma McKeon|50 m libres (mujeres)
-2016|Natación|Hungría|Katinka Hosszú|100 m espalda (mujeres)
-2016|Natación|Estados Unidos|Ryan Murphy|100 m espalda (hombres)
-2016|Natación|Estados Unidos|Michael Phelps|200 m mariposa (hombres)
-2016|Natación|Estados Unidos|Lilly King|100 m pecho (mujeres)
-2016|Natación|Estados Unidos|Anthony Ervin|50 m libres (hombres)
-2016|Natación|España|Mireia Belmonte|200 m mariposa (mujeres)
-2016|Natación|Dinamarca|Pernille Blume|50 m libres (mujeres)
-2016|Natación|Australia|Kyle Chalmers|100 m libres (hombres)
-2012|Natación|Sudáfrica|Chad le Clos|200 m mariposa (hombres)
-2012|Natación|Sudáfrica|Cameron van der Burgh|100 m pecho (hombres)
-2012|Natación|Países Bajos|Ranomi Kromowidjojo|50 m libres (mujeres)
-2012|Natación|Francia|Florent Manaudou|50 m libres (hombres)
-2012|Natación|Estados Unidos|Nathan Adrian|100 m libres (hombres)
-2020|Gimnasia artística|Japón|Daiki Hashimoto|concurso completo individual (hombres)
-2020|Gimnasia artística|Estados Unidos|Suni Lee|concurso completo individual (mujeres)
-2020|Gimnasia artística|Estados Unidos|Jade Carey|suelo (mujeres)
-2020|Gimnasia artística|China|Liu Yang|anillas (hombres)
-2020|Gimnasia artística|China|Guan Chenchen|barra de equilibrio (mujeres)
-2016|Gimnasia artística|Países Bajos|Sanne Wevers|barra de equilibrio (mujeres)
-2016|Gimnasia artística|Japón|Kohei Uchimura|concurso completo individual (hombres)
-2016|Gimnasia artística|Grecia|Lefteris Petrounias|anillas (hombres)
-2016|Gimnasia artística|Gran Bretaña|Max Whitlock|suelo (hombres)
-2016|Gimnasia artística|Estados Unidos|Simone Biles|suelo (mujeres)
-2012|Gimnasia artística|Estados Unidos|Gabby Douglas|concurso completo individual (mujeres)
-2012|Gimnasia artística|Estados Unidos|Aly Raisman|suelo (mujeres)
-2012|Gimnasia artística|China|Zou Kai|suelo (hombres)
-2012|Gimnasia artística|China|Deng Linlin|barra de equilibrio (mujeres)
-2008|Gimnasia artística|Rumanía|Sandra Izbașa|suelo (mujeres)
-2008|Gimnasia artística|Estados Unidos|Shawn Johnson|barra de equilibrio (mujeres)
-2008|Gimnasia artística|Estados Unidos|Nastia Liukin|concurso completo individual (mujeres)
-2008|Gimnasia artística|China|Yang Wei|concurso completo individual (hombres)
-2020|Bádminton|Dinamarca|Viktor Axelsen|individual (hombres)
-2020|Bádminton|China|Chen Yufei|individual (mujeres)
-2016|Bádminton|España|Carolina Marín|individual (mujeres)
-2016|Bádminton|China|Chen Long|individual (hombres)
-2012|Bádminton|China|Lin Dan|individual (hombres)
-2012|Bádminton|China|Li Xuerui|individual (mujeres)
-2008|Bádminton|China|Zhang Ning|individual (mujeres)
-2004|Bádminton|Indonesia|Taufik Hidayat|individual (hombres)
-2000|Bádminton|China|Ji Xinpeng|individual (hombres)
-2000|Bádminton|China|Gong Zhichao|individual (mujeres)
-1996|Bádminton|Dinamarca|Poul-Erik Høyer Larsen|individual (hombres)
-1996|Bádminton|Corea del Sur|Bang Su-Hyeon|individual (mujeres)
-1992|Bádminton|Indonesia|Susy Susanti|individual (mujeres)
-1992|Bádminton|Indonesia|Alan Budikusuma|individual (hombres)
-2020|Tenis de mesa|China|Ma Long|individual (hombres)
-2020|Tenis de mesa|China|Chen Meng|individual (mujeres)
-2016|Tenis de mesa|China|Ding Ning|individual (mujeres)
-2012|Tenis de mesa|China|Zhang Jike|individual (hombres)
-2012|Tenis de mesa|China|Li Xiaoxia|individual (mujeres)
-2008|Tenis de mesa|China|Zhang Yining|individual (mujeres)
-2008|Tenis de mesa|China|Ma Lin|individual (hombres)
-2004|Tenis de mesa|Corea del Sur|Yu Seung-Min|individual (hombres)
-2000|Tenis de mesa|China|Wang Nan|individual (mujeres)
-2000|Tenis de mesa|China|Kong Linghui|individual (hombres)
-1996|Tenis de mesa|China|Liu Guoliang|individual (hombres)
-1996|Tenis de mesa|China|Deng Yaping|individual (mujeres)
-1992|Tenis de mesa|Suecia|Jan-Ove Waldner|individual (hombres)
-2022|Patinaje artístico sobre hielo|Estados Unidos|Nathan Chen|individual (hombres)
-2018|Patinaje artístico sobre hielo|Japón|Yuzuru Hanyu|individual (hombres)
-2014|Patinaje artístico sobre hielo|Rusia|Adelina Sotnikova|individual (mujeres)
-2010|Patinaje artístico sobre hielo|Estados Unidos|Evan Lysacek|individual (hombres)
-2010|Patinaje artístico sobre hielo|Corea del Sur|Yu-Na Kim|individual (mujeres)
-2006|Patinaje artístico sobre hielo|Rusia|Yevgeny Plyushchenko|individual (hombres)
-2006|Patinaje artístico sobre hielo|Japón|Shizuka Arakawa|individual (mujeres)
-2002|Patinaje artístico sobre hielo|Rusia|Aleksey Yagudin|individual (hombres)
-2002|Patinaje artístico sobre hielo|Estados Unidos|Sarah Hughes|individual (mujeres)
-1998|Patinaje artístico sobre hielo|Rusia|Ilya Kulik|individual (hombres)
-1998|Patinaje artístico sobre hielo|Estados Unidos|Tara Lipinski|individual (mujeres)
-1994|Patinaje artístico sobre hielo|Ucrania|Oksana Baiul|individual (mujeres)
-1994|Patinaje artístico sobre hielo|Rusia|Aleksey Urmanov|individual (hombres)
-1992|Patinaje artístico sobre hielo|Estados Unidos|Kristi Yamaguchi|individual (mujeres)
-2022|Esquí alpino|Suiza|Marco Odermatt|eslalon gigante (hombres)
-2022|Esquí alpino|Suiza|Corinne Suter|descenso (mujeres)
-2022|Esquí alpino|Suiza|Beat Feuz|descenso (hombres)
-2022|Esquí alpino|Suecia|Sara Hector|eslalon gigante (mujeres)
-2018|Esquí alpino|Noruega|Aksel Lund Svindal|descenso (hombres)
-2018|Esquí alpino|Italia|Sofia Goggia|descenso (mujeres)
-2018|Esquí alpino|Estados Unidos|Mikaela Shiffrin|eslalon gigante (mujeres)
-2018|Esquí alpino|Austria|Marcel Hirscher|eslalon gigante (hombres)
-2014|Esquí alpino|Estados Unidos|Ted Ligety|eslalon gigante (hombres)
-2014|Esquí alpino|Austria|Matthias Mayer|descenso (hombres)
-2010|Esquí alpino|Suiza|Didier Défago|descenso (hombres)
-2010|Esquí alpino|Suiza|Carlo Janka|eslalon gigante (hombres)
-2010|Esquí alpino|Estados Unidos|Lindsey Vonn|descenso (mujeres)
-2010|Esquí alpino|Alemania|Viktoria Rebensburg|eslalon gigante (mujeres)
-2006|Esquí alpino|Francia|Antoine Dénériaz|descenso (hombres)
-2006|Esquí alpino|Estados Unidos|Julia Mancuso|eslalon gigante (mujeres)
-2006|Esquí alpino|Austria|Michaela Dorfmeister|descenso (mujeres)
-2006|Esquí alpino|Austria|Benjamin Raich|eslalon gigante (hombres)
-2020|Clavados|China|Xie Siyi|trampolín (hombres)
-2020|Clavados|China|Shi Tingmao|trampolín (mujeres)
-2020|Clavados|China|Quan Hongchan|plataforma (mujeres)
-2020|Clavados|China|Cao Yuan|plataforma (hombres)
-2016|Clavados|China|Ren Qian|plataforma (mujeres)
-2016|Clavados|China|Chen Aisen|plataforma (hombres)
-2012|Clavados|Rusia|Ilya Zakharov|trampolín (hombres)
-2012|Clavados|Estados Unidos|David Boudia|plataforma (hombres)
-2012|Clavados|China|Wu Minxia|trampolín (mujeres)
-2012|Clavados|China|Chen Ruolin|plataforma (mujeres)
-2008|Clavados|China|He Chong|trampolín (hombres)
-2008|Clavados|China|Guo Jingjing|trampolín (mujeres)
-2008|Clavados|Australia|Matt Mitcham|plataforma (hombres)
-2004|Clavados|China|Peng Bo|trampolín (hombres)
-2004|Clavados|China|Hu Jia|plataforma (hombres)
-2004|Clavados|Australia|Chantelle Newbery|plataforma (mujeres)
-2000|Clavados|Estados Unidos|Laura Wilkinson|plataforma (mujeres)
-2000|Clavados|China|Xiong Ni|trampolín (hombres)`)
- group("Perú",[[1, "¿A qué departamento peruano pertenece la provincia de #?"], null, [2, "¿En qué provincia de #1 está el distrito de #2?"]],`Chachapoyas|Amazonas|Soloco|Chachapoyas
-Bagua|Amazonas|Copallín|Bagua
-Bongará|Amazonas|Jazán|Bongará
-Condorcanqui|Amazonas|Nieva|Condorcanqui
-Luya|Amazonas|Trita|Luya
-Rodríguez de Mendoza|Amazonas|Totora|Rodríguez de Mendoza
-Utcubamba|Amazonas|Yamón|Utcubamba
-Huaraz|Áncash|Jangas|Huaraz
-Aija|Áncash|Huacllán|Aija
-Asunción|Áncash|Acochaca|Asunción
-Bolognesi|Áncash|Chiquián|Bolognesi
-Carhuaz|Áncash|Tinco|Carhuaz
-Carlos Fermín Fitzcarrald|Áncash|Yauya|Carlos Fermín Fitzcarrald
-Casma|Áncash|Yaután|Casma
-Corongo|Áncash|Yanac|Corongo
-Huari|Áncash|Rahuapampa|Huari
-Huarmey|Áncash|Huayán|Huarmey
-Mariscal Luzuriaga|Áncash|Piscobamba|Mariscal Luzuriaga
-Ocros|Áncash|Congas|Ocros
-Pallasca|Áncash|Llapo|Pallasca
-Pomabamba|Áncash|Huayllán|Pomabamba
-Recuay|Áncash|Ticapampa|Recuay
-Santa|Áncash|Coishco|Santa
-Sihuas|Áncash|Cashapampa|Sihuas
-Yungay|Áncash|Ranrahirca|Yungay
-Abancay|Apurímac|Tamburco|Abancay
-Andahuaylas|Apurímac|Talavera|Andahuaylas
-Aymaraes|Apurímac|Tintay|Aymaraes
-Cotabambas|Apurímac|Mara|Cotabambas
-Chincheros|Apurímac|Ranracancha|Chincheros
-Grau|Apurímac|Huayllati|Grau
-Camaná|Arequipa|Ocoña|Camaná
-Caravelí|Arequipa|Chala|Caravelí
-Castilla|Arequipa|Aplao|Castilla
-Caylloma|Arequipa|Majes|Caylloma
-Condesuyos|Arequipa|Yanaquihua|Condesuyos
-La Union|Arequipa|Cotahuasi|La Union
-Cangallo|Ayacucho|Totos|Cangallo
-Huanca Sancos|Ayacucho|Carapo|Huanca Sancos
-Huanta|Ayacucho|Iguaín|Huanta
-La Mar|Ayacucho|Ayna|La Mar
-Lucanas|Ayacucho|Puquio|Lucanas
-Parinacochas|Ayacucho|Coracora|Parinacochas
-Paucar del Sara Sara|Ayacucho|Pausa|Paucar del Sara Sara
-Sucre|Ayacucho|Chilcayoc|Sucre
-Victor Fajardo|Ayacucho|Cayara|Victor Fajardo
-Cajabamba|Cajamarca|Condebamba|Cajabamba
-Celendín|Cajamarca|Sorochuco|Celendín
-Chota|Cajamarca|Lajas|Chota
-Contumazá|Cajamarca|Guzmango|Contumazá
-Cutervo|Cajamarca|Sócota|Cutervo
-Hualgayoc|Cajamarca|Chugur|Hualgayoc
-San Ignacio|Cajamarca|Chirinos|San Ignacio
-San Marcos|Cajamarca|Ichocán|San Marcos
-San Miguel|Cajamarca|Llapa|San Miguel
-Acomayo|Cusco|Sangarará|Acomayo
-Anta|Cusco|Pucyura|Anta
-Calca|Cusco|Taray|Calca
-Canas|Cusco|Yanaoca|Canas
-Canchis|Cusco|Sicuani|Canchis
-Chumbivilcas|Cusco|Colquemarca|Chumbivilcas
-Espinar|Cusco|Pichigua|Espinar
-La Convención|Cusco|Maranura|La Convención
-Paruro|Cusco|Yaurisque|Paruro
-Paucartambo|Cusco|Huancarani|Paucartambo
-Quispicanchi|Cusco|Urcos|Quispicanchi
-Urubamba|Cusco|Chinchero|Urubamba
-Acobamba|Huancavelica|Rosario|Acobamba
-Angaraes|Huancavelica|Anchonga|Angaraes
-Castrovirreyna|Huancavelica|Cocas|Castrovirreyna
-Churcampa|Huancavelica|Paucarbamba|Churcampa
-Huaytará|Huancavelica|Córdova|Huaytará
-Tayacaja|Huancavelica|Ahuaycha|Tayacaja
-Ambo|Huánuco|Conchamarca|Ambo
-Dos de Mayo|Huánuco|Ripán|Dos de Mayo
-Huacaybamba|Huánuco|Pinra|Huacaybamba
-Huamalíes|Huánuco|Punchao|Huamalíes
-Leoncio Prado|Huánuco|Luyando|Leoncio Prado
-Marañon|Huánuco|Huacrachuco|Marañon
-Pachitea|Huánuco|Umari|Pachitea
-Puerto Inca|Huánuco|Honoria|Puerto Inca
-Lauricocha|Huánuco|Rondos|Lauricocha
-Yarowilca|Huánuco|Chacabamba|Yarowilca
-Chincha|Ica|Sunampe|Chincha
-Nazca|Ica|Marcona|Nazca
-Palpa|Ica|Llipata|Palpa
-Pisco|Ica|Humay|Pisco
-Huancayo|Junín|Huancán|Huancayo
-Concepción|Junín|Matahuasi|Concepción
-Chanchamayo|Junín|Perené|Chanchamayo
-Jauja|Junín|Sausa|Jauja
-Satipo|Junín|Coviriali|Satipo
-Tarma|Junín|Tapo|Tarma
-Yauli|Junín|Morococha|Yauli
-Chupaca|Junín|Huáchac|Chupaca
-Trujillo|La Libertad|Moche|Trujillo
-Ascope|La Libertad|Paiján|Ascope
-Chepén|La Libertad|Pacanga|Chepén
-Julcán|La Libertad|Calamarca|Julcán
-Otuzco|La Libertad|Mache|Otuzco
-Pacasmayo|La Libertad|Guadalupe|Pacasmayo
-Pataz|La Libertad|Parcoy|Pataz
-Sánchez Carrión|La Libertad|Huamachuco|Sánchez Carrión
-Santiago de Chuco|La Libertad|Angasmarca|Santiago de Chuco
-Gran Chimú|La Libertad|Cascas|Gran Chimú
-Virú|La Libertad|Chao|Virú
-Chiclayo|Lambayeque|Monsefú|Chiclayo
-Ferreñafe|Lambayeque|Cañaris|Ferreñafe
-Barranca|Lima|Pativilca|Barranca
-Cajatambo|Lima|Huancapón|Cajatambo
-Canta|Lima|Lachaqui|Canta
-Cañete|Lima|Imperial|Cañete
-Huaral|Lima|Aucallama|Huaral
-Huarochirí|Lima|Matucana|Huarochirí
-Huaura|Lima|Hualmay|Huaura
-Oyón|Lima|Pachangara|Oyón
-Yauyos|Lima|Huángascar|Yauyos
-Alto Amazonas|Loreto|Yurimaguas|Alto Amazonas
-Mariscal Ramón Castilla|Loreto|Pebas|Mariscal Ramón Castilla
-Requena|Loreto|Capelo|Requena
-Datem del Marañon|Loreto|Manseriche|Datem del Marañon
-Tambopata|Madre de Dios|Inambari|Tambopata
-Manu|Madre de Dios|Huepetuhe|Manu
-Tahuamanu|Madre de Dios|Iberia|Tahuamanu
-Mariscal Nieto|Moquegua|Samegua|Mariscal Nieto
-General Sánchez Cerro|Moquegua|Omate|General Sánchez Cerro
-Ilo|Moquegua|Pacocha|Ilo
-Daniel Alcides Carrión|Pasco|Tapuc|Daniel Alcides Carrión
-Oxapampa|Pasco|Chontabamba|Oxapampa
-Huancabamba|Piura|Sondorillo|Huancabamba
-Morropón|Piura|Chulucanas|Morropón
-Paita|Piura|Arenal|Paita
-Sullana|Piura|Querecotillo|Sullana
-Sechura|Piura|Bernal|Sechura
-Azángaro|Puno|Samán|Azángaro
-Carabaya|Puno|Macusani|Carabaya
-Chucuito|Puno|Desaguadero|Chucuito
-El Collao|Puno|Pilcuyo|El Collao
-Huancané|Puno|Taraco|Huancané
-Lampa|Puno|Nicasio|Lampa
-Melgar|Puno|Orurillo|Melgar
-San Antonio de Putina|Puno|Putina|San Antonio de Putina
-Sandia|Puno|Cuyocuyo|Sandia
-Yunguyo|Puno|Anapia|Yunguyo
-Moyobamba|San Martín|Soritor|Moyobamba
-El Dorado|San Martín|Shatoja|El Dorado
-Huallaga|San Martín|Saposoa|Huallaga
-Lamas|San Martín|Shanao|Lamas
-Mariscal Cáceres|San Martín|Juanjuí|Mariscal Cáceres
-Picota|San Martín|Caspisapa|Picota
-Rioja|San Martín|Yuracyacu|Rioja
-Tocache|San Martín|Uchiza|Tocache
-Candarave|Tacna|Quilahuani|Candarave
-Jorge Basadre|Tacna|Ilabaya|Jorge Basadre
-Tarata|Tacna|Tarucachi|Tarata
-Contralmirante Villar|Tumbes|Zorritos|Contralmirante Villar
-Zarumilla|Tumbes|Papayal|Zarumilla
-Coronel Portillo|Ucayali|Yarinacocha|Coronel Portillo
-Atalaya|Ucayali|Raymondi|Atalaya
-Padre Abad|Ucayali|Irazola|Padre Abad`)
- function facts(category,level,prompt,items){
-  group(category,[[level,prompt]],items)
- }
- facts('Perú',0,'¿En qué departamento peruano se encuentra #?',`Machu Picchu|Cusco
-Sacsayhuamán|Cusco
-el valle del Colca|Arequipa
-el volcán Misti|Arequipa
-el monasterio de Santa Catalina de la Ciudad Blanca|Arequipa
-la ciudad de Chan Chan|La Libertad
-la Huaca de la Luna|La Libertad
-el balneario de Huanchaco|La Libertad
-el complejo de Kuélap|Amazonas
-la catarata de Gocta|Amazonas
-la ciudad de Iquitos|Loreto
-el puerto de Yurimaguas|Loreto
-el lago Sandoval|Madre de Dios
-la ciudad de Puerto Maldonado|Madre de Dios
-el oasis de Huacachina|Ica
-la bahía de Paracas|Ica
-la ciudad de Pisco|Ica
-el sitio arqueológico de Caral|Lima
-el santuario de Pachacámac|Lima
-la playa de Máncora|Piura
-el puerto de Paita|Piura
-el balneario de Zorritos|Tumbes
-el nevado Huascarán|Áncash
-el templo de Chavín de Huántar|Áncash
-la laguna de Llanganuco|Áncash
-el sitio de Kotosh|Huánuco
-la ciudad de Tingo María|Huánuco
-el santuario de Wari cerca de Quinua|Ayacucho
-el pueblo de Quinua|Ayacucho
-el cañón de los Perdidos|Ica
-el puerto de Ilo|Moquegua
-la ciudad de Tarapoto|San Martín
-el bosque de piedras de Huayllay|Pasco
-la ciudad de Oxapampa|Pasco
-la ciudad de Pucallpa|Ucayali
-la laguna de Yarinacocha|Ucayali
-la ciudad de Huancayo|Junín
-el convento de Santa Rosa de Ocopa|Junín
-la ciudad de Jauja|Junín
-la ciudad de Abancay|Apurímac
-la ciudad de Andahuaylas|Apurímac
-la ciudad de Juliaca|Puno
-la isla de Taquile|Puno
-el complejo de Sillustani|Puno
-la ciudad de Chiclayo|Lambayeque
-el museo Tumbas Reales de Sipán|Lambayeque
-el complejo de Túcume|Lambayeque
-el Cuarto del Rescate de Atahualpa|Cajamarca
-el complejo de Cumbemayo|Cajamarca
-la ciudad de Chachapoyas|Amazonas
-la ciudad de Trujillo|La Libertad
-la ciudad de Huaraz|Áncash`)
- facts('Perú',0,'¿Con qué actividad se hizo célebre en el Perú #?',`César Vallejo|Poesía
-Blanca Varela|Poesía
-José Santos Chocano|Poesía
-Chabuca Granda|Música
-Eva Ayllón|Música
-Susana Baca|Música
-Arturo Zambo Cavero|Música
-Gian Marco Zignago|Música
-Yma Súmac|Música
-Juan Diego Flórez|Canto lírico
-Gastón Acurio|Cocina
-Pía León|Cocina
-Virgilio Martínez|Cocina
-Sofía Mulanovich|Surf
-Lucca Mesinas|Surf
-Paolo Guerrero|Fútbol
-Teófilo Cubillas|Fútbol
-Héctor Chumpitaz|Fútbol
-Claudio Pizarro|Fútbol
-Alejandro Villanueva|Fútbol
-César Cueto|Fútbol
-Nolberto Solano|Fútbol
-Cecilia Tait|Voleibol
-Gabriela Pérez del Solar|Voleibol
-Natalia Málaga|Voleibol
-Ángela Leyva|Voleibol
-Kina Malpartida|Boxeo
-Mauro Mina|Boxeo
-Inés Melchor|Atletismo
-Gladys Tejeda|Atletismo
-Kimberly García|Marcha atlética
-Luis Horna|Tenis
-Jaime Yzaga|Tenis
-Deysi Cori|Ajedrez
-Julio Granda|Ajedrez
-Jorge Cori|Ajedrez
-Martín Chambi|Fotografía
-Mario Testino|Fotografía
-Fernando de Szyszlo|Pintura
-Tilsa Tsuchiya|Pintura
-José Sabogal|Pintura
-Pancho Fierro|Pintura
-Claudia Llosa|Dirección de cine
-Francisco Lombardi|Dirección de cine
-Ricardo Palma|Literatura
-José María Arguedas|Literatura
-Alfredo Bryce Echenique|Literatura
-Julio Ramón Ribeyro|Literatura
-Clorinda Matto de Turner|Literatura
-Ciro Alegría|Literatura
-María Reiche|Investigación de las líneas de Nazca
-Pedro Paulet|Ingeniería aeroespacial`)
- facts('Geografía',2,'¿En qué país se encuentra #?',`el volcán Cotopaxi|Ecuador
-el volcán Chimborazo|Ecuador
-el monte Elbrús|Rusia
-el volcán Etna|Italia
-el monte Vesubio|Italia
-el lago Nakuru|Kenia
-el volcán Mauna Loa|Estados Unidos
-el monte Kosciuszko|Australia
-el pico Aconcagua|Argentina
-el monte Cook o Aoraki|Nueva Zelanda
-el volcán Popocatépetl|México
-el monte Ararat|Turquía
-el pico Bolívar de la sierra de Mérida|Venezuela
-el monte Toubkal|Marruecos
-el macizo de Rila|Bulgaria
-el monte Triglav|Eslovenia
-el monte Kinabalu|Malasia
-el volcán Mayón|Filipinas
-el monte Rinjani|Indonesia
-el monte Ruapehu|Nueva Zelanda
-el monte Damavand|Irán
-el pico Duarte|República Dominicana
-el volcán Tajumulco|Guatemala
-el volcán Hekla|Islandia
-el monte Logan|Canadá
-la montaña más alta de Tasmania|Australia
-el volcán Villarrica|Chile
-el volcán Nevado del Ruiz|Colombia
-el pico de Orizaba|México
-la montaña de la Mesa junto a Ciudad del Cabo|Sudáfrica
-el pico Aneto|España
-el Ben Nevis|Reino Unido
-el volcán Arenal|Costa Rica`)
- facts('Geografía',2,'¿Qué río pasa por #?',`Budapest|Danubio
-Bratislava|Danubio
-Belgrado y Viena|Danubio
-Bagdad|Tigris
-Praga|Moldava
-Varsovia|Vístula
-Cracovia|Vístula
-Dresde|Elba
-Hamburgo|Elba
-Florencia|Arno
-Roma|Tíber
-Turín|Po
-Verona|Adigio
-Lisboa antes de llegar al Atlántico|Tajo
-Zaragoza|Ebro
-Sevilla|Guadalquivir
-Londres|Támesis
-Dublín|Liffey
-París|Sena
-Nantes|Loira
-Burdeos|Garona
-Colonia en Alemania|Rin
-Ámsterdam y le da su nombre|Amstel
-Berlín y pasa junto al Reichstag|Spree
-Moscú y le da nombre|Moscova
-El Cairo|Nilo
-Bangkok junto al Gran Palacio|Chao Phraya
-Seúl|Han
-Melbourne|Yarra
-Caracas de oeste a este|Guaire
-Santiago de Chile por el centro|Mapocho
-Rosario en Argentina por su costa oriental|Paraná`)
- group('Animales',['¿A qué grupo pertenece este animal: #?','¿En qué región del mundo vive de forma nativa este animal: #?','¿Cuál es el nombre científico de este animal: #?'],`
-león|Mamíferos||Panthera leo
-tigre|Mamíferos|Asia|Panthera tigris
-jaguar|Mamíferos|América|Panthera onca
-leopardo|Mamíferos||Panthera pardus
-leopardo de las nieves|Mamíferos|Asia|Panthera uncia
-puma|Mamíferos|América|Puma concolor
-ocelote|Mamíferos|América|Leopardus pardalis
-guepardo|Mamíferos||Acinonyx jubatus
-lince ibérico|Mamíferos|Europa|Lynx pardinus
-gato andino|Mamíferos|América|Leopardus jacobita
-lobo gris|Mamíferos||Canis lupus
-zorro fénec|Mamíferos||Vulpes zerda
-aguará guazú|Mamíferos|América|Chrysocyon brachyurus
-licaón|Mamíferos|África|Lycaon pictus
-oso de anteojos|Mamíferos|América|Tremarctos ornatus
-panda gigante|Mamíferos|Asia|Ailuropoda melanoleuca
-oso polar|Mamíferos||Ursus maritimus
-oso malayo|Mamíferos|Asia|Helarctos malayanus
-panda rojo|Mamíferos|Asia|Ailurus fulgens
-nutria gigante|Mamíferos|América|Pteronura brasiliensis
-suricata|Mamíferos|África|Suricata suricatta
-mapache boreal|Mamíferos|América|Procyon lotor
-wombat común|Mamíferos|Oceanía|Vombatus ursinus
-koala|Mamíferos|Oceanía|Phascolarctos cinereus
-ornitorrinco|Mamíferos|Oceanía|Ornithorhynchus anatinus
-demonio de Tasmania|Mamíferos|Oceanía|Sarcophilus harrisii
-quokka|Mamíferos|Oceanía|Setonix brachyurus
-equidna de hocico corto|Mamíferos|Oceanía|Tachyglossus aculeatus
-okapi|Mamíferos|África|Okapia johnstoni
-jirafa|Mamíferos|África|Giraffa camelopardalis
-hipopótamo común|Mamíferos|África|Hippopotamus amphibius
-rinoceronte blanco|Mamíferos|África|Ceratotherium simum
-rinoceronte negro|Mamíferos|África|Diceros bicornis
-rinoceronte indio|Mamíferos|Asia|Rhinoceros unicornis
-cebra de llanura|Mamíferos|África|Equus quagga
-cebra de Grévy|Mamíferos|África|Equus grevyi
-elefante de sabana|Mamíferos|África|Loxodonta africana
-tapir amazónico|Mamíferos|América|Tapirus terrestris
-tapir malayo|Mamíferos|Asia|Tapirus indicus
-vicuña|Mamíferos|América|Vicugna vicugna
-guanaco|Mamíferos|América|Lama guanicoe
-capibara|Mamíferos|América|Hydrochoerus hydrochaeris
-chinchilla de cola larga|Mamíferos|América|Chinchilla lanigera
-castor canadiense|Mamíferos|América|Castor canadensis
-oso hormiguero gigante|Mamíferos|América|Myrmecophaga tridactyla
-gorila occidental|Mamíferos|África|Gorilla gorilla
-chimpancé común|Mamíferos|África|Pan troglodytes
-bonobo|Mamíferos|África|Pan paniscus
-orangután de Borneo|Mamíferos|Asia|Pongo pygmaeus
-mono narigudo|Mamíferos|Asia|Nasalis larvatus
-lémur de cola anillada|Mamíferos|África|Lemur catta
-aye-aye|Mamíferos|África|Daubentonia madagascariensis
-tití león dorado|Mamíferos|América|Leontopithecus rosalia
-mandril|Mamíferos|África|Mandrillus sphinx
-gibón de manos blancas|Mamíferos|Asia|Hylobates lar
-delfín rosado del Amazonas|Mamíferos|América|Inia geoffrensis
-ballena azul|Mamíferos||Balaenoptera musculus
-orca|Mamíferos||Orcinus orca
-cachalote|Mamíferos||Physeter macrocephalus
-narval|Mamíferos||Monodon monoceros
-avestruz común|Aves|África|Struthio camelus
-emú|Aves|Oceanía|Dromaius novaehollandiae
-kiwi marrón de la isla Norte|Aves|Oceanía|Apteryx mantelli
-ñandú común|Aves|América|Rhea americana
-casuario del sur|Aves|Oceanía|Casuarius casuarius
-kakapo|Aves|Oceanía|Strigops habroptilus
-kea|Aves|Oceanía|Nestor notabilis
-cacatúa galah|Aves|Oceanía|Eolophus roseicapilla
-periquito australiano|Aves|Oceanía|Melopsittacus undulatus
-guacamayo escarlata|Aves|América|Ara macao
-guacamayo azul y amarillo|Aves|América|Ara ararauna
-loro gris|Aves|África|Psittacus erithacus
-tucán toco|Aves|América|Ramphastos toco
-quetzal resplandeciente|Aves|América|Pharomachrus mocinno
-gallito de las rocas andino|Aves|América|Rupicola peruvianus
-cóndor andino|Aves|América|Vultur gryphus
-águila harpía|Aves|América|Harpia harpyja
-águila calva|Aves|América|Haliaeetus leucocephalus
-secretario o serpentario|Aves|África|Sagittarius serpentarius
-picozapato|Aves|África|Balaeniceps rex
-pavo real común|Aves|Asia|Pavo cristatus
-pingüino emperador|Aves|Antártida|Aptenodytes forsteri
-pingüino de Humboldt|Aves|América|Spheniscus humboldti
-pingüino de Galápagos|Aves|América|Spheniscus mendiculus
-flamenco chileno|Aves|América|Phoenicopterus chilensis
-dragón de Komodo|Reptiles|Asia|Varanus komodoensis
-iguana marina|Reptiles|América|Amblyrhynchus cristatus
-iguana verde|Reptiles|América|Iguana iguana
-monstruo de Gila|Reptiles|América|Heloderma suspectum
-dragón barbudo central|Reptiles|Oceanía|Pogona vitticeps
-camaleón pantera|Reptiles|África|Furcifer pardalis
-anaconda verde|Reptiles|América|Eunectes murinus
-mamba negra|Reptiles|África|Dendroaspis polylepis
-pitón real|Reptiles|África|Python regius
-cobra india|Reptiles|Asia|Naja naja
-taipán del interior|Reptiles|Oceanía|Oxyuranus microlepidotus
-gavial del Ganges|Reptiles|Asia|Gavialis gangeticus
-aligátor americano|Reptiles|América|Alligator mississippiensis
-cocodrilo del Nilo|Reptiles|África|Crocodylus niloticus
-caimán negro|Reptiles|América|Melanosuchus niger
-ajolote de Xochimilco|Anfibios|América|Ambystoma mexicanum
-rana dorada venenosa|Anfibios|América|Phyllobates terribilis
-rana gigante del Titicaca|Anfibios|América|Telmatobius culeus
-salamandra gigante japonesa|Anfibios|Asia|Andrias japonicus
-rana goliat|Anfibios|África|Conraua goliath
-rana de ojos rojos|Anfibios|América|Agalychnis callidryas
-sapo de caña|Anfibios|América|Rhinella marina
-paiche|Peces|América|Arapaima gigas
-piraña de vientre rojo|Peces|América|Pygocentrus nattereri
-pez luchador de Siam|Peces|Asia|Betta splendens
-pez cebra|Peces|Asia|Danio rerio
-hormiga bala|Insectos|América|Paraponera clavata
-escarabajo Hércules|Insectos|América|Dynastes hercules
-mariposa alas de pájaro de la reina Alejandra|Insectos|Oceanía|Ornithoptera alexandrae
-tarántula Goliat|Arácnidos|América|Theraphosa blondi
-escorpión emperador|Arácnidos|África|Pandinus imperator`)
- const food=`ceviche clásico de pescado|Limón|Perú|trocitos de pescado marinados con ají y cebolla
-lomo saltado de res|Papas fritas|Perú|carne salteada al wok con tomate y cebolla
-ají de gallina|Pan|Perú|ave deshilachada en crema de ají amarillo
-causa limeña|Papa amarilla|Perú|capas frías de puré aliñado con limón y ají
-papa a la huancaína|Queso fresco|Perú|papas cocidas con salsa de ají amarillo y queso
-anticucho limeño clásico|Corazón de res|Perú|brochetas de vísceras marinadas en ají panca
-picarones|Zapallo|Perú|aros fritos de camote y zapallo con miel
-mazamorra morada|Maíz morado|Perú|postre espeso con fruta seca, canela y maíz oscuro
-suspiro a la limeña|Leche condensada|Perú|manjar cubierto con merengue al oporto
-carapulcra chinchana|Papa seca|Perú|guiso de tubérculo deshidratado, maní y cerdo
-tacu tacu clásico|Frijoles|Perú|arroz con menestras dorado en sartén
-rocoto relleno arequipeño|Carne picada|Perú|ají grande horneado con carne y queso
-ocopa arequipeña|Huacatay|Perú|papas con salsa de hierba andina y maní
-juane de gallina|Arroz|Perú|paquete de arroz con ave y huevo en hojas de bijao
-pachamanca|Carnes|Perú|cocción de carnes y tubérculos bajo tierra
-tacacho|Plátano verde|Perú|bolas de plátano machacado con manteca
-humita dulce|Choclo|Andes|masa de maíz tierno envuelta en su propia hoja
-chicha morada|Maíz morado|Perú|bebida oscura de maíz hervido con piña y especias
-aguadito de pollo|Culantro|Perú|sopa verde de ave con arroz
-arroz con pato a la chiclayana|Culantro|Perú|arroz verde con ave y chicha de jora
-guacamole|Palta|México|salsa de aguacate machacado con chile y limón
-pozole|Maíz cacahuazintle|México|caldo con granos grandes de maíz nixtamalizado
-chilaquiles|Tortillas de maíz|México|totopos bañados en salsa verde o roja
-cochinita pibil|Cerdo|México|carne con achiote y naranja agria en hoja de plátano
-tacos al pastor|Cerdo|México|tortillas con carne adobada cortada de un trompo
-chiles en nogada|Nuez|México|poblanos rellenos cubiertos de salsa blanca y granada
-mole poblano tradicional|Chocolate|México|salsa oscura de chiles secos, especias y cacao
-feijoada brasileña|Frijoles negros|Brasil|guiso de legumbres negras con carnes de cerdo
-pão de queijo|Almidón de yuca|Brasil|panecillos de mandioca y queso
-brigadeiro clásico|Leche condensada|Brasil|bolitas de cacao cubiertas de granillo de chocolate
-acarajé|Frijol de ojo negro|Brasil|buñuelo de frijol frito en aceite de dendé
-bandeja paisa|Frijoles|Colombia|plato abundante con chicharrón, arroz, frijoles y huevo
-ajiaco santafereño|Papa|Colombia|sopa de tres papas, pollo y guascas
-pabellón criollo|Caraotas negras|Venezuela|carne mechada con arroz, frijoles negros y tajadas
-ropa vieja cubana|Carne de res|Cuba|carne deshebrada guisada con tomate y pimientos
-mofongo|Plátano verde|Puerto Rico|plátano frito majado con ajo y chicharrón
-pupusa de queso|Maíz|El Salvador|disco grueso de masa rellena servido con curtido
-pastel de choclo chileno|Maíz tierno|Chile|carne y cebolla bajo una capa de maíz horneado
-curanto chilote|Mariscos|Chile|cocción de mariscos y carnes con piedras calientes
-locro de papa|Papa|Ecuador|sopa cremosa de tubérculos con queso y aguacate
-sopa paraguaya|Harina de maíz|Paraguay|pastel salado sólido de maíz, cebolla y queso
-paella valenciana|Arroz|España|arroz seco con conejo, pollo y garrofón
-gazpacho andaluz|Tomate|España|sopa fría de tomate, pepino y pimiento
-salmorejo cordobés|Pan|España|crema fría de tomate y pan con huevo y jamón
-tortilla española|Papa|España|huevos cuajados con rodajas de patata
-fabada asturiana|Fabes|España|judías blancas guisadas con chorizo y morcilla
-pulpo a feira|Pulpo|España|molusco en rodajas con pimentón y aceite
-bacalao al pilpil|Aceite de oliva|España|pescado salado con emulsión de su gelatina y aceite
-pastel de nata|Yema de huevo|Portugal|tartaleta de hojaldre con crema tostada
-caldo verde|Col|Portugal|sopa de patata con hojas verdes en tiras muy finas
-pizza margarita|Mozzarella|Italia|masa horneada con tomate, queso blanco y albahaca
-carbonara romana|Guanciale|Italia|pasta con yema, queso de oveja y papada curada
-pesto genovés|Albahaca|Italia|salsa verde de hierbas con piñones y queso
-risotto alla milanese|Azafrán|Italia|arroz cremoso teñido de amarillo con una especia
-tiramisú|Mascarpone|Italia|capas de bizcochos al café y crema de queso
-panna cotta|Crema de leche|Italia|postre de nata cocida cuajada con gelatina
-polenta de maíz|Harina de maíz|Italia|sémola amarilla cocida que puede servirse firme
-ossobuco|Jarrete de ternera|Italia|rodaja de carne estofada con hueso y tuétano
-caprese|Mozzarella|Italia|ensalada de tomate, queso fresco y albahaca
-cacio e pepe|Pecorino|Italia|pasta romana con queso de oveja y pimienta negra
-ratatouille|Berenjena|Francia|guiso provenzal de calabacín, tomate y berenjena
-quiche lorraine|Tocino|Francia|tarta salada de huevo, crema y panceta
-crème brûlée|Yema de huevo|Francia|crema con una capa crujiente de azúcar quemado
-bouillabaisse|Pescado|Francia|sopa marinera marsellesa con azafrán
-coq au vin|Vino|Francia|ave estofada en vino con champiñones
-tarte Tatin|Manzana|Francia|tarta invertida de fruta caramelizada
-sopa de cebolla gratinada|Cebolla|Francia|caldo de bulbos caramelizados con pan y queso fundido
-fondue moitié-moitié|Queso|Suiza|mezcla caliente de gruyer y vacherin para mojar pan
-rösti|Papa|Suiza|torta dorada en sartén de patata rallada
-Wiener Schnitzel tradicional|Ternera|Austria|filete fino de ternera empanado y frito
-tarta Sacher|Chocolate|Austria|bizcocho de cacao con mermelada de albaricoque
-gulash húngaro|Pimentón|Hungría|sopa de carne y paprika de tradición magiar
-chucrut|Col|Alemania|repollo cortado fino y fermentado en sal
-tzatziki|Yogur|Grecia|salsa fría de pepino, ajo y yogur
-musaca griega|Berenjena|Grecia|capas de berenjena y carne bajo bechamel
-ensalada griega tradicional|Queso feta|Grecia|tomate, pepino, aceitunas y queso en salmuera
-fish and chips|Pescado|Reino Unido|filete rebozado con papas fritas y vinagre de malta
-shepherd’s pie tradicional|Cordero|Reino Unido|pastel de carne de cordero bajo puré de patata
-sushi|Arroz avinagrado|Japón|bocados de arroz sazonado que pueden llevar pescado
-sashimi clásico de atún|Atún crudo|Japón|láminas de pescado rojo sin arroz
-ramen|Fideos de trigo|Japón|sopa de fideos alcalinos con caldo y tare
-takoyaki|Pulpo|Japón|bolitas de masa con un trozo de molusco y bonito seco
-okonomiyaki de Osaka|Col|Japón|tortita salada con repollo y salsa oscura
-onigiri|Arroz|Japón|triángulo de arroz relleno envuelto parcialmente en alga
-mochi|Arroz glutinoso|Japón|masa elástica de arroz machacado
-sopa de miso|Pasta de soja fermentada|Japón|caldo dashi con pasta fermentada y tofu
-kimchi de napa|Col china|Corea|hojas de col fermentadas con chile y ajo
-bibimbap|Arroz|Corea|arroz mezclado con verduras, huevo y gochujang
-bulgogi de res|Carne de res|Corea|láminas de vacuno marinadas en soja y pera
-tteokbokki|Pasteles de arroz|Corea|cilindros de arroz en salsa roja picante
-pato laqueado de Pekín|Pato|China|ave de piel crujiente servida con crepes y cebolleta
-mapo tofu|Tofu|China|cuajada de soja con pasta picante y pimienta de Sichuan
-arroz frito de Yangzhou|Arroz|China|arroz salteado con huevo, jamón y gambas
-pho bo|Carne de res|Vietnam|sopa de fideos de arroz y vacuno con anís estrellado
-bánh mì|Pan tipo baguette|Vietnam|bocadillo de pan crujiente con encurtidos y cilantro
-pad thai|Fideos de arroz|Tailandia|tallarines salteados con tamarindo, huevo y maní
-tom yum goong|Camarones|Tailandia|sopa agripicante de crustáceos con hierba limón
-nasi goreng|Arroz|Indonesia|arroz frito con salsa de soja dulce llamada kecap manis
-gado-gado|Maní|Indonesia|ensalada de verduras y tofu con salsa de cacahuate
-pollo tandoori|Yogur|India|ave marinada con especias y cocida en horno de barro
-palak paneer|Espinaca|India|queso fresco en una crema verde de hojas
-chana masala|Garbanzos|India|legumbres redondas guisadas con tomate y especias
-masala dosa|Arroz|India|crepe fermentada de arroz y lenteja rellena de papa
-injera tradicional|Teff|Etiopía|pan plano esponjoso y ácido elaborado con teff
-shiro etíope|Harina de garbanzo|Etiopía|estofado espeso de harina de legumbres con berbere
-koshari|Lentejas|Egipto|mezcla de arroz, pasta y legumbres con cebolla frita
-pastela marroquí de pollo|Almendras|Marruecos|hojaldre de ave con canela, frutos secos y azúcar
-harira marroquí|Garbanzos|Marruecos|sopa de tomate, garbanzos y lentejas típica del Ramadán`
- group('Gastronomía',['En la receta de #, ¿qué ingrediente empieza por #inicial?','¿Con qué país o región se asocia esta preparación: #?'],food)
- group('Gastronomía',[[2,'Cocina de #2. ¿Qué plato se describe así: #?']],food.split('\n').map(line=>{
-  const [dish,,country,description]=line.split('|')
-  return [description,dish,country].join('|')
- }).join('\n'))
- group("Cine y series",["¿Qué personaje aparece en «#» y empieza por #inicial?", "¿Quién figura en la dirección de «#»?", "¿En qué año se estrenó originalmente «#»?"],`Sueño de fuga|Andy Dufresne|Frank Darabont|1994
-Batman: el caballero de la noche|Harvey Dent|Christopher Nolan|2008
-El origen|Dom Cobb|Christopher Nolan|2010
-El club de la pelea|Tyler Durden|David Fincher|1999
-Tiempos violentos|Vincent Vega|Quentin Tarantino|1994
-Forrest Gump|Jenny Curran|Robert Zemeckis|1994
-Matrix|Neo|Lana Wachowski|1999
-El señor de los anillos: La comunidad del anillo|Frodo|Peter Jackson|2001
-El señor de los anillos: El retorno del rey|Aragorn|Peter Jackson|2003
-El padrino|Vito Corleone|Francis Ford Coppola|1972
-Batman: el caballero de la noche asciende|Bane|Christopher Nolan|2012
-Interestelar|Cooper|Christopher Nolan|2014
-El señor de los anillos: Las dos torres|Gollum|Peter Jackson|2002
-Seven|David Mills|David Fincher|1995
-Django sin cadenas|Calvin Candie|Quentin Tarantino|2012
-Gladiador|Máximo Décimo Meridio|Ridley Scott|2000
-Batman inicia|Ra’s al Ghul|Christopher Nolan|2005
-El silencio de los inocentes|Hannibal Lecter|Jonathan Demme|1991
-Bastardos sin gloria|Hans Landa|Quentin Tarantino|2009
-Los Vengadores|Loki|Joss Whedon|2012
-Rescatando al soldado Ryan|John Miller|Steven Spielberg|1998
-Star Wars: Una nueva esperanza|Luke Skywalker|George Lucas|1977
-La lista de Schindler|Oskar Schindler|Steven Spielberg|1993
-El gran truco|Alfred Borden|Christopher Nolan|2006
-Los infiltrados|Billy Costigan|Martin Scorsese|2006
-El lobo de Wall Street|Jordan Belfort|Martin Scorsese|2013
-Star Wars: El imperio contraataca|Yoda|Irvin Kershner|1980
-Milagros inesperados|John Coffey|Frank Darabont|1999
-El padrino II|Michael Corleone|Francis Ford Coppola|1974
-La isla siniestra|Teddy Daniels|Martin Scorsese|2010
-Memento|Leonard Shelby|Christopher Nolan|2000
-Avatar|Jake Sully|James Cameron|2009
-Belleza americana|Lester Burnham|Sam Mendes|1999
-Volver al futuro|Marty McFly|Robert Zemeckis|1985
-Titanic|Jack Dawson|James Cameron|1997
-Guardianes de la galaxia|Groot|James Gunn|2014
-Léon: el profesional|Mathilda|Luc Besson|1994
-American History X|Derek Vinyard|Tony Kaye|1998
-V de venganza|Evey Hammond|James McTeigue|2005
-Buenos muchachos|Henry Hill|Martin Scorsese|1990
-Piratas del Caribe: La maldición del Perla Negra|Jack Sparrow|Gore Verbinski|2003
-Kill Bill: Vol. 1|Beatrix Kiddo|Quentin Tarantino|2003
-WALL·E|EVA|Andrew Stanton|2008
-Terminator 2: El juicio final|Sarah Connor|James Cameron|1991
-Los sospechosos de siempre|Keyser Söze|Bryan Singer|1995
-Corazón valiente|William Wallace|Mel Gibson|1995
-Star Wars: El regreso del Jedi|Jabba el Hutt|Richard Marquand|1983
-Buscando a Nemo|Dory|Andrew Stanton|2003
-El rey león (animación tradicional)|Simba|Roger Allers|1994
-Iron Man|Tony Stark|Jon Favreau|2008
-The Truman Show|Truman Burbank|Peter Weir|1998
-Guasón|Arthur Fleck|Todd Phillips|2019
-Up: Una aventura de altura|Carl Fredricksen|Pete Docter|2009
-Reservoir Dogs|Sr. Rosa|Quentin Tarantino|1992
-Atrapado sin salida|Randle McMurphy|Milos Forman|1975
-Eterno resplandor de una mente sin recuerdos|Clementine Kruczynski|Michel Gondry|2004
-Sexto sentido|Cole Sear|M. Night Shyamalan|1999
-Deadpool|Wade Wilson|Tim Miller|2016
-El resplandor|Jack Torrance|Stanley Kubrick|1980
-Toy Story|Buzz Lightyear|John Lasseter|1995
-Indiana Jones y los cazadores del arca perdida|Marion Ravenwood|Steven Spielberg|1981
-Mad Max: Furia en el camino|Furiosa|George Miller|2015
-Parque Jurásico|Alan Grant|Steven Spielberg|1993
-Mente indomable|Will Hunting|Gus Van Sant|1997
-Star Wars: El despertar de la Fuerza|Rey|J.J. Abrams|2015
-Perdida (Gone Girl)|Amy Dunne|David Fincher|2014
-Sin lugar para los débiles|Anton Chigurh|Ethan Coen|2007
-Una mente brillante|John Nash|Ron Howard|2001
-Avengers: Infinity War|Thanos|Anthony Russo|2018
-Atrápame si puedes|Frank Abagnale Jr.|Steven Spielberg|2002
-Monsters, Inc.|Mike Wazowski|Pete Docter|2001
-Avengers: Endgame|Steve Rogers|Anthony Russo|2019
-Terminator|Kyle Reese|James Cameron|1984
-Slumdog Millionaire|Jamal Malik|Danny Boyle|2008
-Duro de matar|John McClane|John McTiernan|1988
-Alien: el octavo pasajero|Ellen Ripley|Ridley Scott|1979
-Snatch|Mickey O’Neil|Guy Ritchie|2000
-Gravedad|Ryan Stone|Alfonso Cuarón|2013
-Réquiem por un sueño|Harry Goldfarb|Darren Aronofsky|2000
-Harry Potter y las reliquias de la muerte: parte 2|Hermione Granger|David Yates|2011
-Intouchables|Driss|Olivier Nakache|2011
-Misión rescate (The Martian)|Mark Watney|Ridley Scott|2015
-La naranja mecánica|Alex DeLarge|Stanley Kubrick|1971
-El hobbit: Un viaje inesperado|Bilbo Bolsón|Peter Jackson|2012
-Toy Story 3|Lotso|Lee Unkrich|2010
-Caracortada (con Al Pacino)|Tony Montana|Brian De Palma|1983
-Donnie Darko|Frank, el conejo|Richard Kelly|2001
-Sin City|Marv|Frank Miller|2005
-Capitán América: El soldado del invierno|Bucky Barnes|Anthony Russo|2014
-300|Leónidas|Zack Snyder|2006
-El gran Lebowski|El Nota|Joel Coen|1998
-El pianista|Władysław Szpilman|Roman Polanski|2002
-Taxi Driver|Travis Bickle|Martin Scorsese|1976
-Gran Torino|Walt Kowalski|Clint Eastwood|2008
-Whiplash|Terence Fletcher|Damien Chazelle|2014
-¿Qué pasó ayer?|Alan Garner|Todd Phillips|2009
-El gran hotel Budapest|Gustave H.|Wes Anderson|2014
-El renacido|Hugh Glass|Alejandro G. Iñárritu|2015
-Amélie|Amélie Poulain|Jean-Pierre Jeunet|2001
-El cisne negro|Nina Sayers|Darren Aronofsky|2010
-Ciudad de Dios|Buscapé|Fernando Meirelles|2002
-Blade Runner|Rick Deckard|Ridley Scott|1982
-Indiana Jones y la última cruzada|Henry Jones Sr.|Steven Spielberg|1989
-12 hombres en pugna (con Henry Fonda)|El jurado número 8|Sidney Lumet|1957
-El bueno, el malo y el feo|Tuco|Sergio Leone|1966`)
- group('Videojuegos',['¿Qué personaje aparece en el videojuego «#» y empieza por #inicial?','¿Qué estudio o creador desarrolló originalmente «#»?','¿En qué año se lanzó por primera vez «#»?'],`
-Super Mario Bros.|Luigi|Nintendo|1985
-Super Mario World|Yoshi|Nintendo|1990
-Super Mario 64|Peach|Nintendo|1996
-Super Mario Sunshine|Bowser Jr.|Nintendo|2002
-Super Mario Galaxy|Rosalina|Nintendo|2007
-Super Mario Odyssey|Cappy|Nintendo|2017
-Donkey Kong Country|Diddy Kong|Rare|1994
-Donkey Kong 64|Tiny Kong|Rare|1999
-Banjo-Kazooie|Gruntilda|Rare|1998
-Conker’s Bad Fur Day|Berri|Rare|2001
-The Legend of Zelda: Ocarina of Time|Link|Nintendo|1998
-The Legend of Zelda: Majora’s Mask|Skull Kid|Nintendo|2000
-The Legend of Zelda: The Wind Waker|Tetra|Nintendo|2002
-The Legend of Zelda: Twilight Princess|Midna|Nintendo|2006
-The Legend of Zelda: Breath of the Wild|Mipha|Nintendo|2017
-The Legend of Zelda: Tears of the Kingdom|Rauru|Nintendo|2023
-Metroid Prime|Samus Aran|Retro Studios|2002
-Metroid Dread|Pico de Cuervo|MercurySteam|2021
-Pokémon Rojo y Verde (Japón)|Pikachu|Game Freak|1996
-Pokémon Oro y Plata|Chikorita|Game Freak|1999
-Pokémon Rubí y Zafiro|Mudkip|Game Freak|2002
-Pokémon Diamante y Perla|Piplup|Game Freak|2006
-Pokémon Negro y Blanco|Snivy|Game Freak|2010
-Pokémon X e Y|Froakie|Game Freak|2013
-Pokémon Sol y Luna|Rowlet|Game Freak|2016
-Pokémon Espada y Escudo|Scorbunny|Game Freak|2019
-Pokémon Escarlata y Púrpura|Sprigatito|Game Freak|2022
-Sonic the Hedgehog (Mega Drive)|Dr. Robotnik|Sonic Team|1991
-Sonic Adventure|Big the Cat|Sonic Team|1998
-Sonic Adventure 2|Shadow|Sonic Team|2001
-Sonic Frontiers|Sage|Sonic Team|2022
-Persona 3|Aigis|Atlus|2006
-Persona 4|Chie Satonaka|Atlus|2008
-Persona 5|Morgana|Atlus|2016
-Final Fantasy VI|Terra Branford|Square|1994
-Final Fantasy VII|Cloud Strife|Square|1997
-Final Fantasy VIII|Squall Leonhart|Square|1999
-Final Fantasy IX|Vivi|Square|2000
-Final Fantasy X|Tidus|Square|2001
-Chrono Trigger|Crono|Square|1995
-Kingdom Hearts|Sora|Square|2002
-Resident Evil (PlayStation)|Jill Valentine|Capcom|1996
-Resident Evil 2 (PlayStation)|Claire Redfield|Capcom|1998
-Resident Evil 4 (GameCube)|Leon S. Kennedy|Capcom|2005
-Resident Evil Village|Lady Dimitrescu|Capcom|2021
-Devil May Cry|Dante|Capcom|2001
-Street Fighter II: The World Warrior|Chun-Li|Capcom|1991
-Mega Man X|Zero|Capcom|1993
-Ace Attorney: Phoenix Wright (GBA japonés)|Miles Edgeworth|Capcom|2001
-Metal Gear Solid|Solid Snake|Konami|1998
-Metal Gear Solid 3: Snake Eater|The Boss|Konami|2004
-Silent Hill 2 (PS2)|James Sunderland|Konami|2001
-Castlevania: Symphony of the Night|Alucard|Konami|1997
-Dark Souls|Solaire de Astora|FromSoftware|2011
-Bloodborne|Gehrman|FromSoftware|2015
-Sekiro: Shadows Die Twice|Lobo|FromSoftware|2019
-Elden Ring|Malenia|FromSoftware|2022
-Crash Bandicoot (PlayStation)|Neo Cortex|Naughty Dog|1996
-Jak and Daxter: The Precursor Legacy|Samos|Naughty Dog|2001
-Uncharted: Drake’s Fortune|Nathan Drake|Naughty Dog|2007
-The Last of Us|Ellie|Naughty Dog|2013
-The Last of Us Part II|Abby Anderson|Naughty Dog|2020
-God of War (PS2)|Kratos|Santa Monica Studio|2005
-God of War Ragnarök|Atreus|Santa Monica Studio|2022
-Horizon Zero Dawn|Aloy|Guerrilla Games|2017
-Ghost of Tsushima|Jin Sakai|Sucker Punch|2020
-Marvel’s Spider-Man (PS4)|Peter Parker|Insomniac Games|2018
-Ratchet & Clank: Rift Apart|Rivet|Insomniac Games|2021
-Spyro the Dragon|Sparx|Insomniac Games|1998
-Halo: Combat Evolved|Jefe Maestro|Bungie|2001
-Halo 2|Cortana|Bungie|2004
-Gears of War|Marcus Fenix|Epic Games|2006
-Half-Life|Gordon Freeman|Valve|1998
-Half-Life 2|Alyx Vance|Valve|2004
-Portal|GLaDOS|Valve|2007
-Portal 2|Wheatley|Valve|2011
-Left 4 Dead 2|Ellis|Valve|2009
-Team Fortress 2|Spy|Valve|2007
-Grand Theft Auto III|Claude|Rockstar North|2001
-Grand Theft Auto: Vice City|Tommy Vercetti|Rockstar North|2002
-Grand Theft Auto: San Andreas|Carl Johnson|Rockstar North|2004
-Grand Theft Auto IV|Niko Bellic|Rockstar North|2008
-Grand Theft Auto V|Trevor Philips|Rockstar North|2013
-Red Dead Redemption|John Marston|Rockstar San Diego|2010
-The Witcher 3: Wild Hunt|Geralt de Rivia|CD Projekt Red|2015
-Cyberpunk 2077|Johnny Silverhand|CD Projekt Red|2020
-Mass Effect|Comandante Shepard|BioWare|2007
-Dragon Age: Origins|Morrigan|BioWare|2009
-Baldur’s Gate 3 (versión completa)|Astarion|Larian Studios|2023
-The Elder Scrolls V: Skyrim|Alduin|Bethesda Game Studios|2011
-Fallout 3|Moira Brown|Bethesda Game Studios|2008
-Fallout: New Vegas|Benny|Obsidian Entertainment|2010
-Assassin’s Creed II|Ezio Auditore|Ubisoft Montreal|2009
-Far Cry 3|Vaas Montenegro|Ubisoft Montreal|2012
-Watch Dogs|Aiden Pearce|Ubisoft Montreal|2014
-Batman: Arkham Asylum|Joker|Rocksteady Studios|2009
-BioShock Infinite|Elizabeth|Irrational Games|2013
-Tomb Raider (primer juego de la saga)|Lara Croft|Core Design|1996
-Hollow Knight|Hornet|Team Cherry|2017
-Hades (versión 1.0)|Zagreo|Supergiant Games|2020
-Cuphead|Mugman|Studio MDHR|2017
-Undertale|Sans|Toby Fox|2015
-Stardew Valley|Abigail|ConcernedApe|2016
-League of Legends|Ashe|Riot Games|2009
-Valorant|Jett|Riot Games|2020
-Overwatch|Tracer|Blizzard Entertainment|2016
-Warcraft III: Reign of Chaos|Arthas|Blizzard Entertainment|2002
-StarCraft|Sarah Kerrigan|Blizzard Entertainment|1998
-Diablo II|Deckard Cain|Blizzard Entertainment|2000`)
- group("Música",[[1, "¿Qué artista o grupo publicó el álbum «#» en #2?"], [2, "¿En qué año salió el álbum «#» de #1?"]],`Pet Sounds|The Beach Boys|1966
-Blue|Joni Mitchell|1971
-Songs in the Key of Life|Stevie Wonder|1976
-Abbey Road|The Beatles|1969
-Nevermind|Nirvana|1991
-Rumours|Fleetwood Mac|1977
-Purple Rain|Prince|1984
-Blood on the Tracks|Bob Dylan|1975
-Revolver|The Beatles|1966
-Thriller|Michael Jackson|1982
-I Never Loved a Man the Way I Love You|Aretha Franklin|1967
-Exile on Main St.|Rolling Stones|1972
-London Calling|The Clash|1979
-My Beautiful Dark Twisted Fantasy|Kanye West|2010
-Highway 61 Revisited|Bob Dylan|1965
-To Pimp a Butterfly|Kendrick Lamar|2015
-Kid A|Radiohead|2000
-Born to Run|Bruce Springsteen|1975
-Sgt. Pepper's Lonely Hearts Club Band|The Beatles|1967
-Tapestry|Carole King|1971
-Lemonade|Beyoncé|2016
-Back to Black|Amy Winehouse|2006
-Innervisions|Stevie Wonder|1973
-Rubber Soul|The Beatles|1965
-Off the Wall|Michael Jackson|1979
-The Chronic|Dr. Dre|1992
-Blonde on Blonde|Bob Dylan|1966
-The Rise and Fall of Ziggy Stardust and the Spiders From Mars|David Bowie|1972
-Let It Bleed|Rolling Stones|1969
-OK Computer|Radiohead|1997
-Sign O' The Times|Prince|1987
-Graceland|Paul Simon|1986
-The Blueprint|Jay-Z|2001
-Station to Station|David Bowie|1976
-The Dark Side of the Moon|Pink Floyd|1973
-Talking Book|Stevie Wonder|1972
-Appetite for Destruction|Guns N' Roses|1987
-Reasonable Doubt|Jay-Z|1996
-The College Dropout|Kanye West|2004
-Lady Soul|Aretha Franklin|1968
-Who's Next|The Who|1971
-Back in Black|AC/DC|1980
-Plastic Ono Band|John Lennon|1970
-Hunky Dory|David Bowie|1971
-Darkness on the Edge of Town|Bruce Springsteen|1978
-Take Care|Drake|2011
-Master of Puppets|Metallica|1986
-Red|Taylor Swift|2012
-Sticky Fingers|Rolling Stones|1971
-Court and Spark|Joni Mitchell|1974
-Control|Janet Jackson|1986
-Goodbye Yellow Brick Road|Elton John|1973
-The Queen Is Dead|The Smiths|1986
-Is This It|The Strokes|2001
-good kid, m.A.A.d city|Kendrick Lamar|2012
-Disintegration|The Cure|1989
-Late Registration|Kanye West|2005
-Hotel California|Eagles|1976
-Achtung Baby|U2|1991
-Modern Sounds in Country and Western Music|Ray Charles|1962
-A Night at the Opera|Queen|1975
-The Wall|Pink Floyd|1979
-1999|Prince|1982
-Hejira|Joni Mitchell|1976
-The Joshua Tree|U2|1987
-Born in the U.S.A.|Bruce Springsteen|1984
-Physical Graffiti|Led Zeppelin|1975
-Nebraska|Bruce Springsteen|1982
-The Black Album|Jay-Z|2003
-In Utero|Nirvana|1993
-DAMN|Kendrick Lamar|2017
-Bringing It All Back Home|Bob Dylan|1965`)
- group('Música',['¿En qué país o territorio nació #?',[1,'¿Qué artista grabó el álbum «#2»?',0,2], '¿Cuál es el año de nacimiento de #?'],`
-Shakira|Colombia|Pies descalzos|1977
-Juanes|Colombia|Un día normal|1972
-Carlos Vives|Colombia|Clásicos de la provincia|1961
-Karol G|Colombia|Mañana será bonito|1991
-J Balvin|Colombia|Colores|1985
-Maluma|Colombia|F.A.M.E.|1994
-Feid|Colombia|Feliz cumpleaños Ferxxo|1992
-Camilo Echeverry|Colombia|Por primera vez|1994
-Fonseca|Colombia|Corazón|1979
-Sebastián Yatra|Colombia|Dharma|1994
-Luis Miguel|Puerto Rico|Romance|1970
-Juan Gabriel|México|Recuerdos II|1950
-José José|México|Secretos|1948
-Vicente Fernández|México|Para siempre|1940
-Alejandro Fernández|México|Me estoy enamorando|1971
-Natalia Lafourcade|México|Hasta la raíz|1984
-Julieta Venegas|Estados Unidos|Limón y sal|1970
-Thalía|México|Amor a la mexicana|1971
-Paulina Rubio|México|La chica dorada|1971
-Marco Antonio Solís|México|Trozos de mi alma|1959
-Charly García|Argentina|Clics modernos|1951
-Gustavo Cerati|Argentina|Bocanada|1959
-Fito Páez|Argentina|El amor después del amor|1963
-Andrés Calamaro|Argentina|Honestidad brutal|1961
-Mercedes Sosa|Argentina|Cantora, un viaje íntimo|1935
-Diego Torres|Argentina|Un mundo diferente|1971
-Nathy Peluso|Argentina|Calambre|1995
-Trueno|Argentina|Bien o mal|2002
-Duki|Argentina|Desde el fin del mundo|1996
-Nicki Nicole|Argentina|Alma|2000
-Mon Laferte|Chile|La trenza|1983
-Violeta Parra|Chile|Las últimas composiciones|1917
-Víctor Jara|Chile|Pongo en tus manos abiertas|1932
-Jorge Drexler|Uruguay|Salvavidas de hielo|1964
-Juan Luis Guerra|República Dominicana|Bachata rosa|1957
-Romeo Santos|Estados Unidos|Fórmula, vol. 1|1981
-Marc Anthony|Estados Unidos|3.0|1968
-Celia Cruz|Cuba|Regalo del alma|1925
-Gloria Estefan|Cuba|Mi tierra|1957
-Rubén Blades|Panamá|Buscando América|1948
-Ricardo Arjona|Guatemala|Historias|1964
-Gian Marco Zignago|Perú|Resucitar|1970
-Susana Baca|Perú|Espíritu vivo|1944
-Chabuca Granda|Perú||1920
-Pedro Suárez-Vértiz|Perú|Póntelo en la lengua|1969
-Daniela Darcourt|Perú||1996
-Eva Ayllón|Perú||1956
-Bad Bunny|Puerto Rico|Un verano sin ti|1994
-Daddy Yankee|Puerto Rico|Barrio fino|1977
-Ricky Martin|Puerto Rico|Vuelve|1971
-Luis Fonsi|Puerto Rico|Vida|1978
-Rosalía|España|El mal querer|1992
-Alejandro Sanz|España|Más|1968
-Enrique Iglesias|España|Escape|1975
-Joaquín Sabina|España|19 días y 500 noches|1949
-Pablo Alborán|España|Terral|1989
-David Bisbal|España|Corazón latino|1979
-Laura Pausini|Italia|Las cosas que vives|1974
-Eros Ramazzotti|Italia||1963
-Andrea Bocelli|Italia||1958
-Adele|Reino Unido|25|1988
-Ed Sheeran|Reino Unido||1991
-Dua Lipa|Reino Unido|Future Nostalgia|1995
-Harry Styles|Reino Unido|Fine Line|1994
-Elton John|Reino Unido||1947
-Paul McCartney|Reino Unido||1942
-John Lennon|Reino Unido||1940
-David Bowie|Reino Unido||1947
-Amy Winehouse|Reino Unido||1983
-Mick Jagger|Reino Unido||1943
-Rihanna|Barbados|Anti|1988
-Beyoncé|Estados Unidos||1981
-Taylor Swift|Estados Unidos||1989
-Katy Perry|Estados Unidos|Teenage Dream|1984
-Ariana Grande|Estados Unidos|Sweetener|1993
-Lady Gaga|Estados Unidos|The Fame|1986
-Selena Gomez|Estados Unidos|Rare|1992
-Miley Cyrus|Estados Unidos|Bangerz|1992
-Bruno Mars|Estados Unidos|24K Magic|1985
-Elvis Presley|Estados Unidos||1935
-Madonna|Estados Unidos||1958
-Whitney Houston|Estados Unidos||1963
-Michael Jackson|Estados Unidos||1958
-Prince|Estados Unidos||1958
-Bob Dylan|Estados Unidos||1941
-Eminem|Estados Unidos|Recovery|1972
-Billie Eilish|Estados Unidos|Happier Than Ever|2001
-Olivia Rodrigo|Estados Unidos|Sour|2003
-Justin Bieber|Canadá|Purpose|1994
-The Weeknd|Canadá|After Hours|1990
-Céline Dion|Canadá||1968
-Drake|Canadá||1986
-Avril Lavigne|Canadá|Let Go|1984
-Shawn Mendes|Canadá|Illuminate|1998
-Bob Marley|Jamaica||1945
-Kylie Minogue|Australia|Fever|1968
-Sia|Australia|This Is Acting|1975
-Lorde|Nueva Zelanda|Melodrama|1996
-Anitta|Brasil|Versions of Me|1993
-Caetano Veloso|Brasil||1942
-Gilberto Gil|Brasil||1942
-João Gilberto|Brasil||1931
-Björk|Islandia|Homogenic|1965
-Stromae|Bélgica|Racine carrée|1985`)
- group('Historia',['¿En qué continente ocurrió #?','¿Qué figura histórica de inicial #inicial se relaciona con #?','¿En qué año tuvo lugar #?'],`
-la coronación imperial de Carlomagno|Europa||800
-la batalla de Hastings|Europa|Guillermo el Conquistador|1066
-la toma de Jerusalén por los cruzados en la primera cruzada|Asia|Godofredo de Bouillón|1099
-la reconquista musulmana de Jerusalén tras la batalla de Hattin|Asia|Saladino|1187
-la proclamación del fundador del Imperio mongol como gran kan|Asia|Gengis Kan|1206
-la concesión de la Carta Magna en Runnymede|Europa|Juan sin Tierra|1215
-la fundación tradicional de México-Tenochtitlan|América||1325
-la batalla de Azincourt|Europa|Enrique V de Inglaterra|1415
-el levantamiento del sitio de Orleans durante la guerra de los Cien Años|Europa|Juana de Arco|1429
-la caída de Constantinopla en manos otomanas|Europa|Mehmed II|1453
-la toma de Granada por los Reyes Católicos|Europa|Isabel de Castilla|1492
-la llegada de la primera expedición colombina a Guanahaní|América|Cristóbal Colón|1492
-la firma del Tratado de Tordesillas|Europa||1494
-la llegada de la expedición portuguesa a Calicut por el cabo de Buena Esperanza|Asia|Vasco da Gama|1498
-la llegada de la flota portuguesa a la costa de Brasil|América|Pedro Álvares Cabral|1500
-la llegada europea al mar del Sur tras cruzar el istmo de Panamá|América|Vasco Núñez de Balboa|1513
-la difusión de las 95 tesis de Wittenberg|Europa|Martín Lutero|1517
-la batalla de Mactán|Asia|Fernando de Magallanes|1521
-la caída de Tenochtitlan ante las fuerzas hispano-indígenas|América|Hernán Cortés|1521
-la llegada de la nave Victoria a Sanlúcar al completar la primera circunnavegación|Europa|Juan Sebastián Elcano|1522
-la captura del inca en Cajamarca por los españoles|América|Atahualpa|1532
-la fundación española de Lima|América|Francisco Pizarro|1535
-la fundación española de Santiago de Chile|América|Pedro de Valdivia|1541
-el inicio del Concilio de Trento|Europa|Pablo III|1545
-la coronación de la última monarca Tudor|Europa|Isabel I de Inglaterra|1559
-la ejecución del último inca de Vilcabamba|América|Túpac Amaru I|1572
-la derrota de la Armada Invencible enviada contra Inglaterra|Europa|Felipe II de España|1588
-la promulgación del Edicto de Nantes|Europa|Enrique IV de Francia|1598
-el establecimiento del shogunato de Edo|Asia|Tokugawa Ieyasu|1603
-el juicio de la Inquisición romana al defensor del heliocentrismo que abjuró en Roma|Europa|Galileo Galilei|1633
-la firma de la Paz de Westfalia|Europa||1648
-la ejecución del rey inglés tras las guerras civiles inglesas|Europa|Carlos I de Inglaterra|1649
-la fundación de San Petersburgo|Europa|Pedro el Grande|1703
-el acceso al trono de España del primer Borbón|Europa|Felipe V|1700
-el inicio del movimiento rebelde de Tinta contra el poder virreinal|América|Túpac Amaru II|1780
-la declaración de independencia de las Trece Colonias|América|Thomas Jefferson|1776
-el motín del té de Boston|América|Samuel Adams|1773
-la toma de la Bastilla|Europa|Luis XVI|1789
-el juramento del primer presidente de Estados Unidos en Nueva York|América|George Washington|1789
-el comienzo de la rebelión de esclavos de Saint-Domingue que llevó a la independencia haitiana|América|Toussaint Louverture|1791
-la ejecución en París de la última reina consorte del Antiguo Régimen francés|Europa|María Antonieta|1793
-la proclamación de la independencia de Haití|América|Jean-Jacques Dessalines|1804
-la coronación del primer emperador de los franceses en Notre Dame|Europa|Napoleón Bonaparte|1804
-el grito de Dolores|América|Miguel Hidalgo|1810
-la Revolución de Mayo en Buenos Aires|América|Cornelio Saavedra|1810
-la declaración de independencia venezolana de julio en Caracas|América|Francisco de Miranda|1811
-la batalla de Waterloo|Europa|Duque de Wellington|1815
-la declaración de independencia en el Congreso de Tucumán|América|Francisco Narciso de Laprida|1816
-la batalla de Chacabuco|América|Bernardo O’Higgins|1817
-la batalla de Maipú|América|José de San Martín|1818
-la batalla de Boyacá|América|Simón Bolívar|1819
-la entrada del Ejército Trigarante en Ciudad de México|América|Agustín de Iturbide|1821
-la proclamación de la independencia del Perú en Lima|América|José de San Martín|1821
-la declaración de independencia brasileña a orillas del Ipiranga|América|Pedro I de Brasil|1822
-la batalla de Pichincha|América|Antonio José de Sucre|1822
-la entrevista de Guayaquil entre los libertadores|América||1822
-la batalla de Junín durante la independencia peruana|América|Simón Bolívar|1824
-la batalla de Ayacucho|América|Antonio José de Sucre|1824
-la declaración de independencia de Bolivia|América||1825
-la abolición de la esclavitud decretada en Huancayo|América|Ramón Castilla|1854
-la batalla de Gettysburg|América|Robert E. Lee|1863
-la rendición confederada de Appomattox|América|Ulysses S. Grant|1865
-el asesinato del presidente de Estados Unidos en el teatro Ford|América|Abraham Lincoln|1865
-la restauración Meiji|Asia|Mutsuhito|1868
-la proclamación del Imperio alemán en Versalles|Europa|Otto von Bismarck|1871
-el combate naval de Angamos|América|Miguel Grau|1879
-la batalla de Arica de la guerra del Pacífico|América|Francisco Bolognesi|1880
-la firma del Tratado de Ancón|América|Miguel Iglesias|1883
-la inauguración de la torre Eiffel|Europa|Gustave Eiffel|1889
-la proclamación de la república en Brasil|América|Deodoro da Fonseca|1889
-la apertura de los primeros Juegos Olímpicos modernos en Atenas|Europa|Pierre de Coubertin|1896
-la batalla de Adua en la primera guerra ítalo-etíope|África|Menelik II|1896
-el primer vuelo motorizado de los hermanos Wright en Carolina del Norte|América|Orville Wright|1903
-la fundación de la Mancomunidad de Australia|Oceanía|Edmund Barton|1901
-el inicio de la Revolución mexicana con el llamado del Plan de San Luis|América|Francisco I. Madero|1910
-la llegada de la primera expedición al Polo Sur|Antártida|Roald Amundsen|1911
-la inauguración del canal de Panamá|América||1914
-el atentado de Sarajevo que desencadenó la Primera Guerra Mundial|Europa|Francisco Fernando de Austria|1914
-la Revolución de Octubre en Petrogrado|Europa|Lenin|1917
-la firma del armisticio de Compiègne que puso fin a los combates de la Primera Guerra Mundial|Europa||1918
-la firma del Tratado de Versalles tras la Primera Guerra Mundial|Europa|Woodrow Wilson|1919
-el descubrimiento de la tumba de Tutankamón en el Valle de los Reyes|África|Howard Carter|1922
-la marcha sobre Roma de los fascistas italianos|Europa|Benito Mussolini|1922
-la proclamación de la República de Turquía en Ankara|Asia|Mustafá Kemal Atatürk|1923
-la marcha de la sal hasta Dandi|Asia|Mahatma Gandhi|1930
-la proclamación de la Segunda República española|Europa|Niceto Alcalá-Zamora|1931
-el inicio de la invasión alemana de Polonia en la Segunda Guerra Mundial|Europa|Adolf Hitler|1939
-el desembarco aliado de Normandía|Europa|Dwight Eisenhower|1944
-la conferencia de Yalta|Europa|Winston Churchill|1945
-la firma de la Carta de las Naciones Unidas en San Francisco|América||1945
-la rendición de Japón a bordo del USS Missouri en la bahía de Tokio|Asia|Douglas MacArthur|1945
-la independencia de India y el inicio de su primer gobierno independiente|Asia|Jawaharlal Nehru|1947
-la proclamación de la República Popular China|Asia|Mao Zedong|1949
-la victoria del Viet Minh en Dien Bien Phu|Asia|Vo Nguyen Giap|1954
-el boicot de autobuses de Montgomery iniciado tras una detención|América|Rosa Parks|1955
-la independencia de Ghana del Reino Unido|África|Kwame Nkrumah|1957
-el triunfo de la Revolución cubana y la huida de Batista|América|Fidel Castro|1959
-la fundación de Brasilia como capital federal|América|Juscelino Kubitschek|1960
-la construcción inicial del muro de Berlín|Europa|Walter Ulbricht|1961
-la marcha sobre Washington por el trabajo y la libertad|América|Martin Luther King Jr.|1963
-el asesinato del presidente estadounidense en Dallas|América|John F. Kennedy|1963
-la Primavera de Praga|Europa|Alexander Dubček|1968
-el golpe de Estado contra el gobierno de Salvador Allende|América|Augusto Pinochet|1973
-la Revolución de los Claveles|Europa|Otelo Saraiva de Carvalho|1974
-la revolución iraní que derrocó al sah|Asia|Ruhollah Jomeini|1979
-la firma del acuerdo para devolver Hong Kong a China|Asia|Margaret Thatcher|1984
-la caída del muro de Berlín|Europa||1989
-la reunificación alemana formal|Europa|Helmut Kohl|1990
-la liberación del futuro primer presidente negro de Sudáfrica tras 27 años preso|África|Nelson Mandela|1990
-la disolución formal de la Unión Soviética en Moscú|Europa|Mijaíl Gorbachov|1991
-la firma del Tratado de Maastricht|Europa||1992
-el traspaso de Hong Kong a China|Asia||1997
-la devolución del canal de Panamá a la administración panameña|América|Mireya Moscoso|1999
-la elección del primer presidente afroamericano de Estados Unidos|América|Barack Obama|2008
-el inicio del pontificado del primer papa latinoamericano en Roma|Europa|Francisco|2013`)
- group('Cultura general',['¿En qué idioma se escribió originalmente «#»?','¿Quién escribió «#»?','¿En qué año se publicó por primera vez «#»?'],`
-Don Quijote de la Mancha (primera parte)|Español|Miguel de Cervantes|1605
-Cien años de soledad|Español|Gabriel García Márquez|1967
-El amor en los tiempos del cólera|Español|Gabriel García Márquez|1985
-La ciudad y los perros|Español|Mario Vargas Llosa|1963
-La casa verde|Español|Mario Vargas Llosa|1966
-Rayuela|Español|Julio Cortázar|1963
-Ficciones|Español|Jorge Luis Borges|1944
-El Aleph (libro de relatos)|Español|Jorge Luis Borges|1949
-La casa de los espíritus|Español|Isabel Allende|1982
-Pedro Páramo|Español|Juan Rulfo|1955
-Como agua para chocolate|Español|Laura Esquivel|1989
-La sombra del viento|Español|Carlos Ruiz Zafón|2001
-El túnel|Español|Ernesto Sabato|1948
-La tregua (novela uruguaya)|Español|Mario Benedetti|1960
-Veinte poemas de amor y una canción desesperada|Español|Pablo Neruda|1924
-Trilce|Español|César Vallejo|1922
-Los ríos profundos|Español|José María Arguedas|1958
-El mundo es ancho y ajeno|Español|Ciro Alegría|1941
-Aves sin nido|Español|Clorinda Matto de Turner|1889
-Doña Bárbara|Español|Rómulo Gallegos|1929
-Orgullo y prejuicio|Inglés|Jane Austen|1813
-Frankenstein|Inglés|Mary Shelley|1818
-Jane Eyre|Inglés|Charlotte Brontë|1847
-Cumbres borrascosas|Inglés|Emily Brontë|1847
-Moby Dick|Inglés|Herman Melville|1851
-Alicia en el país de las maravillas|Inglés|Lewis Carroll|1865
-La isla del tesoro (edición en libro)|Inglés|Robert Louis Stevenson|1883
-El retrato de Dorian Gray (versión en revista)|Inglés|Oscar Wilde|1890
-Drácula|Inglés|Bram Stoker|1897
-El maravilloso mago de Oz|Inglés|L. Frank Baum|1900
-El gran Gatsby|Inglés|F. Scott Fitzgerald|1925
-Un mundo feliz|Inglés|Aldous Huxley|1932
-El hobbit|Inglés|J. R. R. Tolkien|1937
-Rebelión en la granja|Inglés|George Orwell|1945
-1984|Inglés|George Orwell|1949
-El guardián entre el centeno|Inglés|J. D. Salinger|1951
-El viejo y el mar|Inglés|Ernest Hemingway|1952
-Fahrenheit 451|Inglés|Ray Bradbury|1953
-El señor de las moscas|Inglés|William Golding|1954
-Matar a un ruiseñor|Inglés|Harper Lee|1960
-Dune (primera edición en libro)|Inglés|Frank Herbert|1965
-Carrie|Inglés|Stephen King|1974
-El cuento de la criada|Inglés|Margaret Atwood|1985
-Harry Potter y la piedra filosofal|Inglés|J. K. Rowling|1997
-Los juegos del hambre|Inglés|Suzanne Collins|2008
-Los miserables|Francés|Victor Hugo|1862
-Los tres mosqueteros|Francés|Alexandre Dumas|1844
-Madame Bovary (edición en libro)|Francés|Gustave Flaubert|1857
-Viaje al centro de la Tierra|Francés|Julio Verne|1864
-El principito|Francés|Antoine de Saint-Exupéry|1943
-El extranjero|Francés|Albert Camus|1942
-El segundo sexo|Francés|Simone de Beauvoir|1949
-Crimen y castigo|Ruso|Fiódor Dostoyevski|1866
-Anna Karénina|Ruso|León Tolstói|
-La metamorfosis de Gregor Samsa|Alemán|Franz Kafka|1915
-Siddhartha|Alemán|Hermann Hesse|1922
-La montaña mágica|Alemán|Thomas Mann|1924
-El nombre de la rosa|Italiano|Umberto Eco|1980
-Si esto es un hombre|Italiano|Primo Levi|1947
-Ensayo sobre la ceguera|Portugués|José Saramago|1995
-El alquimista (novela sobre el pastor Santiago)|Portugués|Paulo Coelho|1988
-Tokio blues|Japonés|Haruki Murakami|1987
-El arte de la guerra|Chino|Sun Tzu|
-La Odisea|Griego|Homero|
-La Eneida|Latín|Virgilio|
-La divina comedia|Italiano|Dante Alighieri|`)
- facts('Cultura general',0,'¿Qué oficio o profesión se dedica principalmente a #?',`elaborar pan|Panadero
-trabajar la madera y fabricar muebles|Carpintero
-reparar tuberías de agua|Fontanero
-instalar circuitos eléctricos|Electricista
-tratar la salud de los dientes|Dentista
-atender a animales enfermos|Veterinario
-cultivar la tierra|Agricultor
-apagar incendios|Bombero
-preparar y dispensar medicamentos|Farmacéutico
-diseñar edificios|Arquitecto
-estudiar los astros|Astrónomo
-estudiar fósiles|Paleontólogo
-investigar restos materiales de civilizaciones|Arqueólogo
-elaborar mapas|Cartógrafo
-traducir conversaciones en tiempo real|Intérprete
-dirigir una orquesta|Director de orquesta
-reparar calzado|Zapatero
-confeccionar trajes a medida|Sastre
-pilotear aviones|Piloto
-mediar en un partido aplicando el reglamento|Árbitro
-trabajar metales preciosos y joyas|Orfebre
-atender y organizar una biblioteca|Bibliotecario
-estudiar los fenómenos atmosféricos|Meteorólogo
-cultivar y cuidar colmenas de abejas|Apicultor
-elaborar objetos de barro al torno|Alfarero
-reparar relojes|Relojero
-tratar enfermedades de la piel|Dermatólogo
-tratar enfermedades del corazón|Cardiólogo
-atender la salud infantil|Pediatra
-estudiar a las aves|Ornitólogo
-estudiar las plantas|Botánico
-estudiar los insectos|Entomólogo
-guiar a los visitantes de un destino turístico|Guía turístico
-preparar cafés en una cafetería especializada|Barista
-aconsejar sobre vinos en un restaurante|Sumiller
-representar a un acusado ante el juez|Abogado
-escribir guiones de cine|Guionista
-crear pasos y secuencias de danza|Coreógrafo
-componer obras musicales|Compositor
-reparar motores de automóviles|Mecánico
-interpretar personajes sobre un escenario|Actor
-extraer minerales en una mina|Minero`)
- group("Cultura general",[[2, "¿En qué año recibió # el Nobel de Literatura?"]],`Harry Martinson|1974
-Eugenio Montale|1975
-Saul Bellow|1976
-Vicente Aleixandre|1977
-Isaac Bashevis Singer|1978
-Odysseus Elytis|1979
-Czesław Miłosz|1980
-Elias Canetti|1981
-Gabriel García Márquez|1982
-William Golding|1983
-Jaroslav Seifert|1984
-Claude Simon|1985
-Wole Soyinka|1986
-Joseph Brodsky|1987
-Naguib Mahfouz|1988
-Camilo José Cela|1989
-Octavio Paz|1990
-Nadine Gordimer|1991
-Derek Walcott|1992
-Toni Morrison|1993
-Kenzaburo Oe|1994
-Seamus Heaney|1995
-Wisława Szymborska|1996
-Dario Fo|1997
-José Saramago|1998
-Günter Grass|1999
-Gao Xingjian|2000
-V. S. Naipaul|2001
-Imre Kertész|2002
-J. M. Coetzee|2003
-Elfriede Jelinek|2004
-Harold Pinter|2005
-Orhan Pamuk|2006
-Doris Lessing|2007
-Jean-Marie Gustave Le Clézio|2008
-Herta Müller|2009
-Mario Vargas Llosa|2010
-Tomas Tranströmer|2011
-Mo Yan|2012
-Alice Munro|2013
-Patrick Modiano|2014
-Svetlana Alexievich|2015
-Bob Dylan|2016
-Kazuo Ishiguro|2017
-Olga Tokarczuk|2018
-Peter Handke|2019
-Louise Glück|2020
-Abdulrazak Gurnah|2021
-Annie Ernaux|2022
-Jon Fosse|2023`)
- facts('Ciencia',0,'¿Qué parte del cuerpo humano #?',`bombea la sangre|Corazón
-filtra la sangre y forma la orina|Riñón
-produce la bilis|Hígado
-almacena la bilis|Vesícula biliar
-produce insulina|Páncreas
-almacena la orina antes de expulsarla|Vejiga
-conecta la garganta con el estómago|Esófago
-contiene los alvéolos respiratorios|Pulmón
-se contrae bajo los pulmones al inspirar|Diafragma
-tiene papilas gustativas en su superficie|Lengua
-detecta la luz dentro del ojo|Retina
-regula el diámetro de la pupila|Iris
-vibra al recibir las ondas sonoras en el oído medio|Tímpano
-protege el cerebro con una caja ósea|Cráneo
-es el hueso del muslo|Fémur
-es el hueso situado delante de la rodilla|Rótula
-es el hueso largo del brazo entre hombro y codo|Húmero
-forma el puente óseo entre el esternón y el hombro|Clavícula
-es el hueso móvil de la parte inferior de la boca|Mandíbula
-cubre el cuerpo y contiene glándulas sudoríparas|Piel
-es la sede principal del pensamiento consciente|Cerebro
-coordina el equilibrio y la precisión del movimiento|Cerebelo
-transporta el oxígeno mediante glóbulos rojos|Sangre
-produce ácido clorhídrico para la digestión|Estómago
-absorbe la mayor parte de los nutrientes de los alimentos|Intestino delgado
-contiene las cuerdas vocales|Laringe
-se divide en los dos bronquios principales|Tráquea
-es la arteria más grande que sale del corazón|Aorta
-es el conducto que lleva orina de un riñón a la vejiga|Uréter
-secreta lágrimas para lubricar los ojos|Glándula lagrimal`)
- facts('Ciencia',0,'¿Cómo se llama el fenómeno por el que #?',`el agua líquida se convierte en hielo|Congelación
-el hielo se vuelve líquido|Fusión
-el vapor se transforma en gotas|Condensación
-el agua se transforma lentamente en vapor desde la superficie|Evaporación
-un sólido pasa directamente al estado gaseoso|Sublimación
-la luz rebota en un espejo|Reflexión
-un lápiz parece doblarse al entrar en agua|Refracción
-las plantas verdes usan la luz para fabricar azúcares|Fotosíntesis
-una semilla empieza a desarrollarse|Germinación
-el polen llega al estigma de una flor|Polinización
-el agua y el viento desgastan el relieve|Erosión
-la Tierra gira sobre su propio eje|Rotación
-la Tierra recorre su órbita alrededor del Sol|Traslación
-la Luna tapa al Sol desde la Tierra|Eclipse solar
-la Tierra proyecta su sombra sobre la Luna|Eclipse lunar
-un sonido reflejado se escucha de nuevo|Eco
-el hierro forma herrumbre|Oxidación
-un metal aumenta su longitud al calentarse|Dilatación térmica
-el agua sube por un tubo muy fino por tensión superficial|Capilaridad
-ciertos animales pasan el invierno reduciendo su metabolismo|Hibernación
-una oruga se convierte en mariposa|Metamorfosis
-un objeto flota por la fuerza ascendente del agua|Empuje hidrostático
-la levadura convierte azúcar en alcohol y gas|Fermentación alcohólica
-un imán atrae un clavo de hierro|Magnetismo
-dos masas se atraen por tener masa|Gravitación
-las especies cambian a lo largo de generaciones|Evolución
-las gotas de lluvia separan la luz blanca en colores|Dispersión de la luz
-la superficie de un líquido funciona como una película elástica|Tensión superficial`)
- facts('Ciencia',0,'¿Qué instrumento sirve para medir #?',`la temperatura|Termómetro
-la presión atmosférica|Barómetro
-la velocidad del viento|Anemómetro
-la humedad del aire|Higrómetro
-la cantidad de lluvia caída|Pluviómetro
-la masa comparando pesos|Balanza
-el tiempo en una carrera|Cronómetro
-la velocidad de un automóvil|Velocímetro
-la distancia recorrida por un vehículo|Odómetro
-la altura de un avión sobre una referencia|Altímetro
-el voltaje|Voltímetro
-la intensidad de corriente eléctrica|Amperímetro
-la fuerza en newtons|Dinamómetro
-la presión de un neumático|Manómetro
-el ángulo entre dos líneas dibujadas|Transportador
-el volumen de un líquido en un cilindro graduado|Probeta
-el nivel sonoro en decibelios|Sonómetro
-la concentración de azúcar por refracción|Refractómetro
-la acidez mediante un electrodo|Medidor de pH
-las revoluciones por minuto de un motor|Tacómetro`)
- facts('Ciencia',1,'¿Qué unidad del Sistema Internacional corresponde a #?',`fuerza|Newton
-energía|Julio
-potencia|Vatio
-presión|Pascal
-frecuencia|Hercio
-carga eléctrica|Culombio
-diferencia de potencial eléctrico|Voltio
-resistencia eléctrica|Ohmio
-capacidad eléctrica|Faradio
-flujo magnético|Weber
-inductancia|Henrio
-conductancia eléctrica|Siemens
-flujo luminoso|Lumen
-iluminancia|Lux
-actividad radiactiva|Becquerel
-dosis absorbida de radiación|Gray
-dosis equivalente de radiación|Sievert
-intensidad luminosa|Candela
-temperatura termodinámica|Kelvin
-cantidad de sustancia|Mol`)
- facts('Ciencia',1,'¿Qué rama científica estudia específicamente #?',`los hongos|Micología
-los reptiles y anfibios|Herpetología
-la conducta animal|Etología
-las aguas continentales|Limnología
-la distribución de los seres vivos en el planeta|Biogeografía
-los suelos en relación con la vida vegetal|Edafología
-las células|Citología
-los tejidos biológicos|Histología
-el desarrollo de los embriones|Embriología
-los terremotos|Sismología
-los glaciares|Glaciología
-los moluscos|Malacología
-los peces|Ictiología
-los parásitos|Parasitología
-la herencia biológica|Genética
-las hormonas y las glándulas que las producen|Endocrinología
-el sistema inmunitario|Inmunología
-los efectos de los tóxicos|Toxicología
-los fósiles vegetales|Paleobotánica
-las algas|Ficología`)
- facts('Ciencia',2,'¿Qué estructura celular #?',`modifica y clasifica proteínas en cisternas apiladas|Aparato de Golgi
-sintetiza polipéptidos a partir del ARN mensajero|Ribosoma
-contiene el ADN nuclear de una célula eucariota|Núcleo
-presenta crestas internas donde ocurre la fosforilación oxidativa|Mitocondria
-contiene tilacoides en las células vegetales|Cloroplasto
-se especializa en la digestión intracelular con hidrolasas ácidas|Lisosoma
-contiene catalasa para degradar peróxido de hidrógeno|Peroxisoma
-organiza los microtúbulos en células animales mediante un par de centriolos|Centrosoma
-se especializa en la producción de ARN ribosómico dentro del núcleo|Nucléolo
-almacena savia y mantiene la turgencia vegetal|Vacuola central`)
- facts('Internet',0,'¿Qué servicio o aplicación se conoce por #?',`sus videos largos y su botón de suscripción a canales|YouTube
-los mensajes que desaparecen llamados snaps|Snapchat
-los servidores de chat con canales de voz y texto para comunidades|Discord
-sus tableros de ideas guardadas como pines|Pinterest
-su enciclopedia colaborativa en muchos idiomas|Wikipedia
-sus comunidades llamadas subreddits|Reddit
-sus perfiles laborales y contactos profesionales|LinkedIn
-los videos cortos en la sección Para ti de ByteDance|TikTok
-las fotos y los reels en la red de la cámara multicolor|Instagram
-los grupos y mensajes con el icono verde del teléfono|WhatsApp
-los mensajes con un avión de papel y chats secretos|Telegram
-las transmisiones en vivo con emotes y bits|Twitch
-el correo de Google|Gmail
-las videollamadas de Google que sustituyeron a Hangouts en este ámbito|Google Meet
-el almacenamiento de archivos de Google|Google Drive
-el almacenamiento en la nube de Microsoft integrado en Windows|OneDrive
-el almacenamiento en la nube de Apple|iCloud
-el mapa de Google que muestra rutas y negocios cercanos|Google Maps
-las rutas de tráfico colaborativas con alertas de conductores|Waze
-los viajes en auto solicitados por su aplicación de nombre alemán|Uber
-los alojamientos ofrecidos por anfitriones particulares|Airbnb
-la venta de artesanías y productos hechos a mano|Etsy
-la biblioteca de series originales como Stranger Things|Netflix
-el catálogo de Pixar en el servicio de Disney|Disney+
-el catálogo de música y el resumen anual Wrapped|Spotify
-identificar una canción al escuchar unos segundos de audio|Shazam
-enseñar idiomas con un búho verde|Duolingo
-los repositorios de código y la mascota Octocat|GitHub
-los diseños en línea con plantillas y un logotipo turquesa|Canva
-las tarjetas de tareas de Atlassian organizadas en tableros|Trello
-las conversaciones de trabajo en canales con un logotipo de almohadilla multicolor|Slack
-las videollamadas con el icono de cámara blanca sobre azul y nombre de acercamiento|Zoom
-las reseñas y puntuaciones de películas de Amazon|IMDb
-la compra y descarga de juegos de Valve|Steam
-las reuniones de Microsoft integradas con canales de trabajo|Microsoft Teams
-la búsqueda de información con el logotipo de una G de cuatro colores|Google
-el correo de Microsoft sucesor de Hotmail|Outlook
-la plataforma de video incluida con Amazon Prime|Prime Video
-las charlas breves llamadas TED Talks|TED
-los tuits antes de cambiar su nombre a X|Twitter`)
- facts('Internet',0,'¿Qué acción permite #?',`guardar una copia de un archivo de internet en tu equipo|Descargar
-mandar un archivo de tu dispositivo a la nube|Subir
-mostrar de nuevo la página actual con los datos más recientes|Recargar
-enviar a otro destinatario un correo recibido|Reenviar
-incluir un documento dentro de un correo|Adjuntar
-conservar una dirección web entre tus favoritos|Añadir a marcadores
-poner una dirección en el portapapeles|Copiar enlace
-introducir el contenido del portapapeles en un mensaje|Pegar
-contestar a todos los destinatarios visibles de un correo|Responder a todos
-salir de tu cuenta solo en este navegador|Cerrar sesión local
-evitar los avisos sonoros de un chat sin abandonarlo|Silenciar
-avisar a la plataforma de una publicación abusiva|Reportar
-quitar a una persona de tus contactos seguidos|Dejar de seguir
-impedir que determinada cuenta te envíe mensajes directos|Bloquear
-hacer que un chat permanezca arriba de la lista|Fijar
-ocultar un correo de la bandeja de entrada sin borrarlo|Archivar
-cambiar la clave de acceso olvidada|Restablecer contraseña
-crear un perfil por primera vez en una web|Registrarse
-entrar con una cuenta que ya existe|Iniciar sesión
-hacer llegar una publicación a otros usuarios|Compartir
-enviar tu imagen durante una videollamada|Activar cámara
-mostrar tu escritorio en una reunión virtual|Compartir pantalla
-interrumpir un video sin volver al comienzo|Pausar
-reproducir otra vez el mismo contenido en bucle|Activar repetición
-ver texto sincronizado con los diálogos de un video|Activar subtítulos
-ocupar todo el monitor con un reproductor|Activar pantalla completa
-hacer más grande el texto de una página con el navegador|Aumentar zoom
-volver a la página visitada inmediatamente antes|Retroceder
-agregar una nueva pestaña sin perder la actual|Abrir pestaña
-ordenar el correo por el momento de recepción|Ordenar por fecha
-recuperar un elemento de la papelera|Restaurar
-recibir una copia de los datos por si pierdes el original|Crear copia de seguridad
-buscar una palabra dentro de la página abierta|Buscar en página`)
- facts('Internet',0,'¿Qué término corresponde a #?',`los mensajes publicitarios no solicitados|Spam
-la imagen que representa tu perfil|Avatar
-un diario de publicaciones periódicas en la web|Blog
-un programa de audio por episodios disponible en línea|Pódcast
-el texto o imagen que lleva a otra página al pulsarlo|Enlace
-la página principal de un sitio|Inicio
-un programa que sirve para abrir páginas web|Navegador
-un sitio para conversar mediante temas e hilos|Foro
-el icono pequeño que expresa una emoción en un mensaje|Emoji
-la lista de páginas que ya visitaste|Historial
-el nombre que identifica una cuenta dentro de una plataforma|Nombre de usuario
-la ventana adicional que aparece sobre una página|Ventana emergente
-los usuarios suscritos a tus publicaciones en una red social|Seguidores
-una insignia de cuenta verificada|Marca de verificación
-la comunicación con audio e imagen en directo entre personas|Videollamada
-el conjunto de reglas de convivencia en la red|Netiqueta
-el retraso de la comunicación en una partida en línea|Latencia
-el lugar donde aparecen los correos que te envían|Bandeja de entrada
-los correos escritos que todavía no enviaste|Borradores
-el espacio donde quedan temporalmente los mensajes borrados|Papelera
-la copia temporal de recursos web que acelera su carga|Caché
-la transmisión de video sin esperar a descargarlo entero|Streaming
-un video emitido mientras se graba|Directo
-una publicación que se difunde masivamente en poco tiempo|Contenido viral
-el aviso que aparece al recibir un mensaje|Notificación
-la conversación por mensajes en tiempo real|Chat
-un apodo para jugar en línea|Nickname
-un programa que responde automáticamente en una conversación|Bot
-la red local inalámbrica utilizada en casa|Wi-Fi
-el símbolo que separa el usuario del dominio en un correo|Arroba
-una lista de videos o canciones para reproducir en orden|Playlist
-una crítica escrita por un comprador sobre un producto|Reseña
-la retransmisión de la pantalla de un videojuego por internet|Streaming de juegos`)
- facts('Internet',1,'¿Qué extensión se asocia a #?',`documentos portátiles de Adobe|.pdf
-imágenes con compresión fotográfica JPEG|.jpg
-gráficos vectoriales escalables basados en XML|.svg
-imágenes Portable Network Graphics|.png
-imágenes animadas Graphics Interchange Format|.gif
-imágenes WebP de Google|.webp
-archivos de audio MPEG Layer III|.mp3
-audio sin pérdida Free Lossless Audio Codec|.flac
-contenedores de video Matroska|.mkv
-subtítulos SubRip|.srt
-hojas de estilo en cascada|.css
-páginas escritas en lenguaje de marcado de hipertexto|.html
-archivos de código JavaScript sin módulos explícitos|.js
-archivos de TypeScript sin JSX|.ts
-documentos de texto sin formato|.txt
-documentos modernos de Word sin macros|.docx
-libros de Excel modernos sin macros|.xlsx
-presentaciones modernas de PowerPoint sin macros|.pptx
-archivos comprimidos de 7-Zip en su formato nativo|.7z
-paquetes de aplicaciones Android para instalación directa|.apk
-libros electrónicos en el formato abierto EPUB|.epub
-archivos de calendario iCalendar|.ics
-tarjetas de contacto vCard|.vcf
-datos separados por comas|.csv
-archivos JavaScript Object Notation|.json
-fuentes web comprimidas de segunda generación|.woff2
-archivos de audio Waveform|.wav
-documentos de OpenDocument Text|.odt
-hojas de cálculo de OpenDocument|.ods
-archivos de imágenes de disco óptico ISO|.iso`)
- facts('Internet',1,'¿Qué sigla se usa en la web para #?',`un localizador uniforme de recursos|URL
-el sistema de nombres de dominio|DNS
-un proveedor de servicios de internet|ISP
-las hojas de estilo en cascada|CSS
-el lenguaje de marcado de hipertexto|HTML
-el protocolo de transferencia de hipertexto sin la capa segura|HTTP
-el protocolo de transferencia de hipertexto seguro|HTTPS
-una interfaz de programación de aplicaciones|API
-la experiencia del usuario|UX
-la interfaz de usuario|UI
-la optimización para motores de búsqueda|SEO
-un sistema de gestión de contenidos|CMS
-una red de distribución de contenidos|CDN
-una red de área local|LAN
-una red de área amplia|WAN
-una red privada virtual|VPN
-una aplicación web progresiva|PWA
-el modelo de objetos del documento|DOM
-la sindicación de contenidos Really Simple Syndication|RSS
-las preguntas frecuentes en inglés|FAQ
-un mensaje directo en inglés|DM
-la reproducción de video bajo demanda|VOD
-el protocolo de transferencia de archivos clásico|FTP
-el protocolo simple de transferencia de correo|SMTP
-el protocolo de internet|IP
-la transferencia de voz por protocolo de internet|VoIP
-un identificador uniforme de recursos|URI
-el tiempo de ida y vuelta de una señal|RTT
-el software como servicio|SaaS
-un sistema de posicionamiento global por satélite estadounidense|GPS
-el acceso a internet por línea digital asimétrica de abonado|ADSL
-un nombre de dominio internacionalizado|IDN
-la comunicación entre pares en inglés|P2P
-el comercio entre empresas en inglés|B2B`)
- facts('Internet',2,'¿Qué código de estado HTTP significa «#»?',`Continue|100
-Switching Protocols|101
-Early Hints|103
-OK|200
-Created|201
-Accepted|202
-No Content|204
-Reset Content|205
-Partial Content|206
-Multi-Status|207
-Multiple Choices|300
-Moved Permanently|301
-Found|302
-See Other|303
-Not Modified|304
-Temporary Redirect|307
-Permanent Redirect|308
-Bad Request|400
-Unauthorized|401
-Payment Required|402
-Forbidden|403
-Not Found|404
-Method Not Allowed|405
-Not Acceptable|406
-Proxy Authentication Required|407
-Request Timeout|408
-Conflict|409
-Gone|410
-Length Required|411
-Precondition Failed|412
-Content Too Large|413
-URI Too Long|414
-Unsupported Media Type|415
-Range Not Satisfiable|416
-Expectation Failed|417
-Misdirected Request|421
-Unprocessable Content|422
-Too Many Requests|429
-Unavailable For Legal Reasons|451
-Internal Server Error|500
-Not Implemented|501
-Bad Gateway|502
-Service Unavailable|503
-Gateway Timeout|504
-HTTP Version Not Supported|505
-Insufficient Storage|507
-Network Authentication Required|511`)
- facts('Internet',2,'En HTML, ¿qué elemento se usa específicamente para #?',`indicar el título de la pestaña|title
-agrupar los metadatos del documento|head
-marcar un párrafo|p
-crear una lista de descripción|dl
-marcar un término dentro de una lista de descripción|dt
-indicar la descripción de un término en una lista|dd
-agrupar las opciones de un selector bajo una etiqueta|optgroup
-agrupar controles relacionados en un formulario|fieldset
-poner un título a un fieldset|legend
-definir una fila de tabla|tr
-identificar una celda de encabezado|th
-describir una tabla con un título propio|caption
-definir el pie de una tabla|tfoot
-representar la leyenda de una figura|figcaption
-dar un encabezado al desplegable nativo details|summary
-marcar una cita extensa independiente|blockquote
-marcar una abreviatura|abbr
-indicar la representación de una tecla pulsada|kbd
-marcar el resultado de un cálculo del formulario|output
-indicar un valor escalar dentro de un rango conocido|meter
-representar el avance de una tarea|progress
-añadir subtítulos mediante pistas a un video|track
-proponer sugerencias para un campo de entrada|datalist
-ofrecer fuentes alternativas a una imagen según el dispositivo|picture
-marcar una oportunidad opcional de salto de línea|wbr
-aislar la dirección de escritura de un fragmento de texto|bdi
-indicar texto en subíndice|sub
-indicar texto en superíndice|sup
-establecer la URL base de los enlaces relativos|base`)
- // Preguntas individuales agrupadas por tipo de respuesta para los comodines.
- const individual=(cat,level,data)=>group(cat,[[level,'¿#?']],data)
- individual('Fútbol',2,`Quién anotó el gol que selló el Maracanazo de 1950|Alcides Ghiggia
-Quién adelantó a Brasil en el partido decisivo del Mundial de 1950|Friaça
-Qué húngaro marcó el primer gol de la final mundialista de 1954|Ferenc Puskás
-Quién anotó el gol alemán que decidió el Milagro de Berna|Helmut Rahn
-Qué brasileño abrió el marcador de la final mundialista de 1970|Pelé
-Quién anotó el cuarto gol de Brasil en la final de México 1970|Carlos Alberto Torres
-Quién convirtió el penal neerlandés en la final mundialista de 1974|Johan Neeskens
-Quién hizo el 2-1 definitivo para Alemania Federal en la final de 1974|Gerd Müller
-Qué argentino firmó un doblete en la final del Mundial de 1978|Mario Kempes
-Quién anotó el tercer gol argentino en la final de 1978|Daniel Bertoni
-Qué italiano falló un penal en la final mundialista de España 1982|Antonio Cabrini
-Quién abrió el marcador en la final del Mundial de 1982|Paolo Rossi
-Quién marcó el gol del 3-2 argentino en la final de México 1986|Jorge Burruchaga
-Qué alemán convirtió el penal decisivo de la final de Italia 1990|Andreas Brehme
-Qué italiano lanzó por encima del arco el último penal de la final de 1994|Roberto Baggio
-Qué brasileño convirtió el último penal de su equipo en la final de 1994|Dunga
-Quién anotó el tercer gol francés en la final de 1998|Emmanuel Petit
-Quién dio el pase a Iniesta en la jugada del gol de la final de 2010|Cesc Fàbregas
-Quién asistió a Mario Götze en el gol de la final de 2014|André Schürrle
-Qué jugador croata marcó en ambas porterías en la final de 2018|Mario Mandžukić
-Quién anotó el segundo gol de Argentina en la final de Catar 2022|Ángel Di María
-Qué argentino convirtió el penal que cerró la tanda de la final de 2022|Gonzalo Montiel
-Qué peruano anotó el gol de tiro libre ante Colombia que dio el pase al repechaje para Rusia 2018|Paolo Guerrero
-Quién marcó el segundo gol peruano ante Nueva Zelanda en Lima en el repechaje de 2017|Christian Ramos
-Qué peruano abrió el marcador ante Australia en el Mundial de 2018|André Carrillo
-Qué peruano anotó un triplete ante Irán en el Mundial de 1978|Teófilo Cubillas
-Quién anotó el gol peruano ante Brasil en el partido decisivo de la fase de grupos de la Copa América Centenario|Raúl Ruidíaz
-Quién marcó el gol peruano de la final de la Copa América 2019|Paolo Guerrero
-Qué futbolista peruano ganó la Champions de 2013 con el Bayern|Claudio Pizarro
-Qué jugador marcó el 2-1 del Manchester United en la final de Champions de 1999|Ole Gunnar Solskjær
-Quién anotó de volea el gol decisivo del Real Madrid en Glasgow en 2002|Zinedine Zidane
-Qué portero del Liverpool le atajó el último penal a Shevchenko en Estambul en 2005|Jerzy Dudek
-Qué brasileño anotó el gol de la victoria del Barcelona en la final de Champions de 2006|Juliano Belletti
-Qué delantero del Milan hizo los dos goles de la final de Champions de 2007|Filippo Inzaghi
-Qué futbolista del Chelsea resbaló al lanzar su penal en la final de 2008|John Terry
-Quién anotó ambos goles del Inter en la final de la Champions de 2010|Diego Milito
-Quién empató de cabeza para el Chelsea en la final de Múnich de 2012|Didier Drogba
-Quién marcó en el minuto 89 el gol del título del Bayern en Wembley en 2013|Arjen Robben
-Quién empató para el Real Madrid en el descuento de la final de Lisboa de 2014|Sergio Ramos
-Qué croata abrió el marcador en la final de Champions de 2015 para el Barcelona|Ivan Rakitić
-Qué galés anotó de chilena ante el Liverpool en la final de 2018|Gareth Bale
-Quién marcó el segundo gol del Liverpool en la final de 2019|Divock Origi
-Quién marcó de cabeza el único gol de la final europea entre Bayern y PSG en 2020|Kingsley Coman
-Quién marcó para el Chelsea en la final de Champions de 2021|Kai Havertz
-Qué español hizo el único gol de la final de Champions de 2023|Rodri
-Quién abrió el marcador de la final de Champions de 2024 con un cabezazo|Dani Carvajal`)
- facts('Fútbol',2,'¿Qué club ganó la Copa Libertadores en #?',`1962|Santos
-1964|Independiente
-1966|Peñarol
-1967|Racing Club
-1968|Estudiantes de La Plata
-1971|Nacional de Montevideo
-1975|Independiente
-1976|Cruzeiro
-1977|Boca Juniors
-1979|Olimpia
-1981|Flamengo
-1983|Grêmio
-1985|Argentinos Juniors
-1986|River Plate
-1988|Nacional de Montevideo
-1989|Atlético Nacional
-1990|Olimpia
-1991|Colo-Colo
-1992|São Paulo
-1994|Vélez Sarsfield
-1998|Vasco da Gama
-1999|Palmeiras
-2002|Olimpia
-2004|Once Caldas
-2006|Internacional
-2008|Liga de Quito
-2009|Estudiantes de La Plata
-2011|Santos
-2012|Corinthians
-2013|Atlético Mineiro
-2014|San Lorenzo
-2016|Atlético Nacional
-2017|Grêmio
-2019|Flamengo
-2022|Flamengo
-2023|Fluminense
-2024|Botafogo`)
- individual('Anime',2,`Cómo se llama la espada espiritual de Ichigo en Bleach|Zangetsu
-Cómo se llama la nave de los cazarrecompensas de Spike Spiegel|Bebop
-Cuál es el apellido de la familia que cría a Killua en Hunter × Hunter|Zoldyck
-Qué nombre recibe el sistema de evaluación social en Psycho-Pass|Sibyl
-Cómo se llama la organización que dirige Gendo Ikari en Evangelion|NERV
-Cuál es el nombre del cuaderno que deja caer Ryuk al mundo humano|Death Note
-Qué nombre tiene la isla natal de Usopp en One Piece|Isla Gecko
-Qué título de alquimista estatal tiene Roy Mustang|Alquimista de Fuego
-Cómo se llama la técnica de Minato para teletransportarse con marcas|Hiraishin
-Cuál es el nombre del primer opening de Neon Genesis Evangelion en inglés|A Cruel Angel’s Thesis
-Cómo se llama la escuela a la que asiste Hinata en Haikyuu al comenzar la secundaria superior|Karasuno
-Qué nombre recibe la ciudad amurallada del distrito donde crece Eren Jaeger|Shiganshina
-Cuál es el nombre del café donde trabaja Kaneki al principio de Tokyo Ghoul|Anteiku
-Qué sobrenombre recibe el laboratorio de Okabe en Steins;Gate|Laboratorio de Artefactos del Futuro
-Cómo se llama el castillo flotante donde transcurre el primer arco de Sword Art Online|Aincrad`)
- // En los retos visuales el dato que se debe leer está en la imagen.
- function visual(level,q,image,a,options,hint){
-  const wrong=[...new Set(options.map(String))].filter(v=>v!==String(a)).slice(0,3)
-  bank.push({category:'Visuales',level,q,image:'grid:'+image,a:String(a),wrong,hint})
- }
- const shapes=['●','▲','■','◆','★','♥','☀','☂','♫','✿','☾','✚']
- const names=['Círculo','Triángulo','Cuadrado','Rombo','Estrella','Corazón','Sol','Paraguas','Notas musicales','Flor','Luna','Cruz']
-
- for(let i=0;i<36;i++){
-  const x=i%12,y=(x+1+Math.floor(i/12))%12,z=(x+7)%12
-  const cells=[x,y,z], target=Math.floor(i/12)
-  const pos=['a la izquierda','en el centro','a la derecha'][target]
-  const opts=[...cells,(x+5)%12].map(k=>names[k])
-  visual(0,'En la fila con '+names[cells[(target+1)%3]].toLowerCase()+' y '+names[cells[(target+2)%3]].toLowerCase()+', ¿qué figura está '+pos+'?',cells.map(k=>shapes[k]).join(' '),names[cells[target]],opts,'Mira solo el símbolo situado '+pos+'.')
-  const n=i+12
-  const val=(n*7)%13+2
-  visual(1,'Si cada '+names[x].toLowerCase()+' vale '+n+', ¿cuánto vale la otra figura?',shapes[x]+' + '+shapes[y]+' = '+(n+val),val,[val+2,val-1,val+1],'Resta el valor de la primera figura al total.')
-  const start=i+2,step=2+i%7
-  const seq=[start,start+step,start+step*3,start+step*6]
-  visual(2,'Completa la serie de saltos crecientes que parte de '+start+'.',seq.join(' · ')+' · ?',start+step*10,[start+step*9,start+step*11,start+step*8],'Cada salto aumenta en la misma cantidad.')
- }
- const arrows=['↑','→','↓','←']
- const directions=['Arriba','Derecha','Abajo','Izquierda']
- for(let i=0;i<36;i++){
-  const k=i%4,p=Math.floor(i/4),r=Math.floor(p/3),c=p%3
-  const matrix=Array.from({length:9},(_,j)=>(j*3+i+Math.floor(j/3)*2+Math.floor(i/4))%4)
-  const point='fila '+(r+1)+', columna '+(c+1)
-  const render=values=>[0,3,6].map(j=>values.slice(j,j+3).join('  ')).join('\n')
-  const arrowsImage=render(matrix.map(v=>arrows[v]))
-  const ordinal=['primera','segunda','tercera'][c]
-  const mark=['●','▲','■','★'][k]
-
-  visual(0,'Tablero '+mark+': ¿hacia dónde apunta la flecha de la '+ordinal+' columna en la fila '+(r+1)+'?',arrowsImage,directions[matrix[p]],directions,'Cuenta desde arriba y desde la izquierda.')
-  const turns=[1,2,3,5][k]
-  visual(1,'Gira la flecha de '+point+' en sentido horario '+(90*turns)+'°. ¿Adónde apunta?',arrowsImage,directions[(matrix[p]+turns)%4],directions,'Cuenta un cuarto de vuelta por cada 90°.')
-  const v=i+2,w=3+i%7
-  visual(2,'Si la primera suma vale '+(2*v+w)+' y la segunda '+(v+w)+', ¿cuánto vale el triángulo?', '● + ● + ▲ = '+(2*v+w)+'\n● + ▲ = '+(v+w),w,[w+2,w-1,w+1],'Resta la segunda ecuación a la primera para hallar el círculo.')
- }
- for(let i=0;i<36;i++){
-  const a=i+2,b=(i*7)%17+1,c=a+b
-  visual(0,'¿Qué número falta para llegar a '+c+' desde '+a+'?',a+' + ? = '+c,b,[b+1,b+2,b-1],'Busca la diferencia entre los números.')
-  visual(1,'¿Qué número sigue al duplicar cada término desde '+a+'?',a+' · '+a*2+' · '+a*4+' · ?',a*8,[a*6,a*7,a*9],'Suma el último número consigo mismo.')
-
-  visual(2,'Completa el patrón de productos de la tabla que empieza por '+a+'.',a+'   '+b+'   '+a*b+'\n'+(a+1)+'   '+(b+2)+'   '+((a+1)*(b+2))+'\n'+(a+2)+'   '+(b+4)+'   ?', (a+2)*(b+4),[a*(b+4),(a+2)*(b+3),(a+1)*(b+4),(a+2)*(b+4)+1],'Multiplica las dos primeras columnas de cada fila.')
- }
+// Las tarjetas base conservan su enunciado como clave de historial y exclusión.
+// Las filas compartidas no se envían a los jugadores ni se guardan con la partida.
+const questionData = new WeakMap()
+for (const group of [{"id":"provincias","odd":{"1":"Tres provincias son del mismo departamento. ¿Cuál queda fuera?"},"patterns":[{"level":1,"ask":"¿A qué departamento peruano pertenece la provincia de #?","answer":1},{"level":2,"ask":"¿En qué provincia de #1 está el distrito de #2?","answer":0}],"columns":["provincia","departamento","distrito"],"rows":[["Chachapoyas","Amazonas","Soloco"],["Bagua","Amazonas","Copallín"],["Bongará","Amazonas","Jazán"],["Condorcanqui","Amazonas","Nieva"],["Luya","Amazonas","Trita"],["Rodríguez de Mendoza","Amazonas","Totora"],["Utcubamba","Amazonas","Yamón"],["Huaraz","Áncash","Jangas"],["Aija","Áncash","Huacllán"],["Asunción","Áncash","Acochaca"],["Bolognesi","Áncash","Chiquián"],["Carhuaz","Áncash","Tinco"],["Carlos Fermín Fitzcarrald","Áncash","Yauya"],["Casma","Áncash","Yaután"],["Corongo","Áncash","Yanac"],["Huari","Áncash","Rahuapampa"],["Huarmey","Áncash","Huayán"],["Mariscal Luzuriaga","Áncash","Piscobamba"],["Ocros","Áncash","Congas"],["Pallasca","Áncash","Llapo"],["Pomabamba","Áncash","Huayllán"],["Recuay","Áncash","Ticapampa"],["Santa","Áncash","Coishco"],["Sihuas","Áncash","Cashapampa"],["Yungay","Áncash","Ranrahirca"],["Abancay","Apurímac","Tamburco"],["Andahuaylas","Apurímac","Talavera"],["Aymaraes","Apurímac","Tintay"],["Cotabambas","Apurímac","Mara"],["Chincheros","Apurímac","Ranracancha"],["Grau","Apurímac","Huayllati"],["Camaná","Arequipa","Ocoña"],["Caravelí","Arequipa","Chala"],["Castilla","Arequipa","Aplao"],["Caylloma","Arequipa","Majes"],["Condesuyos","Arequipa","Yanaquihua"],["La Union","Arequipa","Cotahuasi"],["Cangallo","Ayacucho","Totos"],["Huanca Sancos","Ayacucho","Carapo"],["Huanta","Ayacucho","Iguaín"],["La Mar","Ayacucho","Ayna"],["Lucanas","Ayacucho","Puquio"],["Parinacochas","Ayacucho","Coracora"],["Paucar del Sara Sara","Ayacucho","Pausa"],["Sucre","Ayacucho","Chilcayoc"],["Victor Fajardo","Ayacucho","Cayara"],["Cajabamba","Cajamarca","Condebamba"],["Celendín","Cajamarca","Sorochuco"],["Chota","Cajamarca","Lajas"],["Contumazá","Cajamarca","Guzmango"],["Cutervo","Cajamarca","Sócota"],["Hualgayoc","Cajamarca","Chugur"],["San Ignacio","Cajamarca","Chirinos"],["San Marcos","Cajamarca","Ichocán"],["San Miguel","Cajamarca","Llapa"],["Acomayo","Cusco","Sangarará"],["Anta","Cusco","Pucyura"],["Calca","Cusco","Taray"],["Canas","Cusco","Yanaoca"],["Canchis","Cusco","Sicuani"],["Chumbivilcas","Cusco","Colquemarca"],["Espinar","Cusco","Pichigua"],["La Convención","Cusco","Maranura"],["Paruro","Cusco","Yaurisque"],["Paucartambo","Cusco","Huancarani"],["Quispicanchi","Cusco","Urcos"],["Urubamba","Cusco","Chinchero"],["Acobamba","Huancavelica","Rosario"],["Angaraes","Huancavelica","Anchonga"],["Castrovirreyna","Huancavelica","Cocas"],["Churcampa","Huancavelica","Paucarbamba"],["Huaytará","Huancavelica","Córdova"],["Tayacaja","Huancavelica","Ahuaycha"],["Ambo","Huánuco","Conchamarca"],["Dos de Mayo","Huánuco","Ripán"],["Huacaybamba","Huánuco","Pinra"],["Huamalíes","Huánuco","Punchao"],["Leoncio Prado","Huánuco","Luyando"],["Marañon","Huánuco","Huacrachuco"],["Pachitea","Huánuco","Umari"],["Puerto Inca","Huánuco","Honoria"],["Lauricocha","Huánuco","Rondos"],["Yarowilca","Huánuco","Chacabamba"],["Chincha","Ica","Sunampe"],["Nazca","Ica","Marcona"],["Palpa","Ica","Llipata"],["Pisco","Ica","Humay"],["Huancayo","Junín","Huancán"],["Concepción","Junín","Matahuasi"],["Chanchamayo","Junín","Perené"],["Jauja","Junín","Sausa"],["Satipo","Junín","Coviriali"],["Tarma","Junín","Tapo"],["Yauli","Junín","Morococha"],["Chupaca","Junín","Huáchac"],["Trujillo","La Libertad","Moche"],["Ascope","La Libertad","Paiján"],["Chepén","La Libertad","Pacanga"],["Julcán","La Libertad","Calamarca"],["Otuzco","La Libertad","Mache"],["Pacasmayo","La Libertad","Guadalupe"],["Pataz","La Libertad","Parcoy"],["Sánchez Carrión","La Libertad","Huamachuco"],["Santiago de Chuco","La Libertad","Angasmarca"],["Gran Chimú","La Libertad","Cascas"],["Virú","La Libertad","Chao"],["Chiclayo","Lambayeque","Monsefú"],["Ferreñafe","Lambayeque","Cañaris"],["Barranca","Lima","Pativilca"],["Cajatambo","Lima","Huancapón"],["Canta","Lima","Lachaqui"],["Cañete","Lima","Imperial"],["Huaral","Lima","Aucallama"],["Huarochirí","Lima","Matucana"],["Huaura","Lima","Hualmay"],["Oyón","Lima","Pachangara"],["Yauyos","Lima","Huángascar"],["Alto Amazonas","Loreto","Yurimaguas"],["Mariscal Ramón Castilla","Loreto","Pebas"],["Requena","Loreto","Capelo"],["Datem del Marañon","Loreto","Manseriche"],["Tambopata","Madre de Dios","Inambari"],["Manu","Madre de Dios","Huepetuhe"],["Tahuamanu","Madre de Dios","Iberia"],["Mariscal Nieto","Moquegua","Samegua"],["General Sánchez Cerro","Moquegua","Omate"],["Ilo","Moquegua","Pacocha"],["Daniel Alcides Carrión","Pasco","Tapuc"],["Oxapampa","Pasco","Chontabamba"],["Huancabamba","Piura","Sondorillo"],["Morropón","Piura","Chulucanas"],["Paita","Piura","Arenal"],["Sullana","Piura","Querecotillo"],["Sechura","Piura","Bernal"],["Azángaro","Puno","Samán"],["Carabaya","Puno","Macusani"],["Chucuito","Puno","Desaguadero"],["El Collao","Puno","Pilcuyo"],["Huancané","Puno","Taraco"],["Lampa","Puno","Nicasio"],["Melgar","Puno","Orurillo"],["San Antonio de Putina","Puno","Putina"],["Sandia","Puno","Cuyocuyo"],["Yunguyo","Puno","Anapia"],["Moyobamba","San Martín","Soritor"],["El Dorado","San Martín","Shatoja"],["Huallaga","San Martín","Saposoa"],["Lamas","San Martín","Shanao"],["Mariscal Cáceres","San Martín","Juanjuí"],["Picota","San Martín","Caspisapa"],["Rioja","San Martín","Yuracyacu"],["Tocache","San Martín","Uchiza"],["Candarave","Tacna","Quilahuani"],["Jorge Basadre","Tacna","Ilabaya"],["Tarata","Tacna","Tarucachi"],["Contralmirante Villar","Tumbes","Zorritos"],["Zarumilla","Tumbes","Papayal"],["Coronel Portillo","Ucayali","Yarinacocha"],["Atalaya","Ucayali","Raymondi"],["Padre Abad","Ucayali","Irazola"]],"category":"Perú"},{"id":"lugares","patterns":[{"level":0,"ask":"¿En qué departamento peruano se encuentra #?","answer":1}],"columns":["lugar","departamento"],"rows":[["Machu Picchu","Cusco"],["Sacsayhuamán","Cusco"],["el valle del Colca","Arequipa"],["el volcán Misti","Arequipa"],["el monasterio de Santa Catalina de la Ciudad Blanca","Arequipa"],["la ciudad de Chan Chan","La Libertad"],["la Huaca de la Luna","La Libertad"],["el balneario de Huanchaco","La Libertad"],["el complejo de Kuélap","Amazonas"],["la catarata de Gocta","Amazonas"],["la ciudad de Iquitos","Loreto"],["el puerto de Yurimaguas","Loreto"],["el lago Sandoval","Madre de Dios"],["la ciudad de Puerto Maldonado","Madre de Dios"],["el oasis de Huacachina","Ica"],["la bahía de Paracas","Ica"],["la ciudad de Pisco","Ica"],["el sitio arqueológico de Caral","Lima"],["el santuario de Pachacámac","Lima"],["la playa de Máncora","Piura"],["el puerto de Paita","Piura"],["el balneario de Zorritos","Tumbes"],["el nevado Huascarán","Áncash"],["el templo de Chavín de Huántar","Áncash"],["la laguna de Llanganuco","Áncash"],["el sitio de Kotosh","Huánuco"],["la ciudad de Tingo María","Huánuco"],["el santuario de Wari cerca de Quinua","Ayacucho"],["el pueblo de Quinua","Ayacucho"],["el cañón de los Perdidos","Ica"],["el puerto de Ilo","Moquegua"],["la ciudad de Tarapoto","San Martín"],["el bosque de piedras de Huayllay","Pasco"],["la ciudad de Oxapampa","Pasco"],["la ciudad de Pucallpa","Ucayali"],["la laguna de Yarinacocha","Ucayali"],["la ciudad de Huancayo","Junín"],["el convento de Santa Rosa de Ocopa","Junín"],["la ciudad de Jauja","Junín"],["la ciudad de Abancay","Apurímac"],["la ciudad de Andahuaylas","Apurímac"],["la ciudad de Juliaca","Puno"],["la isla de Taquile","Puno"],["el complejo de Sillustani","Puno"],["la ciudad de Chiclayo","Lambayeque"],["el museo Tumbas Reales de Sipán","Lambayeque"],["el complejo de Túcume","Lambayeque"],["el Cuarto del Rescate de Atahualpa","Cajamarca"],["el complejo de Cumbemayo","Cajamarca"],["la ciudad de Chachapoyas","Amazonas"],["la ciudad de Trujillo","La Libertad"],["la ciudad de Huaraz","Áncash"]],"category":"Perú"},{"id":"personajes","patterns":[{"level":0,"ask":"¿Con qué actividad se hizo célebre en el Perú #?","answer":1}],"columns":["persona","actividad"],"rows":[["César Vallejo","Poesía"],["Blanca Varela","Poesía"],["José Santos Chocano","Poesía"],["Chabuca Granda","Música"],["Eva Ayllón","Música"],["Susana Baca","Música"],["Arturo Zambo Cavero","Música"],["Gian Marco Zignago","Música"],["Yma Súmac","Música"],["Juan Diego Flórez","Canto lírico"],["Gastón Acurio","Cocina"],["Pía León","Cocina"],["Virgilio Martínez","Cocina"],["Sofía Mulanovich","Surf"],["Lucca Mesinas","Surf"],["Paolo Guerrero","Fútbol"],["Teófilo Cubillas","Fútbol"],["Héctor Chumpitaz","Fútbol"],["Claudio Pizarro","Fútbol"],["Alejandro Villanueva","Fútbol"],["César Cueto","Fútbol"],["Nolberto Solano","Fútbol"],["Cecilia Tait","Voleibol"],["Gabriela Pérez del Solar","Voleibol"],["Natalia Málaga","Voleibol"],["Ángela Leyva","Voleibol"],["Kina Malpartida","Boxeo"],["Mauro Mina","Boxeo"],["Inés Melchor","Atletismo"],["Gladys Tejeda","Atletismo"],["Kimberly García","Marcha atlética"],["Luis Horna","Tenis"],["Jaime Yzaga","Tenis"],["Deysi Cori","Ajedrez"],["Julio Granda","Ajedrez"],["Jorge Cori","Ajedrez"],["Martín Chambi","Fotografía"],["Mario Testino","Fotografía"],["Fernando de Szyszlo","Pintura"],["Tilsa Tsuchiya","Pintura"],["José Sabogal","Pintura"],["Pancho Fierro","Pintura"],["Claudia Llosa","Dirección de cine"],["Francisco Lombardi","Dirección de cine"],["Ricardo Palma","Literatura"],["José María Arguedas","Literatura"],["Alfredo Bryce Echenique","Literatura"],["Julio Ramón Ribeyro","Literatura"],["Clorinda Matto de Turner","Literatura"],["Ciro Alegría","Literatura"],["María Reiche","Investigación de las líneas de Nazca"],["Pedro Paulet","Ingeniería aeroespacial"]],"category":"Perú"},{"id":"moneda","patterns":[{"level":1,"ask":"¿Qué moneda se utiliza oficialmente en #?","answer":1}],"columns":["país","moneda"],"rows":[["Argentina","Peso argentino"],["Bolivia","Boliviano"],["Brasil","Real"],["Canadá","Dólar canadiense"],["Chile","Peso chileno"],["Colombia","Peso colombiano"],["Costa Rica","Colón costarricense"],["Cuba","Peso cubano"],["Ecuador","Dólar estadounidense"],["Guatemala","Quetzal"],["Honduras","Lempira"],["Jamaica","Dólar jamaicano"],["México","Peso mexicano"],["Nicaragua","Córdoba"],["Paraguay","Guaraní"],["Perú","Sol"],["Uruguay","Peso uruguayo"],["Venezuela","Bolívar"],["Estados Unidos","Dólar estadounidense"],["Haití","Gourde"],["Surinam","Dólar surinamés"],["Guyana","Dólar guyanés"],["Belice","Dólar beliceño"],["República Dominicana","Peso dominicano"],["Islandia","Corona islandesa"],["Reino Unido","Libra esterlina"],["Noruega","Corona noruega"],["Suecia","Corona sueca"],["Dinamarca","Corona danesa"],["Polonia","Zloty"],["Hungría","Florín húngaro"],["Rumanía","Leu rumano"],["Serbia","Dinar serbio"],["Albania","Lek"],["Ucrania","Grivna"],["Chequia","Corona checa"],["Australia","Dólar australiano"],["Nueva Zelanda","Dólar neozelandés"],["Fiyi","Dólar fiyiano"],["Samoa","Tala"]],"category":"Cultura general"},{"id":"libros","odd":{"1":"Tres obras se escribieron en un mismo idioma. ¿Cuál es la excepción?"},"patterns":[{"level":0,"ask":"¿En qué idioma se escribió originalmente «#»?","answer":1},{"level":1,"ask":"¿Quién escribió «#»?","answer":2},{"level":2,"ask":"¿En qué año se publicó por primera vez «#»?","answer":3}],"columns":["obra","idioma","autor","publicación","pista"],"rows":[["Don Quijote de la Mancha (primera parte)","Español","Miguel de Cervantes","1605","Sancho Panza acompaña a un caballero que confunde molinos con gigantes."],["Cien años de soledad","Español","Gabriel García Márquez","1967","Los Buendía viven en Macondo durante varias generaciones."],["El amor en los tiempos del cólera","Español","Gabriel García Márquez","1985","Florentino Ariza espera más de medio siglo por Fermina Daza."],["La ciudad y los perros","Español","Mario Vargas Llosa","1963","El Jaguar y el Poeta son cadetes del colegio militar Leoncio Prado."],["La casa verde","Español","Mario Vargas Llosa","1966","Un burdel de Piura y una misión de la selva peruana entrelazan sus historias."],["Rayuela","Español","Julio Cortázar","1963","El lector puede saltar del capítulo 73 al primero para seguir a Oliveira y la Maga."],["Ficciones","Español","Jorge Luis Borges","1944","Este libro de Borges reúne «La biblioteca de Babel» y «Funes el memorioso»."],["El Aleph (libro de relatos)","Español","Jorge Luis Borges","1949","El cuento que da título al volumen presenta un punto del sótano donde se ve todo el universo."],["La casa de los espíritus","Español","Isabel Allende","1982","Clara del Valle escribe los cuadernos que guardan la memoria de los Trueba."],["Pedro Páramo","Español","Juan Rulfo","1955","Juan Preciado llega a Comala en busca de su padre."],["Como agua para chocolate","Español","Laura Esquivel","1989","Las emociones de Tita pasan a quienes prueban sus recetas."],["La sombra del viento","Español","Carlos Ruiz Zafón","2001","Daniel Sempere encuentra una obra de Julián Carax en el Cementerio de los Libros Olvidados."],["El túnel","Español","Ernesto Sabato","1948","El pintor Juan Pablo Castel relata su obsesión por María Iribarne."],["La tregua (novela uruguaya)","Español","Mario Benedetti","1960","Martín Santomé lleva un diario y se enamora de Laura Avellaneda."],["Veinte poemas de amor y una canción desesperada","Español","Pablo Neruda","1924","Este poemario de Neruda reúne veinte composiciones amorosas y cierra con una canción desesperada."],["Trilce","Español","César Vallejo","1922","Este poemario experimental de Vallejo tiene 77 poemas numerados en romanos."],["Los ríos profundos","Español","José María Arguedas","1958","Ernesto, un niño de los Andes, estudia en un internado de Abancay."],["El mundo es ancho y ajeno","Español","Ciro Alegría","1941","Rosendo Maqui lidera la comunidad de Rumi en defensa de sus tierras."],["Aves sin nido","Español","Clorinda Matto de Turner","1889","Los Marín defienden a la familia Yupanqui en el pueblo de Kíllac."],["Doña Bárbara","Español","Rómulo Gallegos","1929","Santos Luzardo regresa a los llanos y se enfrenta a la dueña de El Miedo."],["Orgullo y prejuicio","Inglés","Jane Austen","1813","Elizabeth Bennet conoce al señor Darcy."],["Frankenstein","Inglés","Mary Shelley","1818","Un científico de Ginebra da vida a una criatura a la que luego rechaza."],["Jane Eyre","Inglés","Charlotte Brontë","1847","Una institutriz llega a Thornfield Hall y conoce al señor Rochester."],["Cumbres borrascosas","Inglés","Emily Brontë","1847","Heathcliff y Catherine Earnshaw crecen juntos en los páramos de Yorkshire."],["Moby Dick","Inglés","Herman Melville","1851","El capitán Ahab persigue a una ballena blanca."],["Alicia en el país de las maravillas","Inglés","Lewis Carroll","1865","Una niña sigue a un conejo con reloj y cae por una madriguera."],["La isla del tesoro (edición en libro)","Inglés","Robert Louis Stevenson","1883","Jim Hawkins encuentra un mapa y se embarca en la Hispaniola."],["El retrato de Dorian Gray (versión en revista)","Inglés","Oscar Wilde","1890","Un joven conserva su aspecto mientras su pintura envejece."],["Drácula","Inglés","Bram Stoker","1897","Jonathan Harker viaja al castillo de un conde de Transilvania."],["El maravilloso mago de Oz","Inglés","L. Frank Baum","1900","Dorothy recorre un camino de baldosas amarillas."],["El gran Gatsby","Inglés","F. Scott Fitzgerald","1925","Nick Carraway narra las fiestas de un vecino enamorado de Daisy."],["Un mundo feliz","Inglés","Aldous Huxley","1932","Los seres humanos se producen en criaderos y se clasifican en castas desde Alfa hasta Épsilon."],["El hobbit","Inglés","J. R. R. Tolkien","1937","Bilbo Bolsón acompaña a trece enanos a la Montaña Solitaria."],["Rebelión en la granja","Inglés","George Orwell","1945","Los cerdos Napoleón y Snowball lideran una revolución contra el señor Jones."],["1984","Inglés","George Orwell","1949","Winston Smith trabaja en el Ministerio de la Verdad bajo la mirada del Gran Hermano."],["El guardián entre el centeno","Inglés","J. D. Salinger","1951","Holden Caulfield deambula por Nueva York tras ser expulsado de su colegio."],["El viejo y el mar","Inglés","Ernest Hemingway","1952","Santiago lucha durante días con un enorme marlín."],["Fahrenheit 451","Inglés","Ray Bradbury","1953","El bombero Guy Montag quema libros."],["El señor de las moscas","Inglés","William Golding","1954","Unos chicos aislados en una isla usan una caracola para convocar reuniones."],["Matar a un ruiseñor","Inglés","Harper Lee","1960","Scout Finch cuenta cómo su padre Atticus defiende a Tom Robinson."],["Dune (primera edición en libro)","Inglés","Frank Herbert","1965","Paul Atreides llega al planeta desértico Arrakis."],["Carrie","Inglés","Stephen King","1974","Una adolescente con telequinesis sufre una cruel broma en el baile de graduación."],["El cuento de la criada","Inglés","Margaret Atwood","1985","Defred vive sometida a las normas de la República de Gilead."],["Harry Potter y la piedra filosofal","Inglés","J. K. Rowling","1997","Un niño con una cicatriz en forma de rayo llega por primera vez a Hogwarts."],["Los juegos del hambre","Inglés","Suzanne Collins","2008","Katniss se ofrece como tributo en lugar de su hermana Prim."],["Los miserables","Francés","Victor Hugo","1862","El inspector Javert persigue durante años a Jean Valjean."],["Los tres mosqueteros","Francés","Alexandre Dumas","1844","D’Artagnan se hace amigo de Athos, Porthos y Aramis."],["Madame Bovary (edición en libro)","Francés","Gustave Flaubert","1857","Emma, casada con un médico rural, busca una vida como la de sus lecturas románticas."],["Viaje al centro de la Tierra","Francés","Julio Verne","1864","El profesor Lidenbrock y su sobrino Axel entran en un volcán de Islandia."],["El principito","Francés","Antoine de Saint-Exupéry","1943","Un aviador conoce en el Sahara a un viajero del asteroide B 612."],["El extranjero","Francés","Albert Camus","1942","Meursault recibe la noticia de la muerte de su madre y luego comete un crimen en una playa."],["El segundo sexo","Francés","Simone de Beauvoir","1949","Este ensayo de Simone de Beauvoir analiza cómo se construye socialmente la condición femenina."],["Crimen y castigo","Ruso","Fiódor Dostoyevski","1866","Raskólnikov asesina a una prestamista en San Petersburgo."],["Anna Karénina","Ruso","León Tolstói","","La relación entre la esposa de Karenin y el conde Vronski escandaliza a la alta sociedad rusa."],["La metamorfosis de Gregor Samsa","Alemán","Franz Kafka","1915","Un viajante de comercio despierta convertido en un enorme insecto."],["Siddhartha","Alemán","Hermann Hesse","1922","Un joven brahmán deja su hogar junto a Govinda en busca de iluminación."],["La montaña mágica","Alemán","Thomas Mann","1924","Hans Castorp visita un sanatorio de Davos y termina allí durante siete años."],["El nombre de la rosa","Italiano","Umberto Eco","1980","Guillermo de Baskerville investiga muertes en una abadía medieval."],["Si esto es un hombre","Italiano","Primo Levi","1947","Primo Levi relata su experiencia como prisionero en Auschwitz en su primer libro."],["Ensayo sobre la ceguera","Portugués","José Saramago","1995","Una epidemia deja a la población sumida en una blancura que le impide ver."],["El alquimista (novela sobre el pastor Santiago)","Portugués","Paulo Coelho","1988","Un pastor andaluz llamado Santiago viaja en busca de un tesoro junto a las pirámides."],["Tokio blues","Japonés","Haruki Murakami","1987","Toru Watanabe recuerda su juventud al escuchar Norwegian Wood."],["El arte de la guerra","Chino","Sun Tzu","","Este tratado militar chino atribuido a Sun Tzu consta de trece capítulos."],["La Odisea","Griego","Homero","","El rey de Ítaca intenta volver junto a Penélope tras la guerra de Troya."],["La Eneida","Latín","Virgilio","","Un héroe troyano huye con su padre Anquises y llega a Italia."],["La divina comedia","Italiano","Dante Alighieri","","Virgilio guía a Dante por el infierno y el purgatorio."]],"category":"Cultura general"},{"id":"oficios","patterns":[{"level":0,"ask":"¿Qué oficio o profesión se dedica principalmente a #?","answer":1}],"columns":["referencia","respuesta"],"rows":[["elaborar pan","Panadero"],["trabajar la madera y fabricar muebles","Carpintero"],["reparar tuberías de agua","Fontanero"],["instalar circuitos eléctricos","Electricista"],["tratar la salud de los dientes","Dentista"],["atender a animales enfermos","Veterinario"],["cultivar la tierra","Agricultor"],["apagar incendios","Bombero"],["preparar y dispensar medicamentos","Farmacéutico"],["diseñar edificios","Arquitecto"],["estudiar los astros","Astrónomo"],["estudiar fósiles","Paleontólogo"],["investigar restos materiales de civilizaciones","Arqueólogo"],["elaborar mapas","Cartógrafo"],["traducir conversaciones en tiempo real","Intérprete"],["dirigir una orquesta","Director de orquesta"],["reparar calzado","Zapatero"],["confeccionar trajes a medida","Sastre"],["pilotear aviones","Piloto"],["mediar en un partido aplicando el reglamento","Árbitro"],["trabajar metales preciosos y joyas","Orfebre"],["atender y organizar una biblioteca","Bibliotecario"],["estudiar los fenómenos atmosféricos","Meteorólogo"],["cultivar y cuidar colmenas de abejas","Apicultor"],["elaborar objetos de barro al torno","Alfarero"],["reparar relojes","Relojero"],["tratar enfermedades de la piel","Dermatólogo"],["tratar enfermedades del corazón","Cardiólogo"],["atender la salud infantil","Pediatra"],["estudiar a las aves","Ornitólogo"],["estudiar las plantas","Botánico"],["estudiar los insectos","Entomólogo"],["guiar a los visitantes de un destino turístico","Guía turístico"],["preparar cafés en una cafetería especializada","Barista"],["aconsejar sobre vinos en un restaurante","Sumiller"],["representar a un acusado ante el juez","Abogado"],["escribir guiones de cine","Guionista"],["crear pasos y secuencias de danza","Coreógrafo"],["componer obras musicales","Compositor"],["reparar motores de automóviles","Mecánico"],["interpretar personajes sobre un escenario","Actor"],["extraer minerales en una mina","Minero"]],"category":"Cultura general"},{"id":"nobel","patterns":[{"level":2,"ask":"¿En qué año recibió # el Nobel de Literatura?","answer":1}],"columns":["referencia","respuesta"],"rows":[["Harry Martinson","1974"],["Eugenio Montale","1975"],["Saul Bellow","1976"],["Vicente Aleixandre","1977"],["Isaac Bashevis Singer","1978"],["Odysseus Elytis","1979"],["Czesław Miłosz","1980"],["Elias Canetti","1981"],["Gabriel García Márquez","1982"],["William Golding","1983"],["Jaroslav Seifert","1984"],["Claude Simon","1985"],["Wole Soyinka","1986"],["Joseph Brodsky","1987"],["Naguib Mahfouz","1988"],["Camilo José Cela","1989"],["Octavio Paz","1990"],["Nadine Gordimer","1991"],["Derek Walcott","1992"],["Toni Morrison","1993"],["Kenzaburo Oe","1994"],["Seamus Heaney","1995"],["Wisława Szymborska","1996"],["Dario Fo","1997"],["José Saramago","1998"],["Günter Grass","1999"],["Gao Xingjian","2000"],["V. S. Naipaul","2001"],["Imre Kertész","2002"],["J. M. Coetzee","2003"],["Elfriede Jelinek","2004"],["Harold Pinter","2005"],["Orhan Pamuk","2006"],["Doris Lessing","2007"],["Jean-Marie Gustave Le Clézio","2008"],["Herta Müller","2009"],["Mario Vargas Llosa","2010"],["Tomas Tranströmer","2011"],["Mo Yan","2012"],["Alice Munro","2013"],["Patrick Modiano","2014"],["Svetlana Alexievich","2015"],["Bob Dylan","2016"],["Kazuo Ishiguro","2017"],["Olga Tokarczuk","2018"],["Peter Handke","2019"],["Louise Glück","2020"],["Abdulrazak Gurnah","2021"],["Annie Ernaux","2022"],["Jon Fosse","2023"]],"category":"Cultura general"},{"id":"cine","patterns":[{"level":0,"ask":"¿Qué personaje aparece en «#» y empieza por #inicial?","answer":1},{"level":1,"ask":"¿Quién figura en la dirección de «#»?","answer":2},{"level":2,"ask":"¿En qué año se estrenó originalmente «#»?","answer":3}],"columns":["película","personaje","director","estreno","pista"],"rows":[["Sueño de fuga","Andy Dufresne","Frank Darabont","1994","Un banquero encarcelado en Shawshank se hace amigo de Red."],["Batman: el caballero de la noche","Harvey Dent","Christopher Nolan","2008","El Joker enfrenta a los pasajeros de dos ferris en Gotham."],["El origen","Dom Cobb","Christopher Nolan","2010","Un equipo entra en sueños ajenos para implantar una idea."],["El club de la pelea","Tyler Durden","David Fincher","1999","Un narrador con insomnio conoce a un vendedor de jabón llamado Tyler."],["Tiempos violentos","Vincent Vega","Quentin Tarantino","1994","Dos sicarios conversan sobre hamburguesas y deben recuperar un maletín."],["Forrest Gump","Jenny Curran","Robert Zemeckis","1994","En una parada de autobús, un corredor recuerda su vida junto a Jenny."],["Matrix","Neo","Lana Wachowski","1999","Una pastilla roja permite descubrir que el mundo cotidiano es una simulación."],["El señor de los anillos: La comunidad del anillo","Frodo","Peter Jackson","2001","Nueve compañeros salen de Rivendel para destruir un anillo."],["El señor de los anillos: El retorno del rey","Aragorn","Peter Jackson","2003","Mientras Minas Tirith resiste un asedio, dos hobbits alcanzan el Monte del Destino."],["El padrino","Vito Corleone","Francis Ford Coppola","1972","La boda de Connie reúne a la familia Corleone."],["Batman: el caballero de la noche asciende","Bane","Christopher Nolan","2012","Bane aísla Gotham y encierra a su protector en una prisión subterránea."],["Interestelar","Cooper","Christopher Nolan","2014","Un piloto atraviesa un agujero de gusano cerca de Saturno para buscar un nuevo hogar para la humanidad."],["El señor de los anillos: Las dos torres","Gollum","Peter Jackson","2002","Un ejército de uruk-hai asedia el Abismo de Helm."],["Seven","David Mills","David Fincher","1995","Dos detectives investigan crímenes inspirados en los siete pecados capitales."],["Django sin cadenas","Calvin Candie","Quentin Tarantino","2012","Un cazarrecompensas alemán ayuda a un hombre liberado de la esclavitud a rescatar a su esposa."],["Gladiador","Máximo Décimo Meridio","Ridley Scott","2000","Un general romano traicionado termina luchando en el Coliseo."],["Batman inicia","Ra’s al Ghul","Christopher Nolan","2005","Bruce Wayne entrena con la Liga de las Sombras antes de volver a Gotham."],["El silencio de los inocentes","Hannibal Lecter","Jonathan Demme","1991","Una aprendiz del FBI entrevista a un psiquiatra encarcelado para atrapar a otro asesino."],["Bastardos sin gloria","Hans Landa","Quentin Tarantino","2009","Una proyección de cine en París se convierte en el blanco de dos planes contra los nazis."],["Los Vengadores","Loki","Joss Whedon","2012","Una invasión a través de un portal sobre Nueva York reúne por primera vez al equipo de Nick Fury en el cine."],["Rescatando al soldado Ryan","John Miller","Steven Spielberg","1998","Tras el desembarco en Normandía, una patrulla debe encontrar al último de cuatro hermanos con vida."],["Star Wars: Una nueva esperanza","Luke Skywalker","George Lucas","1977","Un granjero de Tatooine acaba participando en la destrucción de la primera Estrella de la Muerte."],["La lista de Schindler","Oskar Schindler","Steven Spielberg","1993","Un empresario protege a trabajadores judíos en su fábrica de esmaltes."],["El gran truco","Alfred Borden","Christopher Nolan","2006","Dos ilusionistas rivales intentan superar un truco de teletransportación en Londres."],["Los infiltrados","Billy Costigan","Martin Scorsese","2006","En Boston, la policía y la mafia tienen cada una un infiltrado en el otro bando."],["El lobo de Wall Street","Jordan Belfort","Martin Scorsese","2013","Un corredor de bolsa funda Stratton Oakmont y se enriquece con fraudes."],["Star Wars: El imperio contraataca","Yoda","Irvin Kershner","1980","Luke recibe una revelación familiar durante un duelo en Ciudad Nube."],["Milagros inesperados","John Coffey","Frank Darabont","1999","Un guardia del corredor de la muerte conoce a un preso con poderes curativos."],["El padrino II","Michael Corleone","Francis Ford Coppola","1974",""],["La isla siniestra","Teddy Daniels","Martin Scorsese","2010",""],["Memento","Leonard Shelby","Christopher Nolan","2000",""],["Avatar","Jake Sully","James Cameron","2009",""],["Belleza americana","Lester Burnham","Sam Mendes","1999",""],["Volver al futuro","Marty McFly","Robert Zemeckis","1985",""],["Titanic","Jack Dawson","James Cameron","1997",""],["Guardianes de la galaxia","Groot","James Gunn","2014",""],["Léon: el profesional","Mathilda","Luc Besson","1994",""],["American History X","Derek Vinyard","Tony Kaye","1998",""],["V de venganza","Evey Hammond","James McTeigue","2005",""],["Buenos muchachos","Henry Hill","Martin Scorsese","1990",""],["Piratas del Caribe: La maldición del Perla Negra","Jack Sparrow","Gore Verbinski","2003",""],["Kill Bill: Vol. 1","Beatrix Kiddo","Quentin Tarantino","2003",""],["WALL·E","EVA","Andrew Stanton","2008",""],["Terminator 2: El juicio final","Sarah Connor","James Cameron","1991",""],["Los sospechosos de siempre","Keyser Söze","Bryan Singer","1995",""],["Corazón valiente","William Wallace","Mel Gibson","1995",""],["Star Wars: El regreso del Jedi","Jabba el Hutt","Richard Marquand","1983",""],["Buscando a Nemo","Dory","Andrew Stanton","2003",""],["El rey león (animación tradicional)","Simba","Roger Allers","1994",""],["Iron Man","Tony Stark","Jon Favreau","2008",""],["The Truman Show","Truman Burbank","Peter Weir","1998",""],["Guasón","Arthur Fleck","Todd Phillips","2019",""],["Up: Una aventura de altura","Carl Fredricksen","Pete Docter","2009",""],["Reservoir Dogs","Sr. Rosa","Quentin Tarantino","1992",""],["Atrapado sin salida","Randle McMurphy","Milos Forman","1975",""],["Eterno resplandor de una mente sin recuerdos","Clementine Kruczynski","Michel Gondry","2004",""],["Sexto sentido","Cole Sear","M. Night Shyamalan","1999",""],["Deadpool","Wade Wilson","Tim Miller","2016",""],["El resplandor","Jack Torrance","Stanley Kubrick","1980",""],["Toy Story","Buzz Lightyear","John Lasseter","1995",""],["Indiana Jones y los cazadores del arca perdida","Marion Ravenwood","Steven Spielberg","1981",""],["Mad Max: Furia en el camino","Furiosa","George Miller","2015",""],["Parque Jurásico","Alan Grant","Steven Spielberg","1993",""],["Mente indomable","Will Hunting","Gus Van Sant","1997",""],["Star Wars: El despertar de la Fuerza","Rey","J.J. Abrams","2015",""],["Perdida (Gone Girl)","Amy Dunne","David Fincher","2014",""],["Sin lugar para los débiles","Anton Chigurh","Ethan Coen","2007",""],["Una mente brillante","John Nash","Ron Howard","2001",""],["Avengers: Infinity War","Thanos","Anthony Russo","2018",""],["Atrápame si puedes","Frank Abagnale Jr.","Steven Spielberg","2002",""],["Monsters, Inc.","Mike Wazowski","Pete Docter","2001",""],["Avengers: Endgame","Steve Rogers","Anthony Russo","2019",""],["Terminator","Kyle Reese","James Cameron","1984",""],["Slumdog Millionaire","Jamal Malik","Danny Boyle","2008",""],["Duro de matar","John McClane","John McTiernan","1988",""],["Alien: el octavo pasajero","Ellen Ripley","Ridley Scott","1979",""],["Snatch","Mickey O’Neil","Guy Ritchie","2000",""],["Gravedad","Ryan Stone","Alfonso Cuarón","2013",""],["Réquiem por un sueño","Harry Goldfarb","Darren Aronofsky","2000",""],["Harry Potter y las reliquias de la muerte: parte 2","Hermione Granger","David Yates","2011",""],["Intouchables","Driss","Olivier Nakache","2011",""],["Misión rescate (The Martian)","Mark Watney","Ridley Scott","2015",""],["La naranja mecánica","Alex DeLarge","Stanley Kubrick","1971",""],["El hobbit: Un viaje inesperado","Bilbo Bolsón","Peter Jackson","2012",""],["Toy Story 3","Lotso","Lee Unkrich","2010",""],["Caracortada (con Al Pacino)","Tony Montana","Brian De Palma","1983",""],["Donnie Darko","Frank, el conejo","Richard Kelly","2001",""],["Sin City","Marv","Frank Miller","2005",""],["Capitán América: El soldado del invierno","Bucky Barnes","Anthony Russo","2014",""],["300","Leónidas","Zack Snyder","2006",""],["El gran Lebowski","El Nota","Joel Coen","1998",""],["El pianista","Władysław Szpilman","Roman Polanski","2002",""],["Taxi Driver","Travis Bickle","Martin Scorsese","1976",""],["Gran Torino","Walt Kowalski","Clint Eastwood","2008",""],["Whiplash","Terence Fletcher","Damien Chazelle","2014",""],["¿Qué pasó ayer?","Alan Garner","Todd Phillips","2009",""],["El gran hotel Budapest","Gustave H.","Wes Anderson","2014",""],["El renacido","Hugh Glass","Alejandro G. Iñárritu","2015",""],["Amélie","Amélie Poulain","Jean-Pierre Jeunet","2001",""],["El cisne negro","Nina Sayers","Darren Aronofsky","2010",""],["Ciudad de Dios","Buscapé","Fernando Meirelles","2002",""],["Blade Runner","Rick Deckard","Ridley Scott","1982",""],["Indiana Jones y la última cruzada","Henry Jones Sr.","Steven Spielberg","1989",""],["12 hombres en pugna (con Henry Fonda)","El jurado número 8","Sidney Lumet","1957",""],["El bueno, el malo y el feo","Tuco","Sergio Leone","1966",""]],"category":"Cine y series"},{"id":"medallas","odd":{"1":"¿Quién ganó el oro en otro deporte que los demás?","2":"Tres compitieron por la misma delegación. ¿Quién es la excepción?"},"patterns":[{"level":0,"ask":"¿En qué deporte ganó oro olímpico #3 en #?","answer":1},{"level":1,"ask":"¿A qué delegación representó #3 al ganar oro en los Juegos de #?","answer":2},{"level":2,"ask":"Juegos de # · #1. ¿Quién ganó el oro en #4?","answer":3}],"columns":["año","deporte","delegación","atleta","prueba","sede"],"rows":[["2020","Atletismo","Suecia","Armand Duplantis","salto con pértiga (hombres)","Tokio"],["2020","Atletismo","Kenia","Peres Jepchirchir","maratón (mujeres)","Tokio"],["2020","Atletismo","Kenia","Eliud Kipchoge","maratón (hombres)","Tokio"],["2020","Atletismo","Jamaica","Elaine Thompson-Herah","200 m (mujeres)","Tokio"],["2020","Atletismo","Italia","Lamont Marcell Jacobs","100 m (hombres)","Tokio"],["2020","Atletismo","Grecia","Miltiadis Tentoglou","salto de longitud (hombres)","Tokio"],["2020","Atletismo","Estados Unidos","Katie Nageotte","salto con pértiga (mujeres)","Tokio"],["2020","Atletismo","Canadá","Andre De Grasse","200 m (hombres)","Tokio"],["2020","Atletismo","Alemania","Malaika Mihambo","salto de longitud (mujeres)","Tokio"],["2016","Atletismo","Sudáfrica","Wayde van Niekerk","400 m (hombres)","Río de Janeiro"],["2016","Atletismo","Kenia","Jemima Sumgong","maratón (mujeres)","Río de Janeiro"],["2016","Atletismo","Jamaica","Usain Bolt","200 m (hombres)","Río de Janeiro"],["2016","Atletismo","Jamaica","Elaine Thompson","200 m (mujeres)","Río de Janeiro"],["2016","Atletismo","Grecia","Aikaterini Stefanidi","salto con pértiga (mujeres)","Río de Janeiro"],["2016","Atletismo","Estados Unidos","Tianna Bartoletta","salto de longitud (mujeres)","Río de Janeiro"],["2016","Atletismo","Estados Unidos","Jeff Henderson","salto de longitud (hombres)","Río de Janeiro"],["2016","Atletismo","España","Ruth Beitía","salto de altura (mujeres)","Río de Janeiro"],["2016","Atletismo","Canadá","Derek Drouin","salto de altura (hombres)","Río de Janeiro"],["2020","Tenis","Suiza","Belinda Bencic","individual (mujeres)","Tokio"],["2020","Tenis","Alemania","Alexander Zverev","individual (hombres)","Tokio"],["2016","Tenis","Gran Bretaña","Andy Murray","individual (hombres)","Río de Janeiro"],["2012","Tenis","Estados Unidos","Serena Williams","individual (mujeres)","Londres"],["2008","Tenis","Rusia","Yelena Dementyeva","individual (mujeres)","Pekín"],["2008","Tenis","España","Rafael Nadal","individual (hombres)","Pekín"],["2004","Tenis","Bélgica","Justine Henin-Hardenne","individual (mujeres)","Atenas"],["2000","Tenis","Rusia","Yevgeny Kafelnikov","individual (hombres)","Sídney"],["2000","Tenis","Estados Unidos","Venus Williams","individual (mujeres)","Sídney"],["1996","Tenis","Estados Unidos","Lindsay Davenport","individual (mujeres)","Atlanta"],["1996","Tenis","Estados Unidos","Andre Agassi","individual (hombres)","Atlanta"],["1992","Tenis","Suiza","Marc Rosset","individual (hombres)","Barcelona"],["1992","Tenis","Estados Unidos","Jennifer Capriati","individual (mujeres)","Barcelona"],["2020","Natación","Gran Bretaña","Adam Peaty","100 m pecho (hombres)","Tokio"],["2020","Natación","Estados Unidos","Lydia Jacoby","100 m pecho (mujeres)","Tokio"],["2020","Natación","Estados Unidos","Caeleb Dressel","50 m libres (hombres)","Tokio"],["2020","Natación","China","Zhang Yufei","200 m mariposa (mujeres)","Tokio"],["2020","Natación","Australia","Emma McKeon","50 m libres (mujeres)","Tokio"],["2016","Natación","Hungría","Katinka Hosszú","100 m espalda (mujeres)","Río de Janeiro"],["2016","Natación","Estados Unidos","Ryan Murphy","100 m espalda (hombres)","Río de Janeiro"],["2016","Natación","Estados Unidos","Michael Phelps","200 m mariposa (hombres)","Río de Janeiro"],["2016","Natación","Estados Unidos","Lilly King","100 m pecho (mujeres)","Río de Janeiro"],["2016","Natación","Estados Unidos","Anthony Ervin","50 m libres (hombres)","Río de Janeiro"],["2016","Natación","España","Mireia Belmonte","200 m mariposa (mujeres)","Río de Janeiro"],["2016","Natación","Dinamarca","Pernille Blume","50 m libres (mujeres)","Río de Janeiro"],["2016","Natación","Australia","Kyle Chalmers","100 m libres (hombres)","Río de Janeiro"],["2012","Natación","Sudáfrica","Chad le Clos","200 m mariposa (hombres)","Londres"],["2012","Natación","Sudáfrica","Cameron van der Burgh","100 m pecho (hombres)","Londres"],["2012","Natación","Países Bajos","Ranomi Kromowidjojo","50 m libres (mujeres)","Londres"],["2012","Natación","Francia","Florent Manaudou","50 m libres (hombres)","Londres"],["2012","Natación","Estados Unidos","Nathan Adrian","100 m libres (hombres)","Londres"],["2020","Gimnasia artística","Japón","Daiki Hashimoto","concurso completo individual (hombres)","Tokio"],["2020","Gimnasia artística","Estados Unidos","Suni Lee","concurso completo individual (mujeres)","Tokio"],["2020","Gimnasia artística","Estados Unidos","Jade Carey","suelo (mujeres)","Tokio"],["2020","Gimnasia artística","China","Liu Yang","anillas (hombres)","Tokio"],["2020","Gimnasia artística","China","Guan Chenchen","barra de equilibrio (mujeres)","Tokio"],["2016","Gimnasia artística","Países Bajos","Sanne Wevers","barra de equilibrio (mujeres)","Río de Janeiro"],["2016","Gimnasia artística","Japón","Kohei Uchimura","concurso completo individual (hombres)","Río de Janeiro"],["2016","Gimnasia artística","Grecia","Lefteris Petrounias","anillas (hombres)","Río de Janeiro"],["2016","Gimnasia artística","Gran Bretaña","Max Whitlock","suelo (hombres)","Río de Janeiro"],["2016","Gimnasia artística","Estados Unidos","Simone Biles","suelo (mujeres)","Río de Janeiro"],["2012","Gimnasia artística","Estados Unidos","Gabby Douglas","concurso completo individual (mujeres)","Londres"],["2012","Gimnasia artística","Estados Unidos","Aly Raisman","suelo (mujeres)","Londres"],["2012","Gimnasia artística","China","Zou Kai","suelo (hombres)","Londres"],["2012","Gimnasia artística","China","Deng Linlin","barra de equilibrio (mujeres)","Londres"],["2008","Gimnasia artística","Rumanía","Sandra Izbașa","suelo (mujeres)","Pekín"],["2008","Gimnasia artística","Estados Unidos","Shawn Johnson","barra de equilibrio (mujeres)","Pekín"],["2008","Gimnasia artística","Estados Unidos","Nastia Liukin","concurso completo individual (mujeres)","Pekín"],["2008","Gimnasia artística","China","Yang Wei","concurso completo individual (hombres)","Pekín"],["2020","Bádminton","Dinamarca","Viktor Axelsen","individual (hombres)","Tokio"],["2020","Bádminton","China","Chen Yufei","individual (mujeres)","Tokio"],["2016","Bádminton","España","Carolina Marín","individual (mujeres)","Río de Janeiro"],["2016","Bádminton","China","Chen Long","individual (hombres)","Río de Janeiro"],["2012","Bádminton","China","Lin Dan","individual (hombres)","Londres"],["2012","Bádminton","China","Li Xuerui","individual (mujeres)","Londres"],["2008","Bádminton","China","Zhang Ning","individual (mujeres)","Pekín"],["2004","Bádminton","Indonesia","Taufik Hidayat","individual (hombres)","Atenas"],["2000","Bádminton","China","Ji Xinpeng","individual (hombres)","Sídney"],["2000","Bádminton","China","Gong Zhichao","individual (mujeres)","Sídney"],["1996","Bádminton","Dinamarca","Poul-Erik Høyer Larsen","individual (hombres)","Atlanta"],["1996","Bádminton","Corea del Sur","Bang Su-Hyeon","individual (mujeres)","Atlanta"],["1992","Bádminton","Indonesia","Susy Susanti","individual (mujeres)","Barcelona"],["1992","Bádminton","Indonesia","Alan Budikusuma","individual (hombres)","Barcelona"],["2020","Tenis de mesa","China","Ma Long","individual (hombres)","Tokio"],["2020","Tenis de mesa","China","Chen Meng","individual (mujeres)","Tokio"],["2016","Tenis de mesa","China","Ding Ning","individual (mujeres)","Río de Janeiro"],["2012","Tenis de mesa","China","Zhang Jike","individual (hombres)","Londres"],["2012","Tenis de mesa","China","Li Xiaoxia","individual (mujeres)","Londres"],["2008","Tenis de mesa","China","Zhang Yining","individual (mujeres)","Pekín"],["2008","Tenis de mesa","China","Ma Lin","individual (hombres)","Pekín"],["2004","Tenis de mesa","Corea del Sur","Yu Seung-Min","individual (hombres)","Atenas"],["2000","Tenis de mesa","China","Wang Nan","individual (mujeres)","Sídney"],["2000","Tenis de mesa","China","Kong Linghui","individual (hombres)","Sídney"],["1996","Tenis de mesa","China","Liu Guoliang","individual (hombres)","Atlanta"],["1996","Tenis de mesa","China","Deng Yaping","individual (mujeres)","Atlanta"],["1992","Tenis de mesa","Suecia","Jan-Ove Waldner","individual (hombres)","Barcelona"],["2022","Patinaje artístico sobre hielo","Estados Unidos","Nathan Chen","individual (hombres)","Pekín"],["2018","Patinaje artístico sobre hielo","Japón","Yuzuru Hanyu","individual (hombres)","Pyeongchang"],["2014","Patinaje artístico sobre hielo","Rusia","Adelina Sotnikova","individual (mujeres)","Sochi"],["2010","Patinaje artístico sobre hielo","Estados Unidos","Evan Lysacek","individual (hombres)","Vancouver"],["2010","Patinaje artístico sobre hielo","Corea del Sur","Yu-Na Kim","individual (mujeres)","Vancouver"],["2006","Patinaje artístico sobre hielo","Rusia","Yevgeny Plyushchenko","individual (hombres)","Turín"],["2006","Patinaje artístico sobre hielo","Japón","Shizuka Arakawa","individual (mujeres)","Turín"],["2002","Patinaje artístico sobre hielo","Rusia","Aleksey Yagudin","individual (hombres)","Salt Lake City"],["2002","Patinaje artístico sobre hielo","Estados Unidos","Sarah Hughes","individual (mujeres)","Salt Lake City"],["1998","Patinaje artístico sobre hielo","Rusia","Ilya Kulik","individual (hombres)","Nagano"],["1998","Patinaje artístico sobre hielo","Estados Unidos","Tara Lipinski","individual (mujeres)","Nagano"],["1994","Patinaje artístico sobre hielo","Ucrania","Oksana Baiul","individual (mujeres)","Lillehammer"],["1994","Patinaje artístico sobre hielo","Rusia","Aleksey Urmanov","individual (hombres)","Lillehammer"],["1992","Patinaje artístico sobre hielo","Estados Unidos","Kristi Yamaguchi","individual (mujeres)","Albertville"],["2022","Esquí alpino","Suiza","Marco Odermatt","eslalon gigante (hombres)","Pekín"],["2022","Esquí alpino","Suiza","Corinne Suter","descenso (mujeres)","Pekín"],["2022","Esquí alpino","Suiza","Beat Feuz","descenso (hombres)","Pekín"],["2022","Esquí alpino","Suecia","Sara Hector","eslalon gigante (mujeres)","Pekín"],["2018","Esquí alpino","Noruega","Aksel Lund Svindal","descenso (hombres)","Pyeongchang"],["2018","Esquí alpino","Italia","Sofia Goggia","descenso (mujeres)","Pyeongchang"],["2018","Esquí alpino","Estados Unidos","Mikaela Shiffrin","eslalon gigante (mujeres)","Pyeongchang"],["2018","Esquí alpino","Austria","Marcel Hirscher","eslalon gigante (hombres)","Pyeongchang"],["2014","Esquí alpino","Estados Unidos","Ted Ligety","eslalon gigante (hombres)","Sochi"],["2014","Esquí alpino","Austria","Matthias Mayer","descenso (hombres)","Sochi"],["2010","Esquí alpino","Suiza","Didier Défago","descenso (hombres)","Vancouver"],["2010","Esquí alpino","Suiza","Carlo Janka","eslalon gigante (hombres)","Vancouver"],["2010","Esquí alpino","Estados Unidos","Lindsey Vonn","descenso (mujeres)","Vancouver"],["2010","Esquí alpino","Alemania","Viktoria Rebensburg","eslalon gigante (mujeres)","Vancouver"],["2006","Esquí alpino","Francia","Antoine Dénériaz","descenso (hombres)","Turín"],["2006","Esquí alpino","Estados Unidos","Julia Mancuso","eslalon gigante (mujeres)","Turín"],["2006","Esquí alpino","Austria","Michaela Dorfmeister","descenso (mujeres)","Turín"],["2006","Esquí alpino","Austria","Benjamin Raich","eslalon gigante (hombres)","Turín"],["2020","Clavados","China","Xie Siyi","trampolín (hombres)","Tokio"],["2020","Clavados","China","Shi Tingmao","trampolín (mujeres)","Tokio"],["2020","Clavados","China","Quan Hongchan","plataforma (mujeres)","Tokio"],["2020","Clavados","China","Cao Yuan","plataforma (hombres)","Tokio"],["2016","Clavados","China","Ren Qian","plataforma (mujeres)","Río de Janeiro"],["2016","Clavados","China","Chen Aisen","plataforma (hombres)","Río de Janeiro"],["2012","Clavados","Rusia","Ilya Zakharov","trampolín (hombres)","Londres"],["2012","Clavados","Estados Unidos","David Boudia","plataforma (hombres)","Londres"],["2012","Clavados","China","Wu Minxia","trampolín (mujeres)","Londres"],["2012","Clavados","China","Chen Ruolin","plataforma (mujeres)","Londres"],["2008","Clavados","China","He Chong","trampolín (hombres)","Pekín"],["2008","Clavados","China","Guo Jingjing","trampolín (mujeres)","Pekín"],["2008","Clavados","Australia","Matt Mitcham","plataforma (hombres)","Pekín"],["2004","Clavados","China","Peng Bo","trampolín (hombres)","Atenas"],["2004","Clavados","China","Hu Jia","plataforma (hombres)","Atenas"],["2004","Clavados","Australia","Chantelle Newbery","plataforma (mujeres)","Atenas"],["2000","Clavados","Estados Unidos","Laura Wilkinson","plataforma (mujeres)","Sídney"],["2000","Clavados","China","Xiong Ni","trampolín (hombres)","Sídney"]],"category":"Deportes"},{"id":"discos","patterns":[{"level":1,"ask":"¿Qué artista o grupo publicó el álbum «#» en #2?","answer":1},{"level":2,"ask":"¿En qué año salió el álbum «#» de #1?","answer":2}],"columns":["álbum","artista","año"],"rows":[["Pet Sounds","The Beach Boys","1966"],["Blue","Joni Mitchell","1971"],["Songs in the Key of Life","Stevie Wonder","1976"],["Abbey Road","The Beatles","1969"],["Nevermind","Nirvana","1991"],["Rumours","Fleetwood Mac","1977"],["Purple Rain","Prince","1984"],["Blood on the Tracks","Bob Dylan","1975"],["Revolver","The Beatles","1966"],["Thriller","Michael Jackson","1982"],["I Never Loved a Man the Way I Love You","Aretha Franklin","1967"],["Exile on Main St.","Rolling Stones","1972"],["London Calling","The Clash","1979"],["My Beautiful Dark Twisted Fantasy","Kanye West","2010"],["Highway 61 Revisited","Bob Dylan","1965"],["To Pimp a Butterfly","Kendrick Lamar","2015"],["Kid A","Radiohead","2000"],["Born to Run","Bruce Springsteen","1975"],["Sgt. Pepper's Lonely Hearts Club Band","The Beatles","1967"],["Tapestry","Carole King","1971"],["Lemonade","Beyoncé","2016"],["Back to Black","Amy Winehouse","2006"],["Innervisions","Stevie Wonder","1973"],["Rubber Soul","The Beatles","1965"],["Off the Wall","Michael Jackson","1979"],["The Chronic","Dr. Dre","1992"],["Blonde on Blonde","Bob Dylan","1966"],["The Rise and Fall of Ziggy Stardust and the Spiders From Mars","David Bowie","1972"],["Let It Bleed","Rolling Stones","1969"],["OK Computer","Radiohead","1997"],["Sign O' The Times","Prince","1987"],["Graceland","Paul Simon","1986"],["The Blueprint","Jay-Z","2001"],["Station to Station","David Bowie","1976"],["The Dark Side of the Moon","Pink Floyd","1973"],["Talking Book","Stevie Wonder","1972"],["Appetite for Destruction","Guns N' Roses","1987"],["Reasonable Doubt","Jay-Z","1996"],["The College Dropout","Kanye West","2004"],["Lady Soul","Aretha Franklin","1968"],["Who's Next","The Who","1971"],["Back in Black","AC/DC","1980"],["Plastic Ono Band","John Lennon","1970"],["Hunky Dory","David Bowie","1971"],["Darkness on the Edge of Town","Bruce Springsteen","1978"],["Take Care","Drake","2011"],["Master of Puppets","Metallica","1986"],["Red","Taylor Swift","2012"],["Sticky Fingers","Rolling Stones","1971"],["Court and Spark","Joni Mitchell","1974"],["Control","Janet Jackson","1986"],["Goodbye Yellow Brick Road","Elton John","1973"],["The Queen Is Dead","The Smiths","1986"],["Is This It","The Strokes","2001"],["good kid, m.A.A.d city","Kendrick Lamar","2012"],["Disintegration","The Cure","1989"],["Late Registration","Kanye West","2005"],["Hotel California","Eagles","1976"],["Achtung Baby","U2","1991"],["Modern Sounds in Country and Western Music","Ray Charles","1962"],["A Night at the Opera","Queen","1975"],["The Wall","Pink Floyd","1979"],["1999","Prince","1982"],["Hejira","Joni Mitchell","1976"],["The Joshua Tree","U2","1987"],["Born in the U.S.A.","Bruce Springsteen","1984"],["Physical Graffiti","Led Zeppelin","1975"],["Nebraska","Bruce Springsteen","1982"],["The Black Album","Jay-Z","2003"],["In Utero","Nirvana","1993"],["DAMN","Kendrick Lamar","2017"],["Bringing It All Back Home","Bob Dylan","1965"]],"category":"Música"},{"id":"artistas","odd":{"1":"Tres nacieron en el mismo país o territorio. ¿Quién nació en otro?"},"patterns":[{"level":0,"ask":"¿En qué país o territorio nació #?","answer":1},{"level":1,"ask":"¿Qué artista grabó el álbum «#2»?","answer":0,"requires":2},{"level":2,"ask":"¿Cuál es el año de nacimiento de #?","answer":3}],"columns":["artista","país","álbum","nacimiento","canción"],"rows":[["Shakira","Colombia","Pies descalzos","1977","Ojos así"],["Juanes","Colombia","Un día normal","1972","La camisa negra"],["Carlos Vives","Colombia","Clásicos de la provincia","1961","La tierra del olvido"],["Karol G","Colombia","Mañana será bonito","1991","Provenza"],["J Balvin","Colombia","Colores","1985","Ginza"],["Maluma","Colombia","F.A.M.E.","1994","Felices los 4"],["Feid","Colombia","Feliz cumpleaños Ferxxo","1992","Normal"],["Camilo Echeverry","Colombia","Por primera vez","1994","Vida de rico"],["Fonseca","Colombia","Corazón","1979","Te mando flores"],["Sebastián Yatra","Colombia","Dharma","1994","Tacones rojos"],["Luis Miguel","Puerto Rico","Romance","1970","La incondicional"],["Juan Gabriel","México","Recuerdos II","1950","Querida"],["José José","México","Secretos","1948","El triste"],["Vicente Fernández","México","Para siempre","1940","Volver, volver"],["Alejandro Fernández","México","Me estoy enamorando","1971","Me dediqué a perderte"],["Natalia Lafourcade","México","Hasta la raíz","1984","Hasta la raíz"],["Julieta Venegas","Estados Unidos","Limón y sal","1970","Me voy"],["Thalía","México","Amor a la mexicana","1971","Amor a la mexicana"],["Paulina Rubio","México","La chica dorada","1971","Ni una sola palabra"],["Marco Antonio Solís","México","Trozos de mi alma","1959","Si no te hubieras ido"],["Charly García","Argentina","Clics modernos","1951","Demoliendo hoteles"],["Gustavo Cerati","Argentina","Bocanada","1959","Crimen"],["Fito Páez","Argentina","El amor después del amor","1963","Mariposa tecknicolor"],["Andrés Calamaro","Argentina","Honestidad brutal","1961","Flaca"],["Mercedes Sosa","Argentina","Cantora, un viaje íntimo","1935","Alfonsina y el mar"],["Diego Torres","Argentina","Un mundo diferente","1971","Color esperanza"],["Nathy Peluso","Argentina","Calambre","1995","Sana sana"],["Trueno","Argentina","Bien o mal","2002","Dance Crip"],["Duki","Argentina","Desde el fin del mundo","1996","Goteo"],["Nicki Nicole","Argentina","Alma","2000","Wapo Traketero"],["Mon Laferte","Chile","La trenza","1983","Tu falta de querer"],["Violeta Parra","Chile","Las últimas composiciones","1917","Gracias a la vida"],["Víctor Jara","Chile","Pongo en tus manos abiertas","1932","Te recuerdo Amanda"],["Jorge Drexler","Uruguay","Salvavidas de hielo","1964","Al otro lado del río"],["Juan Luis Guerra","República Dominicana","Bachata rosa","1957","Ojalá que llueva café"],["Romeo Santos","Estados Unidos","Fórmula, vol. 1","1981","Propuesta indecente"],["Marc Anthony","Estados Unidos","3.0","1968","Vivir mi vida"],["Celia Cruz","Cuba","Regalo del alma","1925","La vida es un carnaval"],["Gloria Estefan","Cuba","Mi tierra","1957","Mi tierra"],["Rubén Blades","Panamá","Buscando América","1948","Pedro Navaja"],["Ricardo Arjona","Guatemala","Historias","1964","Mujeres"],["Gian Marco Zignago","Perú","Resucitar","1970","Se me olvidó"],["Susana Baca","Perú","Espíritu vivo","1944","María Landó"],["Chabuca Granda","Perú","","1920","La flor de la canela"],["Pedro Suárez-Vértiz","Perú","Póntelo en la lengua","1969","Cuando pienses en volver"],["Daniela Darcourt","Perú","","1996","Señor mentira"],["Eva Ayllón","Perú","","1956","Mal paso"],["Bad Bunny","Puerto Rico","Un verano sin ti","1994","Tití me preguntó"],["Daddy Yankee","Puerto Rico","Barrio fino","1977","Gasolina"],["Ricky Martin","Puerto Rico","Vuelve","1971","Livin’ la Vida Loca"],["Luis Fonsi","Puerto Rico","Vida","1978","No me doy por vencido"],["Rosalía","España","El mal querer","1992","Malamente"],["Alejandro Sanz","España","Más","1968","Corazón partío"],["Enrique Iglesias","España","Escape","1975","Bailamos"],["Joaquín Sabina","España","19 días y 500 noches","1949","19 días y 500 noches"],["Pablo Alborán","España","Terral","1989","Solamente tú"],["David Bisbal","España","Corazón latino","1979","Ave María"],["Laura Pausini","Italia","Las cosas que vives","1974","La soledad"],["Eros Ramazzotti","Italia","","1963","La cosa más bella"],["Andrea Bocelli","Italia","","1958","Con te partirò"],["Adele","Reino Unido","25","1988","Rolling in the Deep"],["Ed Sheeran","Reino Unido","","1991","Shape of You"],["Dua Lipa","Reino Unido","Future Nostalgia","1995","New Rules"],["Harry Styles","Reino Unido","Fine Line","1994","As It Was"],["Elton John","Reino Unido","","1947","Rocket Man"],["Paul McCartney","Reino Unido","","1942","Maybe I’m Amazed"],["John Lennon","Reino Unido","","1940","Imagine"],["David Bowie","Reino Unido","","1947","Space Oddity"],["Amy Winehouse","Reino Unido","","1983","Rehab"],["Mick Jagger","Reino Unido","","1943","Just Another Night"],["Rihanna","Barbados","Anti","1988","Diamonds"],["Beyoncé","Estados Unidos","","1981","Single Ladies"],["Taylor Swift","Estados Unidos","","1989","Shake It Off"],["Katy Perry","Estados Unidos","Teenage Dream","1984","Firework"],["Ariana Grande","Estados Unidos","Sweetener","1993","Thank U, Next"],["Lady Gaga","Estados Unidos","The Fame","1986","Bad Romance"],["Selena Gomez","Estados Unidos","Rare","1992","Lose You to Love Me"],["Miley Cyrus","Estados Unidos","Bangerz","1992","Flowers"],["Bruno Mars","Estados Unidos","24K Magic","1985","Just the Way You Are"],["Elvis Presley","Estados Unidos","","1935","Jailhouse Rock"],["Madonna","Estados Unidos","","1958","Like a Prayer"],["Whitney Houston","Estados Unidos","","1963","I Wanna Dance with Somebody"],["Michael Jackson","Estados Unidos","","1958","Billie Jean"],["Prince","Estados Unidos","","1958","Purple Rain"],["Bob Dylan","Estados Unidos","","1941","Like a Rolling Stone"],["Eminem","Estados Unidos","Recovery","1972","Lose Yourself"],["Billie Eilish","Estados Unidos","Happier Than Ever","2001","Bad Guy"],["Olivia Rodrigo","Estados Unidos","Sour","2003","Drivers License"],["Justin Bieber","Canadá","Purpose","1994","Sorry"],["The Weeknd","Canadá","After Hours","1990","Blinding Lights"],["Céline Dion","Canadá","","1968","My Heart Will Go On"],["Drake","Canadá","","1986","God’s Plan"],["Avril Lavigne","Canadá","Let Go","1984","Complicated"],["Shawn Mendes","Canadá","Illuminate","1998","Stitches"],["Bob Marley","Jamaica","","1945","Three Little Birds"],["Kylie Minogue","Australia","Fever","1968","Can’t Get You Out of My Head"],["Sia","Australia","This Is Acting","1975","Chandelier"],["Lorde","Nueva Zelanda","Melodrama","1996","Royals"],["Anitta","Brasil","Versions of Me","1993","Envolver"],["Caetano Veloso","Brasil","","1942","Sozinho"],["Gilberto Gil","Brasil","","1942","Aquele Abraço"],["João Gilberto","Brasil","","1931","Chega de Saudade"],["Björk","Islandia","Homogenic","1965","Human Behaviour"],["Stromae","Bélgica","Racine carrée","1985","Alors on danse"]],"category":"Música"},{"id":"elementos","patterns":[{"level":0,"ask":"¿Qué elemento químico se representa con el símbolo #?","answer":1},{"level":1,"ask":"¿A qué elemento corresponde el símbolo químico #?","answer":2},{"level":2,"ask":"¿Cuántos protones tiene un átomo de #elemento?","answer":3}],"columns":["símbolo","fácil","media","protones"],"rows":[["H","Hidrógeno","","1"],["He","Helio","","2"],["Li","Litio","","3"],["Be","","Berilio","4"],["B","","Boro","5"],["C","Carbono","","6"],["N","Nitrógeno","","7"],["O","Oxígeno","","8"],["F","Flúor","","9"],["Ne","","Neón","10"],["Na","Sodio","","11"],["Mg","Magnesio","","12"],["Al","Aluminio","","13"],["Si","Silicio","","14"],["P","Fósforo","","15"],["S","Azufre","","16"],["Cl","Cloro","","17"],["Ar","","Argón","18"],["K","Potasio","","19"],["Ca","Calcio","","20"],["Sc","","Escandio","21"],["Ti","","Titanio","22"],["V","","Vanadio","23"],["Cr","","Cromo","24"],["Mn","","Manganeso","25"],["Fe","Hierro","","26"],["Co","","Cobalto","27"],["Ni","Níquel","","28"],["Cu","Cobre","","29"],["Zn","Zinc","","30"],["Ga","","Galio","31"],["Ge","","Germanio","32"],["As","","Arsénico","33"],["Se","","Selenio","34"],["Br","","Bromo","35"],["Kr","","Criptón","36"],["Rb","","Rubidio","37"],["Sr","","Estroncio","38"],["Y","","Itrio","39"],["Zr","","Circonio","40"],["Nb","","Niobio","41"],["Mo","","Molibdeno","42"],["Tc","","Tecnecio","43"],["Ru","","Rutenio","44"],["Rh","","Rodio","45"],["Pd","","Paladio","46"],["Ag","Plata","","47"],["Cd","","Cadmio","48"],["In","","Indio","49"],["Sn","Estaño","","50"],["Sb","","Antimonio","51"],["Te","","Telurio","52"],["I","Yodo","","53"],["Xe","","Xenón","54"],["Cs","","Cesio","55"],["Ba","","Bario","56"],["La","","Lantano","57"],["Ce","","Cerio","58"],["Pr","","Praseodimio","59"],["Nd","","Neodimio","60"],["Pm","","Prometio","61"],["Sm","","Samario","62"],["Eu","","Europio","63"],["Gd","","Gadolinio","64"],["Tb","","Terbio","65"],["Dy","","Disprosio","66"],["Ho","","Holmio","67"],["Er","","Erbio","68"],["Tm","","Tulio","69"],["Yb","","Iterbio","70"],["Lu","","Lutecio","71"],["Hf","","Hafnio","72"],["Ta","","Tantalio","73"],["W","","Wolframio","74"],["Re","","Renio","75"],["Os","","Osmio","76"],["Ir","","Iridio","77"],["Pt","","Platino","78"],["Au","Oro","","79"],["Hg","Mercurio","","80"],["Tl","","Talio","81"],["Pb","Plomo","","82"],["Bi","","Bismuto","83"],["Po","","Polonio","84"],["At","","Astato","85"],["Rn","","Radón","86"],["Fr","","Francio","87"],["Ra","","Radio","88"],["Ac","","Actinio","89"],["Th","","Torio","90"],["Pa","","Protactinio","91"],["U","Uranio","","92"],["Np","","Neptunio","93"],["Pu","","Plutonio","94"]],"category":"Ciencia"},{"id":"cuerpo","patterns":[{"level":0,"ask":"¿Qué parte del cuerpo humano #?","answer":1}],"columns":["referencia","respuesta"],"rows":[["bombea la sangre","Corazón"],["filtra la sangre y forma la orina","Riñón"],["produce la bilis","Hígado"],["almacena la bilis","Vesícula biliar"],["produce insulina","Páncreas"],["almacena la orina antes de expulsarla","Vejiga"],["conecta la garganta con el estómago","Esófago"],["contiene los alvéolos respiratorios","Pulmón"],["se contrae bajo los pulmones al inspirar","Diafragma"],["tiene papilas gustativas en su superficie","Lengua"],["detecta la luz dentro del ojo","Retina"],["regula el diámetro de la pupila","Iris"],["vibra al recibir las ondas sonoras en el oído medio","Tímpano"],["protege el cerebro con una caja ósea","Cráneo"],["es el hueso del muslo","Fémur"],["es el hueso situado delante de la rodilla","Rótula"],["es el hueso largo del brazo entre hombro y codo","Húmero"],["forma el puente óseo entre el esternón y el hombro","Clavícula"],["es el hueso móvil de la parte inferior de la boca","Mandíbula"],["cubre el cuerpo y contiene glándulas sudoríparas","Piel"],["es la sede principal del pensamiento consciente","Cerebro"],["coordina el equilibrio y la precisión del movimiento","Cerebelo"],["transporta el oxígeno mediante glóbulos rojos","Sangre"],["produce ácido clorhídrico para la digestión","Estómago"],["absorbe la mayor parte de los nutrientes de los alimentos","Intestino delgado"],["contiene las cuerdas vocales","Laringe"],["se divide en los dos bronquios principales","Tráquea"],["es la arteria más grande que sale del corazón","Aorta"],["es el conducto que lleva orina de un riñón a la vejiga","Uréter"],["secreta lágrimas para lubricar los ojos","Glándula lagrimal"]],"category":"Ciencia"},{"id":"fenomenos","patterns":[{"level":0,"ask":"¿Cómo se llama el fenómeno por el que #?","answer":1}],"columns":["referencia","respuesta"],"rows":[["el agua líquida se convierte en hielo","Congelación"],["el hielo se vuelve líquido","Fusión"],["el vapor se transforma en gotas","Condensación"],["el agua se transforma lentamente en vapor desde la superficie","Evaporación"],["un sólido pasa directamente al estado gaseoso","Sublimación"],["la luz rebota en un espejo","Reflexión"],["un lápiz parece doblarse al entrar en agua","Refracción"],["las plantas verdes usan la luz para fabricar azúcares","Fotosíntesis"],["una semilla empieza a desarrollarse","Germinación"],["el polen llega al estigma de una flor","Polinización"],["el agua y el viento desgastan el relieve","Erosión"],["la Tierra gira sobre su propio eje","Rotación"],["la Tierra recorre su órbita alrededor del Sol","Traslación"],["la Luna tapa al Sol desde la Tierra","Eclipse solar"],["la Tierra proyecta su sombra sobre la Luna","Eclipse lunar"],["un sonido reflejado se escucha de nuevo","Eco"],["el hierro forma herrumbre","Oxidación"],["un metal aumenta su longitud al calentarse","Dilatación térmica"],["el agua sube por un tubo muy fino por tensión superficial","Capilaridad"],["ciertos animales pasan el invierno reduciendo su metabolismo","Hibernación"],["una oruga se convierte en mariposa","Metamorfosis"],["un objeto flota por la fuerza ascendente del agua","Empuje hidrostático"],["la levadura convierte azúcar en alcohol y gas","Fermentación alcohólica"],["un imán atrae un clavo de hierro","Magnetismo"],["dos masas se atraen por tener masa","Gravitación"],["las especies cambian a lo largo de generaciones","Evolución"],["las gotas de lluvia separan la luz blanca en colores","Dispersión de la luz"],["la superficie de un líquido funciona como una película elástica","Tensión superficial"]],"category":"Ciencia"},{"id":"instrumentos","patterns":[{"level":0,"ask":"¿Qué instrumento sirve para medir #?","answer":1}],"columns":["referencia","respuesta"],"rows":[["la temperatura","Termómetro"],["la presión atmosférica","Barómetro"],["la velocidad del viento","Anemómetro"],["la humedad del aire","Higrómetro"],["la cantidad de lluvia caída","Pluviómetro"],["la masa comparando pesos","Balanza"],["el tiempo en una carrera","Cronómetro"],["la velocidad de un automóvil","Velocímetro"],["la distancia recorrida por un vehículo","Odómetro"],["la altura de un avión sobre una referencia","Altímetro"],["el voltaje","Voltímetro"],["la intensidad de corriente eléctrica","Amperímetro"],["la fuerza en newtons","Dinamómetro"],["la presión de un neumático","Manómetro"],["el ángulo entre dos líneas dibujadas","Transportador"],["el volumen de un líquido en un cilindro graduado","Probeta"],["el nivel sonoro en decibelios","Sonómetro"],["la concentración de azúcar por refracción","Refractómetro"],["la acidez mediante un electrodo","Medidor de pH"],["las revoluciones por minuto de un motor","Tacómetro"]],"category":"Ciencia"},{"id":"unidades","patterns":[{"level":1,"ask":"¿Qué unidad del Sistema Internacional corresponde a #?","answer":1}],"columns":["referencia","respuesta"],"rows":[["fuerza","Newton"],["energía","Julio"],["potencia","Vatio"],["presión","Pascal"],["frecuencia","Hercio"],["carga eléctrica","Culombio"],["diferencia de potencial eléctrico","Voltio"],["resistencia eléctrica","Ohmio"],["capacidad eléctrica","Faradio"],["flujo magnético","Weber"],["inductancia","Henrio"],["conductancia eléctrica","Siemens"],["flujo luminoso","Lumen"],["iluminancia","Lux"],["actividad radiactiva","Becquerel"],["dosis absorbida de radiación","Gray"],["dosis equivalente de radiación","Sievert"],["intensidad luminosa","Candela"],["temperatura termodinámica","Kelvin"],["cantidad de sustancia","Mol"]],"category":"Ciencia"},{"id":"disciplinas","patterns":[{"level":1,"ask":"¿Qué rama científica estudia específicamente #?","answer":1}],"columns":["referencia","respuesta"],"rows":[["los hongos","Micología"],["los reptiles y anfibios","Herpetología"],["la conducta animal","Etología"],["las aguas continentales","Limnología"],["la distribución de los seres vivos en el planeta","Biogeografía"],["los suelos en relación con la vida vegetal","Edafología"],["las células","Citología"],["los tejidos biológicos","Histología"],["el desarrollo de los embriones","Embriología"],["los terremotos","Sismología"],["los glaciares","Glaciología"],["los moluscos","Malacología"],["los peces","Ictiología"],["los parásitos","Parasitología"],["la herencia biológica","Genética"],["las hormonas y las glándulas que las producen","Endocrinología"],["el sistema inmunitario","Inmunología"],["los efectos de los tóxicos","Toxicología"],["los fósiles vegetales","Paleobotánica"],["las algas","Ficología"]],"category":"Ciencia"},{"id":"celulas","patterns":[{"level":2,"ask":"¿Qué estructura celular #?","answer":1}],"columns":["referencia","respuesta"],"rows":[["modifica y clasifica proteínas en cisternas apiladas","Aparato de Golgi"],["sintetiza polipéptidos a partir del ARN mensajero","Ribosoma"],["contiene el ADN nuclear de una célula eucariota","Núcleo"],["presenta crestas internas donde ocurre la fosforilación oxidativa","Mitocondria"],["contiene tilacoides en las células vegetales","Cloroplasto"],["se especializa en la digestión intracelular con hidrolasas ácidas","Lisosoma"],["contiene catalasa para degradar peróxido de hidrógeno","Peroxisoma"],["organiza los microtúbulos en células animales mediante un par de centriolos","Centrosoma"],["se especializa en la producción de ARN ribosómico dentro del núcleo","Nucléolo"],["almacena savia y mantiene la turgencia vegetal","Vacuola central"]],"category":"Ciencia"},{"id":"juegos","patterns":[{"level":0,"ask":"¿Qué personaje aparece en el videojuego «#» y empieza por #inicial?","answer":1},{"level":1,"ask":"¿Qué estudio o creador desarrolló originalmente «#»?","answer":2},{"level":2,"ask":"¿En qué año se lanzó por primera vez «#»?","answer":3}],"columns":["juego","personaje","creador","estreno","pista"],"rows":[["Super Mario Bros.","Luigi","Nintendo","1985","En la aventura original de NES, dos hermanos atraviesan ocho mundos para rescatar a la princesa del Reino Champiñón."],["Super Mario World","Yoshi","Nintendo","1990","Una capa amarilla permite volar por la Tierra de los Dinosaurios."],["Super Mario 64","Peach","Nintendo","1996","Saltar dentro de los cuadros del castillo permite reunir estrellas de poder en Nintendo 64."],["Super Mario Sunshine","Bowser Jr.","Nintendo","2002","Una mochila de agua sirve para limpiar la isla Delfino."],["Super Mario Galaxy","Rosalina","Nintendo","2007","Un fontanero recorre pequeños planetas desde el Observatorio del Cometa en Wii."],["Super Mario Odyssey","Cappy","Nintendo","2017","Una gorra permite capturar enemigos y objetos en un viaje por distintos reinos."],["Donkey Kong Country","Diddy Kong","Rare","1994","Dos simios recuperan su reserva de plátanos en el primer juego de la serie para Super Nintendo."],["Donkey Kong 64","Tiny Kong","Rare","1999","Cinco miembros de la familia Kong reúnen plátanos dorados en Nintendo 64."],["Banjo-Kazooie","Gruntilda","Rare","1998","Un oso lleva un ave en su mochila mientras busca a su hermana Tooty."],["Conker’s Bad Fur Day","Berri","Rare","2001","Una ardilla con resaca protagoniza esta aventura irreverente de Rare en Nintendo 64."],["The Legend of Zelda: Ocarina of Time","Link","Nintendo","1998","Un instrumento musical permite alternar entre la infancia y la edad adulta de Link en Hyrule."],["The Legend of Zelda: Majora’s Mask","Skull Kid","Nintendo","2000","La luna caerá sobre Términa en tres días si no reinicias el tiempo."],["The Legend of Zelda: The Wind Waker","Tetra","Nintendo","2002","Una batuta controla el viento al navegar por el Gran Mar."],["The Legend of Zelda: Twilight Princess","Midna","Nintendo","2006","Link se transforma en lobo al entrar en el mundo del crepúsculo."],["The Legend of Zelda: Breath of the Wild","Mipha","Nintendo","2017","Tras cien años de sueño, Link despierta en la Meseta de los Albores."],["The Legend of Zelda: Tears of the Kingdom","Rauru","Nintendo","2023","La Ultramano permite unir objetos para construir vehículos en Hyrule."],["Metroid Prime","Samus Aran","Retro Studios","2002","Samus explora Tallon IV en primera persona en el primer título de esta saga para GameCube."],["Metroid Dread","Pico de Cuervo","MercurySteam","2021","Unos robots llamados E.M.M.I. persiguen a Samus por el planeta ZDR."],["Pokémon Rojo y Verde (Japón)","Pikachu","Game Freak","1996","Bulbasaur, Charmander y Squirtle eran los tres iniciales de las dos primeras ediciones japonesas de esta saga."],["Pokémon Oro y Plata","Chikorita","Game Freak","1999","La segunda generación llevó a los entrenadores a Johto en dos ediciones con metales preciosos en el título."],["Pokémon Rubí y Zafiro","Mudkip","Game Freak","2002","Dos ediciones originales de Game Boy Advance presentaron Hoenn y los equipos Magma y Aqua."],["Pokémon Diamante y Perla","Piplup","Game Freak","2006","La región de Sinnoh debutó en estas dos ediciones de Nintendo DS."],["Pokémon Negro y Blanco","Snivy","Game Freak","2010","Los entrenadores visitaron Teselia por primera vez en estas dos ediciones de Nintendo DS."],["Pokémon X e Y","Froakie","Game Freak","2013","La sexta generación presentó Kalos y la megaevolución en dos ediciones con letras como título."],["Pokémon Sol y Luna","Rowlet","Game Freak","2016","En su primera visita a Alola, los entrenadores se enfrentaron al recorrido insular."],["Pokémon Espada y Escudo","Scorbunny","Game Freak","2019","La región de Galar y el fenómeno Dinamax debutaron en estas dos ediciones."],["Pokémon Escarlata y Púrpura","Sprigatito","Game Freak","2022","Paldea introdujo la teracristalización en esta pareja de juegos."],["Sonic the Hedgehog (Mega Drive)","Dr. Robotnik","Sonic Team","1991","Green Hill Zone abre la primera aventura del erizo azul en Mega Drive."],["Sonic Adventure","Big the Cat","Sonic Team","1998",""],["Sonic Adventure 2","Shadow","Sonic Team","2001",""],["Sonic Frontiers","Sage","Sonic Team","2022",""],["Persona 3","Aigis","Atlus","2006",""],["Persona 4","Chie Satonaka","Atlus","2008",""],["Persona 5","Morgana","Atlus","2016",""],["Final Fantasy VI","Terra Branford","Square","1994",""],["Final Fantasy VII","Cloud Strife","Square","1997",""],["Final Fantasy VIII","Squall Leonhart","Square","1999",""],["Final Fantasy IX","Vivi","Square","2000",""],["Final Fantasy X","Tidus","Square","2001",""],["Chrono Trigger","Crono","Square","1995",""],["Kingdom Hearts","Sora","Square","2002",""],["Resident Evil (PlayStation)","Jill Valentine","Capcom","1996",""],["Resident Evil 2 (PlayStation)","Claire Redfield","Capcom","1998",""],["Resident Evil 4 (GameCube)","Leon S. Kennedy","Capcom","2005",""],["Resident Evil Village","Lady Dimitrescu","Capcom","2021",""],["Devil May Cry","Dante","Capcom","2001",""],["Street Fighter II: The World Warrior","Chun-Li","Capcom","1991",""],["Mega Man X","Zero","Capcom","1993",""],["Ace Attorney: Phoenix Wright (GBA japonés)","Miles Edgeworth","Capcom","2001",""],["Metal Gear Solid","Solid Snake","Konami","1998",""],["Metal Gear Solid 3: Snake Eater","The Boss","Konami","2004",""],["Silent Hill 2 (PS2)","James Sunderland","Konami","2001",""],["Castlevania: Symphony of the Night","Alucard","Konami","1997",""],["Dark Souls","Solaire de Astora","FromSoftware","2011",""],["Bloodborne","Gehrman","FromSoftware","2015",""],["Sekiro: Shadows Die Twice","Lobo","FromSoftware","2019",""],["Elden Ring","Malenia","FromSoftware","2022",""],["Crash Bandicoot (PlayStation)","Neo Cortex","Naughty Dog","1996",""],["Jak and Daxter: The Precursor Legacy","Samos","Naughty Dog","2001",""],["Uncharted: Drake’s Fortune","Nathan Drake","Naughty Dog","2007",""],["The Last of Us","Ellie","Naughty Dog","2013",""],["The Last of Us Part II","Abby Anderson","Naughty Dog","2020",""],["God of War (PS2)","Kratos","Santa Monica Studio","2005",""],["God of War Ragnarök","Atreus","Santa Monica Studio","2022",""],["Horizon Zero Dawn","Aloy","Guerrilla Games","2017",""],["Ghost of Tsushima","Jin Sakai","Sucker Punch","2020",""],["Marvel’s Spider-Man (PS4)","Peter Parker","Insomniac Games","2018",""],["Ratchet & Clank: Rift Apart","Rivet","Insomniac Games","2021",""],["Spyro the Dragon","Sparx","Insomniac Games","1998",""],["Halo: Combat Evolved","Jefe Maestro","Bungie","2001",""],["Halo 2","Cortana","Bungie","2004",""],["Gears of War","Marcus Fenix","Epic Games","2006",""],["Half-Life","Gordon Freeman","Valve","1998",""],["Half-Life 2","Alyx Vance","Valve","2004",""],["Portal","GLaDOS","Valve","2007",""],["Portal 2","Wheatley","Valve","2011",""],["Left 4 Dead 2","Ellis","Valve","2009",""],["Team Fortress 2","Spy","Valve","2007",""],["Grand Theft Auto III","Claude","Rockstar North","2001",""],["Grand Theft Auto: Vice City","Tommy Vercetti","Rockstar North","2002",""],["Grand Theft Auto: San Andreas","Carl Johnson","Rockstar North","2004",""],["Grand Theft Auto IV","Niko Bellic","Rockstar North","2008",""],["Grand Theft Auto V","Trevor Philips","Rockstar North","2013",""],["Red Dead Redemption","John Marston","Rockstar San Diego","2010",""],["The Witcher 3: Wild Hunt","Geralt de Rivia","CD Projekt Red","2015",""],["Cyberpunk 2077","Johnny Silverhand","CD Projekt Red","2020",""],["Mass Effect","Comandante Shepard","BioWare","2007",""],["Dragon Age: Origins","Morrigan","BioWare","2009",""],["Baldur’s Gate 3 (versión completa)","Astarion","Larian Studios","2023",""],["The Elder Scrolls V: Skyrim","Alduin","Bethesda Game Studios","2011",""],["Fallout 3","Moira Brown","Bethesda Game Studios","2008",""],["Fallout: New Vegas","Benny","Obsidian Entertainment","2010",""],["Assassin’s Creed II","Ezio Auditore","Ubisoft Montreal","2009",""],["Far Cry 3","Vaas Montenegro","Ubisoft Montreal","2012",""],["Watch Dogs","Aiden Pearce","Ubisoft Montreal","2014",""],["Batman: Arkham Asylum","Joker","Rocksteady Studios","2009",""],["BioShock Infinite","Elizabeth","Irrational Games","2013",""],["Tomb Raider (primer juego de la saga)","Lara Croft","Core Design","1996",""],["Hollow Knight","Hornet","Team Cherry","2017",""],["Hades (versión 1.0)","Zagreo","Supergiant Games","2020",""],["Cuphead","Mugman","Studio MDHR","2017",""],["Undertale","Sans","Toby Fox","2015",""],["Stardew Valley","Abigail","ConcernedApe","2016",""],["League of Legends","Ashe","Riot Games","2009",""],["Valorant","Jett","Riot Games","2020",""],["Overwatch","Tracer","Blizzard Entertainment","2016",""],["Warcraft III: Reign of Chaos","Arthas","Blizzard Entertainment","2002",""],["StarCraft","Sarah Kerrigan","Blizzard Entertainment","1998",""],["Diablo II","Deckard Cain","Blizzard Entertainment","2000",""]],"category":"Videojuegos"},{"id":"capitales","odd":{"1":"¿Qué país tiene la capital en otro continente que las demás?"},"patterns":[{"level":0,"ask":"¿En qué continente se encuentra la capital de #?","answer":1},{"level":1,"ask":"¿Qué ciudad es la capital de #?","answer":2}],"columns":["país","continente","capital"],"rows":[["Argentina","América","Buenos Aires"],["Bolivia","América","Sucre"],["Brasil","América","Brasilia"],["Canadá","América","Ottawa"],["Chile","América","Santiago"],["Colombia","América","Bogotá"],["Costa Rica","América","San José"],["Cuba","América","La Habana"],["Ecuador","América","Quito"],["Guatemala","América","Ciudad de Guatemala"],["Honduras","América","Tegucigalpa"],["Jamaica","América","Kingston"],["México","América","Ciudad de México"],["Nicaragua","América","Managua"],["Paraguay","América","Asunción"],["Perú","América","Lima"],["Uruguay","América","Montevideo"],["Venezuela","América","Caracas"],["Estados Unidos","América","Washington D. C."],["Haití","América","Puerto Príncipe"],["Surinam","América","Paramaribo"],["Guyana","América","Georgetown"],["Belice","América","Belmopán"],["República Dominicana","América","Santo Domingo"],["Alemania","Europa","Berlín"],["Austria","Europa","Viena"],["Bélgica","Europa","Bruselas"],["España","Europa","Madrid"],["Francia","Europa","París"],["Italia","Europa","Roma"],["Portugal","Europa","Lisboa"],["Irlanda","Europa","Dublín"],["Islandia","Europa","Reikiavik"],["Reino Unido","Europa","Londres"],["Noruega","Europa","Oslo"],["Suecia","Europa","Estocolmo"],["Dinamarca","Europa","Copenhague"],["Finlandia","Europa","Helsinki"],["Grecia","Europa","Atenas"],["Polonia","Europa","Varsovia"],["Hungría","Europa","Budapest"],["Rumanía","Europa","Bucarest"],["Eslovaquia","Europa","Bratislava"],["Eslovenia","Europa","Liubliana"],["Croacia","Europa","Zagreb"],["Serbia","Europa","Belgrado"],["Albania","Europa","Tirana"],["Estonia","Europa","Tallin"],["Letonia","Europa","Riga"],["Lituania","Europa","Vilna"],["Ucrania","Europa","Kiev"],["Chequia","Europa","Praga"],["Malta","Europa","La Valeta"],["Australia","Oceanía","Canberra"],["Nueva Zelanda","Oceanía","Wellington"],["Fiyi","Oceanía","Suva"],["Samoa","Oceanía","Apia"],["Tonga","Oceanía","Nukualofa"],["Papúa Nueva Guinea","Oceanía","Puerto Moresby"],["Vanuatu","Oceanía","Port Vila"],["Japón","Asia","Tokio"],["China","Asia","Pekín"],["India","Asia","Nueva Delhi"],["Corea del Sur","Asia","Seúl"],["Corea del Norte","Asia","Pionyang"],["Tailandia","Asia","Bangkok"],["Vietnam","Asia","Hanói"],["Filipinas","Asia","Manila"],["Camboya","Asia","Nom Pen"],["Laos","Asia","Vientián"],["Nepal","Asia","Katmandú"],["Bután","Asia","Timbu"],["Mongolia","Asia","Ulán Bator"],["Pakistán","Asia","Islamabad"],["Bangladés","Asia","Daca"],["Irak","Asia","Bagdad"],["Irán","Asia","Teherán"],["Arabia Saudita","Asia","Riad"],["Emiratos Árabes Unidos","Asia","Abu Dabi"],["Catar","Asia","Doha"],["Omán","Asia","Mascate"],["Líbano","Asia","Beirut"],["Jordania","Asia","Amán"],["Uzbekistán","Asia","Taskent"],["Kirguistán","Asia","Biskek"],["Maldivas","Asia","Malé"],["Marruecos","África","Rabat"],["Argelia","África","Argel"],["Túnez","África","Túnez"],["Libia","África","Trípoli"],["Etiopía","África","Adís Abeba"],["Kenia","África","Nairobi"],["Nigeria","África","Abuya"],["Ghana","África","Acra"],["Senegal","África","Dakar"],["Angola","África","Luanda"],["Mozambique","África","Maputo"],["Madagascar","África","Antananarivo"],["Uganda","África","Kampala"],["Ruanda","África","Kigali"],["Zambia","África","Lusaka"],["Botsuana","África","Gaborone"],["Namibia","África","Windhoek"],["Camerún","África","Yaundé"],["Sudán del Sur","África","Yuba"],["Tanzania","África","Dodoma"]],"category":"Geografía"},{"id":"iso","patterns":[{"level":2,"ask":"¿Qué país tiene el código internacional de tres letras # (ISO 3166)?","answer":1}],"columns":["código","país"],"rows":[["HUN","Hungría"],["ROU","Rumanía"],["SVK","Eslovaquia"],["SVN","Eslovenia"],["HRV","Croacia"],["SRB","Serbia"],["ALB","Albania"],["EST","Estonia"],["LVA","Letonia"],["LTU","Lituania"],["UKR","Ucrania"],["CZE","Chequia"],["MLT","Malta"],["AUS","Australia"],["NZL","Nueva Zelanda"],["FJI","Fiyi"],["WSM","Samoa"],["TON","Tonga"],["PNG","Papúa Nueva Guinea"],["VUT","Vanuatu"],["JPN","Japón"],["CHN","China"],["IND","India"],["KOR","Corea del Sur"],["PRK","Corea del Norte"],["THA","Tailandia"],["VNM","Vietnam"],["PHL","Filipinas"],["KHM","Camboya"],["LAO","Laos"],["NPL","Nepal"],["BTN","Bután"],["MNG","Mongolia"],["PAK","Pakistán"],["BGD","Bangladés"],["IRQ","Irak"],["IRN","Irán"],["SAU","Arabia Saudita"],["ARE","Emiratos Árabes Unidos"],["QAT","Catar"],["OMN","Omán"]],"category":"Geografía"},{"id":"montañas","patterns":[{"level":2,"ask":"¿En qué país se encuentra #?","answer":1}],"columns":["lugar","país"],"rows":[["el volcán Cotopaxi","Ecuador"],["el volcán Chimborazo","Ecuador"],["el monte Elbrús","Rusia"],["el volcán Etna","Italia"],["el monte Vesubio","Italia"],["el lago Nakuru","Kenia"],["el volcán Mauna Loa","Estados Unidos"],["el monte Kosciuszko","Australia"],["el pico Aconcagua","Argentina"],["el monte Cook o Aoraki","Nueva Zelanda"],["el volcán Popocatépetl","México"],["el monte Ararat","Turquía"],["el pico Bolívar de la sierra de Mérida","Venezuela"],["el monte Toubkal","Marruecos"],["el macizo de Rila","Bulgaria"],["el monte Triglav","Eslovenia"],["el monte Kinabalu","Malasia"],["el volcán Mayón","Filipinas"],["el monte Rinjani","Indonesia"],["el monte Ruapehu","Nueva Zelanda"],["el monte Damavand","Irán"],["el pico Duarte","República Dominicana"],["el volcán Tajumulco","Guatemala"],["el volcán Hekla","Islandia"],["el monte Logan","Canadá"],["la montaña más alta de Tasmania","Australia"],["el volcán Villarrica","Chile"],["el volcán Nevado del Ruiz","Colombia"],["el pico de Orizaba","México"],["la montaña de la Mesa junto a Ciudad del Cabo","Sudáfrica"],["el pico Aneto","España"],["el Ben Nevis","Reino Unido"],["el volcán Arenal","Costa Rica"]],"category":"Geografía"},{"id":"rios","patterns":[{"level":2,"ask":"¿Qué río pasa por #?","answer":1}],"columns":["ciudad","río"],"rows":[["Budapest","Danubio"],["Bratislava","Danubio"],["Belgrado y Viena","Danubio"],["Bagdad","Tigris"],["Praga","Moldava"],["Varsovia","Vístula"],["Cracovia","Vístula"],["Dresde","Elba"],["Hamburgo","Elba"],["Florencia","Arno"],["Roma","Tíber"],["Turín","Po"],["Verona","Adigio"],["Lisboa antes de llegar al Atlántico","Tajo"],["Zaragoza","Ebro"],["Sevilla","Guadalquivir"],["Londres","Támesis"],["Dublín","Liffey"],["París","Sena"],["Nantes","Loira"],["Burdeos","Garona"],["Colonia en Alemania","Rin"],["Ámsterdam y le da su nombre","Amstel"],["Berlín y pasa junto al Reichstag","Spree"],["Moscú y le da nombre","Moscova"],["El Cairo","Nilo"],["Bangkok junto al Gran Palacio","Chao Phraya"],["Seúl","Han"],["Melbourne","Yarra"],["Caracas de oeste a este","Guaire"],["Santiago de Chile por el centro","Mapocho"],["Rosario en Argentina por su costa oriental","Paraná"]],"category":"Geografía"},{"id":"historia","patterns":[{"level":0,"ask":"¿En qué continente ocurrió #?","answer":1},{"level":1,"ask":"¿Qué figura histórica de inicial #inicial se relaciona con #?","answer":2},{"level":2,"ask":"¿En qué año tuvo lugar #?","answer":3}],"columns":["suceso","continente","figura","año","país actual"],"rows":[["la coronación imperial de Carlomagno","Europa","","800","Italia"],["la batalla de Hastings","Europa","Guillermo el Conquistador","1066","Reino Unido"],["la toma de Jerusalén por los cruzados en la primera cruzada","Asia","Godofredo de Bouillón","1099",""],["la reconquista musulmana de Jerusalén tras la batalla de Hattin","Asia","Saladino","1187",""],["la proclamación del fundador del Imperio mongol como gran kan","Asia","Gengis Kan","1206",""],["la concesión de la Carta Magna en Runnymede","Europa","Juan sin Tierra","1215","Reino Unido"],["la fundación tradicional de México-Tenochtitlan","América","","1325","México"],["la batalla de Azincourt","Europa","Enrique V de Inglaterra","1415","Francia"],["el levantamiento del sitio de Orleans durante la guerra de los Cien Años","Europa","Juana de Arco","1429","Francia"],["la caída de Constantinopla en manos otomanas","Europa","Mehmed II","1453","Turquía"],["la toma de Granada por los Reyes Católicos","Europa","Isabel de Castilla","1492","España"],["la llegada de la primera expedición colombina a Guanahaní","América","Cristóbal Colón","1492",""],["la firma del Tratado de Tordesillas","Europa","","1494","España"],["la llegada de la expedición portuguesa a Calicut por el cabo de Buena Esperanza","Asia","Vasco da Gama","1498","India"],["la llegada de la flota portuguesa a la costa de Brasil","América","Pedro Álvares Cabral","1500","Brasil"],["la llegada europea al mar del Sur tras cruzar el istmo de Panamá","América","Vasco Núñez de Balboa","1513","Panamá"],["la difusión de las 95 tesis de Wittenberg","Europa","Martín Lutero","1517","Alemania"],["la batalla de Mactán","Asia","Fernando de Magallanes","1521","Filipinas"],["la caída de Tenochtitlan ante las fuerzas hispano-indígenas","América","Hernán Cortés","1521","México"],["la llegada de la nave Victoria a Sanlúcar al completar la primera circunnavegación","Europa","Juan Sebastián Elcano","1522","España"],["la captura del inca en Cajamarca por los españoles","América","Atahualpa","1532","Perú"],["la fundación española de Lima","América","Francisco Pizarro","1535","Perú"],["la fundación española de Santiago de Chile","América","Pedro de Valdivia","1541","Chile"],["el inicio del Concilio de Trento","Europa","Pablo III","1545","Italia"],["la coronación de la última monarca Tudor","Europa","Isabel I de Inglaterra","1559","Reino Unido"],["la ejecución del último inca de Vilcabamba","América","Túpac Amaru I","1572","Perú"],["la derrota de la Armada Invencible enviada contra Inglaterra","Europa","Felipe II de España","1588",""],["la promulgación del Edicto de Nantes","Europa","Enrique IV de Francia","1598","Francia"],["el establecimiento del shogunato de Edo","Asia","Tokugawa Ieyasu","1603","Japón"],["el juicio de la Inquisición romana al defensor del heliocentrismo que abjuró en Roma","Europa","Galileo Galilei","1633","Italia"],["la firma de la Paz de Westfalia","Europa","","1648","Alemania"],["la ejecución del rey inglés tras las guerras civiles inglesas","Europa","Carlos I de Inglaterra","1649","Reino Unido"],["la fundación de San Petersburgo","Europa","Pedro el Grande","1703","Rusia"],["el acceso al trono de España del primer Borbón","Europa","Felipe V","1700",""],["el inicio del movimiento rebelde de Tinta contra el poder virreinal","América","Túpac Amaru II","1780","Perú"],["la declaración de independencia de las Trece Colonias","América","Thomas Jefferson","1776","Estados Unidos"],["el motín del té de Boston","América","Samuel Adams","1773","Estados Unidos"],["la toma de la Bastilla","Europa","Luis XVI","1789","Francia"],["el juramento del primer presidente de Estados Unidos en Nueva York","América","George Washington","1789","Estados Unidos"],["el comienzo de la rebelión de esclavos de Saint-Domingue que llevó a la independencia haitiana","América","Toussaint Louverture","1791",""],["la ejecución en París de la última reina consorte del Antiguo Régimen francés","Europa","María Antonieta","1793","Francia"],["la proclamación de la independencia de Haití","América","Jean-Jacques Dessalines","1804","Haití"],["la coronación del primer emperador de los franceses en Notre Dame","Europa","Napoleón Bonaparte","1804","Francia"],["el grito de Dolores","América","Miguel Hidalgo","1810","México"],["la Revolución de Mayo en Buenos Aires","América","Cornelio Saavedra","1810","Argentina"],["la declaración de independencia venezolana de julio en Caracas","América","Francisco de Miranda","1811","Venezuela"],["la batalla de Waterloo","Europa","Duque de Wellington","1815","Bélgica"],["la declaración de independencia en el Congreso de Tucumán","América","Francisco Narciso de Laprida","1816","Argentina"],["la batalla de Chacabuco","América","Bernardo O’Higgins","1817","Chile"],["la batalla de Maipú","América","José de San Martín","1818","Chile"],["la batalla de Boyacá","América","Simón Bolívar","1819","Colombia"],["la entrada del Ejército Trigarante en Ciudad de México","América","Agustín de Iturbide","1821","México"],["la proclamación de la independencia del Perú en Lima","América","José de San Martín","1821","Perú"],["la declaración de independencia brasileña a orillas del Ipiranga","América","Pedro I de Brasil","1822","Brasil"],["la batalla de Pichincha","América","Antonio José de Sucre","1822","Ecuador"],["la entrevista de Guayaquil entre los libertadores","América","","1822","Ecuador"],["la batalla de Junín durante la independencia peruana","América","Simón Bolívar","1824","Perú"],["la batalla de Ayacucho","América","Antonio José de Sucre","1824","Perú"],["la declaración de independencia de Bolivia","América","","1825",""],["la abolición de la esclavitud decretada en Huancayo","América","Ramón Castilla","1854",""],["la batalla de Gettysburg","América","Robert E. Lee","1863","Estados Unidos"],["la rendición confederada de Appomattox","América","Ulysses S. Grant","1865","Estados Unidos"],["el asesinato del presidente de Estados Unidos en el teatro Ford","América","Abraham Lincoln","1865","Estados Unidos"],["la restauración Meiji","Asia","Mutsuhito","1868","Japón"],["la proclamación del Imperio alemán en Versalles","Europa","Otto von Bismarck","1871","Francia"],["el combate naval de Angamos","América","Miguel Grau","1879",""],["la batalla de Arica de la guerra del Pacífico","América","Francisco Bolognesi","1880","Chile"],["la firma del Tratado de Ancón","América","Miguel Iglesias","1883","Perú"],["la inauguración de la torre Eiffel","Europa","Gustave Eiffel","1889","Francia"],["la proclamación de la república en Brasil","América","Deodoro da Fonseca","1889","Brasil"],["la apertura de los primeros Juegos Olímpicos modernos en Atenas","Europa","Pierre de Coubertin","1896","Grecia"],["la batalla de Adua en la primera guerra ítalo-etíope","África","Menelik II","1896","Etiopía"],["el primer vuelo motorizado de los hermanos Wright en Carolina del Norte","América","Orville Wright","1903","Estados Unidos"],["la fundación de la Mancomunidad de Australia","Oceanía","Edmund Barton","1901","Australia"],["el inicio de la Revolución mexicana con el llamado del Plan de San Luis","América","Francisco I. Madero","1910",""],["la llegada de la primera expedición al Polo Sur","Antártida","Roald Amundsen","1911",""],["la inauguración del canal de Panamá","América","","1914","Panamá"],["el atentado de Sarajevo que desencadenó la Primera Guerra Mundial","Europa","Francisco Fernando de Austria","1914","Bosnia y Herzegovina"],["la Revolución de Octubre en Petrogrado","Europa","Lenin","1917","Rusia"],["la firma del armisticio de Compiègne que puso fin a los combates de la Primera Guerra Mundial","Europa","","1918",""],["la firma del Tratado de Versalles tras la Primera Guerra Mundial","Europa","Woodrow Wilson","1919","Francia"],["el descubrimiento de la tumba de Tutankamón en el Valle de los Reyes","África","Howard Carter","1922","Egipto"],["la marcha sobre Roma de los fascistas italianos","Europa","Benito Mussolini","1922","Italia"],["la proclamación de la República de Turquía en Ankara","Asia","Mustafá Kemal Atatürk","1923","Turquía"],["la marcha de la sal hasta Dandi","Asia","Mahatma Gandhi","1930","India"],["la proclamación de la Segunda República española","Europa","Niceto Alcalá-Zamora","1931","España"],["el inicio de la invasión alemana de Polonia en la Segunda Guerra Mundial","Europa","Adolf Hitler","1939",""],["el desembarco aliado de Normandía","Europa","Dwight Eisenhower","1944","Francia"],["la conferencia de Yalta","Europa","Winston Churchill","1945",""],["la firma de la Carta de las Naciones Unidas en San Francisco","América","","1945","Estados Unidos"],["la rendición de Japón a bordo del USS Missouri en la bahía de Tokio","Asia","Douglas MacArthur","1945","Japón"],["la independencia de India y el inicio de su primer gobierno independiente","Asia","Jawaharlal Nehru","1947","India"],["la proclamación de la República Popular China","Asia","Mao Zedong","1949","China"],["la victoria del Viet Minh en Dien Bien Phu","Asia","Vo Nguyen Giap","1954","Vietnam"],["el boicot de autobuses de Montgomery iniciado tras una detención","América","Rosa Parks","1955","Estados Unidos"],["la independencia de Ghana del Reino Unido","África","Kwame Nkrumah","1957","Ghana"],["el triunfo de la Revolución cubana y la huida de Batista","América","Fidel Castro","1959","Cuba"],["la fundación de Brasilia como capital federal","América","Juscelino Kubitschek","1960","Brasil"],["la construcción inicial del muro de Berlín","Europa","Walter Ulbricht","1961","Alemania"],["la marcha sobre Washington por el trabajo y la libertad","América","Martin Luther King Jr.","1963","Estados Unidos"],["el asesinato del presidente estadounidense en Dallas","América","John F. Kennedy","1963","Estados Unidos"],["la Primavera de Praga","Europa","Alexander Dubček","1968","Chequia"],["el golpe de Estado contra el gobierno de Salvador Allende","América","Augusto Pinochet","1973","Chile"],["la Revolución de los Claveles","Europa","Otelo Saraiva de Carvalho","1974","Portugal"],["la revolución iraní que derrocó al sah","Asia","Ruhollah Jomeini","1979","Irán"],["la firma del acuerdo para devolver Hong Kong a China","Asia","Margaret Thatcher","1984","China"],["la caída del muro de Berlín","Europa","","1989","Alemania"],["la reunificación alemana formal","Europa","Helmut Kohl","1990","Alemania"],["la liberación del futuro primer presidente negro de Sudáfrica tras 27 años preso","África","Nelson Mandela","1990","Sudáfrica"],["la disolución formal de la Unión Soviética en Moscú","Europa","Mijaíl Gorbachov","1991",""],["la firma del Tratado de Maastricht","Europa","","1992","Países Bajos"],["el traspaso de Hong Kong a China","Asia","","1997","China"],["la devolución del canal de Panamá a la administración panameña","América","Mireya Moscoso","1999","Panamá"],["la elección del primer presidente afroamericano de Estados Unidos","América","Barack Obama","2008","Estados Unidos"],["el inicio del pontificado del primer papa latinoamericano en Roma","Europa","Francisco","2013",""]],"category":"Historia"},{"id":"fauna","odd":{"1":"¿Qué animal no pertenece al mismo grupo zoológico que los otros tres?","2":"Tres son nativos del mismo continente. ¿Cuál es la excepción?"},"patterns":[{"level":0,"ask":"¿A qué grupo pertenece este animal: #?","answer":1},{"level":1,"ask":"¿En qué región del mundo vive de forma nativa este animal: #?","answer":2},{"level":2,"ask":"¿Cuál es el nombre científico de este animal: #?","answer":3}],"columns":["animal","grupo","región","especie","pista"],"rows":[["león","Mamíferos","","Panthera leo","Melena y rugido en la sabana"],["tigre","Mamíferos","Asia","Panthera tigris","El felino más grande, de pelaje rayado"],["jaguar","Mamíferos","América","Panthera onca","Gran felino americano con puntos dentro de las rosetas"],["leopardo","Mamíferos","","Panthera pardus","Felino de África y Asia que sube sus presas a los árboles"],["leopardo de las nieves","Mamíferos","Asia","Panthera uncia","Felino de las montañas de Asia que usa su larga cola como bufanda"],["puma","Mamíferos","América","Puma concolor","Felino americano también llamado león de montaña"],["ocelote","Mamíferos","América","Leopardus pardalis","Pequeño felino americano llamado manigordo"],["guepardo","Mamíferos","","Acinonyx jubatus","El animal terrestre más veloz, con líneas negras bajo los ojos"],["lince ibérico","Mamíferos","Europa","Lynx pardinus","Felino de orejas con pinceles que caza conejos en España y Portugal"],["gato andino","Mamíferos","América","Leopardus jacobita","Felino de la puna que caza vizcachas"],["lobo gris","Mamíferos","","Canis lupus","Cánido que aúlla en manada, de nombre Canis lupus"],["zorro fénec","Mamíferos","","Vulpes zerda","Zorro del Sahara con orejas enormes"],["aguará guazú","Mamíferos","América","Chrysocyon brachyurus","Cánido sudamericano de largas patas llamado lobo de crin"],["licaón","Mamíferos","África","Lycaon pictus","Perro salvaje africano de pelaje manchado y orejas redondeadas"],["oso de anteojos","Mamíferos","América","Tremarctos ornatus","Único oso nativo de Sudamérica"],["panda gigante","Mamíferos","Asia","Ailuropoda melanoleuca","Oso de China que come bambú"],["oso polar","Mamíferos","","Ursus maritimus","Oso del Ártico que caza focas"],["oso malayo","Mamíferos","Asia","Helarctos malayanus","El oso más pequeño, con una mancha dorada en el pecho"],["panda rojo","Mamíferos","Asia","Ailurus fulgens","Pequeño trepador rojizo del Himalaya que come bambú"],["nutria gigante","Mamíferos","América","Pteronura brasiliensis","Mustélido amazónico llamado lobo de río"],["suricata","Mamíferos","África","Suricata suricatta","Pariente de la mangosta que monta guardia de pie en el sur de África"],["mapache boreal","Mamíferos","América","Procyon lotor","Mamífero norteamericano con antifaz y cola anillada"],["wombat común","Mamíferos","Oceanía","Vombatus ursinus","Marsupial excavador que produce excrementos cúbicos"],["koala","Mamíferos","Oceanía","Phascolarctos cinereus","Marsupial que come hojas de eucalipto"],["ornitorrinco","Mamíferos","Oceanía","Ornithorhynchus anatinus","Mamífero que pone huevos y tiene pico similar al de un pato"],["demonio de Tasmania","Mamíferos","Oceanía","Sarcophilus harrisii","Marsupial carnívoro de Tasmania famoso por sus gritos"],["quokka","Mamíferos","Oceanía","Setonix brachyurus","Marsupial de la isla de Rottnest famoso por su aparente sonrisa"],["equidna de hocico corto","Mamíferos","Oceanía","Tachyglossus aculeatus","Mamífero espinoso de Oceanía que pone huevos"],["okapi","Mamíferos","África","Okapia johnstoni","Pariente de la jirafa con patas rayadas como las de una cebra"],["jirafa","Mamíferos","África","Giraffa camelopardalis","El animal terrestre más alto"],["hipopótamo común","Mamíferos","África","Hippopotamus amphibius","Herbívoro africano de enorme boca que pasa el día en el agua"],["rinoceronte blanco","Mamíferos","África","Ceratotherium simum","Rinoceronte africano con labio ancho para pastar"],["rinoceronte negro","Mamíferos","África","Diceros bicornis","Rinoceronte africano con labio en forma de gancho"],["rinoceronte indio","Mamíferos","Asia","Rhinoceros unicornis","Rinoceronte de un solo cuerno de India y Nepal"],["cebra de llanura","Mamíferos","África","Equus quagga","La cebra más extendida de África"],["cebra de Grévy","Mamíferos","África","Equus grevyi","La cebra más grande, de franjas estrechas y grandes orejas"],["elefante de sabana","Mamíferos","África","Loxodonta africana","El animal terrestre más pesado"],["tapir amazónico","Mamíferos","América","Tapirus terrestris","Mamífero de trompa corta conocido como sachavaca en Perú"],["tapir malayo","Mamíferos","Asia","Tapirus indicus","Tapir del sudeste asiático con una gran franja blanca"],["vicuña","Mamíferos","América","Vicugna vicugna","Camélido del escudo peruano"],["guanaco","Mamíferos","América","Lama guanicoe","Camélido silvestre de la Patagonia, antepasado de la llama"],["capibara","Mamíferos","América","Hydrochoerus hydrochaeris","El roedor más grande, también llamado carpincho"],["chinchilla de cola larga","Mamíferos","América","Chinchilla lanigera","Roedor chileno de pelaje denso que se baña en polvo"],["castor canadiense","Mamíferos","América","Castor canadensis","Roedor norteamericano que construye diques"],["oso hormiguero gigante","Mamíferos","América","Myrmecophaga tridactyla","Mamífero de hocico tubular también llamado yurumí"],["gorila occidental","Mamíferos","África","Gorilla gorilla","Gran simio cuyo nombre científico repite dos veces Gorilla"],["chimpancé común","Mamíferos","África","Pan troglodytes","Simio africano llamado Pan troglodytes que pesca termitas con ramitas"],["bonobo","Mamíferos","África","Pan paniscus","Simio del sur del río Congo antes llamado chimpancé pigmeo"],["orangután de Borneo","Mamíferos","Asia","Pongo pygmaeus","Gran simio rojizo de la isla que comparten Brunéi, Indonesia y Malasia"],["mono narigudo","Mamíferos","Asia","Nasalis larvatus","Primate de Borneo cuyo macho tiene una enorme nariz colgante"],["lémur de cola anillada","Mamíferos","África","Lemur catta","Primate de Madagascar con una larga cola de franjas negras y blancas"],["aye-aye","Mamíferos","África","Daubentonia madagascariensis","Primate nocturno de Madagascar que extrae larvas con el dedo medio"],["tití león dorado","Mamíferos","América","Leontopithecus rosalia","Monito brasileño con melena dorada"],["mandril","Mamíferos","África","Mandrillus sphinx","Primate africano cuyo macho tiene el hocico azul y rojo"],["gibón de manos blancas","Mamíferos","Asia","Hylobates lar","Primate del sudeste asiático de manos claras que se balancea entre ramas"],["delfín rosado del Amazonas","Mamíferos","América","Inia geoffrensis","Cetáceo de agua dulce llamado boto"],["ballena azul","Mamíferos","","Balaenoptera musculus","El animal más grande conocido, que come kril"],["orca","Mamíferos","","Orcinus orca","Gran delfín blanco y negro que puede cazar tiburones"],["cachalote","Mamíferos","","Physeter macrocephalus","Cetáceo de cabeza enorme que protagoniza Moby Dick"],["narval","Mamíferos","","Monodon monoceros","Cetáceo con un diente en espiral, el unicornio del mar"],["avestruz común","Aves","África","Struthio camelus","La mayor ave actual, con dos dedos en cada pie"],["emú","Aves","Oceanía","Dromaius novaehollandiae","Ave corredora del escudo australiano"],["kiwi marrón de la isla Norte","Aves","Oceanía","Apteryx mantelli","Ave nocturna de Nueva Zelanda con orificios nasales en la punta del pico"],["ñandú común","Aves","América","Rhea americana","Ave corredora de las pampas sudamericanas"],["casuario del sur","Aves","Oceanía","Casuarius casuarius","Ave con casco, cuello azul y dos carúnculas rojas"],["kakapo","Aves","Oceanía","Strigops habroptilus","Loro nocturno de Nueva Zelanda que no vuela"],["kea","Aves","Oceanía","Nestor notabilis","Loro alpino de Nueva Zelanda muy curioso"],["cacatúa galah","Aves","Oceanía","Eolophus roseicapilla","Cacatúa australiana de pecho rosa y alas grises"],["periquito australiano","Aves","Oceanía","Melopsittacus undulatus","Pequeño loro australiano de plumaje ondulado, popular como mascota"],["guacamayo escarlata","Aves","América","Ara macao","Guacamayo rojo con franjas amarillas y azules"],["guacamayo azul y amarillo","Aves","América","Ara ararauna","Guacamayo de dorso azul y pecho amarillo"],["loro gris","Aves","África","Psittacus erithacus","Loro africano también llamado yaco"],["tucán toco","Aves","América","Ramphastos toco","Tucán de gran pico naranja con una mancha negra"],["quetzal resplandeciente","Aves","América","Pharomachrus mocinno","Ave de largas plumas verdes de la bandera de Guatemala"],["gallito de las rocas andino","Aves","América","Rupicola peruvianus","Ave nacional del Perú de cresta redondeada"],["cóndor andino","Aves","América","Vultur gryphus","Gran buitre de los Andes con collar blanco"],["águila harpía","Aves","América","Harpia harpyja","Rapaz de las selvas americanas capaz de cazar perezosos"],["águila calva","Aves","América","Haliaeetus leucocephalus","Rapaz de cabeza blanca del gran sello estadounidense"],["secretario o serpentario","Aves","África","Sagittarius serpentarius","Rapaz africana de patas largas que golpea serpientes"],["picozapato","Aves","África","Balaeniceps rex","Ave de pantanos africanos cuyo pico parece un zapato"],["pavo real común","Aves","Asia","Pavo cristatus","Ave de Asia cuyo macho despliega un abanico de plumas con ocelos"],["pingüino emperador","Aves","Antártida","Aptenodytes forsteri","El pingüino más grande, que incuba en el invierno antártico"],["pingüino de Humboldt","Aves","América","Spheniscus humboldti","Pingüino de Perú y Chile que comparte nombre con una corriente fría"],["pingüino de Galápagos","Aves","América","Spheniscus mendiculus","Pingüino del archipiélago ecuatoriano que cruza el ecuador"],["flamenco chileno","Aves","América","Phoenicopterus chilensis","Flamenco sudamericano de patas grisáceas con articulaciones rosadas"],["dragón de Komodo","Reptiles","Asia","Varanus komodoensis","El lagarto más grande del mundo"],["iguana marina","Reptiles","América","Amblyrhynchus cristatus","Iguana de Galápagos que bucea para comer algas"],["iguana verde","Reptiles","América","Iguana iguana","Iguana arborícola americana de papada grande, también llamada iguana común"],["monstruo de Gila","Reptiles","América","Heloderma suspectum","Lagarto venenoso que lleva el nombre de un río de Arizona"],["dragón barbudo central","Reptiles","Oceanía","Pogona vitticeps","Lagarto australiano que infla una barba espinosa"],["camaleón pantera","Reptiles","África","Furcifer pardalis","Camaleón de Madagascar con nombre de gran felino"],["anaconda verde","Reptiles","América","Eunectes murinus","Serpiente gigantesca de la Amazonía también llamada sucurí"],["mamba negra","Reptiles","África","Dendroaspis polylepis","Serpiente africana llamada así por el interior negro de su boca"],["pitón real","Reptiles","África","Python regius","Pitón africana que se enrolla como una pelota"],["cobra india","Reptiles","Asia","Naja naja","Serpiente del sur de Asia llamada cobra de anteojos"],["taipán del interior","Reptiles","Oceanía","Oxyuranus microlepidotus","Taipán de las llanuras áridas australianas"],["gavial del Ganges","Reptiles","Asia","Gavialis gangeticus","Pariente del cocodrilo con hocico muy fino que vive en ríos de India"],["aligátor americano","Reptiles","América","Alligator mississippiensis","Aligátor de los pantanos de Florida"],["cocodrilo del Nilo","Reptiles","África","Crocodylus niloticus","Gran cocodrilo que lleva el nombre del río que pasa por Egipto"],["caimán negro","Reptiles","América","Melanosuchus niger","El mayor caimán de la Amazonía"],["ajolote de Xochimilco","Anfibios","América","Ambystoma mexicanum","Salamandra mexicana con branquias externas que regenera extremidades"],["rana dorada venenosa","Anfibios","América","Phyllobates terribilis","Rana amarilla colombiana del género Phyllobates"],["rana gigante del Titicaca","Anfibios","América","Telmatobius culeus","Anfibio de piel plegada del lago que comparten Bolivia y Perú"],["salamandra gigante japonesa","Anfibios","Asia","Andrias japonicus","Enorme salamandra de arroyos fríos de Japón"],["rana goliat","Anfibios","África","Conraua goliath","La rana más grande del mundo"],["rana de ojos rojos","Anfibios","América","Agalychnis callidryas","Rana arborícola centroamericana de ojos escarlata y patas anaranjadas"],["sapo de caña","Anfibios","América","Rhinella marina","Sapo americano introducido en Australia para combatir escarabajos"],["paiche","Peces","América","Arapaima gigas","Enorme pez amazónico también llamado arapaima"],["piraña de vientre rojo","Peces","América","Pygocentrus nattereri","Piraña amazónica de vientre rojizo"],["pez luchador de Siam","Peces","Asia","Betta splendens","Pez territorial también llamado betta"],["pez cebra","Peces","Asia","Danio rerio","Pez de franjas horizontales usado para estudiar embriones transparentes"],["hormiga bala","Insectos","América","Paraponera clavata","Hormiga cuya picadura se compara con un disparo"],["escarabajo Hércules","Insectos","América","Dynastes hercules","Escarabajo de dos grandes cuernos que lleva el nombre de un héroe mitológico"],["mariposa alas de pájaro de la reina Alejandra","Insectos","Oceanía","Ornithoptera alexandrae","La mariposa más grande del mundo, de Papúa Nueva Guinea"],["tarántula Goliat","Arácnidos","América","Theraphosa blondi","Enorme araña sudamericana conocida como comepájaros"],["escorpión emperador","Arácnidos","África","Pandinus imperator","Escorpión negro de África occidental del género Pandinus"]],"category":"Animales"},{"id":"platos","patterns":[{"level":0,"ask":"En la receta de #, ¿qué ingrediente empieza por #inicial?","answer":1},{"level":1,"ask":"¿Con qué país o región se asocia esta preparación: #?","answer":2},{"level":2,"ask":"Cocina de #2. ¿Qué plato se describe así: #3?","answer":0}],"columns":["plato","ingrediente","origen","descripción"],"rows":[["ceviche clásico de pescado","Limón","Perú","trocitos de pescado marinados con ají y cebolla"],["lomo saltado de res","Papas fritas","Perú","carne salteada al wok con tomate y cebolla"],["ají de gallina","Pan","Perú","ave deshilachada en crema de ají amarillo"],["causa limeña","Papa amarilla","Perú","capas frías de puré aliñado con limón y ají"],["papa a la huancaína","Queso fresco","Perú","papas cocidas con salsa de ají amarillo y queso"],["anticucho limeño clásico","Corazón de res","Perú","brochetas de vísceras marinadas en ají panca"],["picarones","Zapallo","Perú","aros fritos de camote y zapallo con miel"],["mazamorra morada","Maíz morado","Perú","postre espeso con fruta seca, canela y maíz oscuro"],["suspiro a la limeña","Leche condensada","Perú","manjar cubierto con merengue al oporto"],["carapulcra chinchana","Papa seca","Perú","guiso de tubérculo deshidratado, maní y cerdo"],["tacu tacu clásico","Frijoles","Perú","arroz con menestras dorado en sartén"],["rocoto relleno arequipeño","Carne picada","Perú","ají grande horneado con carne y queso"],["ocopa arequipeña","Huacatay","Perú","papas con salsa de hierba andina y maní"],["juane de gallina","Arroz","Perú","paquete de arroz con ave y huevo en hojas de bijao"],["pachamanca","Carnes","Perú","cocción de carnes y tubérculos bajo tierra"],["tacacho","Plátano verde","Perú","bolas de plátano machacado con manteca"],["humita dulce","Choclo","Andes","masa de maíz tierno envuelta en su propia hoja"],["chicha morada","Maíz morado","Perú","bebida oscura de maíz hervido con piña y especias"],["aguadito de pollo","Culantro","Perú","sopa verde de ave con arroz"],["arroz con pato a la chiclayana","Culantro","Perú","arroz verde con ave y chicha de jora"],["guacamole","Palta","México","salsa de aguacate machacado con chile y limón"],["pozole","Maíz cacahuazintle","México","caldo con granos grandes de maíz nixtamalizado"],["chilaquiles","Tortillas de maíz","México","totopos bañados en salsa verde o roja"],["cochinita pibil","Cerdo","México","carne con achiote y naranja agria en hoja de plátano"],["tacos al pastor","Cerdo","México","tortillas con carne adobada cortada de un trompo"],["chiles en nogada","Nuez","México","poblanos rellenos cubiertos de salsa blanca y granada"],["mole poblano tradicional","Chocolate","México","salsa oscura de chiles secos, especias y cacao"],["feijoada brasileña","Frijoles negros","Brasil","guiso de legumbres negras con carnes de cerdo"],["pão de queijo","Almidón de yuca","Brasil","panecillos de mandioca y queso"],["brigadeiro clásico","Leche condensada","Brasil","bolitas de cacao cubiertas de granillo de chocolate"],["acarajé","Frijol de ojo negro","Brasil","buñuelo de frijol frito en aceite de dendé"],["bandeja paisa","Frijoles","Colombia","plato abundante con chicharrón, arroz, frijoles y huevo"],["ajiaco santafereño","Papa","Colombia","sopa de tres papas, pollo y guascas"],["pabellón criollo","Caraotas negras","Venezuela","carne mechada con arroz, frijoles negros y tajadas"],["ropa vieja cubana","Carne de res","Cuba","carne deshebrada guisada con tomate y pimientos"],["mofongo","Plátano verde","Puerto Rico","plátano frito majado con ajo y chicharrón"],["pupusa de queso","Maíz","El Salvador","disco grueso de masa rellena servido con curtido"],["pastel de choclo chileno","Maíz tierno","Chile","carne y cebolla bajo una capa de maíz horneado"],["curanto chilote","Mariscos","Chile","cocción de mariscos y carnes con piedras calientes"],["locro de papa","Papa","Ecuador","sopa cremosa de tubérculos con queso y aguacate"],["sopa paraguaya","Harina de maíz","Paraguay","pastel salado sólido de maíz, cebolla y queso"],["paella valenciana","Arroz","España","arroz seco con conejo, pollo y garrofón"],["gazpacho andaluz","Tomate","España","sopa fría de tomate, pepino y pimiento"],["salmorejo cordobés","Pan","España","crema fría de tomate y pan con huevo y jamón"],["tortilla española","Papa","España","huevos cuajados con rodajas de patata"],["fabada asturiana","Fabes","España","judías blancas guisadas con chorizo y morcilla"],["pulpo a feira","Pulpo","España","molusco en rodajas con pimentón y aceite"],["bacalao al pilpil","Aceite de oliva","España","pescado salado con emulsión de su gelatina y aceite"],["pastel de nata","Yema de huevo","Portugal","tartaleta de hojaldre con crema tostada"],["caldo verde","Col","Portugal","sopa de patata con hojas verdes en tiras muy finas"],["pizza margarita","Mozzarella","Italia","masa horneada con tomate, queso blanco y albahaca"],["carbonara romana","Guanciale","Italia","pasta con yema, queso de oveja y papada curada"],["pesto genovés","Albahaca","Italia","salsa verde de hierbas con piñones y queso"],["risotto alla milanese","Azafrán","Italia","arroz cremoso teñido de amarillo con una especia"],["tiramisú","Mascarpone","Italia","capas de bizcochos al café y crema de queso"],["panna cotta","Crema de leche","Italia","postre de nata cocida cuajada con gelatina"],["polenta de maíz","Harina de maíz","Italia","sémola amarilla cocida que puede servirse firme"],["ossobuco","Jarrete de ternera","Italia","rodaja de carne estofada con hueso y tuétano"],["caprese","Mozzarella","Italia","ensalada de tomate, queso fresco y albahaca"],["cacio e pepe","Pecorino","Italia","pasta romana con queso de oveja y pimienta negra"],["ratatouille","Berenjena","Francia","guiso provenzal de calabacín, tomate y berenjena"],["quiche lorraine","Tocino","Francia","tarta salada de huevo, crema y panceta"],["crème brûlée","Yema de huevo","Francia","crema con una capa crujiente de azúcar quemado"],["bouillabaisse","Pescado","Francia","sopa marinera marsellesa con azafrán"],["coq au vin","Vino","Francia","ave estofada en vino con champiñones"],["tarte Tatin","Manzana","Francia","tarta invertida de fruta caramelizada"],["sopa de cebolla gratinada","Cebolla","Francia","caldo de bulbos caramelizados con pan y queso fundido"],["fondue moitié-moitié","Queso","Suiza","mezcla caliente de gruyer y vacherin para mojar pan"],["rösti","Papa","Suiza","torta dorada en sartén de patata rallada"],["Wiener Schnitzel tradicional","Ternera","Austria","filete fino de ternera empanado y frito"],["tarta Sacher","Chocolate","Austria","bizcocho de cacao con mermelada de albaricoque"],["gulash húngaro","Pimentón","Hungría","sopa de carne y paprika de tradición magiar"],["chucrut","Col","Alemania","repollo cortado fino y fermentado en sal"],["tzatziki","Yogur","Grecia","salsa fría de pepino, ajo y yogur"],["musaca griega","Berenjena","Grecia","capas de berenjena y carne bajo bechamel"],["ensalada griega tradicional","Queso feta","Grecia","tomate, pepino, aceitunas y queso en salmuera"],["fish and chips","Pescado","Reino Unido","filete rebozado con papas fritas y vinagre de malta"],["shepherd’s pie tradicional","Cordero","Reino Unido","pastel de carne de cordero bajo puré de patata"],["sushi","Arroz avinagrado","Japón","bocados de arroz sazonado que pueden llevar pescado"],["sashimi clásico de atún","Atún crudo","Japón","láminas de pescado rojo sin arroz"],["ramen","Fideos de trigo","Japón","sopa de fideos alcalinos con caldo y tare"],["takoyaki","Pulpo","Japón","bolitas de masa con un trozo de molusco y bonito seco"],["okonomiyaki de Osaka","Col","Japón","tortita salada con repollo y salsa oscura"],["onigiri","Arroz","Japón","triángulo de arroz relleno envuelto parcialmente en alga"],["mochi","Arroz glutinoso","Japón","masa elástica de arroz machacado"],["sopa de miso","Pasta de soja fermentada","Japón","caldo dashi con pasta fermentada y tofu"],["kimchi de napa","Col china","Corea","hojas de col fermentadas con chile y ajo"],["bibimbap","Arroz","Corea","arroz mezclado con verduras, huevo y gochujang"],["bulgogi de res","Carne de res","Corea","láminas de vacuno marinadas en soja y pera"],["tteokbokki","Pasteles de arroz","Corea","cilindros de arroz en salsa roja picante"],["pato laqueado de Pekín","Pato","China","ave de piel crujiente servida con crepes y cebolleta"],["mapo tofu","Tofu","China","cuajada de soja con pasta picante y pimienta de Sichuan"],["arroz frito de Yangzhou","Arroz","China","arroz salteado con huevo, jamón y gambas"],["pho bo","Carne de res","Vietnam","sopa de fideos de arroz y vacuno con anís estrellado"],["bánh mì","Pan tipo baguette","Vietnam","bocadillo de pan crujiente con encurtidos y cilantro"],["pad thai","Fideos de arroz","Tailandia","tallarines salteados con tamarindo, huevo y maní"],["tom yum goong","Camarones","Tailandia","sopa agripicante de crustáceos con hierba limón"],["nasi goreng","Arroz","Indonesia","arroz frito con salsa de soja dulce llamada kecap manis"],["gado-gado","Maní","Indonesia","ensalada de verduras y tofu con salsa de cacahuate"],["pollo tandoori","Yogur","India","ave marinada con especias y cocida en horno de barro"],["palak paneer","Espinaca","India","queso fresco en una crema verde de hojas"],["chana masala","Garbanzos","India","legumbres redondas guisadas con tomate y especias"],["masala dosa","Arroz","India","crepe fermentada de arroz y lenteja rellena de papa"],["injera tradicional","Teff","Etiopía","pan plano esponjoso y ácido elaborado con teff"],["shiro etíope","Harina de garbanzo","Etiopía","estofado espeso de harina de legumbres con berbere"],["koshari","Lentejas","Egipto","mezcla de arroz, pasta y legumbres con cebolla frita"],["pastela marroquí de pollo","Almendras","Marruecos","hojaldre de ave con canela, frutos secos y azúcar"],["harira marroquí","Garbanzos","Marruecos","sopa de tomate, garbanzos y lentejas típica del Ramadán"]],"category":"Gastronomía"},{"id":"anime","patterns":[{"level":0,"ask":"¿Qué personaje o dúo de «#» tiene la inicial #inicial?","answer":1},{"level":1,"ask":"¿Qué estudio animó el inicio de «#» en televisión?","answer":2},{"level":2,"ask":"¿En qué año comenzó a emitirse «#» en Japón?","answer":3}],"columns":["serie","personaje","estudio","estreno","pista"],"rows":[["Attack on Titan","Eren Jaeger","Wit Studio","2013","La humanidad se refugia tras tres murallas para protegerse de gigantes."],["Death Note","Light Yagami","Madhouse","2006","Un estudiante encuentra un cuaderno que mata a quienes aparecen escritos en él."],["Fullmetal Alchemist: Brotherhood","Edward Elric","Bones","2009","Dos hermanos alquimistas buscan recuperar sus cuerpos en la segunda adaptación televisiva del manga de Arakawa."],["One-Punch Man","Saitama","Madhouse","2015","Un héroe calvo se aburre porque suele vencer de un solo golpe."],["Demon Slayer: Kimetsu no Yaiba","Tanjiro Kamado","ufotable","2019","Un joven se une a los cazadores de demonios para devolver la humanidad a su hermana Nezuko."],["My Hero Academia","Izuku Midoriya","Bones","2016","Un adolescente sin don hereda el poder de All Might."],["Sword Art Online","Kirito","A-1 Pictures","2012","Miles de jugadores quedan atrapados en un mundo virtual llamado Aincrad."],["Hunter × Hunter (segunda serie de TV)","Gon Freecss","Madhouse","2011","Gon busca a su padre y se presenta al examen de cazador en la adaptación de Madhouse."],["Naruto","Sasuke Uchiha","Studio Pierrot","2002","El joven ninja que lleva al zorro de nueve colas sueña con ser Hokage."],["Jujutsu Kaisen","Yuji Itadori","MAPPA","2020","Un estudiante se convierte en recipiente de Sukuna tras tragarse un dedo maldito."],["Tokyo Ghoul","Ken Kaneki","Studio Pierrot","2014","Un trasplante cambia la dieta de un universitario que acaba trabajando en el café Anteiku."],["Steins;Gate","Rintaro Okabe","White Fox","2011","Un laboratorio de Akihabara descubre cómo enviar mensajes al pasado con un microondas."],["One Piece","Monkey D. Luffy","Toei Animation","1999","La tripulación del Sombrero de Paja recorre la Grand Line en busca de un tesoro."],["No Game, No Life","Shiro y Sora","Madhouse","2014","Dos hermanos invencibles en los videojuegos llegan a un mundo donde los conflictos se resuelven jugando."],["Re:ZERO -Starting Life in Another World-","Subaru Natsuki","White Fox","2016","Un joven transportado a otro mundo vuelve a un punto anterior cada vez que muere."],["Code Geass: Lelouch of the Rebellion","Lelouch Lamperouge","Sunrise","2006","Un príncipe exiliado obtiene el poder de imponer órdenes y adopta la identidad de Zero."],["Your Lie in April","Kosei Arima","A-1 Pictures","2014","Una violinista llamada Kaori cambia la vida de un pianista que ha dejado de tocar."],["Toradora!","Taiga Aisaka","J.C.Staff","2008","Ryuuji y la Tigresa de Bolsillo se ayudan para conquistar a sus respectivos enamorados."],["Mob Psycho 100","Shigeo Kageyama","Bones","2016","Un estudiante con poderes psíquicos trabaja para un supuesto médium llamado Reigen."],["Noragami","Yato","Bones","2014","Un dios sin santuario acepta encargos a cambio de cinco yenes."],["Erased","Satoru Fujinuma","A-1 Pictures","2016","Un aspirante a dibujante vuelve a su infancia para intentar evitar una serie de secuestros."],["Akame ga Kill!","Tatsumi y Esdeath","White Fox","2014","Un joven llamado Tatsumi se une al grupo de asesinos Night Raid."],["Bleach","Ichigo Kurosaki","Studio Pierrot","2004","Un adolescente recibe los poderes de una shinigami llamada Rukia."],["Assassination Classroom","Koro-sensei","Lerche","2015","Una clase debe eliminar a su profesor de tentáculos antes de que termine el curso."],["The Seven Deadly Sins","Meliodas","A-1 Pictures","2014","La princesa Elizabeth busca a una orden de caballeros acusados de traición en Liones."],["Angel Beats!","Yuzuru Otonashi","P.A. Works","2010","Un grupo de estudiantes se rebela en una escuela situada en el más allá."],["Haikyu!!","Shoyo Hinata","Production I.G","2014","Un atacante de baja estatura forma una dupla de voleibol con Kageyama en Karasuno."],["KonoSuba: God's Blessing on This Wonderful World!","Kazuma y Aqua","Studio Deen","2016","Un joven elige llevarse a la diosa Aqua a otro mundo en lugar de pedir un arma."],["The Promised Neverland","Emma y Norman","CloverWorks","2019",""],["The Future Diary","Yuno Gasai","asread.","2011",""],["Cowboy Bebop","Spike Spiegel","Sunrise","1998",""],["Blue Exorcist","Rin Okumura","A-1 Pictures","2011",""],["Parasyte: The Maxim","Shinichi Izumi","Madhouse","2014",""],["Chainsaw Man","Denji y Power","MAPPA","2022",""],["Violet Evergarden","Gilbert Bougainvillea","Kyoto Animation","2018",""],["Rascal Does Not Dream of Bunny Girl Senpai","Sakuta Azusagawa","CloverWorks","2018",""],["Dr. Stone","Senku Ishigami","TMS Entertainment","2019",""],["Kaguya-sama: Love is War","Miyuki Shirogane","A-1 Pictures","2019",""],["Black Clover","Asta y Yuno","Studio Pierrot","2017",""],["Death Parade","Decim","Madhouse","2015",""],["JoJo’s Bizarre Adventure (primera serie de TV)","Jonathan Joestar","David Production","2012",""],["Vinland Saga","Thorfinn","Wit Studio","2019",""],["Kill la Kill","Ryuko Matoi","Trigger","2013",""],["Another","Mei Misaki","P.A. Works","2012",""],["Gurren Lagann","Simon y Kamina","Gainax","2007",""],["Soul Eater","Maka Albarn","Bones","2008",""],["The Rising of the Shield Hero","Naofumi Iwatani","Kinema Citrus","2019",""],["Charlotte","Yu Otosaka","P.A. Works","2015",""],["Overlord","Ainz Ooal Gown","Madhouse","2015",""],["Psycho-Pass","Akane Tsunemori","Production I.G","2012",""],["Food Wars! Shokugeki no Soma","Soma Yukihira","J.C.Staff","2015",""],["Anohana: The Flower We Saw That Day","Menma y Jintan","A-1 Pictures","2011",""],["Horimiya","Kyoko Hori","CloverWorks","2021",""],["That Time I Got Reincarnated as a Slime","Rimuru Tempest","8bit","2018",""],["Is It Wrong to Try to Pick Up Girls in a Dungeon?","Bell Cranel","J.C.Staff","2015",""],["The Devil is a Part-Timer!","Sadao Maou","White Fox","2013",""],["Kakegurui","Yumeko Jabami","MAPPA","2017",""],["Mushoku Tensei: Jobless Reincarnation","Rudeus Greyrat","Studio Bind","2021",""],["Elfen Lied","Lucy y Kouta","Arms","2004",""],["High School of the Dead","Takashi Komuro","Madhouse","2010",""],["Fate/Zero","Kiritsugu Emiya","ufotable","2011",""],["My Teen Romantic Comedy SNAFU","Hachiman Hikigaya","Brain's Base","2013",""],["Made in Abyss","Riko y Reg","Kinema Citrus","2017",""],["Bungo Stray Dogs","Atsushi Nakajima","Bones","2016",""],["Fire Force","Shinra Kusakabe","David Production","2019",""],["High School DxD","Issei Hyodo","TNK","2012",""],["Frieren: Beyond Journey's End","Fern y Stark","Madhouse","2023",""],["Clannad","Tomoya Okazaki","Kyoto Animation","2007",""],["Bakemonogatari","Koyomi Araragi","Shaft","2009",""],["Classroom of the Elite","Kiyotaka Ayanokoji","Lerche","2017",""],["Durarara!!","Celty Sturluson","Brain's Base","2010",""],["Hyouka","Houtarou Oreki","Kyoto Animation","2012",""],["Love, Chunibyo & Other Delusions!","Rikka Takanashi","Kyoto Animation","2012",""],["Seraph of the End: Vampire Reign","Yuichiro Hyakuya","Wit Studio","2015",""],["Puella Magi Madoka Magica","Homura Akemi","Shaft","2011",""],["Tokyo Revengers","Takemichi Hanagaki","LIDENFILMS","2021",""],["My Dress-Up Darling","Marin Kitagawa","CloverWorks","2022",""],["Monster","Kenzo Tenma","Madhouse","2004",""],["Samurai Champloo","Mugen y Jin","Manglobe","2004",""],["Maid Sama!","Misaki Ayuzawa","J.C.Staff","2010",""],["Miss Kobayashi's Dragon Maid","Tohru y Kanna","Kyoto Animation","2017",""],["Dragon Ball Z","Goku y Vegeta","Toei Animation","1989",""],["The Pet Girl of Sakurasou","Sorata Kanda","J.C.Staff","2012",""],["Kuroko's Basketball","Taiga Kagami","Production I.G","2012",""],["Deadman Wonderland","Ganta Igarashi","Manglobe","2011",""],["Terror in Resonance","Nine y Twelve","MAPPA","2014",""],["Black Butler","Ciel Phantomhive","A-1 Pictures","2008",""],["Guilty Crown","Shu Ouma","Production I.G","2011",""],["Nisekoi: False Love","Raku Ichijo","Shaft","2014",""],["Beyond the Boundary","Mirai Kuriyama","Kyoto Animation","2013",""],["Goblin Slayer","la Sacerdotisa y el Asesino de Goblins","White Fox","2018",""],["Ouran High School Host Club","Haruhi Fujioka","Bones","2006",""],["Solo Leveling","Sung Jinwoo","A-1 Pictures","2024",""],["Log Horizon","Shiroe y Akatsuki","Satelight","2013",""],["My Little Monster","Shizuku Mizutani","Brain's Base","2012",""],["Gintama","Gintoki Sakata","Sunrise","2006",""],["The Irregular at Magic High School","Tatsuya Shiba","Madhouse","2014",""],["ReLIFE","Arata Kaizaki","TMS Entertainment","2016",""]],"category":"Anime"},{"id":"manga","patterns":[{"level":2,"ask":"¿#?","answer":1}],"columns":["referencia","respuesta"],"rows":[["Cómo se llama la espada espiritual de Ichigo en Bleach","Zangetsu"],["Cómo se llama la nave de los cazarrecompensas de Spike Spiegel","Bebop"],["Cuál es el apellido de la familia que cría a Killua en Hunter × Hunter","Zoldyck"],["Qué nombre recibe el sistema de evaluación social en Psycho-Pass","Sibyl"],["Cómo se llama la organización que dirige Gendo Ikari en Evangelion","NERV"],["Cuál es el nombre del cuaderno que deja caer Ryuk al mundo humano","Death Note"],["Qué nombre tiene la isla natal de Usopp en One Piece","Isla Gecko"],["Qué título de alquimista estatal tiene Roy Mustang","Alquimista de Fuego"],["Cómo se llama la técnica de Minato para teletransportarse con marcas","Hiraishin"],["Cuál es el nombre del primer opening de Neon Genesis Evangelion en inglés","A Cruel Angel’s Thesis"],["Cómo se llama la escuela a la que asiste Hinata en Haikyuu al comenzar la secundaria superior","Karasuno"],["Qué nombre recibe la ciudad amurallada del distrito donde crece Eren Jaeger","Shiganshina"],["Cuál es el nombre del café donde trabaja Kaneki al principio de Tokyo Ghoul","Anteiku"],["Qué sobrenombre recibe el laboratorio de Okabe en Steins;Gate","Laboratorio de Artefactos del Futuro"],["Cómo se llama el castillo flotante donde transcurre el primer arco de Sword Art Online","Aincrad"]],"category":"Anime"},{"id":"mundiales","patterns":[{"level":0,"ask":"¿Qué selección ganó el Mundial masculino de #?","answer":1},{"level":1,"ask":"¿Qué selección fue subcampeona del Mundial masculino de #?","answer":2},{"level":2,"ask":"¿Quién dirigió a la selección campeona del Mundial masculino de #?","answer":3}],"columns":["año","campeón","subcampeón","entrenador","anfitrión"],"rows":[["1930","","Argentina","Alberto Suppici","Uruguay"],["1934","Italia","Checoslovaquia","Vittorio Pozzo","Italia"],["1938","Italia","Hungría","Vittorio Pozzo","Francia"],["1950","Uruguay","Brasil","Juan López Fontana","Brasil"],["1954","Alemania Federal","Hungría","Sepp Herberger","Suiza"],["1958","Brasil","Suecia","Vicente Feola","Suecia"],["1962","Brasil","Checoslovaquia","Aymoré Moreira","Chile"],["1966","Inglaterra","Alemania Federal","Alf Ramsey","Inglaterra"],["1970","Brasil","Italia","Mário Zagallo","México"],["1974","Alemania Federal","Países Bajos","Helmut Schön","Alemania Federal"],["1978","Argentina","Países Bajos","César Luis Menotti","Argentina"],["1982","Italia","Alemania Federal","Enzo Bearzot","España"],["1986","Argentina","Alemania Federal","Carlos Bilardo","México"],["1990","Alemania Federal","Argentina","Franz Beckenbauer","Italia"],["1994","Brasil","Italia","Carlos Alberto Parreira","Estados Unidos"],["1998","Francia","Brasil","Aimé Jacquet","Francia"],["2002","Brasil","Alemania","Luiz Felipe Scolari","Corea del Sur y Japón"],["2006","Italia","Francia","Marcello Lippi","Alemania"],["2010","España","Países Bajos","Vicente del Bosque","Sudáfrica"],["2014","Alemania","Argentina","Joachim Löw","Brasil"],["2018","Francia","Croacia","Didier Deschamps","Rusia"],["2022","","Francia","Lionel Scaloni","Catar"]],"category":"Fútbol"},{"id":"futbolistas","odd":{"1":"¿Quién jugó para una selección distinta a la de los demás?"},"patterns":[{"level":0,"ask":"¿Qué país representó # en el fútbol internacional absoluto?","answer":1},{"level":1,"ask":"¿Con qué club debutó # en la máxima categoría de la liga de su país natal?","answer":2},{"level":2,"ask":"¿En qué ciudad nació el futbolista #?","answer":3}],"columns":["jugador","selección","club","ciudad"],"rows":[["Lionel Messi","Argentina","","Rosario"],["Cristiano Ronaldo","Portugal","Sporting de Portugal","Funchal"],["Diego Maradona","Argentina","Argentinos Juniors","Lanús"],["Pelé","Brasil","","Três Corações"],["Neymar","Brasil","Santos","Mogi das Cruzes"],["Luis Suárez (nacido en 1987)","Uruguay","Nacional","Salto"],["Edinson Cavani","Uruguay","Danubio","Salto"],["Zinedine Zidane","Francia","Cannes","Marsella"],["Kylian Mbappé","Francia","Mónaco","París"],["Thierry Henry","Francia","Mónaco","Les Ulis"],["Ronaldinho","Brasil","Grêmio","Porto Alegre"],["Ronaldo Nazário","Brasil","Cruzeiro","Río de Janeiro"],["Kaká","Brasil","São Paulo","Brasilia"],["Luka Modrić","Croacia","Dinamo Zagreb","Zadar"],["Paolo Guerrero","Perú","","Lima"],["Claudio Pizarro","Perú","Deportivo Pesquero","Callao"],["Jefferson Farfán","Perú","Alianza Lima","Lima"],["Teófilo Cubillas","Perú","Alianza Lima","Lima"],["Roberto Baggio","Italia","Fiorentina","Caldogno"],["Gianluigi Buffon","Italia","Parma","Carrara"],["Francesco Totti","Italia","Roma","Roma"],["Andrés Iniesta","España","Barcelona","Fuentealbilla"],["Xavi Hernández","España","Barcelona","Terrassa"],["Iker Casillas","España","Real Madrid","Móstoles"],["Sergio Ramos","España","Sevilla","Camas"],["Fernando Torres","España","Atlético de Madrid","Fuenlabrada"],["David Beckham","Inglaterra","Manchester United","Londres"],["Wayne Rooney","Inglaterra","Everton","Liverpool"],["Steven Gerrard","Inglaterra","Liverpool","Whiston"],["Erling Haaland","Noruega","","Leeds"],["Johan Cruyff","Países Bajos","Ajax","Ámsterdam"],["Marco van Basten","Países Bajos","Ajax","Utrecht"],["Robert Lewandowski","Polonia","Lech Poznań","Varsovia"],["Mohamed Salah","Egipto","Al Mokawloon","Nagrig"],["Didier Drogba","Costa de Marfil","","Abiyán"],["Samuel Eto’o","Camerún","","Duala"]],"category":"Fútbol"},{"id":"clubes","patterns":[{"level":0,"ask":"¿De qué país es el club de fútbol #?","answer":1},{"level":1,"ask":"¿En qué ciudad tiene su sede el club #?","answer":2},{"level":2,"ask":"¿En qué año se fundó el club #?","answer":3}],"columns":["club","país","ciudad","fundación"],"rows":[["Boca Juniors","Argentina","Buenos Aires","1905"],["River Plate","Argentina","Buenos Aires","1901"],["Newell’s Old Boys","Argentina","Rosario","1903"],["Estudiantes de La Plata","Argentina","","1905"],["Alianza Lima","Perú","","1901"],["Universitario de Deportes","Perú","Lima","1924"],["Sporting Cristal","Perú","Lima","1955"],["Melgar","Perú","Arequipa","1915"],["Cienciano","Perú","Cusco","1901"],["Flamengo","Brasil","Río de Janeiro","1895"],["Palmeiras","Brasil","São Paulo","1914"],["Corinthians","Brasil","São Paulo","1910"],["Grêmio","Brasil","Porto Alegre","1903"],["Cruzeiro","Brasil","Belo Horizonte","1921"],["Colo-Colo","Chile","Santiago","1925"],["Atlético Nacional","Colombia","Medellín","1947"],["Millonarios","Colombia","Bogotá","1946"],["Olimpia de Paraguay","","Asunción","1902"],["Emelec","Ecuador","Guayaquil","1929"],["Pumas UNAM","México","Ciudad de México","1954"],["Juventus","Italia","Turín","1897"],["Inter de Milán","Italia","","1908"],["Lazio","Italia","Roma","1900"],["Fiorentina","Italia","Florencia","1926"],["Ajax","Países Bajos","Ámsterdam","1900"],["Feyenoord","Países Bajos","Róterdam","1908"],["Benfica","Portugal","Lisboa","1904"],["Sporting de Portugal","","Lisboa","1906"],["Celtic","Escocia","Glasgow","1887"],["Arsenal FC","Inglaterra","Londres","1886"],["Chelsea FC","Inglaterra","Londres","1905"],["Everton FC","Inglaterra","Liverpool","1878"],["Aston Villa","Inglaterra","Birmingham","1874"],["Real Betis","España","Sevilla","1907"],["Real Sociedad","España","San Sebastián","1909"],["Athletic Club","España","Bilbao","1898"],["Villarreal CF","España","","1923"],["Bayern de Múnich","Alemania","","1900"],["Borussia Dortmund","Alemania","","1909"],["Paris Saint-Germain","Francia","","1970"],["Olympique de Lyon","Francia","","1950"],["Galatasaray","Turquía","Estambul","1905"]],"category":"Fútbol"},{"id":"champions","patterns":[{"level":0,"ask":"¿Quién ganó la final de la Champions masculina de #?","answer":1},{"level":1,"ask":"¿Qué equipo perdió la final de la Champions masculina de #?","answer":2},{"level":2,"ask":"¿Qué ciudad recibió la final de la Champions masculina de #?","answer":3}],"columns":["año","campeón","subcampeón","sede"],"rows":[["1999","Manchester United","Bayern de Múnich","Barcelona"],["2003","AC Milan","Juventus","Mánchester"],["2004","Porto","Mónaco","Gelsenkirchen"],["2005","Liverpool","AC Milan","Estambul"],["2006","Barcelona","Arsenal","París (Saint-Denis)"],["2007","AC Milan","Liverpool","Atenas"],["2008","Manchester United","Chelsea","Moscú"],["2009","Barcelona","Manchester United","Roma"],["2010","Inter de Milán","Bayern de Múnich","Madrid"],["2011","Barcelona","Manchester United","Londres"],["2012","Chelsea","Bayern de Múnich","Múnich"],["2013","Bayern de Múnich","Borussia Dortmund","Londres"],["2014","Real Madrid","Atlético de Madrid","Lisboa"],["2015","Barcelona","Juventus","Berlín"],["2016","Real Madrid","Atlético de Madrid","Milán"],["2017","Real Madrid","Juventus","Cardiff"],["2018","Real Madrid","Liverpool","Kiev"],["2019","Liverpool","Tottenham","Madrid"],["2020","Bayern de Múnich","Paris Saint-Germain","Lisboa"],["2021","Chelsea","Manchester City","Oporto"],["2022","Real Madrid","Liverpool","París (Saint-Denis)"],["2023","Manchester City","Inter de Milán","Estambul"],["2024","Real Madrid","Borussia Dortmund","Londres"]],"category":"Fútbol"},{"id":"goles","patterns":[{"level":2,"ask":"¿#?","answer":1}],"columns":["referencia","respuesta"],"rows":[["Quién anotó el gol que selló el Maracanazo de 1950","Alcides Ghiggia"],["Quién adelantó a Brasil en el partido decisivo del Mundial de 1950","Friaça"],["Qué húngaro marcó el primer gol de la final mundialista de 1954","Ferenc Puskás"],["Quién anotó el gol alemán que decidió el Milagro de Berna","Helmut Rahn"],["Qué brasileño abrió el marcador de la final mundialista de 1970","Pelé"],["Quién anotó el cuarto gol de Brasil en la final de México 1970","Carlos Alberto Torres"],["Quién convirtió el penal neerlandés en la final mundialista de 1974","Johan Neeskens"],["Quién hizo el 2-1 definitivo para Alemania Federal en la final de 1974","Gerd Müller"],["Qué argentino firmó un doblete en la final del Mundial de 1978","Mario Kempes"],["Quién anotó el tercer gol argentino en la final de 1978","Daniel Bertoni"],["Qué italiano falló un penal en la final mundialista de España 1982","Antonio Cabrini"],["Quién abrió el marcador en la final del Mundial de 1982","Paolo Rossi"],["Quién marcó el gol del 3-2 argentino en la final de México 1986","Jorge Burruchaga"],["Qué alemán convirtió el penal decisivo de la final de Italia 1990","Andreas Brehme"],["Qué italiano lanzó por encima del arco el último penal de la final de 1994","Roberto Baggio"],["Qué brasileño convirtió el último penal de su equipo en la final de 1994","Dunga"],["Quién anotó el tercer gol francés en la final de 1998","Emmanuel Petit"],["Quién dio el pase a Iniesta en la jugada del gol de la final de 2010","Cesc Fàbregas"],["Quién asistió a Mario Götze en el gol de la final de 2014","André Schürrle"],["Qué jugador croata marcó en ambas porterías en la final de 2018","Mario Mandžukić"],["Quién anotó el segundo gol de Argentina en la final de Catar 2022","Ángel Di María"],["Qué argentino convirtió el penal que cerró la tanda de la final de 2022","Gonzalo Montiel"],["Qué peruano anotó el gol de tiro libre ante Colombia que dio el pase al repechaje para Rusia 2018","Paolo Guerrero"],["Quién marcó el segundo gol peruano ante Nueva Zelanda en Lima en el repechaje de 2017","Christian Ramos"],["Qué peruano abrió el marcador ante Australia en el Mundial de 2018","André Carrillo"],["Qué peruano anotó un triplete ante Irán en el Mundial de 1978","Teófilo Cubillas"],["Quién anotó el gol peruano ante Brasil en el partido decisivo de la fase de grupos de la Copa América Centenario","Raúl Ruidíaz"],["Quién marcó el gol peruano de la final de la Copa América 2019","Paolo Guerrero"],["Qué futbolista peruano ganó la Champions de 2013 con el Bayern","Claudio Pizarro"],["Qué jugador marcó el 2-1 del Manchester United en la final de Champions de 1999","Ole Gunnar Solskjær"],["Quién anotó de volea el gol decisivo del Real Madrid en Glasgow en 2002","Zinedine Zidane"],["Qué portero del Liverpool le atajó el último penal a Shevchenko en Estambul en 2005","Jerzy Dudek"],["Qué brasileño anotó el gol de la victoria del Barcelona en la final de Champions de 2006","Juliano Belletti"],["Qué delantero del Milan hizo los dos goles de la final de Champions de 2007","Filippo Inzaghi"],["Qué futbolista del Chelsea resbaló al lanzar su penal en la final de 2008","John Terry"],["Quién anotó ambos goles del Inter en la final de la Champions de 2010","Diego Milito"],["Quién empató de cabeza para el Chelsea en la final de Múnich de 2012","Didier Drogba"],["Quién marcó en el minuto 89 el gol del título del Bayern en Wembley en 2013","Arjen Robben"],["Quién empató para el Real Madrid en el descuento de la final de Lisboa de 2014","Sergio Ramos"],["Qué croata abrió el marcador en la final de Champions de 2015 para el Barcelona","Ivan Rakitić"],["Qué galés anotó de chilena ante el Liverpool en la final de 2018","Gareth Bale"],["Quién marcó el segundo gol del Liverpool en la final de 2019","Divock Origi"],["Quién marcó de cabeza el único gol de la final europea entre Bayern y PSG en 2020","Kingsley Coman"],["Quién marcó para el Chelsea en la final de Champions de 2021","Kai Havertz"],["Qué español hizo el único gol de la final de Champions de 2023","Rodri"],["Quién abrió el marcador de la final de Champions de 2024 con un cabezazo","Dani Carvajal"]],"category":"Fútbol"},{"id":"libertadores","patterns":[{"level":2,"ask":"¿Qué club ganó la Copa Libertadores en #?","answer":1}],"columns":["referencia","respuesta"],"rows":[["1962","Santos"],["1964","Independiente"],["1966","Peñarol"],["1967","Racing Club"],["1968","Estudiantes de La Plata"],["1971","Nacional de Montevideo"],["1975","Independiente"],["1976","Cruzeiro"],["1977","Boca Juniors"],["1979","Olimpia"],["1981","Flamengo"],["1983","Grêmio"],["1985","Argentinos Juniors"],["1986","River Plate"],["1988","Nacional de Montevideo"],["1989","Atlético Nacional"],["1990","Olimpia"],["1991","Colo-Colo"],["1992","São Paulo"],["1994","Vélez Sarsfield"],["1998","Vasco da Gama"],["1999","Palmeiras"],["2002","Olimpia"],["2004","Once Caldas"],["2006","Internacional"],["2008","Liga de Quito"],["2009","Estudiantes de La Plata"],["2011","Santos"],["2012","Corinthians"],["2013","Atlético Mineiro"],["2014","San Lorenzo"],["2016","Atlético Nacional"],["2017","Grêmio"],["2019","Flamengo"],["2022","Flamengo"],["2023","Fluminense"],["2024","Botafogo"]],"category":"Fútbol"},{"id":"dominios","patterns":[{"level":1,"ask":"¿A qué país corresponde el dominio .#?","answer":1},{"level":2,"ask":"¿Qué capital corresponde al país del dominio .#?","answer":2}],"columns":["dominio","país","capital"],"rows":[["ar","Argentina","Buenos Aires"],["bo","Bolivia","Sucre"],["br","Brasil","Brasilia"],["ca","Canadá","Ottawa"],["cl","Chile","Santiago"],["co","Colombia","Bogotá"],["cr","Costa Rica","San José"],["cu","Cuba","La Habana"],["ec","Ecuador","Quito"],["gt","Guatemala","Ciudad de Guatemala"],["hn","Honduras","Tegucigalpa"],["jm","Jamaica","Kingston"],["mx","México","Ciudad de México"],["ni","Nicaragua","Managua"],["py","Paraguay","Asunción"],["pe","Perú","Lima"],["uy","Uruguay","Montevideo"],["ve","Venezuela","Caracas"],["us","Estados Unidos","Washington D. C."],["ht","Haití","Puerto Príncipe"],["sr","Surinam","Paramaribo"],["gy","Guyana","Georgetown"],["bz","Belice","Belmopán"],["do","República Dominicana","Santo Domingo"],["de","Alemania","Berlín"],["at","Austria","Viena"],["be","Bélgica","Bruselas"],["es","España","Madrid"],["fr","Francia","París"],["it","Italia","Roma"],["pt","Portugal","Lisboa"],["ie","Irlanda","Dublín"],["is","Islandia","Reikiavik"],["uk","Reino Unido","Londres"],["no","Noruega","Oslo"],["se","Suecia","Estocolmo"],["dk","Dinamarca","Copenhague"],["fi","Finlandia","Helsinki"],["gr","Grecia","Atenas"],["pl","Polonia","Varsovia"]],"category":"Internet"},{"id":"servicios","patterns":[{"level":0,"ask":"¿Qué servicio o aplicación se conoce por #?","answer":1}],"columns":["referencia","respuesta"],"rows":[["sus videos largos y su botón de suscripción a canales","YouTube"],["los mensajes que desaparecen llamados snaps","Snapchat"],["los servidores de chat con canales de voz y texto para comunidades","Discord"],["sus tableros de ideas guardadas como pines","Pinterest"],["su enciclopedia colaborativa en muchos idiomas","Wikipedia"],["sus comunidades llamadas subreddits","Reddit"],["sus perfiles laborales y contactos profesionales","LinkedIn"],["los videos cortos en la sección Para ti de ByteDance","TikTok"],["las fotos y los reels en la red de la cámara multicolor","Instagram"],["los grupos y mensajes con el icono verde del teléfono","WhatsApp"],["los mensajes con un avión de papel y chats secretos","Telegram"],["las transmisiones en vivo con emotes y bits","Twitch"],["el correo de Google","Gmail"],["las videollamadas de Google que sustituyeron a Hangouts en este ámbito","Google Meet"],["el almacenamiento de archivos de Google","Google Drive"],["el almacenamiento en la nube de Microsoft integrado en Windows","OneDrive"],["el almacenamiento en la nube de Apple","iCloud"],["el mapa de Google que muestra rutas y negocios cercanos","Google Maps"],["las rutas de tráfico colaborativas con alertas de conductores","Waze"],["los viajes en auto solicitados por su aplicación de nombre alemán","Uber"],["los alojamientos ofrecidos por anfitriones particulares","Airbnb"],["la venta de artesanías y productos hechos a mano","Etsy"],["la biblioteca de series originales como Stranger Things","Netflix"],["el catálogo de Pixar en el servicio de Disney","Disney+"],["el catálogo de música y el resumen anual Wrapped","Spotify"],["identificar una canción al escuchar unos segundos de audio","Shazam"],["enseñar idiomas con un búho verde","Duolingo"],["los repositorios de código y la mascota Octocat","GitHub"],["los diseños en línea con plantillas y un logotipo turquesa","Canva"],["las tarjetas de tareas de Atlassian organizadas en tableros","Trello"],["las conversaciones de trabajo en canales con un logotipo de almohadilla multicolor","Slack"],["las videollamadas con el icono de cámara blanca sobre azul y nombre de acercamiento","Zoom"],["las reseñas y puntuaciones de películas de Amazon","IMDb"],["la compra y descarga de juegos de Valve","Steam"],["las reuniones de Microsoft integradas con canales de trabajo","Microsoft Teams"],["la búsqueda de información con el logotipo de una G de cuatro colores","Google"],["el correo de Microsoft sucesor de Hotmail","Outlook"],["la plataforma de video incluida con Amazon Prime","Prime Video"],["las charlas breves llamadas TED Talks","TED"],["los tuits antes de cambiar su nombre a X","Twitter"]],"category":"Internet"},{"id":"acciones","patterns":[{"level":0,"ask":"¿Qué acción permite #?","answer":1}],"columns":["referencia","respuesta"],"rows":[["guardar una copia de un archivo de internet en tu equipo","Descargar"],["mandar un archivo de tu dispositivo a la nube","Subir"],["mostrar de nuevo la página actual con los datos más recientes","Recargar"],["enviar a otro destinatario un correo recibido","Reenviar"],["incluir un documento dentro de un correo","Adjuntar"],["conservar una dirección web entre tus favoritos","Añadir a marcadores"],["poner una dirección en el portapapeles","Copiar enlace"],["introducir el contenido del portapapeles en un mensaje","Pegar"],["contestar a todos los destinatarios visibles de un correo","Responder a todos"],["salir de tu cuenta solo en este navegador","Cerrar sesión local"],["evitar los avisos sonoros de un chat sin abandonarlo","Silenciar"],["avisar a la plataforma de una publicación abusiva","Reportar"],["quitar a una persona de tus contactos seguidos","Dejar de seguir"],["impedir que determinada cuenta te envíe mensajes directos","Bloquear"],["hacer que un chat permanezca arriba de la lista","Fijar"],["ocultar un correo de la bandeja de entrada sin borrarlo","Archivar"],["cambiar la clave de acceso olvidada","Restablecer contraseña"],["crear un perfil por primera vez en una web","Registrarse"],["entrar con una cuenta que ya existe","Iniciar sesión"],["hacer llegar una publicación a otros usuarios","Compartir"],["enviar tu imagen durante una videollamada","Activar cámara"],["mostrar tu escritorio en una reunión virtual","Compartir pantalla"],["interrumpir un video sin volver al comienzo","Pausar"],["reproducir otra vez el mismo contenido en bucle","Activar repetición"],["ver texto sincronizado con los diálogos de un video","Activar subtítulos"],["ocupar todo el monitor con un reproductor","Activar pantalla completa"],["hacer más grande el texto de una página con el navegador","Aumentar zoom"],["volver a la página visitada inmediatamente antes","Retroceder"],["agregar una nueva pestaña sin perder la actual","Abrir pestaña"],["ordenar el correo por el momento de recepción","Ordenar por fecha"],["recuperar un elemento de la papelera","Restaurar"],["recibir una copia de los datos por si pierdes el original","Crear copia de seguridad"],["buscar una palabra dentro de la página abierta","Buscar en página"]],"category":"Internet"},{"id":"terminos","patterns":[{"level":0,"ask":"¿Qué término corresponde a #?","answer":1}],"columns":["referencia","respuesta"],"rows":[["los mensajes publicitarios no solicitados","Spam"],["la imagen que representa tu perfil","Avatar"],["un diario de publicaciones periódicas en la web","Blog"],["un programa de audio por episodios disponible en línea","Pódcast"],["el texto o imagen que lleva a otra página al pulsarlo","Enlace"],["la página principal de un sitio","Inicio"],["un programa que sirve para abrir páginas web","Navegador"],["un sitio para conversar mediante temas e hilos","Foro"],["el icono pequeño que expresa una emoción en un mensaje","Emoji"],["la lista de páginas que ya visitaste","Historial"],["el nombre que identifica una cuenta dentro de una plataforma","Nombre de usuario"],["la ventana adicional que aparece sobre una página","Ventana emergente"],["los usuarios suscritos a tus publicaciones en una red social","Seguidores"],["una insignia de cuenta verificada","Marca de verificación"],["la comunicación con audio e imagen en directo entre personas","Videollamada"],["el conjunto de reglas de convivencia en la red","Netiqueta"],["el retraso de la comunicación en una partida en línea","Latencia"],["el lugar donde aparecen los correos que te envían","Bandeja de entrada"],["los correos escritos que todavía no enviaste","Borradores"],["el espacio donde quedan temporalmente los mensajes borrados","Papelera"],["la copia temporal de recursos web que acelera su carga","Caché"],["la transmisión de video sin esperar a descargarlo entero","Streaming"],["un video emitido mientras se graba","Directo"],["una publicación que se difunde masivamente en poco tiempo","Contenido viral"],["el aviso que aparece al recibir un mensaje","Notificación"],["la conversación por mensajes en tiempo real","Chat"],["un apodo para jugar en línea","Nickname"],["un programa que responde automáticamente en una conversación","Bot"],["la red local inalámbrica utilizada en casa","Wi-Fi"],["el símbolo que separa el usuario del dominio en un correo","Arroba"],["una lista de videos o canciones para reproducir en orden","Playlist"],["una crítica escrita por un comprador sobre un producto","Reseña"],["la retransmisión de la pantalla de un videojuego por internet","Streaming de juegos"]],"category":"Internet"},{"id":"extensiones","patterns":[{"level":1,"ask":"¿Qué extensión se asocia a #?","answer":1}],"columns":["referencia","respuesta"],"rows":[["documentos portátiles de Adobe",".pdf"],["imágenes con compresión fotográfica JPEG",".jpg"],["gráficos vectoriales escalables basados en XML",".svg"],["imágenes Portable Network Graphics",".png"],["imágenes animadas Graphics Interchange Format",".gif"],["imágenes WebP de Google",".webp"],["archivos de audio MPEG Layer III",".mp3"],["audio sin pérdida Free Lossless Audio Codec",".flac"],["contenedores de video Matroska",".mkv"],["subtítulos SubRip",".srt"],["hojas de estilo en cascada",".css"],["páginas escritas en lenguaje de marcado de hipertexto",".html"],["archivos de código JavaScript sin módulos explícitos",".js"],["archivos de TypeScript sin JSX",".ts"],["documentos de texto sin formato",".txt"],["documentos modernos de Word sin macros",".docx"],["libros de Excel modernos sin macros",".xlsx"],["presentaciones modernas de PowerPoint sin macros",".pptx"],["archivos comprimidos de 7-Zip en su formato nativo",".7z"],["paquetes de aplicaciones Android para instalación directa",".apk"],["libros electrónicos en el formato abierto EPUB",".epub"],["archivos de calendario iCalendar",".ics"],["tarjetas de contacto vCard",".vcf"],["datos separados por comas",".csv"],["archivos JavaScript Object Notation",".json"],["fuentes web comprimidas de segunda generación",".woff2"],["archivos de audio Waveform",".wav"],["documentos de OpenDocument Text",".odt"],["hojas de cálculo de OpenDocument",".ods"],["archivos de imágenes de disco óptico ISO",".iso"]],"category":"Internet"},{"id":"siglas","patterns":[{"level":1,"ask":"¿Qué sigla se usa en la web para #?","answer":1}],"columns":["referencia","respuesta"],"rows":[["un localizador uniforme de recursos","URL"],["el sistema de nombres de dominio","DNS"],["un proveedor de servicios de internet","ISP"],["las hojas de estilo en cascada","CSS"],["el lenguaje de marcado de hipertexto","HTML"],["el protocolo de transferencia de hipertexto sin la capa segura","HTTP"],["el protocolo de transferencia de hipertexto seguro","HTTPS"],["una interfaz de programación de aplicaciones","API"],["la experiencia del usuario","UX"],["la interfaz de usuario","UI"],["la optimización para motores de búsqueda","SEO"],["un sistema de gestión de contenidos","CMS"],["una red de distribución de contenidos","CDN"],["una red de área local","LAN"],["una red de área amplia","WAN"],["una red privada virtual","VPN"],["una aplicación web progresiva","PWA"],["el modelo de objetos del documento","DOM"],["la sindicación de contenidos Really Simple Syndication","RSS"],["las preguntas frecuentes en inglés","FAQ"],["un mensaje directo en inglés","DM"],["la reproducción de video bajo demanda","VOD"],["el protocolo de transferencia de archivos clásico","FTP"],["el protocolo simple de transferencia de correo","SMTP"],["el protocolo de internet","IP"],["la transferencia de voz por protocolo de internet","VoIP"],["un identificador uniforme de recursos","URI"],["el tiempo de ida y vuelta de una señal","RTT"],["el software como servicio","SaaS"],["un sistema de posicionamiento global por satélite estadounidense","GPS"],["el acceso a internet por línea digital asimétrica de abonado","ADSL"],["un nombre de dominio internacionalizado","IDN"],["la comunicación entre pares en inglés","P2P"],["el comercio entre empresas en inglés","B2B"]],"category":"Internet"},{"id":"http","patterns":[{"level":2,"ask":"¿Qué código de estado HTTP significa «#»?","answer":1}],"columns":["referencia","respuesta"],"rows":[["Continue","100"],["Switching Protocols","101"],["Early Hints","103"],["OK","200"],["Created","201"],["Accepted","202"],["No Content","204"],["Reset Content","205"],["Partial Content","206"],["Multi-Status","207"],["Multiple Choices","300"],["Moved Permanently","301"],["Found","302"],["See Other","303"],["Not Modified","304"],["Temporary Redirect","307"],["Permanent Redirect","308"],["Bad Request","400"],["Unauthorized","401"],["Payment Required","402"],["Forbidden","403"],["Not Found","404"],["Method Not Allowed","405"],["Not Acceptable","406"],["Proxy Authentication Required","407"],["Request Timeout","408"],["Conflict","409"],["Gone","410"],["Length Required","411"],["Precondition Failed","412"],["Content Too Large","413"],["URI Too Long","414"],["Unsupported Media Type","415"],["Range Not Satisfiable","416"],["Expectation Failed","417"],["Misdirected Request","421"],["Unprocessable Content","422"],["Too Many Requests","429"],["Unavailable For Legal Reasons","451"],["Internal Server Error","500"],["Not Implemented","501"],["Bad Gateway","502"],["Service Unavailable","503"],["Gateway Timeout","504"],["HTTP Version Not Supported","505"],["Insufficient Storage","507"],["Network Authentication Required","511"]],"category":"Internet"},{"id":"html","patterns":[{"level":2,"ask":"En HTML, ¿qué elemento se usa específicamente para #?","answer":1}],"columns":["referencia","respuesta"],"rows":[["indicar el título de la pestaña","title"],["agrupar los metadatos del documento","head"],["marcar un párrafo","p"],["crear una lista de descripción","dl"],["marcar un término dentro de una lista de descripción","dt"],["indicar la descripción de un término en una lista","dd"],["agrupar las opciones de un selector bajo una etiqueta","optgroup"],["agrupar controles relacionados en un formulario","fieldset"],["poner un título a un fieldset","legend"],["definir una fila de tabla","tr"],["identificar una celda de encabezado","th"],["describir una tabla con un título propio","caption"],["definir el pie de una tabla","tfoot"],["representar la leyenda de una figura","figcaption"],["dar un encabezado al desplegable nativo details","summary"],["marcar una cita extensa independiente","blockquote"],["marcar una abreviatura","abbr"],["indicar la representación de una tecla pulsada","kbd"],["marcar el resultado de un cálculo del formulario","output"],["indicar un valor escalar dentro de un rango conocido","meter"],["representar el avance de una tarea","progress"],["añadir subtítulos mediante pistas a un video","track"],["proponer sugerencias para un campo de entrada","datalist"],["ofrecer fuentes alternativas a una imagen según el dispositivo","picture"],["marcar una oportunidad opcional de salto de línea","wbr"],["aislar la dirección de escritura de un fragmento de texto","bdi"],["indicar texto en subíndice","sub"],["indicar texto en superíndice","sup"],["establecer la URL base de los enlaces relativos","base"]],"category":"Internet"}]) {
+    const {category, rows, patterns} = group
+    for (const {level, ask, answer, requires} of patterns) {
+        const choices = [...new Set(rows.map(row => row[answer]).filter(Boolean))]
+        rows.forEach((row, i) => {
+            const a = row[answer]
+            if (!a || (requires != null && !row[requires])) return
+            const q = ask.replace(/#(inicial|elemento|\d?)/g, (_, n) => {
+                if (n === 'inicial') return a[0]
+                if (n === 'elemento') return (row[1] || row[2]).toLowerCase()
+                return row[+n]
+            })
+            const others = choices.filter(v => v !== a && !q.includes('«'+v+'»'))
+            const same = ask.includes('#inicial') ? others.filter(v => v[0] === a[0]) : []
+            const pool = same.length >= 3 ? same : others
+            const wrong = [0,1,2].map(j => pool[(i*7+j)%pool.length])
+            const hint = questionHint(a,i)
+            const card = {category,level,q,a,wrong,hint}
+            questionData.set(card,{group,row,answer})
+            bank.push(card)
+        })
+    }
 }
-expandCatalog()
+function questionHint(a,i) {
+    if (/^\d+$/.test(a)) return 'Está entre '+Math.max(0,+a-2-i%6)+' y '+(+a+7-i%6)+'.'
+    return 'Empieza por '+a[0]+' y tiene '+Array.from(a.replace(/ /g,'')).length+' caracteres sin espacios.'
+}
+
+// Una fila conserva siempre su q original. Las alternativas cambian la
+// pregunta visible, la solución y los comodines juntos solo en la partida.
+function pickOne(items) {
+    return items[Math.floor(Math.random()*items.length)]
+}
+function shuffled(items) {
+    const copy = items.slice()
+    for (let i=copy.length-1;i>0;i--) {
+        const j = Math.floor(Math.random()*(i+1))
+        ;[copy[i],copy[j]] = [copy[j],copy[i]]
+    }
+    return copy
+}
+
+function visualChoices(card) {
+    const forms=[card]
+    if(!card.image?.startsWith('grid:'))return forms
+    const numbers=card.image.match(/\d+/g)?.map(Number)||[]
+    const [x,y,z]=numbers
+    const alternate=(kind,prompt,a,wrong,hint)=>{
+        forms.push({...card,kind,prompt,a:String(a),wrong:wrong.map(String),hint})
+    }
+    const arithmetic=(prompt,n,hint)=>alternate('cálculo',prompt,n,[n+1,n+2,n-1],hint)
+    switch(card.kind){
+    case 'suma':
+        arithmetic('Si duplicas el número que falta para llegar a '+y+', ¿qué resultado obtienes?',2*Number(card.a),'Resuelve la suma y luego multiplica por dos.')
+        break
+    case 'dobles':
+        arithmetic('La serie empieza en '+x+' y se duplica. ¿Qué término vendría justo después del signo de interrogación?',Number(card.a)*2,'Duplica dos veces el último valor visible.')
+        break
+    case 'serie':
+        arithmetic('En esta serie que empieza por '+x+', ¿cuánto crece el tamaño del salto en cada paso?',z-2*y+x,'Compara el segundo salto con el primero.')
+        break
+    case 'productos':
+        arithmetic('La tabla empieza por '+x+'. ¿Qué resultado daría multiplicar los dos primeros números de la última fila y sumar uno?',Number(card.a)+1,'Calcula el producto antes de sumar.')
+        break
+    case 'sistema':
+        arithmetic('Las sumas dan '+x+' y '+y+'. ¿Cuánto vale el círculo?',x-y,'Resta la segunda igualdad a la primera.')
+        break
+    case 'ecuación':
+        arithmetic('Las dos figuras suman '+x+'. Si la primera vale '+(x-Number(card.a))+', ¿cuánto valen dos de la segunda?',2*Number(card.a),'Despeja la segunda figura y duplica su valor.')
+        break
+    case 'dirección':
+    case 'giro': {
+        const compass=['Arriba','Derecha','Abajo','Izquierda']
+        const opposite=compass[(compass.indexOf(card.a)+2)%4]
+        alternate('opuesta',card.q+' Da la dirección contraria.',opposite,compass.filter(v=>v!==opposite),'Gira el resultado media vuelta.')
+        break
+    }
+    }
+    return forms
+}
+
+function presentations(card) {
+    const data = questionData.get(card)
+    if (!data) return card.category==='Visuales'?visualChoices(card):[card]
+    const {group,row,answer} = data
+    const {id,rows} = group
+    const [name,first,second,third,fourth] = row
+    const base = { ...card, kind:id+'-'+answer }
+    const forms = [base]
+
+    function add(kind,prompt,col,options,tip) {
+        const a = typeof col==='number' ? row[col] : col
+        if (!a || !prompt || prompt.includes('undefined')) return
+        const pool = options || rows.map(r=>r[col])
+        const wrong = shuffled([...new Set(pool.filter(x=>x && x!==a))]).slice(0,3)
+        if (wrong.length!==3) return
+        if (prompt.includes('{lista}')) {
+            const [x,y,z,w]=shuffled([a,...wrong])
+            prompt=prompt.replace('{lista}',x+', '+y+', '+z+' o '+w)
+        }
+        if (prompt.length>160) return
+        forms.push({...card,kind,prompt,a,wrong,hint:tip || questionHint(a,Math.floor(Math.random()*6))})
+    }
+
+    // Una pista inversa abierta solo se ofrece si identifica una única fila.
+    function reverse(col,prompt,target=0) {
+        if (row[col] && rows.filter(r=>r[col]===row[col]).length===1)
+            add('inversa',prompt,target)
+    }
+
+    // Cada opción es un dato de otra fila de la misma tabla.
+    function identify(col,label,subject=0) {
+        const key = row[col], correct = row[subject]
+        if (!key || !correct) return
+        const valid = rows.filter(r=>r[col] && r[subject] && r[col]!==key)
+        const distractors = shuffled([...new Set(valid.map(r=>r[subject]))]).slice(0,3)
+        if (distractors.length!==3 || distractors.includes(correct)) return
+        add('selección',label+'{lista}?',subject,distractors)
+    }
+
+    function shared(col,label,subject=0) {
+        const same = rows.filter(r=>r!==row && r[col]===row[col] && r[subject]!==row[subject])
+        if (!same.length || !row[col]) return
+        const other = pickOne(same)
+        add('coincidencia',label(row[subject],other[subject]),col)
+        // Tres comparten una propiedad; el cuarto es la respuesta.
+        if (!group.odd?.[col]) return
+        const different = pickOne(rows.filter(r=>r[col] && r[col]!==row[col]))
+        if (!different) return
+        const trio = rows.filter(r=>r[col]===different[col]).map(r=>r[subject])
+        const options = shuffled([...new Set(trio)]).slice(0,3)
+        if (options.length!==3 || options.includes(row[subject])) return
+        const list = shuffled([...options,row[subject]]).join(', ')
+        add('intruso',group.odd[col]+' '+list+'.',subject,options)
+    }
+
+    function dates(col,event,subject=0) {
+        const year = +row[col]
+        if (!year) return
+        const candidates = rows.filter(r=>r[subject] && r[subject]!==row[subject] &&
+            +r[col]>0 && Math.abs(year-r[col])>=2)
+        if (candidates.length<3) return
+        const peer = pickOne(candidates)
+        const delta = Math.abs(year-peer[col])
+        const gap = [delta+2,delta+1,delta>1?delta-1:delta+3].map(String)
+        const pair = shuffled([row[subject],peer[subject]])
+        add('intervalo','¿Cuántos años separan '+event+' de «'+pair[0]+'» y '+event+' de «'+pair[1]+'»?',String(delta),gap)
+        const decade = Math.floor(year/10)*10
+        add('década','¿En qué década tuvo lugar '+event+' de «'+row[subject]+'»?',String(decade),
+            [decade-20,decade-10,decade+10].map(String),'La respuesta es el año en el que empieza la década.')
+        const before = candidates.filter(r=>+r[col]<year)
+        const after = candidates.filter(r=>+r[col]>year)
+        const early = after.length>=3 && (before.length<3 || Math.random()<.5)
+        const others = shuffled(early?after:before).slice(0,3).map(r=>r[subject])
+        if (others.length!==3) return
+        const verb = {'el nacimiento':'nació','el estreno':'se estrenó','el lanzamiento':'salió',
+            'la publicación':'se publicó','la fundación':'se fundó','el Nobel de Literatura':'recibió el Nobel de Literatura'}[event]
+        const who = ['el nacimiento','el Nobel de Literatura'].includes(event)?'Quién':'Cuál'
+        add('cronología','¿'+who+' '+verb+(early?' primero':' en último lugar')+'? ¿{lista}?',subject,others)
+    }
+
+    switch(id) {
+    case 'fauna':
+        if (answer===1) {
+            shared(1,(x,y)=>'¿A qué grupo zoológico pertenecen estos dos animales? '+x+' y '+y+'.')
+            identify(1,'Grupo de '+first.toLowerCase()+'. ¿Qué animal pertenece a él? ¿')
+        }
+        if (answer===2) {
+            shared(2,(x,y)=>'¿En qué continente viven de forma nativa estas dos especies? '+x+' y '+y+'.')
+            identify(2,'Un viaje por '+second+'. ¿Cuál de estos animales es nativo de allí? ¿')
+        }
+        if (answer!==3) {
+            add('rasgos',fourth+'. ¿Qué animal es?',0,null,'Su nombre científico es '+third+'.')
+            const giveaway = /african|am[eé]ric|asi[aá]|oceanía|antárti|europ/i.test(fourth)
+            if (answer===1 || !giveaway) add('hábitat',fourth+'. '+(answer===2?'¿En qué continente vive de forma nativa?':'¿A qué grupo zoológico pertenece?'),answer,null,'Se trata de '+name+'.')
+        } else {
+            reverse(3,'¿Qué animal se conoce en zoología como '+third+'?')
+            add('rasgos',fourth+'. ¿Cuál es su nombre científico?',3,null,'Se trata de '+name+'.')
+            const [genus,species]=third.split(' ')
+            const parts=rows.map(r=>r[3].split(' '))
+            add('género','En la clasificación de «'+name+'», ¿qué género completa «___ '+species+'»?',genus,parts.map(p=>p[0]))
+            add('especie','Completa el nombre científico de «'+name+'». '+genus+' ___',species,parts.map(p=>p[1]))
+        }
+        break
+    case 'artistas':
+        if (answer===1) {
+            add('intérprete','¿Quién hizo popular «'+fourth+'»? Nació en '+first+' en '+third+'.',0)
+            shared(1,(x,y)=>'¿Qué país o territorio de nacimiento comparten '+x+' y '+y+'?')
+            identify(1,'Nació en '+first+'. ¿Quién fue? ¿')
+            add('canción','«'+fourth+'» es parte del repertorio de '+name+'. ¿En qué país o territorio nació?',1)
+        }
+        if (answer===0) {
+            add('pistas','Nació en '+first+' en '+third+' y grabó «'+fourth+'». ¿Quién es?',0)
+            reverse(2,'El disco «'+second+'» y la canción «'+fourth+'» tienen un intérprete en común. ¿Quién?',0)
+            add('canción','¿Qué canción hizo popular '+name+'? ¿{lista}?',4)
+        }
+        if (answer===3) {
+            dates(3,'el nacimiento')
+            add('biografía','Nació en '+first+' en '+third+' e interpretó «'+fourth+'». ¿De quién se trata?',0)
+        }
+        break
+    case 'libros':
+        if (answer===1) {
+            add('biblioteca','El libro es «'+name+'». ¿Qué nombre va en la portada como autor o autora?',2)
+            shared(1,(x,y)=>'¿En qué idioma se escribieron tanto «'+x+'» como «'+y+'»?')
+            identify(1,'¿Qué obra se escribió originalmente en '+first.toLowerCase()+'? ¿')
+        }
+        if (answer===2) {
+            shared(2,(x,y)=>'¿Qué persona escribió tanto «'+x+'» como «'+y+'»?')
+            identify(2,'En la biblioteca de '+second+', ¿qué título es de su autoría? ¿')
+            add('pistas',fourth+' ¿Quién escribió esta obra?',2,null,'El título es «'+name+'».')
+        }
+        if (answer!==3) add('argumento',fourth+' ¿De qué obra se trata?',0,null,'Autoría de '+second+'.')
+        else {
+            dates(3,'la publicación')
+            add('literatura',fourth+' Se publicó en '+third+'. ¿Quién lo escribió?',2)
+        }
+        break
+    case 'discos':
+        if (answer===1) {
+            shared(1,(x,y)=>'«'+x+'» y «'+y+'» son discos del mismo artista o banda. ¿Cuál?')
+            identify(1,'¿Qué álbum publicó '+first+'? ¿')
+            add('pistas','¿Quién publicó «'+name+'»? Salió en '+second+' y el nombre del artista o grupo empieza por '+first[0]+'.',1)
+        } else dates(2,'el lanzamiento')
+        break
+    case 'moneda':
+        identify(1,'Si pagas en '+first.toLowerCase()+', ¿en qué país estás? ¿')
+        break
+    case 'cine':
+    case 'juegos':
+    case 'anime': {
+        const type = {cine:'película',juegos:'videojuego',anime:'serie'}[id]
+        if (fourth) {
+            add('trama',fourth+' ¿Qué '+type+' es?',0,null,'En el reparto aparece '+first+'.')
+            if(answer===3) add('fecha',fourth+' ¿De qué año es esta producción?',3,null,'El título es «'+name+'».')
+        }
+        const label = '¿En qué '+type
+        const action = {cine:'dirigió',juegos:'desarrolló',anime:'animó al inicio'}[id]
+        if (answer===1) {
+            identify(1,label+' aparece '+first+'? ¿')
+            add('pistas','La producción es «'+name+'» y el año es '+third+'. ¿Qué personaje o dúo aparece? ¿{lista}?',1)
+            identify(2,'En los créditos de '+second+', ¿qué '+type+' encontrarías? ¿')
+        }
+        if (answer===2) {
+            shared(2,(x,y)=>'¿Quién '+action+' tanto «'+x+'» como «'+y+'»?')
+            identify(2,'¿Qué '+type+' '+action+' '+second+'? ¿')
+            add('créditos','Año '+third+'. El título es «'+name+'» y en él aparece '+first+'. ¿Quién lo '+action+'?',2)
+        }
+        if (answer===3) {
+            dates(3,id==='juegos'?'el lanzamiento':'el estreno')
+            add('créditos','En '+third+' se estrenó «'+name+'». ¿Quién '+action+' esta producción?',2)
+        }
+        else add('identidad',first+' aparece en una producción de '+second+' de '+third+'. ¿Cuál es el título?',0)
+        break
+    }
+    case 'historia':
+        if (fourth && !name.includes(fourth) && !/peruan|franc[eé]s|estadounidense|español|mexican|independencia/.test(name) && answer!==3)
+            add('mapa','¿En qué país actual se sitúa '+name+'?',4,null,'El continente es '+first+'.')
+        if (answer===1) {
+            const labels=['Antes de 1500','De 1500 a 1799','De 1800 a 1899','Desde 1900']
+            const era=labels[+third<1500?0:+third<1800?1:+third<1900?2:3]
+            add('período','Ubica '+name+' en el tiempo. ¿{lista}?',era,labels,second?'Se relaciona con '+second+'.':undefined)
+            const later=rows.filter(r=>+r[3]>+third+50 && r[0].length<32)
+            const earlier=rows.filter(r=>+r[3]<+third-50 && r[0].length<32)
+            const oldest=later.length>earlier.length
+            add('orden',oldest?'¿Qué ocurrió primero? ¿{lista}?':'¿Cuál ocurrió más recientemente? ¿{lista}?',0,(oldest?later:earlier).map(r=>r[0]))
+        }
+        if (second) {
+            const short = rows.filter(r=>r[0].length<43 && r[2] && r[2]!==second)
+            add('protagonista','¿Con qué figura se relaciona '+name+'? ¿{lista}?',2,rows.filter(r=>Math.abs(+r[3]-third)>80).map(r=>r[2]))
+            if (name.length<48) add('suceso','¿Qué hecho se asocia con '+second+' en '+third+'? ¿{lista}?',0,short.filter(r=>r[3]!==third).map(r=>r[0]))
+        }
+        if (answer===1) {
+            shared(1,(x,y)=>'¿En qué continente ocurrieron '+x+' y '+y+'?')
+            if (second) add('pistas','En '+third+', '+second+' fue protagonista de este hecho. ¿Dónde ocurrió '+name+'? Da el continente.',1)
+        }
+        if (answer===2) {
+            const century=Math.ceil(+third/100)
+            add('siglo','En '+first+' tuvo lugar '+name+'. ¿A qué siglo corresponde?',String(century),[century+1,century-1,century-2].map(String))
+            const decade=Math.floor(+third/10)*10
+            add('época','¿En qué década se sitúa '+name+'?',String(decade),[decade+10,decade-20,decade-10].map(String))
+        }
+        if (answer===3) {
+            const century=year=>String(Math.ceil(+year/100))
+            add('siglo','¿En qué siglo ocurrió '+name+'?',century(third),rows.map(r=>century(r[3])))
+            const peer=pickOne(rows.filter(r=>r[3]!==third))
+            if (second) add('año','En '+first+', '+second+' fue una figura clave en '+name+'. ¿En qué año fue?',3)
+            const gap=Math.abs(+peer[3]-third)
+            add('intervalo','¿Cuántos años separan '+name+' y '+peer[0]+'?',String(gap),[gap+1,gap+5,gap+10].map(String))
+        }
+        break
+    case 'capitales':
+        if (answer===1) {
+            shared(1,(x,y)=>'¿En qué continente están las capitales de '+x+' y '+y+'?')
+            add('ciudad','Si aterrizas en '+second+', ¿en qué continente estás?',1,null,'Es la capital de '+name+'.')
+            identify(1,'¿Qué país tiene su capital en '+first+'? ¿')
+        } else {
+            reverse(2,'¿De qué país es capital '+second+'?')
+            add('destino','Buscas un vuelo a la capital de '+name+'. ¿Qué destino eliges? ¿{lista}?',2)
+            add('ruta','Si sales de '+second+' rumbo a otra capital de '+first+', ¿de qué país partes?',0)
+        }
+        break
+    case 'provincias':
+        if (answer===1) {
+            shared(1,(x,y)=>'¿Qué departamento peruano comparten las provincias de '+x+' y '+y+'?')
+            identify(1,'¿Cuál de estas provincias queda en '+first+'? ¿')
+            add('distrito','El distrito de '+second+' pertenece a la provincia de '+name+'. ¿En qué departamento estás?',1)
+        } else {
+            reverse(0,'Provincia de '+name+', departamento de '+first+'. ¿Qué distrito de la lista pertenece a esta provincia? ¿{lista}?',2)
+            add('distrito','Un viaje por '+first+' te lleva al distrito de '+second+'. ¿Qué provincia debes buscar en el mapa?',0)
+        }
+        break
+    case 'medallas':
+        add('sede','¿Qué ciudad fue sede de los Juegos de '+name+' en los que '+third+' ganó el oro en '+first.toLowerCase()+'?',5)
+        if (answer===1) {
+            shared(1,(x,y)=>'¿Qué deporte dio un oro olímpico tanto a '+x+' como a '+y+'?',3)
+            identify(1,'¿Quién ganó oro olímpico en '+first.toLowerCase()+'? ¿',3)
+        }
+        if (answer===2) {
+            shared(2,(x,y)=>'¿Qué delegación olímpica tienen en común '+x+' y '+y+'?',3)
+            identify(2,'¿Quién subió a lo más alto del podio por '+second+'? ¿',3)
+        }
+        if (answer===3) {
+            add('selección','¿Quién ganó en '+name+' la prueba de '+fourth+' de '+first.toLowerCase()+'? ¿{lista}?',3)
+            add('pistas','Representó a '+second+' en '+name+' y ganó el oro en '+fourth+' de '+first.toLowerCase()+'. ¿Quién fue?',3)
+        } else {
+            const events = rows.filter(r=>r[1]===first && r[4].includes(fourth.split('(')[1]))
+            if (rows.filter(r=>r[0]===name&&r[1]===first).length>1)
+                add('prueba','En '+name+', '+third+' ganó el oro en '+first.toLowerCase()+'. ¿En qué prueba? ¿{lista}?',4,events.map(r=>r[4]))
+        }
+        break
+    case 'elementos': {
+        const element=first||second
+        if (answer===3) {
+            add('inversa','Un átomo tiene '+third+' protones. ¿De qué elemento se trata?',element,rows.map(r=>r[1]||r[2]))
+            add('electrones','¿Cuántos electrones tiene un átomo neutro de '+element.toLowerCase()+'?',3)
+            add('símbolo','¿Qué símbolo corresponde al elemento de número atómico '+third+'?',0)
+        } else {
+            add('inversa','¿Cómo se escribe el símbolo químico de '+element.toLowerCase()+'?',0)
+            add('pistas','Tiene '+third+' protones y su símbolo es '+name+'. ¿Qué elemento es?',answer)
+        }
+        break
+    }
+    case 'platos':
+        if (answer===2) {
+            shared(2,(x,y)=>'¿Qué tradición culinaria comparten «'+x+'» y «'+y+'»?')
+            identify(2,'¿Qué plato se asocia con la cocina de '+second+'? ¿')
+        }
+        if (answer===1) {
+            add('mercado','Vas al mercado para hacer '+name+'. ¿Cuál de estos ingredientes de inicial '+first[0]+' buscas? ¿{lista}?',1,rows.filter(r=>r[1][0]!==first[0]).map(r=>r[1]))
+            identify(2,'¿Qué plato es típico de la cocina de '+second+'? ¿')
+        }
+        if (answer===0) {
+            add('origen','El menú ofrece '+third+'. ¿A qué tradición culinaria pertenece este plato?',2,null,'El plato es '+name+'.')
+            add('ingrediente','En '+second+' te sirven '+name+'. ¿Qué ingrediente de inicial '+first[0]+' lleva?',1)
+            add('carta','La carta dice «'+name+'». ¿Qué descripción le corresponde? ¿{lista}?',3)
+        }
+        else add('descripción','En '+second+' te ofrecen '+third+'. ¿Qué preparación es?',0)
+        break
+    case 'nobel':
+        dates(1,'el Nobel de Literatura')
+        reverse(1,'¿Quién recibió el Nobel de Literatura en '+first+'?')
+        break
+    case 'dominios':
+        if (answer===1) reverse(1,'¿Qué dos letras identifican el dominio territorial de '+first+'?')
+        else reverse(2,'¿Qué dos letras usa el dominio del país cuya capital es '+second+'?')
+        break
+    case 'instrumentos': reverse(1,'¿Qué se mide con un '+first.toLowerCase()+'? ¿{lista}?');break
+    case 'unidades': reverse(1,'En el SI, ¿qué magnitud se expresa en '+first.toLowerCase()+'?');break
+    case 'disciplinas': reverse(1,'¿Qué estudia la '+first.toLowerCase()+'?');break
+    case 'celulas': reverse(1,'¿Qué función cumple esta estructura celular? '+first+'. ¿{lista}?');break
+    case 'cuerpo': reverse(1,'Hablamos de esta parte del cuerpo humano, «'+first.toLowerCase()+'». ¿Qué función cumple? ¿{lista}?');break
+    case 'fenomenos': reverse(1,'¿Qué sucede cuando se produce este fenómeno, «'+first.toLowerCase()+'»? ¿{lista}?');break
+    case 'oficios': reverse(1,'Tu oficio es «'+first.toLowerCase()+'». ¿Qué tarea te corresponde? ¿{lista}?');break
+    case 'extensiones': reverse(1,'Un archivo termina en '+first+'. ¿Qué formato indica? ¿{lista}?');break
+    case 'siglas': reverse(1,'En internet, ¿qué significa '+first+'? ¿{lista}?');break
+    case 'html': reverse(1,'En una página web, ¿para qué sirve la etiqueta <'+first+'>? ¿{lista}?');break
+    case 'servicios': reverse(1,'¿Por qué se conoce a '+first+'? ¿{lista}?');break
+    case 'acciones': reverse(1,'Seleccionas «'+first+'». ¿Qué puedes hacer? ¿{lista}?');break
+    case 'terminos': reverse(1,'¿Qué describe el término «'+first+'»? ¿{lista}?');break
+    case 'iso':reverse(1,'¿Qué código ISO de tres letras identifica a '+first+'?');break
+    case 'http':
+        reverse(1,'¿Cuál es el nombre en inglés del estado HTTP '+first+'?')
+        add('clase','¿Con qué cifra empieza el código HTTP para «'+name+'»?',first[0],['1','2','3','4','5'])
+        break
+    case 'montañas':
+        identify(1,'¿Qué lugar está en '+first+'? ¿')
+        break
+    case 'rios':
+        identify(1,'¿Por dónde pasa el río '+first+'? ¿')
+        break
+    case 'mundiales':
+    case 'champions':
+        if(id==='mundiales'){
+            add('anfitrión','¿Qué país o países organizaron el Mundial masculino de '+name+'?',4)
+            if(first) add('edición','¿En qué año fue campeón mundial '+first+' con '+third+' como entrenador? ¿{lista}?',0,rows.filter(r=>r[1]!==first||r[3]!==third).map(r=>r[0]))
+        }
+        if (answer===1 && second) add('final','En la edición de '+name+' '+second+' quedó en segundo lugar. ¿Quién ganó '+(id==='mundiales'?'el Mundial masculino':'la Champions masculina')+'?',1)
+        if (answer===2 && first) add('final','¿Qué equipo quedó segundo detrás de '+first+' en '+(id==='mundiales'?'el Mundial masculino':'la Champions masculina')+' de '+name+'?',2)
+        if (first && second && answer===3) add('final','En '+name+', '+first+' terminó por delante de '+second+'. '+(id==='mundiales'?'¿Quién dirigía al campeón mundial?':'¿En qué ciudad se disputó la final de Champions?'),3)
+        break
+    case 'clubes':
+        if (answer===2) shared(2,(x,y)=>'¿Qué ciudad comparten '+x+' y '+y+' como sede?')
+        if (answer===1) shared(1,(x,y)=>'¿De qué país son tanto '+x+' como '+y+'?')
+        if (answer===3) dates(3,'la fundación')
+        else identify(answer,'¿Qué club tiene sede en '+row[answer]+'? ¿')
+        break
+    case 'futbolistas':
+        if (answer===3) shared(3,(x,y)=>'¿En qué ciudad nacieron '+x+' y '+y+'?')
+        if (answer===1) shared(1,(x,y)=>'¿Qué selección representaron '+x+' y '+y+'?')
+        identify(answer,answer===1?'¿Quién jugó para la selección de '+first+'? ¿':answer===2?'¿Quién debutó en primera con '+second+'? ¿':'¿Quién nació en '+third+'? ¿')
+        break
+    case 'personajes':identify(1,'¿Quién se hizo célebre en el Perú por esta actividad: '+first+'? ¿');break
+    case 'lugares':identify(1,'Estás en '+first+'. ¿Qué sitio puedes visitar en ese departamento? ¿');break
+    case 'libertadores':identify(1,'¿En qué edición ganó la Copa Libertadores '+first+'? ¿');break
+    }
+    return forms
+}
+
+// Partimos de la baraja mezclada y priorizamos siempre las fichas no vistas.
+// Solo miramos unas pocas posiciones próximas, nunca toda la partida por ronda.
+function variedDeck(pool,count,seen) {
+    const result=[], used=new Set()
+    const fresh=pool.filter(c=>!seen.has(c.q))
+    const sorted=fresh.concat(pool.filter(c=>seen.has(c.q)))
+    const recent=[]
+    for(let i=0;i<Math.min(count,sorted.length);i++) {
+        const stop=Math.min(i+16, i<fresh.length?fresh.length:sorted.length)
+        let best=i, penalty=Infinity
+        for(let j=i;j<stop;j++) {
+            const candidate=sorted[j], data=questionData.get(candidate)
+            const topic=data?.row
+            const family=data?data.group.id+'-'+data.answer:candidate.kind
+            let score=0
+            for(let k=0;k<recent.length;k++) {
+                const prev=recent[k]
+                if(topic && topic===prev.topic) score+=40-k
+                if(family && family===prev.family && k<3) score+=6-2*k
+                if(candidate.a===prev.answer && k<3) score+=4-k
+            }
+            if(score<penalty) { best=j; penalty=score }
+            if(!score)break
+        }
+        ;[sorted[i],sorted[best]]=[sorted[best],sorted[i]]
+        const card=sorted[i], data=questionData.get(card)
+        let next=card
+        penalty=Infinity
+        for(const form of presentations(card)) {
+            const prompt=form.prompt||form.q
+            if(form.prompt && used.has(prompt))continue
+            const start=prompt.toLowerCase().split(/\s+/).slice(0,2).join(' ')
+            let score=Math.random()*3
+            for(let k=0;k<recent.length;k++) {
+                const prev=recent[k]
+                if(form.kind && form.kind===prev.kind) score+=k===0?80:7-k
+                if(form.a===prev.answer) score+=k===0?30:6-k
+                if(start===prev.start) score+=k===0?90:5-k
+            }
+            if(score<penalty) { next=form;penalty=score }
+        }
+        const prompt=next.prompt||next.q
+        used.add(prompt)
+        recent.unshift({topic:data?.row,family:data?data.group.id+'-'+data.answer:card.kind,
+            answer:next.a,kind:next.kind,start:prompt.toLowerCase().split(/\s+/).slice(0,2).join(' ')})
+        if(recent.length>6)recent.pop()
+        result.push(next)
+    }
+    return result
+}
 
 const fail=error=>{throw Error(error)}
 const clean=(s,n=22)=>typeof s==='string'?s.trim().slice(0,n):''
@@ -3530,7 +1565,7 @@ class Party extends Game {
  if(['team','cut','life'].includes(r.mode)&&b.players.filter(p=>p.online).length<2)fail('Se necesitan dos jugadores conectados')
  const all=this.list()
  if(!all.length)fail('Selecciona otra categoría o dificultad')
- this.cards=deck(all,{category:exports.defaults.category,rounds:all.length}).sort((a,b)=>Number(this.seen.has(a.q))-Number(this.seen.has(b.q))).slice(0,r.rounds)
+ this.cards=variedDeck(deck(all,{category:exports.defaults.category,rounds:all.length}),r.rounds,this.seen)
  if(this.cards.some(c=>this.seen.has(c.q)))all.forEach(c=>this.seen.delete(c.q))
  r.rounds=this.cards.length
  this.gold=r.golden?1+Math.floor(Math.random()*Math.max(1,r.rounds-(r.doubleLast?1:0))):0
@@ -3683,7 +1718,7 @@ function modify(room,g,user,m,host,t){
  return true}
  if(a==='name'&&p&&b.stage==='lobby'){const name=clean(m.name,18);if(name&&!b.players.some(x=>x.id!==p.id&&x.name===name))p.name=name;return}
  if(a==='report'&&['result','judge','read','open'].includes(b.stage)&&b.round&&turn&&(host||b.stage==='result')){
- const q=g.card.q;if(!room.reports.some(x=>x.q===q))room.reports.unshift({q,reason:clean(m.reason,90),by:p?.name||'Anfitrión'})
+ const q=g.card.q;if(!room.reports.some(x=>x.q===q))room.reports.unshift({q,prompt:g.card.prompt,reason:clean(m.reason,90),by:p?.name||'Anfitrión'})
  room.reports=room.reports.slice(0,35);return}
  if(!host){
  if(!p||!turn||b.paused!==undefined)return
@@ -3740,7 +1775,7 @@ exports.routes = routes;
 exports.describe = describe;
 exports.summarizePairs = summarizePairs;
 exports.google = 'stun:stun.l.google.com:19302';
-exports.build = 260;
+exports.build = 261;
 const alternate = 'stun:stun.cloudflare.com:3478';
 function readBuild(version) {
     return typeof version === 'number' && Number.isInteger(version) && version > 0 && version < 10000 ? version : undefined;
@@ -3914,47 +1949,6 @@ const questions_json_1 = __importDefault(require("./questions.json"));
 require("@fontsource/barlow-condensed/latin-900-italic.css");
 require("@fontsource-variable/nunito-sans");
 require("./style.css");
-const extra=[
-['Anime','¿Cómo se llama el cómic japonés?','Manga','Manhwa','Cómic franco-belga','Webtoon'],
-['Anime','¿Qué país es la cuna del anime?','Japón','Corea del Sur','China','India'],
-['Anime','¿Qué es un seiyū?','Actor de voz','Guionista','Dibujante','Productor'],
-['Anime','¿Qué término designa la canción de apertura de un anime?','Opening','Ending','OVA','Omake'],
-['Anime','¿Qué estudio produjo El viaje de Chihiro?','Studio Ghibli','Madhouse','Bones','Trigger'],
-['Anime','¿Qué significa el género mecha?','Robots y máquinas','Deportes','Cocina','Misterio'],
-['Anime','¿Qué significa isekai en español?','Otro mundo','Vida cotidiana','Futuro','Héroe'],
-['Anime','¿Qué director creó la película Your Name?','Makoto Shinkai','Mamoru Hosoda','Satoshi Kon','Isao Takahata'],
-['Anime','¿Qué es un episodio de relleno en una adaptación?','Contenido añadido a la historia original','El capítulo final','Un avance','Un doblaje'],
-['Anime','¿Qué término japonés describe la animación de movimiento muy elaborado?','Sakuga','Shōjo','Josei','Omake'],
-['Fútbol','¿Cuántos jugadores tiene cada equipo en cancha al comenzar un partido reglamentario completo?','11','9','10','12'],
-['Fútbol','¿Cuántos minutos dura el tiempo reglamentario de un partido adulto sin añadidos?','90','60','80','100'],
-['Fútbol','¿Qué tarjeta indica expulsión?','Roja','Verde','Amarilla','Azul'],
-['Fútbol','¿A cuántos metros del arco está el punto penal?','11','10','12','9'],
-['Fútbol','¿Qué país ganó el Mundial masculino de 2022?','Argentina','Francia','Brasil','Alemania'],
-['Fútbol','¿Qué selección ganó el primer Mundial masculino en 1930?','Uruguay','Brasil','Argentina','Italia'],
-['Fútbol','¿Qué jugador peruano es apodado el Depredador?','Paolo Guerrero','Claudio Pizarro','Jefferson Farfán','Teófilo Cubillas'],
-['Fútbol','¿Qué selección ganó la Eurocopa masculina de 2016?','Portugal','España','Italia','Alemania'],
-['Fútbol','¿Qué club ganó la primera Copa Libertadores en 1960?','Peñarol','Boca Juniors','Santos','Olimpia'],
-['Fútbol','¿Quién marcó el gol de la final del Mundial masculino de 2010?','Andrés Iniesta','David Villa','Xavi','Fernando Torres'],
-['Internet','¿Qué significa el emoji de un corazón en muchas redes sociales?','Me gusta','Bloquear','Silenciar','Descargar'],
-['Internet','¿Qué símbolo se usa para iniciar un hashtag?','#','@','&','%'],
-['Internet','¿Qué es un meme de internet?','Una idea que se comparte y transforma','Un antivirus','Una conexión','Un dominio'],
-['Internet','¿Cómo se llama una emisión de video en directo?','Streaming en vivo','Pódcast grabado','Blog','Foro'],
-['Internet','¿Qué significan las siglas DM en redes sociales?','Mensaje directo','Dato móvil','Descarga manual','Dominio mayor'],
-['Internet','¿Qué formato de imagen animada tiene tres letras y comienza por G?','GIF','PNG','JPG','SVG'],
-['Internet','¿En qué año se publicó el primer video de YouTube?','2005','2003','2007','2009'],
-['Internet','¿Cómo se tituló el primer video de YouTube?','Me at the zoo','Hello world','My first video','Welcome'],
-['Internet','¿Qué significa AMA en una entrevista abierta en Reddit?','Ask Me Anything','All My Answers','A Media App','Another Music Album'],
-['Internet','¿Qué término describe una broma que redirige a un videoclip de Rick Astley?','Rickroll','Clickwrap','Baitcast','Doomscrolling']
-].map(([category,q,a,...wrong],i)=>({category,q,a,wrong,hint:'Empieza por '+a[0]+' y tiene '+a.length+' caracteres.',level:Math.floor(i%10/4)}))
-const visuals=[
-['🇵🇪','Perú'],['🇯🇵','Japón'],['🇧🇷','Brasil'],['🇨🇦','Canadá'],['🇺🇾','Uruguay'],['🇰🇷','Corea del Sur'],['🇬🇷','Grecia'],['🇿🇦','Sudáfrica'],['🇳🇵','Nepal'],['🇧🇹','Bután'],
-['♞','Caballo'],['♜','Torre'],['♝','Alfil'],['♛','Reina'],['♚','Rey'],['♟','Peón'],
-['⚡ PULSO','Pulso'],['♻','Reciclaje'],['☮','Paz'],['☢','Radiactividad'],['☣','Riesgo biológico']]
-visuals.forEach(([image,a],i)=>{
- const group=i<10?0:i<16?1:2;
- const wrong=visuals.filter((v,k)=>k!==i&&(k<10?0:k<16?1:2)===group).slice(0,3).map(v=>v[1])
- extra.push({category:'Visuales',image:i===16?'logo':image,q:['¿A qué país pertenece esta bandera?','¿Qué pieza de ajedrez muestra esta silueta?','¿Qué representa este símbolo?'][group],a,wrong,hint:'Tiene '+a.length+' letras.',level:i%3})
-})
 const modes={classic:'Clásico',life:'Muerte súbita',team:'Equipos',clock:'Contrarreloj',bet:'Apuesta',cut:'Eliminación'}
 const descriptions={classic:'Gana quien sume más puntos.',life:'Tres vidas. Un error o una salida en falso cuesta una vida. Gana el último en pie.',team:'Dos equipos equilibrados por orden de entrada. Se suman los puntos de sus integrantes.',clock:'Consigue más puntos antes de que acabe el tiempo o se agoten las rondas.',bet:'Arriesga hasta 3 de tus puntos antes de cada pregunta. Si aciertas sumas la apuesta. Si no, la pierdes.',cut:'Cada cinco rondas sale quien tenga menos puntos. Si hay empate, sale quien tenga menos aciertos o peor tiempo medio.'}
 const avatars=['🦊','🐼','🐸','🐯','🐙','🦁','🐱','🦉','🐨','🐧','🐵','🦄']
@@ -3967,7 +1961,6 @@ const badges2=[
  ['Cometa','M15 27 L35 5 L55 27 L35 49 Z M35 5 V49 Q48 54 35 65 M15 27 H55'],
  ['Ancla','M35 20 V59 M21 30 H49 M9 40 Q35 77 61 40 M9 40 V51 M61 40 V51 M27 13 A8 8 0 1 0 43 13 A8 8 0 1 0 27 13']
 ]
-badges2.forEach(([a],i)=>extra.push({category:'Visuales',q:'¿Qué representa este logotipo?',a,wrong:badges2.map(x=>x[0]).filter(x=>x!==a),image:'badge'+i,level:0,hint:'Empieza por '+a[0]}))
 
 const teamName=['Coral','Turquesa']
 
@@ -3992,7 +1985,14 @@ class Direct {
  get error(){return this.connected?this.issue:this.net.status}
  refresh(redraw=true){
  const n=this.net
- if(!n||n.stopped)return
+ if(!n)return
+ if(n.terminal){
+  clearTimeout(this.openTimer)
+  this.b=this.game.b=undefined
+  if(redraw)this.notify()
+  return
+ }
+ if(n.stopped)return
  this.b=this.game.b=this.host?game_ts_1.stateFor(n.game,{id:'host'},true,false,n.room):n.b
  clearTimeout(this.openTimer)
  const view=this.b
@@ -4088,7 +2088,7 @@ function TVLink({r,b}){
 function Reports({r,b}){
  return popupBody('Preguntas reportadas · '+b.reports.length,[
  !b.reports.length&&H('p',{children:'No hay preguntas reportadas.'}),
- ...b.reports.map(x=>H('div',{children:[H('b',{children:x.q}),H('p',{children:x.by+' · '+x.reason}),button('Excluir en próximas salas',()=>{saveLocal('blocked',JSON.stringify([...new Set([...stored('blocked',[]),x.q])]));r.call('dismiss',{q:x.q})}),button('Descartar',()=>r.call('dismiss',{q:x.q}),'plain')]},x.q)),
+ ...b.reports.map(x=>H('div',{children:[H('b',{children:x.prompt||x.q}),H('p',{children:x.by+' · '+x.reason}),button('Excluir en próximas salas',()=>{saveLocal('blocked',JSON.stringify([...new Set([...stored('blocked',[]),x.q])]));r.call('dismiss',{q:x.q})}),button('Descartar',()=>r.call('dismiss',{q:x.q}),'plain')]},x.q)),
  button('Restablecer preguntas excluidas',e=>{saveLocal('blocked','[]');e.currentTarget.textContent='Restablecidas'},'plain')])
 }
 function Report({r}){
@@ -4509,6 +2509,92 @@ function Offline({exit}) {
         scores,btn('Salir',()=>{if(quick||confirm('¿Salir y borrar los puntos?'))back()},'plain'))
 }
 
+// El QR solo puede aportar un código. Nunca abrimos la URL leída.
+function roomFromQR(text, here=location.href) {
+    try {
+        const url=new URL(text), base=new URL(here)
+        const official=url.origin==='https://blacknoir01.github.io' && url.pathname==='/pulso/'
+        if(!official && (url.origin!==base.origin || url.pathname!==base.pathname))return ''
+        if(!['http:','https:'].includes(url.protocol) || url.username || url.password || url.hash)return ''
+        const codes=url.searchParams.getAll('sala')
+        const code=codes[0]?.toUpperCase()||''
+        return codes.length===1 && valid(code)?code:''
+    } catch { return '' }
+}
+
+function ScanRoom({close,found}) {
+    const video=R.useRef(null)
+    const [message,tell]=R.useState('Solicitando acceso a la cámara…')
+    const [failed,fail]=R.useState(false)
+    R.useEffect(()=>{
+        const player=video.current
+        let stream,timer,done=false
+        const stop=()=>{
+            done=true
+            clearTimeout(timer)
+            stream?.getTracks().forEach(track=>track.stop())
+            player.srcObject=null
+        }
+        const exit=()=>{stop();close()}
+        const hide=()=>{if(document.hidden)exit()}
+        document.addEventListener('visibilitychange',hide)
+        window.addEventListener('pagehide',exit)
+        function error(e){
+            if(done)return
+            stop()
+            fail(true)
+            tell(e?.name==='NotAllowedError'?'No hay permiso para usar la cámara. Puedes habilitarlo en el navegador o escribir el código.':
+                'No se pudo usar la cámara. Escribe el código de seis caracteres de la sala.')
+        }
+        async function open(){
+            try {
+                if(!navigator.mediaDevices?.getUserMedia)return error()
+                stream=await navigator.mediaDevices.getUserMedia({
+                    video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false
+                })
+                if(done)return stop()
+                stream.getVideoTracks()[0].onended=()=>error()
+                player.srcObject=stream
+                await Promise.all([player.play(),import('./jsQR.js?v=2611')])
+                if(done)return
+                const canvas=document.createElement('canvas')
+                canvas.width=canvas.height=480
+                const ctx=canvas.getContext('2d',{willReadFrequently:true})
+                const guide='Centra el QR de la sala en el recuadro.'
+                tell(guide)
+                const read=()=>{
+                    if(done)return
+                    try {
+                        const w=player.videoWidth,h=player.videoHeight,size=Math.min(w,h)
+                        if(size && player.readyState>=2) {
+                            ctx.drawImage(player,(w-size)/2,(h-size)/2,size,size,0,0,480,480)
+                            const qr=window.jsQR(ctx.getImageData(0,0,480,480).data,480,480,{inversionAttempts:'dontInvert'})
+                            if(qr){
+                                const code=roomFromQR(qr.data)
+                                if(code){stop();found(code);return}
+                                tell('Usa el QR para jugadores que muestra el anfitrión.')
+                            }
+                        }
+                        timer=setTimeout(read,200)
+                    }catch(e){error(e)}
+                }
+                read()
+            }catch(e){error(e)}
+        }
+        open()
+        return ()=>{
+            document.removeEventListener('visibilitychange',hide)
+            window.removeEventListener('pagehide',exit)
+            stop()
+        }
+    },[])
+    return H(Modal,{title:'Escanear QR',close,children:[
+        H('video',{ref:video,className:'qrPreview',hidden:failed,playsInline:true,muted:true,'aria-label':'Vista de la cámara'}),
+        H('p',{role:'status',children:message}),
+        button('Escribir el código',close,'plain')
+    ]})
+}
+
 const categories = [game_ts_1.defaults.category, ...new Set(questions_json_1.default.map(q => q.category))];
 const lengths = [5, 10, 15], seconds = [5, 10, 15, 30, 60], ties = [0, 10, 15, 30, 50], penalties = [0, 1, 2];
 const invite = new URLSearchParams(location.search).get('sala')?.toUpperCase() || '';
@@ -4553,7 +2639,7 @@ function Modal({ title, close, children }) {
     else
         d.setAttribute('open', ''); }, []);
     return (0, jsx_runtime_1.jsx)("dialog", { ref: ref, onCancel: close, "aria-label": title, onClick: e => { if (e.target === ref.current)
-            close(); }, children: (0, jsx_runtime_1.jsxs)("div", { className: "stack", children: [(0, jsx_runtime_1.jsxs)("div", { className: "row", children: [(0, jsx_runtime_1.jsx)("h2", { children: title }), (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": "Cerrar", onClick: close, children: (0, jsx_runtime_1.jsx)(lucide_react_1.X, {}) })] }), children] }) });
+            close(); }, children: (0, jsx_runtime_1.jsxs)("div", { className: "stack", children: [(0, jsx_runtime_1.jsxs)("div", { className: "row", children: [(0, jsx_runtime_1.jsx)("h2", { children: title }), (0, jsx_runtime_1.jsx)("button", { type:"button", className: "icon", "aria-label": "Cerrar", onClick: close, children: (0, jsx_runtime_1.jsx)(lucide_react_1.X, {}) })] }), children] }) });
 }
 function Choices({ values, value, set, suffix = '', prefix = '' }) {
     return (0, jsx_runtime_1.jsx)("div", { className: "choices", children: values.map(v => (0, jsx_runtime_1.jsxs)("button", { type: "button", "aria-pressed": v === value, onClick: () => set(v), children: values===seconds && v===60 ? '1 min' : [v ? prefix : '', v, suffix] }, v)) });
@@ -4572,16 +2658,27 @@ function HostAccess({net, lobby}) {
             onClick:()=>net.resume(),children:'Recuperar acceso'})
     ]});
 }
-function Home({ start }) {
+function Home({ start,notice }) {
+    const [scanning,scan]=R.useState(false)
+    const [scanned,confirmCode]=R.useState(false)
+    const codeInput=R.useRef(null),nameInput=R.useRef(null)
+    const onRead=value=>{
+        setCode(value)
+        confirmCode(true)
+        scan(false)
+        requestAnimationFrame(()=> (name.trim()?codeInput:nameInput).current?.focus())
+    }
     const [offline,local]=R.useState(false)
     const [join, switchTo] = (0, react_1.useState)(!!location.search&&!!invite);
     const [rules] = (0, react_1.useState)(preferences);
-    const [code, setCode] = (0, react_1.useState)(invite.slice(0, 6)), [name, setName] = (0, react_1.useState)((0, net_ts_1.read)('name'));
+    const [code, setCode] = (0, react_1.useState)(location.search?invite.slice(0, 6):''), [name, setName] = (0, react_1.useState)((0, net_ts_1.read)('name'));
     if(offline)return H(Offline,{exit:()=>local(false)})
-    return (0, jsx_runtime_1.jsxs)("main", { className: "home", children: [(0, jsx_runtime_1.jsxs)("section", { className: "hero", children: [(0, jsx_runtime_1.jsxs)("h1", { children: ["\u00A1Pulsa ", (0, jsx_runtime_1.jsx)("em", { children: "primero!" })] }), (0, jsx_runtime_1.jsx)("img", { src: "./buzzer.svg", alt: "", draggable: "false" })] }), (0, jsx_runtime_1.jsxs)("section", { className: "setup", children: [(0, jsx_runtime_1.jsx)("div", { className: "card stack", children: !join ? (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)("h2", { children: "\u00BFC\u00F3mo quieres jugar?" }), (0, jsx_runtime_1.jsxs)("button", { className: "primary", onClick: () => start(rules), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Crown, {}), "Crear sala"] }), (0, jsx_runtime_1.jsxs)("button", { className: "join", onClick: () => switchTo(true), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Users, {}), "Unirme a una sala"] }),H("button",{className:"localEntry",onClick:()=>local(true),children:[H(lucide_react_1.Gamepad2,{}),"Jugar sin conexión"]}),H(InstallPulso,{})] }) : (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)("div", { className: "row", children: [(0, jsx_runtime_1.jsx)("h2", { children: "Unirme a la sala" }), (0, jsx_runtime_1.jsx)("button", { className: "plain", onClick: () => switchTo(false), children: "Volver" })] }), (0, jsx_runtime_1.jsxs)("form", { className: "stack", onSubmit: e => { e.preventDefault(); if (valid(code) && name.trim()) {
+    return (0, jsx_runtime_1.jsxs)("main", { className: "home", children: [(0, jsx_runtime_1.jsxs)("section", { className: "hero", children: [(0, jsx_runtime_1.jsxs)("h1", { children: ["\u00A1Pulsa ", (0, jsx_runtime_1.jsx)("em", { children: "primero!" })] }), (0, jsx_runtime_1.jsx)("img", { src: "./buzzer.svg", alt: "", draggable: "false" })] }), (0, jsx_runtime_1.jsxs)("section", { className: "setup", children: [(0, jsx_runtime_1.jsx)("div", { className: "card stack", children: !join ? (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [notice&&H("p",{role:"status",className:"endNotice",children:notice}),(0, jsx_runtime_1.jsx)("h2", { children: "\u00BFC\u00F3mo quieres jugar?" }), (0, jsx_runtime_1.jsxs)("button", { className: "primary", onClick: () => start(rules), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Crown, {}), "Crear sala"] }), (0, jsx_runtime_1.jsxs)("button", { className: "join", onClick: () => switchTo(true), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Users, {}), "Unirme a una sala"] }),H("button",{className:"localEntry",onClick:()=>local(true),children:[H(lucide_react_1.Gamepad2,{}),"Jugar sin conexión"]}),H(InstallPulso,{})] }) : (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)("div", { className: "row", children: [(0, jsx_runtime_1.jsx)("h2", { children: "Unirme a la sala" }), (0, jsx_runtime_1.jsx)("button", { className: "plain", onClick: () => switchTo(false), children: "Volver" })] }), (0, jsx_runtime_1.jsxs)("form", { className: "stack", onSubmit: e => { e.preventDefault(); if (valid(code) && name.trim()) {
                                         (0, net_ts_1.save)('name', name.trim());
                                         start(rules, code, name.trim());
-                                    } }, children: [(0, jsx_runtime_1.jsxs)("label", { children: [(0, jsx_runtime_1.jsxs)("span", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.UserRound, {}), "Tu nombre"] }), (0, jsx_runtime_1.jsx)("input", { required: true, maxLength: 18, placeholder: "Escribe tu nombre", value: name, onChange: e => setName(e.target.value), autoComplete: "nickname" })] }), (0, jsx_runtime_1.jsxs)("label", { children: [(0, jsx_runtime_1.jsxs)("span", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Gamepad2, {}), "C\u00F3digo de sala"] }), (0, jsx_runtime_1.jsx)("input", { className: "code", "aria-describedby":"codeHelp", required: true, maxLength: 6, placeholder: "ABC123", autoCapitalize: "characters", autoComplete: "off", spellCheck: "false", value: code, onChange: e => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6)) })] }), (0, jsx_runtime_1.jsx)("p", { id:"codeHelp", className: "muted", children: code && !valid(code) ? 'Usa 6 letras o números, sin I, O, 0 ni 1.' : 'Pide el código de 6 caracteres al anfitrión.' }), (0, jsx_runtime_1.jsxs)("button", { className: "primary", disabled: !valid(code) || !name.trim(), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Gamepad2, {}), "Unirme a la sala"] })] })] }) })] })] });
+                                    } }, children: [(0, jsx_runtime_1.jsxs)("label", { children: [(0, jsx_runtime_1.jsxs)("span", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.UserRound, {}), "Tu nombre"] }), (0, jsx_runtime_1.jsx)("input", { required: true, maxLength: 18, ref:nameInput, placeholder: "Escribe tu nombre", value: name, onChange: e => setName(e.target.value), autoComplete: "nickname" })] }), (0, jsx_runtime_1.jsxs)("label", { children: [(0, jsx_runtime_1.jsxs)("span", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Gamepad2, {}), "C\u00F3digo de sala"] }), (0, jsx_runtime_1.jsx)("input", { className: "code", ref:codeInput, "aria-describedby":"codeHelp", required: true, maxLength: 6, placeholder: "ABC123", autoCapitalize: "characters", autoComplete: "off", spellCheck: "false", value: code, onChange: e => {confirmCode(false);setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6))} })] }), (0, jsx_runtime_1.jsx)("p", { id:"codeHelp" , className: "muted", role:'status',children: scanned?'Código leído. Revisa tu nombre para entrar.':code && !valid(code) ? 'Usa 6 letras o números, sin I, O, 0 ni 1.' : 'Pide el código de 6 caracteres al anfitrión.' }),
+        button([H('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,'aria-hidden':true,children:H('path',{d:'M3 3h6v6H3z M15 3h6v6h-6z M3 15h6v6H3z M14 14h3v3h4v4 M14 19v3 M21 12v2'})}),'Escanear QR'],()=>scan(true),'scanButton'),
+        scanning&&H(ScanRoom,{close:()=>scan(false),found:onRead}), (0, jsx_runtime_1.jsxs)("button", { className: "primary", disabled: !valid(code) || !name.trim(), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Gamepad2, {}), "Unirme a la sala"] })] })] }) })] })] });
 }
 function capacity(c){return questions_json_1.default.filter(x=>c===categories[0]||x.category===c).length}
 function Bars({ ms }) {
@@ -4792,14 +2889,22 @@ function App() {
     const [r, enter] = (0, react_1.useState)(null), [, paint] = (0, react_1.useState)(0);
     const [sound, mute] = (0, react_1.useState)((0, net_ts_1.read)('sound') !== 'off');
     const [modal, show] = (0, react_1.useState)('');
+    const [notice,setNotice]=R.useState('')
     const start = (rules, code = '', name = '') => {
+        setNotice('')
         if (code && location.protocol !== "file:")
-            history.replaceState({}, '', location.pathname + '?sala=' + code + '&v=' + ice_ts_1.build+(watchTV?'#tv='+watchTV:''));
+            history.replaceState({}, '', location.pathname + '?sala=' + code + '&v=' + ice_ts_1.build+(location.hash.startsWith('#tv=')?location.hash:''));
         enter(new Direct(rules, () => paint(i => i + 1), code, name));
     };
     (0, react_1.useEffect)(() => { window.scrollTo(0, 0); }, [r?.b?.stage, r?.b?.round]);
     const leave = () => { r?.stop(); enter(null); show(''); if (location.protocol !== 'file:')
         history.replaceState({}, '', location.pathname); };
+    R.useEffect(()=>{
+        if(r?.net.terminal){
+            setNotice(r.net.status||'La sala se cerró.')
+            leave()
+        }
+    },[r,r?.net.terminal]);
     (0, react_1.useLayoutEffect)(() => {
         const restored=invite?null:JSON.parse(sessionStorage.getItem('hostRoom')||'null')
         if (valid(invite)) start(preferences(),invite,readLocal('name'))
@@ -4868,8 +2973,8 @@ function App() {
         if (b?.stage === 'result')
             tone(b.winner ? 1120 : 240, .28);
     }, [b?.stage, b?.active,b?.preparing,b?.gate]);
-    return (0, jsx_runtime_1.jsxs)("div", { className: "app", children: [(0, jsx_runtime_1.jsxs)("header", { children: [(0, jsx_runtime_1.jsxs)("div", { className: "brand", children: [(0, jsx_runtime_1.jsx)("img", { src: "./bolt.svg", alt: "" }), "Pulso",jsx_runtime_1.jsx("span",{className:"versionTag",children:"v2.6"})] }), (0, jsx_runtime_1.jsxs)("div", { className: "tools", children: [jsx_runtime_1.jsx(Fullscreen,{}), r && (0, jsx_runtime_1.jsx)("strong", { className: "roomcode", children: r.code }), (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": sound ? 'Silenciar' : 'Activar sonido', onClick: () => { unlock(); (0, net_ts_1.save)('sound', sound ? 'off' : 'on'); mute(!sound); if (!sound)
-                                    tone(700); }, children: sound ? (0, jsx_runtime_1.jsx)(lucide_react_1.Volume2, {}) : (0, jsx_runtime_1.jsx)(lucide_react_1.VolumeX, {}) }), (0, jsx_runtime_1.jsxs)("button", { className: "help", "aria-label": "C\u00F3mo jugar", onClick: () => show('help'), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.CircleHelp, {}), (0, jsx_runtime_1.jsx)("span", { children: "C\u00F3mo jugar" })] }), r && (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": "Salir de la sala", onClick: () => r.connected ? show('leave') : leave(), children: (0, jsx_runtime_1.jsx)(lucide_react_1.LogOut, {}) })] })] }), !r ? (0, jsx_runtime_1.jsx)(Home, { start: start }) : !b || !r.connected ? H(ConnectionView_tsx_1.ConnectionView,{r:r.net,leave}) : (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [r.host && H(HostAccess,{net:r.net,lobby:b.stage==='lobby'}),r.error&&H('div',{className:'warning',children:r.error}),b.spectator&&b.stage==='lobby'?H(Scene,{r,b}):b.stage === 'lobby' ? (0, jsx_runtime_1.jsx)(Lobby, { r: r, b: b }) : (0, jsx_runtime_1.jsx)(Round, { r: r, b: b })] }), modal === 'help' && (0, jsx_runtime_1.jsxs)(Modal, { title: "C\u00F3mo jugar", close: () => show(''), children: [(0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Crown, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Crea una sala." }), " Comparte el QR o el c\u00F3digo y ajusta las reglas. Para reducir el retraso, usen la misma red Wi-Fi."] }), (0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Hand, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Espera la se\u00F1al." }), " El anfitri\u00F3n lee la pregunta. Toca el pulsador cuando la pantalla se ponga verde. Si te adelantas, pierdes el turno y se aplica la penalizaci\u00F3n."] }), (0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Zap, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Responde en voz alta." }), " Quien pulsa primero responde primero. Pide el comodín en voz alta. El anfitrión lo selecciona y el reloj se pausa mientras elige. El anfitrión lee las alternativas. La llamada da 45 segundos para consultar a alguien y luego sigue el tiempo restante."] }), (0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Trophy, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Suma puntos." }), " El anfitri\u00F3n marca \u00ABCorrecto\u00BB para sumar 2 puntos (1 con comodín) o \u00ABSiguiente\u00BB para pasar al siguiente. Si se acaba el tiempo, el turno pasa solo."] }), (0, jsx_runtime_1.jsx)("p", { className: "muted", children: 'Pulso prioriza la conexión directa con el anfitrión. Mantén su pantalla encendida y Pulso en primer plano. Necesitan internet para conectar.' }), H(Theme,{}), H('p',{children:'Los tiempos de pulsación dependen de la conexión. El robo se activa durante tres segundos tras un fallo. Si hay empate al final, solo juegan los líderes.'}), (0, jsx_runtime_1.jsx)("button", { className: "primary", onClick: () => show(''), children: "Entendido" })] }), modal === 'leave' && (0, jsx_runtime_1.jsxs)(Modal, { title: r?.host ? '¿Cerrar la sala?' : '¿Salir de la sala?', close: () => show(''), children: [(0, jsx_runtime_1.jsx)("p", { children: r?.host ? 'Todos se desconectarán y se perderá el marcador.' : 'Puedes volver con el mismo navegador y código mientras la sala siga abierta.' }), (0, jsx_runtime_1.jsx)("button", { className: "primary", onClick: leave, children: r?.host ? 'Cerrar sala' : 'Salir' }), (0, jsx_runtime_1.jsx)("button", { onClick: () => show(''), children: "Cancelar" })] })] });
+    return (0, jsx_runtime_1.jsxs)("div", { className: "app", children: [(0, jsx_runtime_1.jsxs)("header", { children: [(0, jsx_runtime_1.jsxs)("div", { className: "brand", children: [(0, jsx_runtime_1.jsx)("img", { src: "./bolt.svg", alt: "" }), "Pulso",jsx_runtime_1.jsx("span",{className:"versionTag",children:"v2.61"})] }), (0, jsx_runtime_1.jsxs)("div", { className: "tools", children: [jsx_runtime_1.jsx(Fullscreen,{}), r && (0, jsx_runtime_1.jsx)("strong", { className: "roomcode", children: r.code }), (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": sound ? 'Silenciar' : 'Activar sonido', onClick: () => { unlock(); (0, net_ts_1.save)('sound', sound ? 'off' : 'on'); mute(!sound); if (!sound)
+                                    tone(700); }, children: sound ? (0, jsx_runtime_1.jsx)(lucide_react_1.Volume2, {}) : (0, jsx_runtime_1.jsx)(lucide_react_1.VolumeX, {}) }), (0, jsx_runtime_1.jsxs)("button", { className: "help", "aria-label": "C\u00F3mo jugar", onClick: () => show('help'), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.CircleHelp, {}), (0, jsx_runtime_1.jsx)("span", { children: "C\u00F3mo jugar" })] }), r && (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": "Salir de la sala", onClick: () => r.connected ? show('leave') : leave(), children: (0, jsx_runtime_1.jsx)(lucide_react_1.LogOut, {}) })] })] }), !r ? (0, jsx_runtime_1.jsx)(Home, { start,notice }) : !b || !r.connected ? H(ConnectionView_tsx_1.ConnectionView,{r:r.net,leave}) : (0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [r.host && H(HostAccess,{net:r.net,lobby:b.stage==='lobby'}),r.error&&H('div',{className:'warning',children:r.error}),b.spectator&&b.stage==='lobby'?H(Scene,{r,b}):b.stage === 'lobby' ? (0, jsx_runtime_1.jsx)(Lobby, { r: r, b: b }) : (0, jsx_runtime_1.jsx)(Round, { r: r, b: b })] }), modal === 'help' && (0, jsx_runtime_1.jsxs)(Modal, { title: "C\u00F3mo jugar", close: () => show(''), children: [(0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Crown, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Crea una sala." }), " Comparte el QR o el c\u00F3digo y ajusta las reglas. Para reducir el retraso, usen la misma red Wi-Fi."] }), (0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Hand, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Espera la se\u00F1al." }), " El anfitri\u00F3n lee la pregunta. Toca el pulsador cuando la pantalla se ponga verde. Si te adelantas, pierdes el turno y se aplica la penalizaci\u00F3n."] }), (0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Zap, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Responde en voz alta." }), " Quien pulsa primero responde primero. Pide el comodín en voz alta. El anfitrión lo selecciona y el reloj se pausa mientras elige. El anfitrión lee las alternativas. La llamada da 45 segundos para consultar a alguien y luego sigue el tiempo restante."] }), (0, jsx_runtime_1.jsxs)("p", { children: [(0, jsx_runtime_1.jsx)(lucide_react_1.Trophy, {}), " ", (0, jsx_runtime_1.jsx)("strong", { children: "Suma puntos." }), " El anfitri\u00F3n marca \u00ABCorrecto\u00BB para sumar 2 puntos (1 con comodín) o \u00ABSiguiente\u00BB para pasar al siguiente. Si se acaba el tiempo, el turno pasa solo."] }), (0, jsx_runtime_1.jsx)("p", { className: "muted", children: 'Pulso prioriza la conexión directa con el anfitrión. Mantén su pantalla encendida y Pulso en primer plano. Necesitan internet para conectar.' }), H(Theme,{}), H('p',{children:'Los tiempos de pulsación dependen de la conexión. El robo se activa durante tres segundos tras un fallo. Si hay empate al final, solo juegan los líderes.'}), (0, jsx_runtime_1.jsx)("button", { className: "primary", onClick: () => show(''), children: "Entendido" })] }), modal === 'leave' && (0, jsx_runtime_1.jsxs)(Modal, { title: r?.host ? '¿Cerrar la sala?' : '¿Salir de la sala?', close: () => show(''), children: [(0, jsx_runtime_1.jsx)("p", { children: r?.host ? 'Todos se desconectarán y se perderá el marcador.' : 'Puedes volver con el mismo navegador y código mientras la sala siga abierta.' }), (0, jsx_runtime_1.jsx)("button", { className: "primary", onClick: leave, children: r?.host ? 'Cerrar sala' : 'Salir' }), (0, jsx_runtime_1.jsx)("button", { onClick: () => show(''), children: "Cancelar" })] })] });
 }
 
 function ReportTool({r,b}){return H(Tool,{title:'Reportadas · '+b.reports.length,icon:H(lucide_react_1.Flag,{}),help:'Revisa las preguntas reportadas. Puedes excluirlas de próximas salas en este dispositivo.',children:H(Reports,{r,b})})}
@@ -5523,6 +3628,8 @@ class Room {
     }
     fail(reason) {
         this.terminal = true;
+        this.board = undefined;
+        this.busy = false;
         this.connected = false;
         this.failures = [];
         this.stop();
@@ -5970,4 +4077,4 @@ function runProbe(report, opts, hidden = () => document.hidden) {
 }
 
 };
-require("./main.tsx")})({"react":F,"react/jsx-runtime":m,"react-dom/client":Hb,"qrcode.react":{QRCodeSVG:sf},"peerjs":{Peer:Br},"lucide-react":{Activity:c0,Check:Gl,ChevronDown:Q1,CircleHelp:G1,Copy:Ur,Crown:o0,Flag:f0,Gamepad2:kl,Hand:K1,Layers3:$1,LoaderCircle:d0,LogOut:W1,Pencil:t2,Play:a2,Radio:l2,RotateCcw:Ko,Share2:u2,Shuffle:o2,Signal:Do,SlidersHorizontal:h2,Timer:m2,TriangleAlert:y2,Trophy:Jo,UserMinus:S2,UserRound:_2,Users:h0,Volume2:x2,VolumeX:M2,WifiOff:N2,Wifi:$o,X:z2,Zap:Io},"./questions.json":[{"category": "Perú", "q": "¿Cuál es la capital de la región de Loreto?", "a": "Iquitos", "wrong": ["Pucallpa", "Tarapoto", "Moyobamba"], "hint": "Se llega por río o por avión desde Lima.", "level": 2}, {"category": "Perú", "q": "¿Qué civilización construyó Machu Picchu?", "a": "La inca", "wrong": ["La moche", "La nazca", "La chimú"], "hint": "Su imperio se llamó Tahuantinsuyo.", "level": 0}, {"category": "Perú", "q": "¿En qué región está la ciudadela de Chan Chan?", "a": "La Libertad", "wrong": ["Lambayeque", "Piura", "Áncash"], "hint": "Su capital es Trujillo.", "level": 2}, {"category": "Perú", "q": "¿Qué moneda se usa actualmente en el Perú?", "a": "El sol", "wrong": ["El peso", "El real", "El sucre"], "hint": "También da nombre a una estrella.", "level": 0}, {"category": "Perú", "q": "¿Qué escritor peruano ganó el Nobel de Literatura en 2010?", "a": "Mario Vargas Llosa", "wrong": ["César Vallejo", "Julio Ramón Ribeyro", "Alfredo Bryce Echenique"], "hint": "Escribió La ciudad y los perros.", "level": 1}, {"category": "Perú", "q": "¿Qué país comparte el lago Titicaca con el Perú?", "a": "Bolivia", "wrong": ["Chile", "Brasil", "Ecuador"], "hint": "Su sede de gobierno es La Paz.", "level": 0}, {"category": "Perú", "q": "¿Qué animal aparece en la parte superior izquierda del escudo peruano, visto de frente?", "a": "La vicuña", "wrong": ["La llama", "La alpaca", "La taruca"], "hint": "Es un camélido silvestre de lana muy fina.", "level": 0}, {"category": "Perú", "q": "¿A qué ciudad peruana se le llama la Ciudad Blanca?", "a": "Arequipa", "wrong": ["Cusco", "Trujillo", "Ayacucho"], "hint": "Está al pie del Misti.", "level": 0}, {"category": "Perú", "q": "¿En qué mes se celebra el Inti Raymi en Cusco?", "a": "Junio", "wrong": ["Julio", "Mayo", "Agosto"], "hint": "Coincide con el inicio del invierno austral.", "level": 2}, {"category": "Perú", "q": "¿Qué dos colores tiene la bandera peruana?", "a": "Rojo y blanco", "wrong": ["Rojo y amarillo", "Blanco y azul", "Verde y blanco"], "hint": "Un color se repite en los extremos y el otro ocupa el centro.", "level": 0}, {"category": "Perú", "q": "¿Qué río cruza el centro histórico de Lima?", "a": "El Rímac", "wrong": ["El Chillón", "El Mantaro", "El Santa"], "hint": "Su nombre significa hablador.", "level": 1}, {"category": "Perú", "q": "¿Qué tubérculo es la base de la causa limeña?", "a": "La papa", "wrong": ["La yuca", "El camote", "El olluco"], "hint": "Se suele usar la variedad amarilla.", "level": 0}, {"category": "Perú", "q": "¿Qué océano baña las costas del Perú?", "a": "El Pacífico", "wrong": ["El Atlántico", "El Índico", "El Ártico"], "hint": "Su nombre alude a la calma.", "level": 0}, {"category": "Perú", "q": "¿Cuál es la montaña más alta del Perú?", "a": "El Huascarán", "wrong": ["El Misti", "El Ausangate", "El Alpamayo"], "hint": "Está en la Cordillera Blanca, en Áncash.", "level": 2}, {"category": "Perú", "q": "¿Qué instrumento de percusión peruano se toca sentado sobre él?", "a": "El cajón", "wrong": ["El bombo", "El bongó", "El güiro"], "hint": "Tiene forma de caja de madera.", "level": 0}, {"category": "Cultura general", "q": "¿Cuántos lados tiene un hexágono?", "a": "Seis", "wrong": ["Cinco", "Siete", "Ocho"], "hint": "Son dos triángulos si sumas todos sus lados.", "level": 0}, {"category": "Cultura general", "q": "¿En qué país se encuentra la Torre de Pisa?", "a": "Italia", "wrong": ["Grecia", "Francia", "España"], "hint": "Su península tiene forma de bota.", "level": 0}, {"category": "Cultura general", "q": "¿Quién pintó la Mona Lisa?", "a": "Leonardo da Vinci", "wrong": ["Miguel Ángel", "Rafael", "Botticelli"], "hint": "También pintó La última cena.", "level": 0}, {"category": "Cultura general", "q": "¿Cuál es el océano más grande del planeta?", "a": "El Pacífico", "wrong": ["El Índico", "El Atlántico", "El Ártico"], "hint": "Separa América de Asia.", "level": 0}, {"category": "Cultura general", "q": "¿Qué idioma se habla oficialmente en Brasil?", "a": "Portugués", "wrong": ["Español", "Italiano", "Francés"], "hint": "También lo hablan en Lisboa.", "level": 0}, {"category": "Cultura general", "q": "¿Cuál es la capital de Canadá?", "a": "Ottawa", "wrong": ["Toronto", "Montreal", "Vancouver"], "hint": "Está en Ontario, en la frontera con Quebec.", "level": 2}, {"category": "Cultura general", "q": "¿Cuántos minutos hay en tres horas y media?", "a": "210", "wrong": ["180", "230", "240"], "hint": "Suma media hora a 180 minutos.", "level": 1}, {"category": "Cultura general", "q": "¿Qué metal precioso tiene el símbolo Au?", "a": "Oro", "wrong": ["Plata", "Platino", "Cobre"], "hint": "Su nombre en latín era aurum.", "level": 0}, {"category": "Cultura general", "q": "¿Quién escribió Don Quijote de la Mancha?", "a": "Miguel de Cervantes", "wrong": ["Lope de Vega", "Francisco de Quevedo", "Tirso de Molina"], "hint": "Lo apodaban el manco de Lepanto.", "level": 1}, {"category": "Cultura general", "q": "¿De qué país es capital Tokio?", "a": "Japón", "wrong": ["China", "Corea del Sur", "Tailandia"], "hint": "Su bandera tiene un círculo rojo.", "level": 0}, {"category": "Cultura general", "q": "¿Qué pieza de ajedrez se mueve en forma de L?", "a": "El caballo", "wrong": ["El alfil", "La torre", "La reina"], "hint": "Puede saltar sobre otras piezas.", "level": 0}, {"category": "Cultura general", "q": "¿Cuántos días tiene un año bisiesto?", "a": "366", "wrong": ["364", "365", "367"], "hint": "Febrero tiene un día más.", "level": 0}, {"category": "Cultura general", "q": "¿Qué número representa la letra X en números romanos?", "a": "Diez", "wrong": ["Cinco", "Cincuenta", "Cien"], "hint": "Equivale a dos veces V.", "level": 0}, {"category": "Cultura general", "q": "¿En qué continente se encuentra Kenia?", "a": "África", "wrong": ["Asia", "Oceanía", "Europa"], "hint": "También alberga el Sahara.", "level": 0}, {"category": "Cultura general", "q": "¿Cuál es la raíz cuadrada de 144?", "a": "12", "wrong": ["11", "13", "14"], "hint": "Es la cantidad de meses de un año.", "level": 0}, {"category": "Cine y series", "q": "¿Cómo se llama el vaquero de Toy Story?", "a": "Woody", "wrong": ["Jessie", "Buzz", "Andy"], "hint": "Es el sheriff del grupo.", "level": 0}, {"category": "Cine y series", "q": "¿En qué ciudad ficticia viven Los Simpson?", "a": "Springfield", "wrong": ["Shelbyville", "Quahog", "South Park"], "hint": "El pueblo vecino es Shelbyville.", "level": 0}, {"category": "Cine y series", "q": "¿Cómo se llama el ogro verde que vive en un pantano y tiene un amigo burro?", "a": "Shrek", "wrong": ["Fiona", "Farquaad", "Burro"], "hint": "Su nombre también es el título de la película.", "level": 0}, {"category": "Cine y series", "q": "¿Qué superhéroe protege Ciudad Gótica?", "a": "Batman", "wrong": ["Superman", "Flash", "Aquaman"], "hint": "Su símbolo es un murciélago.", "level": 0}, {"category": "Cine y series", "q": "¿En qué película de Pixar los sentimientos de Riley son protagonistas?", "a": "Intensamente o Del revés", "wrong": ["Elementos", "Soul", "Red"], "hint": "Alegría está al mando de la consola.", "level": 0}, {"category": "Cine y series", "q": "¿Quién es el hermano de Luigi en la película de los hermanos fontaneros?", "a": "Mario", "wrong": ["Toad", "Wario", "Yoshi"], "hint": "Lleva una gorra roja.", "level": 0}, {"category": "Cine y series", "q": "¿Qué personaje de Star Wars es el padre de Luke Skywalker?", "a": "Darth Vader o Anakin Skywalker", "wrong": ["Obi-Wan Kenobi", "Han Solo", "Palpatine"], "hint": "Lleva una máscara negra y respira de forma muy particular.", "level": 1}, {"category": "Cine y series", "q": "¿En qué colegio de magia estudia Harry Potter?", "a": "Hogwarts", "wrong": ["Beauxbatons", "Durmstrang", "Ilvermorny"], "hint": "Una de sus casas es Gryffindor.", "level": 0}, {"category": "Cine y series", "q": "¿Qué animal es Simba en El rey león?", "a": "Un león", "wrong": ["Un tigre", "Un leopardo", "Un guepardo"], "hint": "Los machos suelen tener melena.", "level": 0}, {"category": "Cine y series", "q": "¿Qué director dirigió Titanic y Avatar?", "a": "James Cameron", "wrong": ["Steven Spielberg", "Ridley Scott", "Christopher Nolan"], "hint": "También dirigió Terminator 2.", "level": 2}, {"category": "Cine y series", "q": "¿Cómo se llama el muñeco de nieve de Frozen?", "a": "Olaf", "wrong": ["Sven", "Kristoff", "Hans"], "hint": "Le encantan los abrazos cálidos.", "level": 0}, {"category": "Cine y series", "q": "¿En qué serie aparece el personaje de Walter White?", "a": "Breaking Bad", "wrong": ["The Wire", "Ozark", "Los Soprano"], "hint": "Su título usa símbolos de la tabla periódica.", "level": 1}, {"category": "Cine y series", "q": "¿En qué país se desarrolla la película Coco?", "a": "México", "wrong": ["España", "Perú", "Colombia"], "hint": "Se inspira en el Día de Muertos.", "level": 0}, {"category": "Cine y series", "q": "¿Qué tipo de pez es Nemo?", "a": "Pez payaso", "wrong": ["Pez ángel", "Pez globo", "Pez cirujano"], "hint": "Vive entre anémonas y tiene franjas naranjas y blancas.", "level": 0}, {"category": "Cine y series", "q": "¿Qué actor interpreta a Iron Man en la película de 2008?", "a": "Robert Downey Jr.", "wrong": ["Chris Evans", "Mark Ruffalo", "Chris Hemsworth"], "hint": "También interpretó a Sherlock Holmes junto a Jude Law.", "level": 1}, {"category": "Deportes", "q": "¿Cuántos jugadores por equipo empiezan un partido de fútbol en cancha reglamentaria?", "a": "Once", "wrong": ["Nueve", "Diez", "Doce"], "hint": "Cuenta diez jugadores de campo y un arquero.", "level": 0}, {"category": "Deportes", "q": "¿En qué deporte se compite en Wimbledon?", "a": "Tenis", "wrong": ["Golf", "Críquet", "Rugby"], "hint": "Se juega con raqueta sobre césped.", "level": 0}, {"category": "Deportes", "q": "¿Cuántos aros hay en el símbolo olímpico?", "a": "Cinco", "wrong": ["Cuatro", "Seis", "Siete"], "hint": "Tres arriba y dos abajo.", "level": 1}, {"category": "Deportes", "q": "¿Qué país ganó el Mundial de fútbol masculino de 2022?", "a": "Argentina", "wrong": ["Francia", "Brasil", "Croacia"], "hint": "La selección vestía de celeste y blanco.", "level": 0}, {"category": "Deportes", "q": "¿Cuántos puntos vale un tiro libre convertido en básquet?", "a": "Uno", "wrong": ["Dos", "Tres", "Cuatro"], "hint": "Es la anotación de menor valor.", "level": 0}, {"category": "Deportes", "q": "¿En qué deporte se utiliza un volante en lugar de una pelota?", "a": "Bádminton", "wrong": ["Tenis", "Squash", "Pádel"], "hint": "El proyectil suele tener plumas.", "level": 2}, {"category": "Deportes", "q": "¿Cuántos jugadores de un equipo de vóley de sala están en la cancha?", "a": "Seis", "wrong": ["Cinco", "Siete", "Ocho"], "hint": "Tres delanteros y tres zagueros.", "level": 1}, {"category": "Deportes", "q": "¿En qué deporte se usa un bate y se recorren cuatro bases?", "a": "Béisbol", "wrong": ["Críquet", "Hockey", "Golf"], "hint": "Un jonrón permite completar la vuelta.", "level": 1}, {"category": "Deportes", "q": "¿En qué país nació Lionel Messi?", "a": "Argentina", "wrong": ["Uruguay", "España", "Paraguay"], "hint": "Nació en Rosario, Santa Fe.", "level": 0}, {"category": "Deportes", "q": "¿Qué color tiene la tarjeta de expulsión en fútbol?", "a": "Rojo", "wrong": ["Amarillo", "Verde", "Azul"], "hint": "Es el color de la luz que indica detenerse.", "level": 0}, {"category": "Deportes", "q": "¿Qué distancia en metros tiene una vuelta a una pista olímpica por el carril interior?", "a": "400 metros", "wrong": ["200 metros", "300 metros", "500 metros"], "hint": "Dos vueltas suman 800 metros.", "level": 2}, {"category": "Deportes", "q": "¿Qué deporte practicó profesionalmente Michael Jordan en los Chicago Bulls?", "a": "Básquetbol", "wrong": ["Béisbol", "Fútbol americano", "Hockey"], "hint": "Se juega con dos aros elevados.", "level": 1}, {"category": "Deportes", "q": "¿Qué nadador estadounidense ganó ocho oros en Pekín 2008?", "a": "Michael Phelps", "wrong": ["Ryan Lochte", "Mark Spitz", "Caeleb Dressel"], "hint": "Lo apodaron el tiburón de Baltimore.", "level": 2}, {"category": "Deportes", "q": "¿Cuántos minutos dura un partido de fútbol sin añadir descuentos ni prórroga?", "a": "90 minutos", "wrong": ["60 minutos", "80 minutos", "100 minutos"], "hint": "Se juegan dos tiempos de 45.", "level": 0}, {"category": "Deportes", "q": "¿Cuántas ruedas tiene una bicicleta de competición convencional?", "a": "Dos", "wrong": ["Una", "Tres", "Cuatro"], "hint": "El prefijo bi indica la cantidad.", "level": 1}, {"category": "Música", "q": "¿Cuántas cuerdas tiene una guitarra clásica estándar?", "a": "Seis", "wrong": ["Cuatro", "Cinco", "Siete"], "hint": "Hay tres pares de clavijas.", "level": 0}, {"category": "Música", "q": "¿Qué banda británica cantó Bohemian Rhapsody?", "a": "Queen", "wrong": ["The Beatles", "Pink Floyd", "The Who"], "hint": "Su vocalista fue Freddie Mercury.", "level": 1}, {"category": "Música", "q": "¿De qué país es Shakira?", "a": "Colombia", "wrong": ["Ecuador", "Venezuela", "México"], "hint": "Nació en Barranquilla.", "level": 0}, {"category": "Música", "q": "¿Qué instrumento tiene teclas blancas, negras y pedales y puede ser de cola?", "a": "El piano", "wrong": ["El órgano", "El acordeón", "El clavecín"], "hint": "Sus martillos golpean cuerdas.", "level": 0}, {"category": "Música", "q": "¿Cuál es la primera nota de la escala de do mayor?", "a": "Do", "wrong": ["Re", "Mi", "Sol"], "hint": "En la notación anglosajona es C.", "level": 0}, {"category": "Música", "q": "¿Qué cantante era conocido como el Rey del Pop?", "a": "Michael Jackson", "wrong": ["Prince", "Elvis Presley", "George Michael"], "hint": "Popularizó el paso moonwalk.", "level": 0}, {"category": "Música", "q": "¿De qué ciudad inglesa surgieron los Beatles?", "a": "Liverpool", "wrong": ["Londres", "Mánchester", "Birmingham"], "hint": "Es una ciudad portuaria junto al río Mersey.", "level": 2}, {"category": "Música", "q": "¿Qué cantante puertorriqueño lanzó el álbum Un verano sin ti?", "a": "Bad Bunny", "wrong": ["Ozuna", "Rauw Alejandro", "Daddy Yankee"], "hint": "Su nombre artístico hace referencia a un conejo.", "level": 1}, {"category": "Música", "q": "¿Qué cantante española publicó el álbum Motomami?", "a": "Rosalía", "wrong": ["Aitana", "Lola Índigo", "Ana Mena"], "hint": "También publicó El mal querer.", "level": 2}, {"category": "Música", "q": "¿Cuántos integrantes tuvo el grupo original de los hermanos Jonas como banda principal?", "a": "Tres", "wrong": ["Dos", "Cuatro", "Cinco"], "hint": "Se llaman Nick, Joe y Kevin.", "level": 1}, {"category": "Música", "q": "¿Qué instrumento de cuerda se apoya bajo la barbilla y se toca con arco, más pequeño que la viola?", "a": "El violín", "wrong": ["El violonchelo", "El contrabajo", "El arpa"], "hint": "Es el más agudo de su familia en la orquesta.", "level": 0}, {"category": "Música", "q": "¿Qué cantante británica lanzó el álbum 21?", "a": "Adele", "wrong": ["Dua Lipa", "Amy Winehouse", "Jessie J"], "hint": "También lanzó los álbumes 19 y 25.", "level": 1}, {"category": "Música", "q": "¿Qué grupo surcoreano lanzó el sencillo Dynamite en 2020?", "a": "BTS", "wrong": ["EXO", "BLACKPINK", "Stray Kids"], "hint": "Tiene siete miembros y su nombre se abrevia en tres letras.", "level": 0}, {"category": "Música", "q": "¿Quién compuso la Novena Sinfonía que incluye el Himno a la alegría?", "a": "Beethoven", "wrong": ["Mozart", "Bach", "Haydn"], "hint": "Compuso Para Elisa.", "level": 2}, {"category": "Música", "q": "¿Qué género musical se asocia con Bob Marley?", "a": "Reggae", "wrong": ["Ska", "Calipso", "Salsa"], "hint": "Es un ritmo jamaicano con acentos a contratiempo.", "level": 1}, {"category": "Ciencia", "q": "¿Qué planeta es conocido como el planeta rojo?", "a": "Marte", "wrong": ["Venus", "Mercurio", "Júpiter"], "hint": "Es el cuarto planeta desde el Sol.", "level": 0}, {"category": "Ciencia", "q": "¿Qué órgano bombea la sangre en el cuerpo humano?", "a": "El corazón", "wrong": ["El hígado", "El pulmón", "El riñón"], "hint": "Tiene dos aurículas y dos ventrículos.", "level": 0}, {"category": "Ciencia", "q": "¿Cuántos huesos tiene normalmente un ser humano adulto?", "a": "206", "wrong": ["196", "216", "226"], "hint": "Son seis más que dos centenas.", "level": 2}, {"category": "Ciencia", "q": "¿Cuál es el satélite natural de la Tierra?", "a": "La Luna", "wrong": ["Europa", "Titán", "Fobos"], "hint": "Su aspecto cambia en fases cada mes.", "level": 0}, {"category": "Ciencia", "q": "¿Cómo se llama el proceso por el que las plantas usan luz para producir azúcares?", "a": "Fotosíntesis", "wrong": ["Respiración", "Germinación", "Transpiración"], "hint": "La clorofila capta la energía necesaria.", "level": 0}, {"category": "Ciencia", "q": "¿Cuál es el planeta más grande del sistema solar?", "a": "Júpiter", "wrong": ["Saturno", "Neptuno", "Urano"], "hint": "Tiene una gran mancha roja.", "level": 0}, {"category": "Ciencia", "q": "¿Qué gas es el más abundante en la atmósfera terrestre?", "a": "Nitrógeno", "wrong": ["Oxígeno", "Argón", "Dióxido de carbono"], "hint": "Representa cerca del 78 % del aire seco.", "level": 2}, {"category": "Ciencia", "q": "¿Qué parte del átomo tiene carga negativa?", "a": "El electrón", "wrong": ["El protón", "El neutrón", "El núcleo"], "hint": "Se encuentra alrededor del núcleo.", "level": 2}, {"category": "Ciencia", "q": "¿A qué temperatura en grados Celsius se congela el agua pura a presión normal?", "a": "Cero grados", "wrong": ["Diez grados", "Cien grados", "Menos diez grados"], "hint": "Es el punto que separa valores positivos y negativos en esta escala.", "level": 0}, {"category": "Ciencia", "q": "¿Cuál es el animal más grande del planeta?", "a": "La ballena azul", "wrong": ["El tiburón ballena", "La orca", "El elefante africano"], "hint": "Es un cetáceo del color del océano.", "level": 0}, {"category": "Ciencia", "q": "¿Cuántas patas tiene una araña?", "a": "Ocho", "wrong": ["Seis", "Diez", "Doce"], "hint": "Tiene cuatro pares.", "level": 0}, {"category": "Ciencia", "q": "¿Qué fuerza mantiene a los planetas en órbita alrededor del Sol?", "a": "La gravedad", "wrong": ["El magnetismo", "La fricción", "La tensión"], "hint": "También hace caer objetos al suelo.", "level": 0}, {"category": "Ciencia", "q": "¿Qué elemento tiene como símbolo químico la letra O?", "a": "Oxígeno", "wrong": ["Osmio", "Oro", "Ozono"], "hint": "Es el gas que usamos para respirar.", "level": 0}, {"category": "Ciencia", "q": "¿Cuál es la estrella más cercana a la Tierra?", "a": "El Sol", "wrong": ["Sirio", "Próxima Centauri", "Vega"], "hint": "Ilumina el día.", "level": 0}, {"category": "Ciencia", "q": "¿Qué instrumento se usa para medir la presión atmosférica?", "a": "El barómetro", "wrong": ["El termómetro", "El higrómetro", "El anemómetro"], "hint": "Su nombre comparte raíz con una unidad de presión.", "level": 2}, {"category": "Videojuegos", "q": "¿Qué mineral de Minecraft necesitas para fabricar una mesa de encantamientos, además de obsidiana y un libro?", "a": "Diamante", "wrong": ["Esmeralda", "Hierro", "Lapislázuli"], "hint": "Necesitas dos gemas de color celeste.", "level": 0}, {"category": "Videojuegos", "q": "¿Qué compañía creó la consola PlayStation?", "a": "Sony", "wrong": ["Nintendo", "Sega", "Microsoft"], "hint": "También creó el Walkman.", "level": 0}, {"category": "Videojuegos", "q": "¿Qué personaje amarillo de los videojuegos come puntos y evita fantasmas en un laberinto?", "a": "Pac-Man", "wrong": ["Kirby", "Q*bert", "Bomberman"], "hint": "Su boca se abre y se cierra al avanzar.", "level": 0}, {"category": "Videojuegos", "q": "¿Qué estudio desarrolló Elden Ring?", "a": "FromSoftware", "wrong": ["Capcom", "Square Enix", "Bethesda"], "hint": "También desarrolló Dark Souls.", "level": 2}, {"category": "Videojuegos", "q": "¿De qué color es el erizo Sonic?", "a": "Azul", "wrong": ["Rojo", "Verde", "Morado"], "hint": "Comparte color con el cielo despejado.", "level": 0}, {"category": "Videojuegos", "q": "¿Qué juego de bloques tiene enemigos llamados creepers?", "a": "Minecraft", "wrong": ["Terraria", "Roblox", "Fortnite"], "hint": "Su protagonista clásico se llama Steve.", "level": 0}, {"category": "Videojuegos", "q": "¿Cómo se llama el protagonista que suele rescatar a Zelda?", "a": "Link", "wrong": ["Zelda", "Ganondorf", "Epona"], "hint": "Empuña la Espada Maestra.", "level": 1}, {"category": "Videojuegos", "q": "¿Qué tipo de Pokémon es Pikachu?", "a": "Eléctrico", "wrong": ["Fuego", "Normal", "Planta"], "hint": "Su cola tiene forma de rayo.", "level": 1}, {"category": "Videojuegos", "q": "¿En qué videojuego los jugadores saltan de un autobús de batalla?", "a": "Fortnite", "wrong": ["Apex Legends", "PUBG", "Free Fire"], "hint": "El vehículo vuela gracias a un globo.", "level": 0}, {"category": "Videojuegos", "q": "¿Qué compañía creó la consola Xbox?", "a": "Microsoft", "wrong": ["Sony", "Nintendo", "Sega"], "hint": "También desarrolla Windows.", "level": 1}, {"category": "Videojuegos", "q": "¿Qué juego de deducción social enfrenta a tripulantes e impostores en una nave?", "a": "Among Us", "wrong": ["Fall Guys", "Overcooked", "Human Fall Flat"], "hint": "Hay reuniones de emergencia y tareas.", "level": 0}, {"category": "Videojuegos", "q": "¿Cuántos jugadores tiene cada equipo en una partida competitiva estándar de Valorant?", "a": "Cinco", "wrong": ["Cuatro", "Seis", "Siete"], "hint": "Diez personas se dividen en dos equipos iguales.", "level": 2}, {"category": "Videojuegos", "q": "¿En qué saga aparece el dios de la guerra Kratos?", "a": "God of War", "wrong": ["Devil May Cry", "Darksiders", "Prince of Persia"], "hint": "El título en inglés se traduce como Dios de la guerra.", "level": 1}, {"category": "Videojuegos", "q": "¿En qué videojuego se marcan goles con autos impulsados por cohetes?", "a": "Rocket League", "wrong": ["Trackmania", "Mario Kart", "Forza Horizon"], "hint": "Mezcla fútbol con vehículos que pueden volar.", "level": 1}, {"category": "Videojuegos", "q": "¿Cómo se llama el reino en el que vive la princesa Peach?", "a": "Reino Champiñón", "wrong": ["Reino Flor", "Reino de Hyrule", "Reino de Sarasaland"], "hint": "Los Toad son sus habitantes más conocidos.", "level": 1}, {"category": "Perú", "q": "¿En qué ciudad está el barrio de San Blas conocido por sus artesanos incas y coloniales?", "a": "Cusco", "hint": "Fue capital del Tahuantinsuyo.", "wrong": ["Tacna", "Chiclayo", "Piura"], "level": 0}, {"category": "Perú", "q": "¿Qué cultura construyó Chan Chan?", "a": "Chimú", "hint": "Su capital estaba cerca de Trujillo.", "wrong": ["Nazca", "Chavín", "Paracas"], "level": 2}, {"category": "Perú", "q": "¿Qué río atraviesa el cañón del Colca?", "a": "Colca", "hint": "Comparte nombre con el cañón.", "wrong": ["Mantaro", "Urubamba", "Marañón"], "level": 2}, {"category": "Perú", "q": "¿Qué ciudad es conocida como la Capital de la Amistad del Perú?", "a": "Chiclayo", "hint": "Es capital de Lambayeque.", "wrong": ["Lima", "Huancayo", "Ica"], "level": 2}, {"category": "Perú", "q": "¿Qué poeta peruano escribió Trilce?", "a": "César Vallejo", "hint": "Nació en Santiago de Chuco.", "wrong": ["José María Eguren", "Javier Heraud", "Martín Adán"], "level": 2}, {"category": "Perú", "q": "¿Qué departamento tiene como capital a Huaraz?", "a": "Áncash", "hint": "Alberga la Cordillera Blanca.", "wrong": ["Junín", "Pasco", "Puno"], "level": 2}, {"category": "Perú", "q": "¿Qué ave aparece junto a la llama en muchas imágenes del cañón del Colca y planea con alas de hasta tres metros?", "a": "Cóndor andino", "hint": "Tiene un collar de plumas blancas.", "wrong": ["Gallito de las rocas", "Pelícano", "Colibrí"], "level": 0}, {"category": "Perú", "q": "¿Qué instrumento andino reúne tubos de caña de distintas longitudes?", "a": "Zampoña", "hint": "Es una flauta de Pan.", "wrong": ["Quena", "Charango", "Arpa"], "level": 1}, {"category": "Perú", "q": "¿Qué sitio arqueológico de Amazonas es famoso por sus construcciones circulares de los chachapoyas?", "a": "Kuélap", "hint": "Está en la provincia de Luya.", "wrong": ["Caral", "Pachacámac", "Sacsayhuamán"], "level": 2}, {"category": "Perú", "q": "¿Qué escritor peruano creó a Paco Yunque?", "a": "César Vallejo", "hint": "También escribió Los heraldos negros.", "wrong": ["Julio Ramón Ribeyro", "Ricardo Palma", "José María Arguedas"], "level": 2}, {"category": "Cultura general", "q": "¿Qué número representa la letra L en números romanos?", "a": "50", "hint": "Es la mitad de C.", "wrong": ["10", "100", "500"], "level": 0}, {"category": "Cultura general", "q": "¿Qué pieza de ajedrez se mueve únicamente en diagonal tantas casillas libres como quiera?", "a": "Alfil", "hint": "Nunca cambia de color de casilla.", "wrong": ["Caballo", "Torre", "Reina"], "level": 1}, {"category": "Cultura general", "q": "¿Qué idioma se habla mayoritariamente en Austria?", "a": "Alemán", "hint": "También se habla en Berlín.", "wrong": ["Francés", "Italiano", "Húngaro"], "level": 1}, {"category": "Cultura general", "q": "¿Qué artista pintó La noche estrellada?", "a": "Vincent van Gogh", "hint": "También pintó girasoles.", "wrong": ["Pablo Picasso", "Claude Monet", "Salvador Dalí"], "level": 1}, {"category": "Cultura general", "q": "¿Cuántos lados tiene un dodecágono?", "a": "12", "hint": "Son tantos como meses del año.", "wrong": ["10", "14", "20"], "level": 0}, {"category": "Cultura general", "q": "¿Quién escribió Frankenstein?", "a": "Mary Shelley", "hint": "Era hija de Mary Wollstonecraft.", "wrong": ["Jane Austen", "Virginia Woolf", "Agatha Christie"], "level": 2}, {"category": "Cultura general", "q": "¿Qué metal da nombre a las bodas de 25 años?", "a": "Plata", "hint": "Su símbolo es Ag.", "wrong": ["Oro", "Cobre", "Platino"], "level": 1}, {"category": "Cultura general", "q": "¿Qué letra griega sigue a alfa?", "a": "Beta", "hint": "También nombra una versión de prueba.", "wrong": ["Gamma", "Delta", "Omega"], "level": 1}, {"category": "Cultura general", "q": "¿Qué disciplina estudia las monedas y medallas?", "a": "Numismática", "hint": "Su nombre empieza por N.", "wrong": ["Filatelia", "Heráldica", "Paleografía"], "level": 2}, {"category": "Cultura general", "q": "¿Qué instrumento permite orientarse con una aguja imantada?", "a": "Brújula", "hint": "Indica el norte magnético.", "wrong": ["Sextante", "Astrolabio", "Telescopio"], "level": 0}, {"category": "Cine y series", "q": "¿En qué ciudad transcurre principalmente Friends?", "a": "Nueva York", "hint": "Los protagonistas viven en Manhattan.", "wrong": ["Chicago", "Boston", "Seattle"], "level": 1}, {"category": "Cine y series", "q": "¿Qué director hizo El viaje de Chihiro?", "a": "Hayao Miyazaki", "hint": "Cofundó Studio Ghibli.", "wrong": ["Akira Kurosawa", "Makoto Shinkai", "Satoshi Kon"], "level": 2}, {"category": "Cine y series", "q": "¿Cómo se llama el robot que compacta basura en una película de Pixar?", "a": "WALL-E", "hint": "Su compañera se llama EVA.", "wrong": ["R2-D2", "Baymax", "Optimus Prime"], "level": 0}, {"category": "Cine y series", "q": "¿Qué actor interpretó a Jack en Titanic?", "a": "Leonardo DiCaprio", "hint": "También protagonizó El renacido.", "wrong": ["Brad Pitt", "Matt Damon", "Tom Hanks"], "level": 0}, {"category": "Cine y series", "q": "¿Qué color tiene el ogro protagonista de Shrek?", "a": "Verde", "hint": "Es el color de una esmeralda.", "wrong": ["Azul", "Rojo", "Amarillo"], "level": 0}, {"category": "Cine y series", "q": "¿Qué serie tiene un pueblo llamado Hawkins?", "a": "Stranger Things", "hint": "Tiene un mundo paralelo llamado el Otro Lado.", "wrong": ["Dark", "Lost", "The Office"], "level": 0}, {"category": "Cine y series", "q": "¿Qué película de Pixar transcurre en una fábrica de sustos?", "a": "Monsters, Inc.", "hint": "Sus protagonistas son Mike y Sulley.", "wrong": ["Cars", "Ratatouille", "Up"], "level": 0}, {"category": "Cine y series", "q": "¿Qué actor interpretó a Neo en Matrix?", "a": "Keanu Reeves", "hint": "También interpretó a John Wick.", "wrong": ["Tom Cruise", "Will Smith", "Hugh Jackman"], "level": 1}, {"category": "Cine y series", "q": "¿De qué país es la película Parásitos de Bong Joon-ho?", "a": "Corea del Sur", "hint": "Su capital es Seúl.", "wrong": ["China", "Japón", "Tailandia"], "level": 2}, {"category": "Cine y series", "q": "¿Qué animal es Remy en Ratatouille?", "a": "Rata", "hint": "Es un roedor de cola larga.", "wrong": ["Conejo", "Gato", "Ardilla"], "level": 0}, {"category": "Deportes", "q": "¿Cuántos aros tiene el símbolo olímpico?", "a": "5", "hint": "Son tantos como dedos en una mano.", "wrong": ["4", "6", "7"], "level": 1}, {"category": "Deportes", "q": "¿En qué deporte se utiliza un florete?", "a": "Esgrima", "hint": "Se practica en una pista con máscara.", "wrong": ["Hockey", "Polo", "Lacrosse"], "level": 2}, {"category": "Deportes", "q": "¿Cuántos puntos vale un triple en baloncesto?", "a": "3", "hint": "Uno más que una canasta normal.", "wrong": ["1", "2", "4"], "level": 0}, {"category": "Deportes", "q": "¿Sobre qué superficie se juega Wimbledon?", "a": "Césped", "hint": "Es una superficie vegetal.", "wrong": ["Arcilla", "Cemento", "Arena"], "level": 1}, {"category": "Deportes", "q": "¿Qué país ganó el Mundial masculino de fútbol de 2010?", "a": "España", "hint": "Iniesta marcó en la final.", "wrong": ["Países Bajos", "Alemania", "Brasil"], "level": 2}, {"category": "Deportes", "q": "¿Cuántas pruebas componen el decatlón?", "a": "10", "hint": "El prefijo es el mismo que en década.", "wrong": ["7", "8", "12"], "level": 1}, {"category": "Deportes", "q": "¿Qué deporte tiene un estilo llamado mariposa?", "a": "Natación", "hint": "También incluye el estilo espalda.", "wrong": ["Gimnasia", "Patinaje", "Remo"], "level": 0}, {"category": "Deportes", "q": "¿En qué deporte se disputa el Tour de Francia?", "a": "Ciclismo", "hint": "El líder viste de amarillo.", "wrong": ["Atletismo", "Automovilismo", "Esquí"], "level": 0}, {"category": "Deportes", "q": "¿Qué país representa la selección de rugby conocida como All Blacks?", "a": "Nueva Zelanda", "hint": "Sus jugadores hacen una haka.", "wrong": ["Australia", "Sudáfrica", "Irlanda"], "level": 2}, {"category": "Deportes", "q": "¿Cuántos metros mide una maratón oficial?", "a": "42195", "hint": "Supera por poco los 42 km.", "wrong": ["40000", "42000", "42500"], "level": 2}, {"category": "Música", "q": "¿Cuántas líneas tiene un pentagrama?", "a": "5", "hint": "El prefijo también aparece en pentágono.", "wrong": ["4", "6", "8"], "level": 0}, {"category": "Música", "q": "¿Qué instrumento tiene teclas y un fuelle que se abre y se cierra?", "a": "Acordeón", "hint": "Es habitual en el vallenato.", "wrong": ["Órgano", "Clavecín", "Xilófono"], "level": 1}, {"category": "Música", "q": "¿De qué país es la banda Soda Stereo?", "a": "Argentina", "hint": "Se formó en Buenos Aires.", "wrong": ["Chile", "México", "Uruguay"], "level": 0}, {"category": "Música", "q": "¿Qué compositor escribió Las cuatro estaciones?", "a": "Antonio Vivaldi", "hint": "Era un violinista veneciano.", "wrong": ["Mozart", "Bach", "Chopin"], "level": 2}, {"category": "Música", "q": "¿Cómo se llama la voz femenina más aguda de la clasificación coral habitual?", "a": "Soprano", "hint": "Suele cantar la línea superior.", "wrong": ["Contralto", "Mezzosoprano", "Tenor"], "level": 1}, {"category": "Música", "q": "¿Qué instrumento de cuerda se toca normalmente de pie y es más grande que el violonchelo?", "a": "Contrabajo", "hint": "Tiene el registro más grave de la sección de cuerdas habitual.", "wrong": ["Viola", "Violín", "Mandolina"], "level": 2}, {"category": "Música", "q": "¿En qué país nació el grupo ABBA?", "a": "Suecia", "hint": "Su capital es Estocolmo.", "wrong": ["Noruega", "Dinamarca", "Finlandia"], "level": 2}, {"category": "Música", "q": "¿Qué aparato marca pulsos regulares para practicar el ritmo?", "a": "Metrónomo", "hint": "Puede tener un péndulo.", "wrong": ["Afinador", "Amplificador", "Micrófono"], "level": 2}, {"category": "Música", "q": "¿Qué cantante fue apodada la Reina de la Salsa?", "a": "Celia Cruz", "hint": "Nació en La Habana.", "wrong": ["Selena", "Gloria Estefan", "Chavela Vargas"], "level": 1}, {"category": "Música", "q": "¿Qué instrumento de viento tiene una vara deslizante en su versión más conocida?", "a": "Trombón", "hint": "La vara cambia la longitud del tubo.", "wrong": ["Trompeta", "Clarinete", "Oboe"], "level": 2}, {"category": "Ciencia", "q": "¿Qué elemento tiene el símbolo Fe?", "a": "Hierro", "hint": "Es el principal componente del acero.", "wrong": ["Flúor", "Francio", "Fósforo"], "level": 0}, {"category": "Ciencia", "q": "¿Qué planeta tiene el día sideral más largo del sistema solar?", "a": "Venus", "hint": "Es el segundo desde el Sol.", "wrong": ["Marte", "Mercurio", "Urano"], "level": 1}, {"category": "Ciencia", "q": "¿Qué parte de la célula eucariota alberga la mayor parte del ADN?", "a": "Núcleo", "hint": "Está rodeado por una envoltura doble.", "wrong": ["Ribosoma", "Lisosoma", "Vacuola"], "level": 1}, {"category": "Ciencia", "q": "¿Qué unidad mide la resistencia eléctrica?", "a": "Ohmio", "hint": "Se representa con omega mayúscula.", "wrong": ["Voltio", "Amperio", "Vatio"], "level": 2}, {"category": "Ciencia", "q": "¿Cómo se llama el paso directo de sólido a gas?", "a": "Sublimación", "hint": "Ocurre con el hielo seco.", "wrong": ["Fusión", "Condensación", "Solidificación"], "level": 2}, {"category": "Ciencia", "q": "¿Qué órgano produce la bilis?", "a": "Hígado", "hint": "La vesícula la almacena.", "wrong": ["Estómago", "Riñón", "Bazo"], "level": 1}, {"category": "Ciencia", "q": "¿Qué partícula del núcleo tiene carga positiva?", "a": "Protón", "hint": "Su cantidad determina el número atómico.", "wrong": ["Neutrón", "Electrón", "Fotón"], "level": 1}, {"category": "Ciencia", "q": "¿Cuál es la unidad básica de longitud del Sistema Internacional?", "a": "Metro", "hint": "Equivale a cien centímetros.", "wrong": ["Litro", "Gramo", "Segundo"], "level": 0}, {"category": "Ciencia", "q": "¿Qué galaxia contiene nuestro sistema solar?", "a": "Vía Láctea", "hint": "Su nombre alude a la leche.", "wrong": ["Andrómeda", "Triángulo", "Sombrero"], "level": 0}, {"category": "Ciencia", "q": "¿Qué mineral ocupa el nivel 1 de la escala de Mohs?", "a": "Talco", "hint": "Se puede rayar con la uña.", "wrong": ["Cuarzo", "Yeso", "Calcita"], "level": 2}, {"category": "Videojuegos", "q": "¿Qué empresa creó la consola Dreamcast?", "a": "Sega", "hint": "También creó la Mega Drive.", "wrong": ["Nintendo", "Sony", "Atari"], "level": 2}, {"category": "Videojuegos", "q": "¿Qué juego de bloques tiene piezas llamadas tetrominós?", "a": "Tetris", "hint": "Se eliminan líneas completas.", "wrong": ["Portal", "Pong", "Terraria"], "level": 0}, {"category": "Videojuegos", "q": "¿Cómo se llama el hermano de Mario?", "a": "Luigi", "hint": "Suele vestir de verde.", "wrong": ["Yoshi", "Toad", "Bowser"], "level": 0}, {"category": "Videojuegos", "q": "¿Qué género de videojuegos se abrevia RPG?", "a": "Rol", "hint": "Los personajes suelen ganar experiencia y niveles.", "wrong": ["Carreras", "Estrategia en tiempo real", "Plataformas"], "level": 1}, {"category": "Videojuegos", "q": "¿Qué objeto se usa para capturar Pokémon en los juegos clásicos?", "a": "Poké Ball", "hint": "Su modelo básico es rojo y blanco.", "wrong": ["Poción", "Caramelo raro", "Piedra lunar"], "level": 0}, {"category": "Videojuegos", "q": "¿Qué juego de Valve usa un dispositivo que conecta dos superficies mediante portales?", "a": "Portal", "hint": "Lo supervisa GLaDOS.", "wrong": ["Half-Life", "Left 4 Dead", "Dota 2"], "level": 2}, {"category": "Videojuegos", "q": "¿Qué estudio desarrolló League of Legends?", "a": "Riot Games", "hint": "También desarrolló Valorant.", "wrong": ["Valve", "Blizzard", "Epic Games"], "level": 2}, {"category": "Videojuegos", "q": "¿En qué saga se coleccionan fósiles para el museo de Sócrates y se pagan deudas a Tom Nook?", "a": "Animal Crossing", "hint": "Sus vecinos son animales.", "wrong": ["Los Sims", "Stardew Valley", "Pikmin"], "level": 1}, {"category": "Videojuegos", "q": "¿Cómo se llama el protagonista de la saga de videojuegos de The Witcher en sus tres primeras entregas?", "a": "Geralt de Rivia", "hint": "Lo apodan el Lobo Blanco.", "wrong": ["Ezio Auditore", "Arthur Morgan", "Nathan Drake"], "level": 2}, {"category": "Videojuegos", "q": "¿Qué consola portátil de Nintendo usaba dos pantallas y salió en 2004?", "a": "Nintendo DS", "hint": "Sus iniciales aluden a dos pantallas.", "wrong": ["Game Boy Color", "Game Gear", "PSP"], "level": 2}, {"category": "Geografía", "q": "¿Cuál es la capital de Australia?", "a": "Canberra", "hint": "Está entre Sídney y Melbourne.", "wrong": ["Budapest", "Rabat", "Lisboa"], "level": 2}, {"category": "Geografía", "q": "¿Qué ciudad portuguesa está junto a la desembocadura del Tajo?", "a": "Lisboa", "hint": "Tiene una torre llamada Belém.", "wrong": ["Rabat", "Quito", "Budapest"], "level": 0}, {"category": "Geografía", "q": "¿Qué capital europea está dividida en Buda y Pest por el Danubio?", "a": "Budapest", "hint": "Las dos mitades forman su nombre.", "wrong": ["Canberra", "Rabat", "Quito"], "level": 2}, {"category": "Geografía", "q": "¿Cuál es la capital de Marruecos?", "a": "Rabat", "hint": "Empieza por R y está junto al Atlántico.", "wrong": ["Quito", "Lisboa", "Canberra"], "level": 2}, {"category": "Geografía", "q": "¿Qué capital sudamericana se alza a los pies del volcán Pichincha?", "a": "Quito", "hint": "Está en Ecuador.", "wrong": ["Lisboa", "Budapest", "Rabat"], "level": 0}, {"category": "Geografía", "q": "¿Qué país alberga la ciudad de Petra?", "a": "Jordania", "hint": "Su capital es Amán.", "wrong": ["Marruecos", "Italia", "Japón"], "level": 2}, {"category": "Geografía", "q": "¿En qué país se encuentra el monte Fuji?", "a": "Japón", "hint": "Es un archipiélago de Asia oriental.", "wrong": ["Italia", "Bolivia", "Jordania"], "level": 0}, {"category": "Geografía", "q": "¿Qué país tiene forma de bota en el mapa de Europa?", "a": "Italia", "hint": "Incluye Sicilia.", "wrong": ["Marruecos", "Bolivia", "Jordania"], "level": 0}, {"category": "Geografía", "q": "¿En qué país se encuentra el salar de Uyuni?", "a": "Bolivia", "hint": "Comparte el Titicaca con Perú.", "wrong": ["Jordania", "Marruecos", "Italia"], "level": 0}, {"category": "Geografía", "q": "¿En qué país está la ciudad de Marrakech?", "a": "Marruecos", "hint": "Está en el noroeste africano.", "wrong": ["Italia", "Jordania", "Japón"], "level": 1}, {"category": "Geografía", "q": "¿Qué río atraviesa París?", "a": "Sena", "hint": "Pasa junto a Notre Dame.", "wrong": ["Danubio", "Tíber", "Nilo"], "level": 1}, {"category": "Geografía", "q": "¿Qué río atraviesa Londres?", "a": "Támesis", "hint": "Pasa por debajo del Tower Bridge.", "wrong": ["Danubio", "Nilo", "Tíber"], "level": 1}, {"category": "Geografía", "q": "¿Qué río atraviesa El Cairo?", "a": "Nilo", "hint": "Desemboca en el Mediterráneo.", "wrong": ["Támesis", "Danubio", "Sena"], "level": 0}, {"category": "Geografía", "q": "¿Qué río atraviesa Roma?", "a": "Tíber", "hint": "Según la leyenda, allí encontraron a Rómulo y Remo.", "wrong": ["Sena", "Danubio", "Támesis"], "level": 2}, {"category": "Geografía", "q": "¿Qué río desemboca en el mar Negro tras pasar por Viena?", "a": "Danubio", "hint": "Un vals lo describe como azul.", "wrong": ["Támesis", "Tíber", "Nilo"], "level": 2}, {"category": "Geografía", "q": "¿Qué cordillera recorre el oeste de Sudamérica?", "a": "Andes", "hint": "Incluye el Aconcagua.", "wrong": ["Alpes", "Pirineos", "Urales"], "level": 0}, {"category": "Geografía", "q": "¿Qué cordillera contiene el Everest?", "a": "Himalaya", "hint": "Se extiende por Nepal.", "wrong": ["Alpes", "Urales", "Pirineos"], "level": 0}, {"category": "Geografía", "q": "¿Qué montañas separan España y Francia?", "a": "Pirineos", "hint": "Andorra está entre ellas.", "wrong": ["Himalaya", "Urales", "Andes"], "level": 1}, {"category": "Geografía", "q": "¿Qué cordillera europea incluye el monte Cervino?", "a": "Alpes", "hint": "Es famosa por el esquí en Suiza.", "wrong": ["Pirineos", "Urales", "Andes"], "level": 1}, {"category": "Geografía", "q": "¿Qué montes se usan como frontera convencional entre Europa y Asia en Rusia?", "a": "Urales", "hint": "Su nombre empieza con U.", "wrong": ["Pirineos", "Alpes", "Andes"], "level": 2}, {"category": "Geografía", "q": "¿Qué isla al sur de la India tiene como ciudad principal a Colombo?", "a": "Sri Lanka", "hint": "Antes se llamaba Ceilán.", "wrong": ["Groenlandia", "Islandia", "Sicilia"], "level": 2}, {"category": "Geografía", "q": "¿Qué isla africana es famosa por sus lémures?", "a": "Madagascar", "hint": "Está frente a Mozambique.", "wrong": ["Islandia", "Sri Lanka", "Sicilia"], "level": 1}, {"category": "Geografía", "q": "¿Cuál es la isla más grande del mundo, excluyendo continentes?", "a": "Groenlandia", "hint": "Gran parte está cubierta de hielo.", "wrong": ["Sicilia", "Islandia", "Madagascar"], "level": 1}, {"category": "Geografía", "q": "¿Qué isla europea tiene como capital Reikiavik?", "a": "Islandia", "hint": "Es conocida por sus géiseres.", "wrong": ["Sri Lanka", "Madagascar", "Sicilia"], "level": 2}, {"category": "Geografía", "q": "¿Qué isla italiana está justo frente a la punta de la bota?", "a": "Sicilia", "hint": "Allí está el Etna.", "wrong": ["Islandia", "Sri Lanka", "Groenlandia"], "level": 2}, {"category": "Historia", "q": "¿En qué año cayó el Muro de Berlín?", "a": "1989", "hint": "Fue el último año de los ochenta.", "wrong": ["1821", "1789", "1896"], "level": 2}, {"category": "Historia", "q": "¿En qué año llegó el ser humano a la Luna por primera vez?", "a": "1969", "hint": "Fue durante la misión Apolo 11, a finales de los sesenta.", "wrong": ["1989", "1896", "1821"], "level": 1}, {"category": "Historia", "q": "¿En qué año comenzó la Revolución francesa?", "a": "1789", "hint": "Un siglo antes de inaugurarse la torre Eiffel.", "wrong": ["1896", "1821", "1969"], "level": 2}, {"category": "Historia", "q": "¿En qué año se proclamó la independencia del Perú en Lima?", "a": "1821", "hint": "El bicentenario fue en 2021.", "wrong": ["1789", "1896", "1989"], "level": 0}, {"category": "Historia", "q": "¿En qué año se celebraron los primeros Juegos Olímpicos modernos?", "a": "1896", "hint": "Fue cuatro años antes de 1900.", "wrong": ["1989", "1969", "1821"], "level": 2}, {"category": "Historia", "q": "¿Quién fue el primer emperador romano?", "a": "Augusto", "hint": "Antes fue conocido como Octavio.", "wrong": ["Alejandro Magno", "Luis XIV", "Napoleón Bonaparte"], "level": 2}, {"category": "Historia", "q": "¿Qué líder macedonio fue alumno de Aristóteles?", "a": "Alejandro Magno", "hint": "Fundó Alejandría en Egipto.", "wrong": ["Aníbal", "Luis XIV", "Napoleón Bonaparte"], "level": 1}, {"category": "Historia", "q": "¿Qué general cartaginés cruzó los Alpes con elefantes?", "a": "Aníbal", "hint": "Su apellido era Barca.", "wrong": ["Napoleón Bonaparte", "Augusto", "Luis XIV"], "level": 2}, {"category": "Historia", "q": "¿Qué gobernante francés fue exiliado a Santa Elena?", "a": "Napoleón Bonaparte", "hint": "Fue derrotado en Waterloo.", "wrong": ["Aníbal", "Alejandro Magno", "Luis XIV"], "level": 0}, {"category": "Historia", "q": "¿Qué rey de Francia fue conocido como el Rey Sol?", "a": "Luis XIV", "hint": "Hizo de Versalles su corte.", "wrong": ["Alejandro Magno", "Napoleón Bonaparte", "Aníbal"], "level": 2}, {"category": "Historia", "q": "¿Qué civilización construyó Chichén Itzá?", "a": "Maya", "hint": "Se desarrolló en la península de Yucatán.", "wrong": ["Sumeria", "Romana", "Egipcia"], "level": 1}, {"category": "Historia", "q": "¿Qué pueblo fundó Tenochtitlan?", "a": "Mexica", "hint": "También se conoce como azteca.", "wrong": ["Maya", "Romana", "Egipcia"], "level": 2}, {"category": "Historia", "q": "¿Qué civilización levantó las pirámides de Guiza?", "a": "Egipcia", "hint": "Sus reyes eran faraones.", "wrong": ["Sumeria", "Romana", "Maya"], "level": 0}, {"category": "Historia", "q": "¿Qué civilización construyó el Coliseo?", "a": "Romana", "hint": "Usaba el latín.", "wrong": ["Egipcia", "Mexica", "Sumeria"], "level": 0}, {"category": "Historia", "q": "¿Qué cultura mesopotámica desarrolló la escritura cuneiforme más antigua?", "a": "Sumeria", "hint": "Entre sus ciudades estaba Uruk.", "wrong": ["Egipcia", "Romana", "Mexica"], "level": 2}, {"category": "Historia", "q": "¿Quién fue la primera mujer en recibir un Nobel?", "a": "Marie Curie", "hint": "Investigó el radio y el polonio.", "wrong": ["Valentina Tereshkova", "Amelia Earhart", "Victoria"], "level": 1}, {"category": "Historia", "q": "¿Quién fue la primera mujer en viajar al espacio?", "a": "Valentina Tereshkova", "hint": "Viajó en la Vostok 6.", "wrong": ["Marie Curie", "Amelia Earhart", "Cleopatra"], "level": 2}, {"category": "Historia", "q": "¿Qué aviadora cruzó sola el Atlántico en 1932?", "a": "Amelia Earhart", "hint": "Su nombre de pila empieza por A.", "wrong": ["Marie Curie", "Victoria", "Valentina Tereshkova"], "level": 2}, {"category": "Historia", "q": "¿Qué reina británica dio nombre a una época del siglo XIX?", "a": "Victoria", "hint": "Su nombre también significa triunfo.", "wrong": ["Cleopatra", "Valentina Tereshkova", "Amelia Earhart"], "level": 2}, {"category": "Historia", "q": "¿Qué reina de Egipto se alió con Marco Antonio?", "a": "Cleopatra", "hint": "Fue la séptima soberana de su nombre.", "wrong": ["Amelia Earhart", "Victoria", "Valentina Tereshkova"], "level": 0}, {"category": "Historia", "q": "¿Qué ciudad quedó sepultada por el Vesubio junto con Herculano?", "a": "Pompeya", "hint": "Su nombre comienza con P.", "wrong": ["Filadelfia", "París", "Cusco"], "level": 1}, {"category": "Historia", "q": "¿En qué ciudad se firmó la Declaración de Independencia de Estados Unidos en 1776?", "a": "Filadelfia", "hint": "Allí se conserva la Campana de la Libertad.", "wrong": ["Pompeya", "Constantinopla", "París"], "level": 2}, {"category": "Historia", "q": "¿Qué ciudad fue la capital del Imperio bizantino durante la mayor parte de su historia?", "a": "Constantinopla", "hint": "Hoy es Estambul.", "wrong": ["Cusco", "Filadelfia", "París"], "level": 2}, {"category": "Historia", "q": "¿En qué ciudad se construyó la torre Eiffel para la exposición de 1889?", "a": "París", "hint": "La atraviesa el Sena.", "wrong": ["Filadelfia", "Cusco", "Pompeya"], "level": 0}, {"category": "Historia", "q": "¿Qué ciudad fue la capital del Imperio inca?", "a": "Cusco", "hint": "Allí se encuentra el Coricancha.", "wrong": ["Constantinopla", "Filadelfia", "París"], "level": 0}, {"category": "Animales", "q": "¿Qué mamífero es capaz de volar activamente con alas propias?", "a": "Murciélago", "hint": "Muchas especies usan ecolocalización.", "wrong": ["Guepardo", "Jirafa", "Ornitorrinco"], "level": 0}, {"category": "Animales", "q": "¿Qué mamífero australiano tiene pico de pato y pone huevos?", "a": "Ornitorrinco", "hint": "Sus patas son palmeadas.", "wrong": ["Murciélago", "Guepardo", "Koala"], "level": 2}, {"category": "Animales", "q": "¿Cuál es el animal terrestre más alto?", "a": "Jirafa", "hint": "Tiene el cuello muy largo.", "wrong": ["Guepardo", "Koala", "Murciélago"], "level": 0}, {"category": "Animales", "q": "¿Qué felino terrestre alcanza la mayor velocidad en carreras cortas?", "a": "Guepardo", "hint": "Tiene dos líneas oscuras bajo los ojos.", "wrong": ["Jirafa", "Murciélago", "Ornitorrinco"], "level": 0}, {"category": "Animales", "q": "¿Qué marsupial se alimenta principalmente de hojas de eucalipto?", "a": "Koala", "hint": "Vive en árboles australianos.", "wrong": ["Ornitorrinco", "Jirafa", "Guepardo"], "level": 0}, {"category": "Animales", "q": "¿Qué ave puede volar hacia atrás de manera sostenida?", "a": "Colibrí", "hint": "Se alimenta de néctar.", "wrong": ["Avestruz", "Búho", "Pingüino"], "level": 1}, {"category": "Animales", "q": "¿Cuál es el ave viva de mayor tamaño?", "a": "Avestruz", "hint": "Corre por las llanuras africanas.", "wrong": ["Flamenco", "Búho", "Colibrí"], "level": 0}, {"category": "Animales", "q": "¿Qué ave antártica tiene una especie llamada emperador?", "a": "Pingüino", "hint": "Usa sus alas para nadar.", "wrong": ["Búho", "Colibrí", "Flamenco"], "level": 0}, {"category": "Animales", "q": "¿Qué ave rosa filtra su alimento con un pico curvado?", "a": "Flamenco", "hint": "A menudo descansa sobre una pata.", "wrong": ["Pingüino", "Búho", "Colibrí"], "level": 0}, {"category": "Animales", "q": "¿Qué ave nocturna con discos faciales tiene una especie llamada real con penachos en la cabeza?", "a": "Búho", "hint": "Se asocia con la sabiduría.", "wrong": ["Flamenco", "Avestruz", "Colibrí"], "level": 0}, {"category": "Animales", "q": "¿Qué animal marino tiene ocho brazos y tres corazones?", "a": "Pulpo", "hint": "Puede expulsar tinta.", "wrong": ["Caballito de mar", "Tiburón ballena", "Narval"], "level": 0}, {"category": "Animales", "q": "¿Qué pez con cabeza de perfil equino tiene machos que incuban los huevos en una bolsa?", "a": "Caballito de mar", "hint": "Su cabeza recuerda a un equino.", "wrong": ["Narval", "Tiburón ballena", "Pulpo"], "level": 2}, {"category": "Animales", "q": "¿Qué roedor semiacuático es conocido por construir diques en ríos?", "a": "Castor", "hint": "Tiene una cola plana.", "wrong": ["Narval", "Caballito de mar", "Pulpo"], "level": 1}, {"category": "Animales", "q": "¿Qué cetáceo ártico tiene un largo colmillo en espiral?", "a": "Narval", "hint": "Lo apodan unicornio del mar.", "wrong": ["Castor", "Tiburón ballena", "Pulpo"], "level": 2}, {"category": "Animales", "q": "¿Qué pez enorme se alimenta por filtración y tiene manchas blancas?", "a": "Tiburón ballena", "hint": "Es el pez más grande del mundo.", "wrong": ["Narval", "Caballito de mar", "Castor"], "level": 2}, {"category": "Animales", "q": "¿Qué insecto fabrica miel en colmenas?", "a": "Abeja", "hint": "Transporta polen entre flores.", "wrong": ["Luciérnaga", "Hormiga", "Mantis religiosa"], "level": 0}, {"category": "Animales", "q": "¿Qué insecto empieza su vida de larva como oruga y suele tener alas coloridas cubiertas de escamas?", "a": "Mariposa", "hint": "Pasa por una crisálida.", "wrong": ["Mantis religiosa", "Hormiga", "Luciérnaga"], "level": 0}, {"category": "Animales", "q": "¿Qué insecto puede levantar muchas veces su peso y vive en un hormiguero?", "a": "Hormiga", "hint": "Forma largas filas para transportar comida.", "wrong": ["Abeja", "Mariposa", "Luciérnaga"], "level": 0}, {"category": "Animales", "q": "¿Qué insecto tiene patas delanteras plegadas como si rezara?", "a": "Mantis religiosa", "hint": "Su nombre alude a esa postura.", "wrong": ["Mariposa", "Abeja", "Luciérnaga"], "level": 1}, {"category": "Animales", "q": "¿Qué insecto produce destellos de luz en el abdomen?", "a": "Luciérnaga", "hint": "Su brillo se aprecia de noche.", "wrong": ["Mantis religiosa", "Hormiga", "Abeja"], "level": 0}, {"category": "Animales", "q": "¿Qué reptil tiene ojos que pueden moverse de forma independiente y lengua proyectable?", "a": "Camaleón", "hint": "Puede cambiar de color.", "wrong": ["Ajolote", "Dragón de Komodo", "Tortuga"], "level": 0}, {"category": "Animales", "q": "¿Qué anfibio mexicano conserva branquias externas de adulto?", "a": "Ajolote", "hint": "Es originario de Xochimilco.", "wrong": ["Dragón de Komodo", "Rana", "Tortuga"], "level": 2}, {"category": "Animales", "q": "¿Qué reptil tiene un caparazón unido a su columna vertebral?", "a": "Tortuga", "hint": "La de Galápagos puede ser gigante.", "wrong": ["Ajolote", "Camaleón", "Rana"], "level": 0}, {"category": "Animales", "q": "¿Cuál es el lagarto vivo de mayor tamaño?", "a": "Dragón de Komodo", "hint": "Habita en islas de Indonesia.", "wrong": ["Camaleón", "Rana", "Tortuga"], "level": 2}, {"category": "Animales", "q": "¿Qué anfibio suele saltar y comienza su vida acuática como renacuajo, con piel lisa y patas largas?", "a": "Rana", "hint": "Croa junto a los estanques.", "wrong": ["Camaleón", "Tortuga", "Dragón de Komodo"], "level": 0}, {"category": "Gastronomía", "q": "¿Qué legumbre es la base del hummus tradicional?", "a": "Garbanzo", "hint": "También se utiliza para preparar falafel.", "wrong": ["Maíz", "Papa", "Palta"], "level": 1}, {"category": "Gastronomía", "q": "¿Qué fruto es la base del guacamole?", "a": "Palta", "hint": "También se llama aguacate.", "wrong": ["Garbanzo", "Arroz", "Maíz"], "level": 0}, {"category": "Gastronomía", "q": "¿Qué cereal se utiliza en un risotto clásico?", "a": "Arroz", "hint": "Arborio es una de sus variedades.", "wrong": ["Palta", "Papa", "Maíz"], "level": 0}, {"category": "Gastronomía", "q": "¿Qué tubérculo es la base de los ñoquis italianos más comunes?", "a": "Papa", "hint": "Es originario de los Andes.", "wrong": ["Palta", "Arroz", "Garbanzo"], "level": 0}, {"category": "Gastronomía", "q": "¿Qué grano se muele para elaborar tortillas mexicanas tradicionales nixtamalizadas?", "a": "Maíz", "hint": "Crece en mazorcas.", "wrong": ["Papa", "Garbanzo", "Arroz"], "level": 0}, {"category": "Gastronomía", "q": "¿De qué país procede la paella valenciana?", "a": "España", "hint": "Valencia está en su costa mediterránea.", "wrong": ["Tailandia", "Italia", "Corea del Sur"], "level": 0}, {"category": "Gastronomía", "q": "¿En qué país se originó la pizza napolitana?", "a": "Italia", "hint": "Nápoles está en el sur de este país.", "wrong": ["Perú", "España", "Corea del Sur"], "level": 0}, {"category": "Gastronomía", "q": "¿Qué país es conocido por el kimchi de col fermentada y el bibimbap?", "a": "Corea del Sur", "hint": "Su capital es Seúl.", "wrong": ["Italia", "España", "Tailandia"], "level": 2}, {"category": "Gastronomía", "q": "¿De qué país es típico el pad thai?", "a": "Tailandia", "hint": "Su capital es Bangkok.", "wrong": ["España", "Perú", "Corea del Sur"], "level": 2}, {"category": "Gastronomía", "q": "¿En qué país nació el ceviche al estilo limeño?", "a": "Perú", "hint": "Su capital es Lima.", "wrong": ["Corea del Sur", "España", "Tailandia"], "level": 0}, {"category": "Gastronomía", "q": "¿Qué especia obtenida de estigmas de flores da color a la paella tradicional?", "a": "Azafrán", "hint": "También se llama oro rojo.", "wrong": ["Cúrcuma", "Anís estrellado", "Canela"], "level": 2}, {"category": "Gastronomía", "q": "¿Qué hierba aromática da su color al pesto genovés clásico?", "a": "Albahaca", "hint": "También acompaña al tomate y la mozzarella.", "wrong": ["Azafrán", "Canela", "Cúrcuma"], "level": 1}, {"category": "Gastronomía", "q": "¿Qué especia se obtiene de la corteza de un árbol y se vende en ramas enrolladas?", "a": "Canela", "hint": "Aromatiza el arroz con leche.", "wrong": ["Anís estrellado", "Cúrcuma", "Albahaca"], "level": 0}, {"category": "Gastronomía", "q": "¿Qué especia tiene forma de pequeña estrella de ocho puntas y sabor anisado?", "a": "Anís estrellado", "hint": "Su nombre describe su forma.", "wrong": ["Azafrán", "Albahaca", "Canela"], "level": 2}, {"category": "Gastronomía", "q": "¿Qué rizoma de pulpa naranja aporta color amarillo al curry?", "a": "Cúrcuma", "hint": "Su pigmento se llama curcumina.", "wrong": ["Azafrán", "Anís estrellado", "Canela"], "level": 2}, {"category": "Gastronomía", "q": "¿Qué postre italiano lleva mascarpone y bizcochos empapados en café?", "a": "Tiramisú", "hint": "Suele cubrirse con cacao en polvo.", "wrong": ["Suspiro a la limeña", "Mazamorra morada", "Picarones"], "level": 1}, {"category": "Gastronomía", "q": "¿Qué postre peruano lleva una base de manjar de yemas coronada con merengue?", "a": "Suspiro a la limeña", "hint": "Su nombre evoca una exhalación.", "wrong": ["Tiramisú", "Crème brûlée", "Mazamorra morada"], "level": 1}, {"category": "Gastronomía", "q": "¿Qué postre francés consiste en una crema con una capa crujiente de azúcar quemada?", "a": "Crème brûlée", "hint": "Su nombre significa crema quemada en francés.", "wrong": ["Tiramisú", "Picarones", "Suspiro a la limeña"], "level": 2}, {"category": "Gastronomía", "q": "¿Qué dulce peruano consiste en aros fritos de zapallo y camote con miel de chancaca?", "a": "Picarones", "hint": "Su forma recuerda a una dona.", "wrong": ["Crème brûlée", "Tiramisú", "Suspiro a la limeña"], "level": 0}, {"category": "Gastronomía", "q": "¿Qué postre peruano se prepara con maíz morado y se sirve junto al arroz con leche en un combinado?", "a": "Mazamorra morada", "hint": "Tiene el mismo color que la chicha morada.", "wrong": ["Tiramisú", "Suspiro a la limeña", "Crème brûlée"], "level": 0}, {"category": "Gastronomía", "q": "¿Qué técnica consiste en cocinar un alimento con el vapor del agua sin sumergirlo?", "a": "Cocción al vapor", "hint": "Puede hacerse en una cesta de bambú.", "wrong": ["Fermentación", "Baño María", "Gratinado"], "level": 1}, {"category": "Gastronomía", "q": "¿Cómo se llama cocinar alimentos sumergidos en aceite caliente?", "a": "Fritura", "hint": "Se usa para hacer papas crujientes.", "wrong": ["Baño María", "Gratinado", "Cocción al vapor"], "level": 0}, {"category": "Gastronomía", "q": "¿Qué técnica consiste en dorar la superficie de un plato con calor superior?", "a": "Gratinado", "hint": "Se usa para crear una costra de queso.", "wrong": ["Baño María", "Fritura", "Cocción al vapor"], "level": 2}, {"category": "Gastronomía", "q": "¿Cómo se llama la técnica de cocinar un recipiente dentro de otro con agua caliente?", "a": "Baño María", "hint": "Es habitual al preparar flan.", "wrong": ["Fritura", "Gratinado", "Cocción al vapor"], "level": 2}, {"category": "Gastronomía", "q": "¿Qué proceso permite que la levadura haga crecer la masa de pan?", "a": "Fermentación", "hint": "Se produce dióxido de carbono.", "wrong": ["Baño María", "Cocción al vapor", "Gratinado"], "level": 1}]});
+require("./main.tsx")})({"react":F,"react/jsx-runtime":m,"react-dom/client":Hb,"qrcode.react":{QRCodeSVG:sf},"peerjs":{Peer:Br},"lucide-react":{Activity:c0,Check:Gl,ChevronDown:Q1,CircleHelp:G1,Copy:Ur,Crown:o0,Flag:f0,Gamepad2:kl,Hand:K1,Layers3:$1,LoaderCircle:d0,LogOut:W1,Pencil:t2,Play:a2,Radio:l2,RotateCcw:Ko,Share2:u2,Shuffle:o2,Signal:Do,SlidersHorizontal:h2,Timer:m2,TriangleAlert:y2,Trophy:Jo,UserMinus:S2,UserRound:_2,Users:h0,Volume2:x2,VolumeX:M2,WifiOff:N2,Wifi:$o,X:z2,Zap:Io},"./questions.json":[{"q": "¿Cuál es la capital de la región de Loreto?", "a": "Iquitos", "wrong": ["Pucallpa", "Tarapoto", "Moyobamba"], "hint": "Se llega por río o por avión desde Lima.", "level": 2, "category": "Perú"}, {"q": "¿Qué civilización construyó Machu Picchu?", "a": "La inca", "wrong": ["La moche", "La nazca", "La chimú"], "hint": "Su imperio se llamó Tahuantinsuyo.", "level": 0, "category": "Perú"}, {"q": "¿En qué región está la ciudadela de Chan Chan?", "a": "La Libertad", "wrong": ["Lambayeque", "Piura", "Áncash"], "hint": "Su capital es Trujillo.", "level": 2, "category": "Perú"}, {"q": "¿Qué moneda se usa actualmente en el Perú?", "a": "El sol", "wrong": ["El peso", "El real", "El sucre"], "hint": "También da nombre a una estrella.", "level": 0, "category": "Perú"}, {"q": "¿Qué escritor peruano ganó el Nobel de Literatura en 2010?", "a": "Mario Vargas Llosa", "wrong": ["César Vallejo", "Julio Ramón Ribeyro", "Alfredo Bryce Echenique"], "hint": "Escribió La ciudad y los perros.", "level": 1, "category": "Perú"}, {"q": "¿Qué país comparte el lago Titicaca con el Perú?", "a": "Bolivia", "wrong": ["Chile", "Brasil", "Ecuador"], "hint": "Su sede de gobierno es La Paz.", "level": 0, "category": "Perú"}, {"q": "¿Qué animal aparece en la parte superior izquierda del escudo peruano, visto de frente?", "a": "La vicuña", "wrong": ["La llama", "La alpaca", "La taruca"], "hint": "Es un camélido silvestre de lana muy fina.", "level": 0, "category": "Perú"}, {"q": "¿A qué ciudad peruana se le llama la Ciudad Blanca?", "a": "Arequipa", "wrong": ["Cusco", "Trujillo", "Ayacucho"], "hint": "Está al pie del Misti.", "level": 0, "category": "Perú"}, {"q": "¿En qué mes se celebra el Inti Raymi en Cusco?", "a": "Junio", "wrong": ["Julio", "Mayo", "Agosto"], "hint": "Coincide con el inicio del invierno austral.", "level": 2, "category": "Perú"}, {"q": "¿Qué dos colores tiene la bandera peruana?", "a": "Rojo y blanco", "wrong": ["Rojo y amarillo", "Blanco y azul", "Verde y blanco"], "hint": "Un color se repite en los extremos y el otro ocupa el centro.", "level": 0, "category": "Perú"}, {"q": "¿Qué río cruza el centro histórico de Lima?", "a": "El Rímac", "wrong": ["El Chillón", "El Mantaro", "El Santa"], "hint": "Su nombre significa hablador.", "level": 1, "category": "Perú"}, {"q": "¿Qué tubérculo es la base de la causa limeña?", "a": "La papa", "wrong": ["La yuca", "El camote", "El olluco"], "hint": "Se suele usar la variedad amarilla.", "level": 0, "category": "Perú"}, {"q": "¿Qué océano baña las costas del Perú?", "a": "El Pacífico", "wrong": ["El Atlántico", "El Índico", "El Ártico"], "hint": "Su nombre alude a la calma.", "level": 0, "category": "Perú"}, {"q": "¿Cuál es la montaña más alta del Perú?", "a": "El Huascarán", "wrong": ["El Misti", "El Ausangate", "El Alpamayo"], "hint": "Está en la Cordillera Blanca, en Áncash.", "level": 2, "category": "Perú"}, {"q": "¿Qué instrumento de percusión peruano se toca sentado sobre él?", "a": "El cajón", "wrong": ["El bombo", "El bongó", "El güiro"], "hint": "Tiene forma de caja de madera.", "level": 0, "category": "Perú"}, {"q": "¿En qué ciudad está el barrio de San Blas conocido por sus artesanos incas y coloniales?", "a": "Cusco", "hint": "Fue capital del Tahuantinsuyo.", "wrong": ["Tacna", "Chiclayo", "Piura"], "level": 0, "category": "Perú"}, {"q": "¿Qué cultura construyó Chan Chan?", "a": "Chimú", "hint": "Su capital estaba cerca de Trujillo.", "wrong": ["Nazca", "Chavín", "Paracas"], "level": 2, "category": "Perú"}, {"q": "¿Qué río atraviesa el cañón del Colca?", "a": "Colca", "hint": "Comparte nombre con el cañón.", "wrong": ["Mantaro", "Urubamba", "Marañón"], "level": 2, "category": "Perú"}, {"q": "¿Qué ciudad es conocida como la Capital de la Amistad del Perú?", "a": "Chiclayo", "hint": "Es capital de Lambayeque.", "wrong": ["Lima", "Huancayo", "Ica"], "level": 2, "category": "Perú"}, {"q": "¿Qué poeta peruano escribió Trilce?", "a": "César Vallejo", "hint": "Nació en Santiago de Chuco.", "wrong": ["José María Eguren", "Javier Heraud", "Martín Adán"], "level": 2, "category": "Perú"}, {"q": "¿Qué departamento tiene como capital a Huaraz?", "a": "Áncash", "hint": "Alberga la Cordillera Blanca.", "wrong": ["Junín", "Pasco", "Puno"], "level": 2, "category": "Perú"}, {"q": "¿Qué ave aparece junto a la llama en muchas imágenes del cañón del Colca y planea con alas de hasta tres metros?", "a": "Cóndor andino", "hint": "Tiene un collar de plumas blancas.", "wrong": ["Gallito de las rocas", "Pelícano", "Colibrí"], "level": 0, "category": "Perú"}, {"q": "¿Qué instrumento andino reúne tubos de caña de distintas longitudes?", "a": "Zampoña", "hint": "Es una flauta de Pan.", "wrong": ["Quena", "Charango", "Arpa"], "level": 1, "category": "Perú"}, {"q": "¿Qué sitio arqueológico de Amazonas es famoso por sus construcciones circulares de los chachapoyas?", "a": "Kuélap", "hint": "Está en la provincia de Luya.", "wrong": ["Caral", "Pachacámac", "Sacsayhuamán"], "level": 2, "category": "Perú"}, {"q": "¿Qué escritor peruano creó a Paco Yunque?", "a": "César Vallejo", "hint": "También escribió Los heraldos negros.", "wrong": ["Julio Ramón Ribeyro", "Ricardo Palma", "José María Arguedas"], "level": 2, "category": "Perú"}, {"q": "¿Cuántos lados tiene un hexágono?", "a": "Seis", "wrong": ["Cinco", "Siete", "Ocho"], "hint": "Son dos triángulos si sumas todos sus lados.", "level": 0, "category": "Cultura general"}, {"q": "¿En qué país se encuentra la Torre de Pisa?", "a": "Italia", "wrong": ["Grecia", "Francia", "España"], "hint": "Su península tiene forma de bota.", "level": 0, "category": "Cultura general"}, {"q": "¿Quién pintó la Mona Lisa?", "a": "Leonardo da Vinci", "wrong": ["Miguel Ángel", "Rafael", "Botticelli"], "hint": "También pintó La última cena.", "level": 0, "category": "Cultura general"}, {"q": "¿Cuál es el océano más grande del planeta?", "a": "El Pacífico", "wrong": ["El Índico", "El Atlántico", "El Ártico"], "hint": "Separa América de Asia.", "level": 0, "category": "Cultura general"}, {"q": "¿Qué idioma se habla oficialmente en Brasil?", "a": "Portugués", "wrong": ["Español", "Italiano", "Francés"], "hint": "También lo hablan en Lisboa.", "level": 0, "category": "Cultura general"}, {"q": "¿Cuál es la capital de Canadá?", "a": "Ottawa", "wrong": ["Toronto", "Montreal", "Vancouver"], "hint": "Está en Ontario, en la frontera con Quebec.", "level": 2, "category": "Cultura general"}, {"q": "¿Cuántos minutos hay en tres horas y media?", "a": "210", "wrong": ["180", "230", "240"], "hint": "Suma media hora a 180 minutos.", "level": 1, "category": "Cultura general"}, {"q": "¿Qué metal precioso tiene el símbolo Au?", "a": "Oro", "wrong": ["Plata", "Platino", "Cobre"], "hint": "Su nombre en latín era aurum.", "level": 0, "category": "Cultura general"}, {"q": "¿Quién escribió Don Quijote de la Mancha?", "a": "Miguel de Cervantes", "wrong": ["Lope de Vega", "Francisco de Quevedo", "Tirso de Molina"], "hint": "Lo apodaban el manco de Lepanto.", "level": 1, "category": "Cultura general"}, {"q": "¿De qué país es capital Tokio?", "a": "Japón", "wrong": ["China", "Corea del Sur", "Tailandia"], "hint": "Su bandera tiene un círculo rojo.", "level": 0, "category": "Cultura general"}, {"q": "¿Qué pieza de ajedrez se mueve en forma de L?", "a": "El caballo", "wrong": ["El alfil", "La torre", "La reina"], "hint": "Puede saltar sobre otras piezas.", "level": 0, "category": "Cultura general"}, {"q": "¿Cuántos días tiene un año bisiesto?", "a": "366", "wrong": ["364", "365", "367"], "hint": "Febrero tiene un día más.", "level": 0, "category": "Cultura general"}, {"q": "¿Qué número representa la letra X en números romanos?", "a": "Diez", "wrong": ["Cinco", "Cincuenta", "Cien"], "hint": "Equivale a dos veces V.", "level": 0, "category": "Cultura general"}, {"q": "¿En qué continente se encuentra Kenia?", "a": "África", "wrong": ["Asia", "Oceanía", "Europa"], "hint": "También alberga el Sahara.", "level": 0, "category": "Cultura general"}, {"q": "¿Cuál es la raíz cuadrada de 144?", "a": "12", "wrong": ["11", "13", "14"], "hint": "Es la cantidad de meses de un año.", "level": 0, "category": "Cultura general"}, {"q": "¿Qué número representa la letra L en números romanos?", "a": "50", "hint": "Es la mitad de C.", "wrong": ["10", "100", "500"], "level": 0, "category": "Cultura general"}, {"q": "¿Qué pieza de ajedrez se mueve únicamente en diagonal tantas casillas libres como quiera?", "a": "Alfil", "hint": "Nunca cambia de color de casilla.", "wrong": ["Caballo", "Torre", "Reina"], "level": 1, "category": "Cultura general"}, {"q": "¿Qué idioma se habla mayoritariamente en Austria?", "a": "Alemán", "hint": "También se habla en Berlín.", "wrong": ["Francés", "Italiano", "Húngaro"], "level": 1, "category": "Cultura general"}, {"q": "¿Qué artista pintó La noche estrellada?", "a": "Vincent van Gogh", "hint": "También pintó girasoles.", "wrong": ["Pablo Picasso", "Claude Monet", "Salvador Dalí"], "level": 1, "category": "Cultura general"}, {"q": "¿Cuántos lados tiene un dodecágono?", "a": "12", "hint": "Son tantos como meses del año.", "wrong": ["10", "14", "20"], "level": 0, "category": "Cultura general"}, {"q": "¿Quién escribió Frankenstein?", "a": "Mary Shelley", "hint": "Era hija de Mary Wollstonecraft.", "wrong": ["Jane Austen", "Virginia Woolf", "Agatha Christie"], "level": 2, "category": "Cultura general"}, {"q": "¿Qué metal da nombre a las bodas de 25 años?", "a": "Plata", "hint": "Su símbolo es Ag.", "wrong": ["Oro", "Cobre", "Platino"], "level": 1, "category": "Cultura general"}, {"q": "¿Qué letra griega sigue a alfa?", "a": "Beta", "hint": "También nombra una versión de prueba.", "wrong": ["Gamma", "Delta", "Omega"], "level": 1, "category": "Cultura general"}, {"q": "¿Qué disciplina estudia las monedas y medallas?", "a": "Numismática", "hint": "Su nombre empieza por N.", "wrong": ["Filatelia", "Heráldica", "Paleografía"], "level": 2, "category": "Cultura general"}, {"q": "¿Qué instrumento permite orientarse con una aguja imantada?", "a": "Brújula", "hint": "Indica el norte magnético.", "wrong": ["Sextante", "Astrolabio", "Telescopio"], "level": 0, "category": "Cultura general"}, {"q": "¿Cómo se llama el vaquero de Toy Story?", "a": "Woody", "wrong": ["Jessie", "Buzz", "Andy"], "hint": "Es el sheriff del grupo.", "level": 0, "category": "Cine y series"}, {"q": "¿En qué ciudad ficticia viven Los Simpson?", "a": "Springfield", "wrong": ["Shelbyville", "Quahog", "South Park"], "hint": "El pueblo vecino es Shelbyville.", "level": 0, "category": "Cine y series"}, {"q": "¿Cómo se llama el ogro verde que vive en un pantano y tiene un amigo burro?", "a": "Shrek", "wrong": ["Fiona", "Farquaad", "Burro"], "hint": "Su nombre también es el título de la película.", "level": 0, "category": "Cine y series"}, {"q": "¿Qué superhéroe protege Ciudad Gótica?", "a": "Batman", "wrong": ["Superman", "Flash", "Aquaman"], "hint": "Su símbolo es un murciélago.", "level": 0, "category": "Cine y series"}, {"q": "¿En qué película de Pixar los sentimientos de Riley son protagonistas?", "a": "Intensamente o Del revés", "wrong": ["Elementos", "Soul", "Red"], "hint": "Alegría está al mando de la consola.", "level": 0, "category": "Cine y series"}, {"q": "¿Quién es el hermano de Luigi en la película de los hermanos fontaneros?", "a": "Mario", "wrong": ["Toad", "Wario", "Yoshi"], "hint": "Lleva una gorra roja.", "level": 0, "category": "Cine y series"}, {"q": "¿Qué personaje de Star Wars es el padre de Luke Skywalker?", "a": "Darth Vader o Anakin Skywalker", "wrong": ["Obi-Wan Kenobi", "Han Solo", "Palpatine"], "hint": "Lleva una máscara negra y respira de forma muy particular.", "level": 1, "category": "Cine y series"}, {"q": "¿En qué colegio de magia estudia Harry Potter?", "a": "Hogwarts", "wrong": ["Beauxbatons", "Durmstrang", "Ilvermorny"], "hint": "Una de sus casas es Gryffindor.", "level": 0, "category": "Cine y series"}, {"q": "¿Qué animal es Simba en El rey león?", "a": "Un león", "wrong": ["Un tigre", "Un leopardo", "Un guepardo"], "hint": "Los machos suelen tener melena.", "level": 0, "category": "Cine y series"}, {"q": "¿Qué director dirigió Titanic y Avatar?", "a": "James Cameron", "wrong": ["Steven Spielberg", "Ridley Scott", "Christopher Nolan"], "hint": "También dirigió Terminator 2.", "level": 2, "category": "Cine y series"}, {"q": "¿Cómo se llama el muñeco de nieve de Frozen?", "a": "Olaf", "wrong": ["Sven", "Kristoff", "Hans"], "hint": "Le encantan los abrazos cálidos.", "level": 0, "category": "Cine y series"}, {"q": "¿En qué serie aparece el personaje de Walter White?", "a": "Breaking Bad", "wrong": ["The Wire", "Ozark", "Los Soprano"], "hint": "Su título usa símbolos de la tabla periódica.", "level": 1, "category": "Cine y series"}, {"q": "¿En qué país se desarrolla la película Coco?", "a": "México", "wrong": ["España", "Perú", "Colombia"], "hint": "Se inspira en el Día de Muertos.", "level": 0, "category": "Cine y series"}, {"q": "¿Qué tipo de pez es Nemo?", "a": "Pez payaso", "wrong": ["Pez ángel", "Pez globo", "Pez cirujano"], "hint": "Vive entre anémonas y tiene franjas naranjas y blancas.", "level": 0, "category": "Cine y series"}, {"q": "¿Qué actor interpreta a Iron Man en la película de 2008?", "a": "Robert Downey Jr.", "wrong": ["Chris Evans", "Mark Ruffalo", "Chris Hemsworth"], "hint": "También interpretó a Sherlock Holmes junto a Jude Law.", "level": 1, "category": "Cine y series"}, {"q": "¿En qué ciudad transcurre principalmente Friends?", "a": "Nueva York", "hint": "Los protagonistas viven en Manhattan.", "wrong": ["Chicago", "Boston", "Seattle"], "level": 1, "category": "Cine y series"}, {"q": "¿Qué director hizo El viaje de Chihiro?", "a": "Hayao Miyazaki", "hint": "Cofundó Studio Ghibli.", "wrong": ["Akira Kurosawa", "Makoto Shinkai", "Satoshi Kon"], "level": 2, "category": "Cine y series"}, {"q": "¿Cómo se llama el robot que compacta basura en una película de Pixar?", "a": "WALL-E", "hint": "Su compañera se llama EVA.", "wrong": ["R2-D2", "Baymax", "Optimus Prime"], "level": 0, "category": "Cine y series"}, {"q": "¿Qué actor interpretó a Jack en Titanic?", "a": "Leonardo DiCaprio", "hint": "También protagonizó El renacido.", "wrong": ["Brad Pitt", "Matt Damon", "Tom Hanks"], "level": 0, "category": "Cine y series"}, {"q": "¿Qué color tiene el ogro protagonista de Shrek?", "a": "Verde", "hint": "Es el color de una esmeralda.", "wrong": ["Azul", "Rojo", "Amarillo"], "level": 0, "category": "Cine y series"}, {"q": "¿Qué serie tiene un pueblo llamado Hawkins?", "a": "Stranger Things", "hint": "Tiene un mundo paralelo llamado el Otro Lado.", "wrong": ["Dark", "Lost", "The Office"], "level": 0, "category": "Cine y series"}, {"q": "¿Qué película de Pixar transcurre en una fábrica de sustos?", "a": "Monsters, Inc.", "hint": "Sus protagonistas son Mike y Sulley.", "wrong": ["Cars", "Ratatouille", "Up"], "level": 0, "category": "Cine y series"}, {"q": "¿Qué actor interpretó a Neo en Matrix?", "a": "Keanu Reeves", "hint": "También interpretó a John Wick.", "wrong": ["Tom Cruise", "Will Smith", "Hugh Jackman"], "level": 1, "category": "Cine y series"}, {"q": "¿De qué país es la película Parásitos de Bong Joon-ho?", "a": "Corea del Sur", "hint": "Su capital es Seúl.", "wrong": ["China", "Japón", "Tailandia"], "level": 2, "category": "Cine y series"}, {"q": "¿Qué animal es Remy en Ratatouille?", "a": "Rata", "hint": "Es un roedor de cola larga.", "wrong": ["Conejo", "Gato", "Ardilla"], "level": 0, "category": "Cine y series"}, {"q": "¿Cuántos jugadores por equipo empiezan un partido de fútbol en cancha reglamentaria?", "a": "Once", "wrong": ["Nueve", "Diez", "Doce"], "hint": "Cuenta diez jugadores de campo y un arquero.", "level": 0, "category": "Deportes"}, {"q": "¿En qué deporte se compite en Wimbledon?", "a": "Tenis", "wrong": ["Golf", "Críquet", "Rugby"], "hint": "Se juega con raqueta sobre césped.", "level": 0, "category": "Deportes"}, {"q": "¿Cuántos aros hay en el símbolo olímpico?", "a": "Cinco", "wrong": ["Cuatro", "Seis", "Siete"], "hint": "Tres arriba y dos abajo.", "level": 1, "category": "Deportes"}, {"q": "¿Qué país ganó el Mundial de fútbol masculino de 2022?", "a": "Argentina", "wrong": ["Francia", "Brasil", "Croacia"], "hint": "La selección vestía de celeste y blanco.", "level": 0, "category": "Deportes"}, {"q": "¿Cuántos puntos vale un tiro libre convertido en básquet?", "a": "Uno", "wrong": ["Dos", "Tres", "Cuatro"], "hint": "Es la anotación de menor valor.", "level": 0, "category": "Deportes"}, {"q": "¿En qué deporte se utiliza un volante en lugar de una pelota?", "a": "Bádminton", "wrong": ["Tenis", "Squash", "Pádel"], "hint": "El proyectil suele tener plumas.", "level": 2, "category": "Deportes"}, {"q": "¿Cuántos jugadores de un equipo de vóley de sala están en la cancha?", "a": "Seis", "wrong": ["Cinco", "Siete", "Ocho"], "hint": "Tres delanteros y tres zagueros.", "level": 1, "category": "Deportes"}, {"q": "¿En qué deporte se usa un bate y se recorren cuatro bases?", "a": "Béisbol", "wrong": ["Críquet", "Hockey", "Golf"], "hint": "Un jonrón permite completar la vuelta.", "level": 1, "category": "Deportes"}, {"q": "¿En qué país nació Lionel Messi?", "a": "Argentina", "wrong": ["Uruguay", "España", "Paraguay"], "hint": "Nació en Rosario, Santa Fe.", "level": 0, "category": "Deportes"}, {"q": "¿Qué color tiene la tarjeta de expulsión en fútbol?", "a": "Rojo", "wrong": ["Amarillo", "Verde", "Azul"], "hint": "Es el color de la luz que indica detenerse.", "level": 0, "category": "Deportes"}, {"q": "¿Qué distancia en metros tiene una vuelta a una pista olímpica por el carril interior?", "a": "400 metros", "wrong": ["200 metros", "300 metros", "500 metros"], "hint": "Dos vueltas suman 800 metros.", "level": 2, "category": "Deportes"}, {"q": "¿Qué deporte practicó profesionalmente Michael Jordan en los Chicago Bulls?", "a": "Básquetbol", "wrong": ["Béisbol", "Fútbol americano", "Hockey"], "hint": "Se juega con dos aros elevados.", "level": 1, "category": "Deportes"}, {"q": "¿Qué nadador estadounidense ganó ocho oros en Pekín 2008?", "a": "Michael Phelps", "wrong": ["Ryan Lochte", "Mark Spitz", "Caeleb Dressel"], "hint": "Lo apodaron el tiburón de Baltimore.", "level": 2, "category": "Deportes"}, {"q": "¿Cuántos minutos dura un partido de fútbol sin añadir descuentos ni prórroga?", "a": "90 minutos", "wrong": ["60 minutos", "80 minutos", "100 minutos"], "hint": "Se juegan dos tiempos de 45.", "level": 0, "category": "Deportes"}, {"q": "¿Cuántas ruedas tiene una bicicleta de competición convencional?", "a": "Dos", "wrong": ["Una", "Tres", "Cuatro"], "hint": "El prefijo bi indica la cantidad.", "level": 1, "category": "Deportes"}, {"q": "¿Cuántos aros tiene el símbolo olímpico?", "a": "5", "hint": "Son tantos como dedos en una mano.", "wrong": ["4", "6", "7"], "level": 1, "category": "Deportes"}, {"q": "¿En qué deporte se utiliza un florete?", "a": "Esgrima", "hint": "Se practica en una pista con máscara.", "wrong": ["Hockey", "Polo", "Lacrosse"], "level": 2, "category": "Deportes"}, {"q": "¿Cuántos puntos vale un triple en baloncesto?", "a": "3", "hint": "Uno más que una canasta normal.", "wrong": ["1", "2", "4"], "level": 0, "category": "Deportes"}, {"q": "¿Sobre qué superficie se juega Wimbledon?", "a": "Césped", "hint": "Es una superficie vegetal.", "wrong": ["Arcilla", "Cemento", "Arena"], "level": 1, "category": "Deportes"}, {"q": "¿Qué país ganó el Mundial masculino de fútbol de 2010?", "a": "España", "hint": "Iniesta marcó en la final.", "wrong": ["Países Bajos", "Alemania", "Brasil"], "level": 2, "category": "Deportes"}, {"q": "¿Cuántas pruebas componen el decatlón?", "a": "10", "hint": "El prefijo es el mismo que en década.", "wrong": ["7", "8", "12"], "level": 1, "category": "Deportes"}, {"q": "¿Qué deporte tiene un estilo llamado mariposa?", "a": "Natación", "hint": "También incluye el estilo espalda.", "wrong": ["Gimnasia", "Patinaje", "Remo"], "level": 0, "category": "Deportes"}, {"q": "¿En qué deporte se disputa el Tour de Francia?", "a": "Ciclismo", "hint": "El líder viste de amarillo.", "wrong": ["Atletismo", "Automovilismo", "Esquí"], "level": 0, "category": "Deportes"}, {"q": "¿Qué país representa la selección de rugby conocida como All Blacks?", "a": "Nueva Zelanda", "hint": "Sus jugadores hacen una haka.", "wrong": ["Australia", "Sudáfrica", "Irlanda"], "level": 2, "category": "Deportes"}, {"q": "¿Cuántos metros mide una maratón oficial?", "a": "42195", "hint": "Supera por poco los 42 km.", "wrong": ["40000", "42000", "42500"], "level": 2, "category": "Deportes"}, {"q": "¿Cuántas cuerdas tiene una guitarra clásica estándar?", "a": "Seis", "wrong": ["Cuatro", "Cinco", "Siete"], "hint": "Hay tres pares de clavijas.", "level": 0, "category": "Música"}, {"q": "¿Qué banda británica cantó Bohemian Rhapsody?", "a": "Queen", "wrong": ["The Beatles", "Pink Floyd", "The Who"], "hint": "Su vocalista fue Freddie Mercury.", "level": 1, "category": "Música"}, {"q": "¿De qué país es Shakira?", "a": "Colombia", "wrong": ["Ecuador", "Venezuela", "México"], "hint": "Nació en Barranquilla.", "level": 0, "category": "Música"}, {"q": "¿Qué instrumento tiene teclas blancas, negras y pedales y puede ser de cola?", "a": "El piano", "wrong": ["El órgano", "El acordeón", "El clavecín"], "hint": "Sus martillos golpean cuerdas.", "level": 0, "category": "Música"}, {"q": "¿Cuál es la primera nota de la escala de do mayor?", "a": "Do", "wrong": ["Re", "Mi", "Sol"], "hint": "En la notación anglosajona es C.", "level": 0, "category": "Música"}, {"q": "¿Qué cantante era conocido como el Rey del Pop?", "a": "Michael Jackson", "wrong": ["Prince", "Elvis Presley", "George Michael"], "hint": "Popularizó el paso moonwalk.", "level": 0, "category": "Música"}, {"q": "¿De qué ciudad inglesa surgieron los Beatles?", "a": "Liverpool", "wrong": ["Londres", "Mánchester", "Birmingham"], "hint": "Es una ciudad portuaria junto al río Mersey.", "level": 2, "category": "Música"}, {"q": "¿Qué cantante puertorriqueño lanzó el álbum Un verano sin ti?", "a": "Bad Bunny", "wrong": ["Ozuna", "Rauw Alejandro", "Daddy Yankee"], "hint": "Su nombre artístico hace referencia a un conejo.", "level": 1, "category": "Música"}, {"q": "¿Qué cantante española publicó el álbum Motomami?", "a": "Rosalía", "wrong": ["Aitana", "Lola Índigo", "Ana Mena"], "hint": "También publicó El mal querer.", "level": 2, "category": "Música"}, {"q": "¿Cuántos integrantes tuvo el grupo original de los hermanos Jonas como banda principal?", "a": "Tres", "wrong": ["Dos", "Cuatro", "Cinco"], "hint": "Se llaman Nick, Joe y Kevin.", "level": 1, "category": "Música"}, {"q": "¿Qué instrumento de cuerda se apoya bajo la barbilla y se toca con arco, más pequeño que la viola?", "a": "El violín", "wrong": ["El violonchelo", "El contrabajo", "El arpa"], "hint": "Es el más agudo de su familia en la orquesta.", "level": 0, "category": "Música"}, {"q": "¿Qué cantante británica lanzó el álbum 21?", "a": "Adele", "wrong": ["Dua Lipa", "Amy Winehouse", "Jessie J"], "hint": "También lanzó los álbumes 19 y 25.", "level": 1, "category": "Música"}, {"q": "¿Qué grupo surcoreano lanzó el sencillo Dynamite en 2020?", "a": "BTS", "wrong": ["EXO", "BLACKPINK", "Stray Kids"], "hint": "Tiene siete miembros y su nombre se abrevia en tres letras.", "level": 0, "category": "Música"}, {"q": "¿Quién compuso la Novena Sinfonía que incluye el Himno a la alegría?", "a": "Beethoven", "wrong": ["Mozart", "Bach", "Haydn"], "hint": "Compuso Para Elisa.", "level": 2, "category": "Música"}, {"q": "¿Qué género musical se asocia con Bob Marley?", "a": "Reggae", "wrong": ["Ska", "Calipso", "Salsa"], "hint": "Es un ritmo jamaicano con acentos a contratiempo.", "level": 1, "category": "Música"}, {"q": "¿Cuántas líneas tiene un pentagrama?", "a": "5", "hint": "El prefijo también aparece en pentágono.", "wrong": ["4", "6", "8"], "level": 0, "category": "Música"}, {"q": "¿Qué instrumento tiene teclas y un fuelle que se abre y se cierra?", "a": "Acordeón", "hint": "Es habitual en el vallenato.", "wrong": ["Órgano", "Clavecín", "Xilófono"], "level": 1, "category": "Música"}, {"q": "¿De qué país es la banda Soda Stereo?", "a": "Argentina", "hint": "Se formó en Buenos Aires.", "wrong": ["Chile", "México", "Uruguay"], "level": 0, "category": "Música"}, {"q": "¿Qué compositor escribió Las cuatro estaciones?", "a": "Antonio Vivaldi", "hint": "Era un violinista veneciano.", "wrong": ["Mozart", "Bach", "Chopin"], "level": 2, "category": "Música"}, {"q": "¿Cómo se llama la voz femenina más aguda de la clasificación coral habitual?", "a": "Soprano", "hint": "Suele cantar la línea superior.", "wrong": ["Contralto", "Mezzosoprano", "Tenor"], "level": 1, "category": "Música"}, {"q": "¿Qué instrumento de cuerda se toca normalmente de pie y es más grande que el violonchelo?", "a": "Contrabajo", "hint": "Tiene el registro más grave de la sección de cuerdas habitual.", "wrong": ["Viola", "Violín", "Mandolina"], "level": 2, "category": "Música"}, {"q": "¿En qué país nació el grupo ABBA?", "a": "Suecia", "hint": "Su capital es Estocolmo.", "wrong": ["Noruega", "Dinamarca", "Finlandia"], "level": 2, "category": "Música"}, {"q": "¿Qué aparato marca pulsos regulares para practicar el ritmo?", "a": "Metrónomo", "hint": "Puede tener un péndulo.", "wrong": ["Afinador", "Amplificador", "Micrófono"], "level": 2, "category": "Música"}, {"q": "¿Qué cantante fue apodada la Reina de la Salsa?", "a": "Celia Cruz", "hint": "Nació en La Habana.", "wrong": ["Selena", "Gloria Estefan", "Chavela Vargas"], "level": 1, "category": "Música"}, {"q": "¿Qué instrumento de viento tiene una vara deslizante en su versión más conocida?", "a": "Trombón", "hint": "La vara cambia la longitud del tubo.", "wrong": ["Trompeta", "Clarinete", "Oboe"], "level": 2, "category": "Música"}, {"q": "¿Qué planeta es conocido como el planeta rojo?", "a": "Marte", "wrong": ["Venus", "Mercurio", "Júpiter"], "hint": "Es el cuarto planeta desde el Sol.", "level": 0, "category": "Ciencia"}, {"q": "¿Qué órgano bombea la sangre en el cuerpo humano?", "a": "El corazón", "wrong": ["El hígado", "El pulmón", "El riñón"], "hint": "Tiene dos aurículas y dos ventrículos.", "level": 0, "category": "Ciencia"}, {"q": "¿Cuántos huesos tiene normalmente un ser humano adulto?", "a": "206", "wrong": ["196", "216", "226"], "hint": "Son seis más que dos centenas.", "level": 2, "category": "Ciencia"}, {"q": "¿Cuál es el satélite natural de la Tierra?", "a": "La Luna", "wrong": ["Europa", "Titán", "Fobos"], "hint": "Su aspecto cambia en fases cada mes.", "level": 0, "category": "Ciencia"}, {"q": "¿Cómo se llama el proceso por el que las plantas usan luz para producir azúcares?", "a": "Fotosíntesis", "wrong": ["Respiración", "Germinación", "Transpiración"], "hint": "La clorofila capta la energía necesaria.", "level": 0, "category": "Ciencia"}, {"q": "¿Cuál es el planeta más grande del sistema solar?", "a": "Júpiter", "wrong": ["Saturno", "Neptuno", "Urano"], "hint": "Tiene una gran mancha roja.", "level": 0, "category": "Ciencia"}, {"q": "¿Qué gas es el más abundante en la atmósfera terrestre?", "a": "Nitrógeno", "wrong": ["Oxígeno", "Argón", "Dióxido de carbono"], "hint": "Representa cerca del 78 % del aire seco.", "level": 2, "category": "Ciencia"}, {"q": "¿Qué parte del átomo tiene carga negativa?", "a": "El electrón", "wrong": ["El protón", "El neutrón", "El núcleo"], "hint": "Se encuentra alrededor del núcleo.", "level": 2, "category": "Ciencia"}, {"q": "¿A qué temperatura en grados Celsius se congela el agua pura a presión normal?", "a": "Cero grados", "wrong": ["Diez grados", "Cien grados", "Menos diez grados"], "hint": "Es el punto que separa valores positivos y negativos en esta escala.", "level": 0, "category": "Ciencia"}, {"q": "¿Cuál es el animal más grande del planeta?", "a": "La ballena azul", "wrong": ["El tiburón ballena", "La orca", "El elefante africano"], "hint": "Es un cetáceo del color del océano.", "level": 0, "category": "Ciencia"}, {"q": "¿Cuántas patas tiene una araña?", "a": "Ocho", "wrong": ["Seis", "Diez", "Doce"], "hint": "Tiene cuatro pares.", "level": 0, "category": "Ciencia"}, {"q": "¿Qué fuerza mantiene a los planetas en órbita alrededor del Sol?", "a": "La gravedad", "wrong": ["El magnetismo", "La fricción", "La tensión"], "hint": "También hace caer objetos al suelo.", "level": 0, "category": "Ciencia"}, {"q": "¿Qué elemento tiene como símbolo químico la letra O?", "a": "Oxígeno", "wrong": ["Osmio", "Oro", "Ozono"], "hint": "Es el gas que usamos para respirar.", "level": 0, "category": "Ciencia"}, {"q": "¿Cuál es la estrella más cercana a la Tierra?", "a": "El Sol", "wrong": ["Sirio", "Próxima Centauri", "Vega"], "hint": "Ilumina el día.", "level": 0, "category": "Ciencia"}, {"q": "¿Qué instrumento se usa para medir la presión atmosférica?", "a": "El barómetro", "wrong": ["El termómetro", "El higrómetro", "El anemómetro"], "hint": "Su nombre comparte raíz con una unidad de presión.", "level": 2, "category": "Ciencia"}, {"q": "¿Qué elemento tiene el símbolo Fe?", "a": "Hierro", "hint": "Es el principal componente del acero.", "wrong": ["Flúor", "Francio", "Fósforo"], "level": 0, "category": "Ciencia"}, {"q": "¿Qué planeta tiene el día sideral más largo del sistema solar?", "a": "Venus", "hint": "Es el segundo desde el Sol.", "wrong": ["Marte", "Mercurio", "Urano"], "level": 1, "category": "Ciencia"}, {"q": "¿Qué parte de la célula eucariota alberga la mayor parte del ADN?", "a": "Núcleo", "hint": "Está rodeado por una envoltura doble.", "wrong": ["Ribosoma", "Lisosoma", "Vacuola"], "level": 1, "category": "Ciencia"}, {"q": "¿Qué unidad mide la resistencia eléctrica?", "a": "Ohmio", "hint": "Se representa con omega mayúscula.", "wrong": ["Voltio", "Amperio", "Vatio"], "level": 2, "category": "Ciencia"}, {"q": "¿Cómo se llama el paso directo de sólido a gas?", "a": "Sublimación", "hint": "Ocurre con el hielo seco.", "wrong": ["Fusión", "Condensación", "Solidificación"], "level": 2, "category": "Ciencia"}, {"q": "¿Qué órgano produce la bilis?", "a": "Hígado", "hint": "La vesícula la almacena.", "wrong": ["Estómago", "Riñón", "Bazo"], "level": 1, "category": "Ciencia"}, {"q": "¿Qué partícula del núcleo tiene carga positiva?", "a": "Protón", "hint": "Su cantidad determina el número atómico.", "wrong": ["Neutrón", "Electrón", "Fotón"], "level": 1, "category": "Ciencia"}, {"q": "¿Cuál es la unidad básica de longitud del Sistema Internacional?", "a": "Metro", "hint": "Equivale a cien centímetros.", "wrong": ["Litro", "Gramo", "Segundo"], "level": 0, "category": "Ciencia"}, {"q": "¿Qué galaxia contiene nuestro sistema solar?", "a": "Vía Láctea", "hint": "Su nombre alude a la leche.", "wrong": ["Andrómeda", "Triángulo", "Sombrero"], "level": 0, "category": "Ciencia"}, {"q": "¿Qué mineral ocupa el nivel 1 de la escala de Mohs?", "a": "Talco", "hint": "Se puede rayar con la uña.", "wrong": ["Cuarzo", "Yeso", "Calcita"], "level": 2, "category": "Ciencia"}, {"q": "¿Qué mineral de Minecraft necesitas para fabricar una mesa de encantamientos, además de obsidiana y un libro?", "a": "Diamante", "wrong": ["Esmeralda", "Hierro", "Lapislázuli"], "hint": "Necesitas dos gemas de color celeste.", "level": 0, "category": "Videojuegos"}, {"q": "¿Qué compañía creó la consola PlayStation?", "a": "Sony", "wrong": ["Nintendo", "Sega", "Microsoft"], "hint": "También creó el Walkman.", "level": 0, "category": "Videojuegos"}, {"q": "¿Qué personaje amarillo de los videojuegos come puntos y evita fantasmas en un laberinto?", "a": "Pac-Man", "wrong": ["Kirby", "Q*bert", "Bomberman"], "hint": "Su boca se abre y se cierra al avanzar.", "level": 0, "category": "Videojuegos"}, {"q": "¿Qué estudio desarrolló Elden Ring?", "a": "FromSoftware", "wrong": ["Capcom", "Square Enix", "Bethesda"], "hint": "También desarrolló Dark Souls.", "level": 2, "category": "Videojuegos"}, {"q": "¿De qué color es el erizo Sonic?", "a": "Azul", "wrong": ["Rojo", "Verde", "Morado"], "hint": "Comparte color con el cielo despejado.", "level": 0, "category": "Videojuegos"}, {"q": "¿Qué juego de bloques tiene enemigos llamados creepers?", "a": "Minecraft", "wrong": ["Terraria", "Roblox", "Fortnite"], "hint": "Su protagonista clásico se llama Steve.", "level": 0, "category": "Videojuegos"}, {"q": "¿Cómo se llama el protagonista que suele rescatar a Zelda?", "a": "Link", "wrong": ["Zelda", "Ganondorf", "Epona"], "hint": "Empuña la Espada Maestra.", "level": 1, "category": "Videojuegos"}, {"q": "¿Qué tipo de Pokémon es Pikachu?", "a": "Eléctrico", "wrong": ["Fuego", "Normal", "Planta"], "hint": "Su cola tiene forma de rayo.", "level": 1, "category": "Videojuegos"}, {"q": "¿En qué videojuego los jugadores saltan de un autobús de batalla?", "a": "Fortnite", "wrong": ["Apex Legends", "PUBG", "Free Fire"], "hint": "El vehículo vuela gracias a un globo.", "level": 0, "category": "Videojuegos"}, {"q": "¿Qué compañía creó la consola Xbox?", "a": "Microsoft", "wrong": ["Sony", "Nintendo", "Sega"], "hint": "También desarrolla Windows.", "level": 1, "category": "Videojuegos"}, {"q": "¿Qué juego de deducción social enfrenta a tripulantes e impostores en una nave?", "a": "Among Us", "wrong": ["Fall Guys", "Overcooked", "Human Fall Flat"], "hint": "Hay reuniones de emergencia y tareas.", "level": 0, "category": "Videojuegos"}, {"q": "¿Cuántos jugadores tiene cada equipo en una partida competitiva estándar de Valorant?", "a": "Cinco", "wrong": ["Cuatro", "Seis", "Siete"], "hint": "Diez personas se dividen en dos equipos iguales.", "level": 2, "category": "Videojuegos"}, {"q": "¿En qué saga aparece el dios de la guerra Kratos?", "a": "God of War", "wrong": ["Devil May Cry", "Darksiders", "Prince of Persia"], "hint": "El título en inglés se traduce como Dios de la guerra.", "level": 1, "category": "Videojuegos"}, {"q": "¿En qué videojuego se marcan goles con autos impulsados por cohetes?", "a": "Rocket League", "wrong": ["Trackmania", "Mario Kart", "Forza Horizon"], "hint": "Mezcla fútbol con vehículos que pueden volar.", "level": 1, "category": "Videojuegos"}, {"q": "¿Cómo se llama el reino en el que vive la princesa Peach?", "a": "Reino Champiñón", "wrong": ["Reino Flor", "Reino de Hyrule", "Reino de Sarasaland"], "hint": "Los Toad son sus habitantes más conocidos.", "level": 1, "category": "Videojuegos"}, {"q": "¿Qué empresa creó la consola Dreamcast?", "a": "Sega", "hint": "También creó la Mega Drive.", "wrong": ["Nintendo", "Sony", "Atari"], "level": 2, "category": "Videojuegos"}, {"q": "¿Qué juego de bloques tiene piezas llamadas tetrominós?", "a": "Tetris", "hint": "Se eliminan líneas completas.", "wrong": ["Portal", "Pong", "Terraria"], "level": 0, "category": "Videojuegos"}, {"q": "¿Cómo se llama el hermano de Mario?", "a": "Luigi", "hint": "Suele vestir de verde.", "wrong": ["Yoshi", "Toad", "Bowser"], "level": 0, "category": "Videojuegos"}, {"q": "¿Qué género de videojuegos se abrevia RPG?", "a": "Rol", "hint": "Los personajes suelen ganar experiencia y niveles.", "wrong": ["Carreras", "Estrategia en tiempo real", "Plataformas"], "level": 1, "category": "Videojuegos"}, {"q": "¿Qué objeto se usa para capturar Pokémon en los juegos clásicos?", "a": "Poké Ball", "hint": "Su modelo básico es rojo y blanco.", "wrong": ["Poción", "Caramelo raro", "Piedra lunar"], "level": 0, "category": "Videojuegos"}, {"q": "¿Qué juego de Valve usa un dispositivo que conecta dos superficies mediante portales?", "a": "Portal", "hint": "Lo supervisa GLaDOS.", "wrong": ["Half-Life", "Left 4 Dead", "Dota 2"], "level": 2, "category": "Videojuegos"}, {"q": "¿Qué estudio desarrolló League of Legends?", "a": "Riot Games", "hint": "También desarrolló Valorant.", "wrong": ["Valve", "Blizzard", "Epic Games"], "level": 2, "category": "Videojuegos"}, {"q": "¿En qué saga se coleccionan fósiles para el museo de Sócrates y se pagan deudas a Tom Nook?", "a": "Animal Crossing", "hint": "Sus vecinos son animales.", "wrong": ["Los Sims", "Stardew Valley", "Pikmin"], "level": 1, "category": "Videojuegos"}, {"q": "¿Cómo se llama el protagonista de la saga de videojuegos de The Witcher en sus tres primeras entregas?", "a": "Geralt de Rivia", "hint": "Lo apodan el Lobo Blanco.", "wrong": ["Ezio Auditore", "Arthur Morgan", "Nathan Drake"], "level": 2, "category": "Videojuegos"}, {"q": "¿Qué consola portátil de Nintendo usaba dos pantallas y salió en 2004?", "a": "Nintendo DS", "hint": "Sus iniciales aluden a dos pantallas.", "wrong": ["Game Boy Color", "Game Gear", "PSP"], "level": 2, "category": "Videojuegos"}, {"q": "¿Cuál es la capital de Australia?", "a": "Canberra", "hint": "Está entre Sídney y Melbourne.", "wrong": ["Budapest", "Rabat", "Lisboa"], "level": 2, "category": "Geografía"}, {"q": "¿Qué ciudad portuguesa está junto a la desembocadura del Tajo?", "a": "Lisboa", "hint": "Tiene una torre llamada Belém.", "wrong": ["Rabat", "Quito", "Budapest"], "level": 0, "category": "Geografía"}, {"q": "¿Qué capital europea está dividida en Buda y Pest por el Danubio?", "a": "Budapest", "hint": "Las dos mitades forman su nombre.", "wrong": ["Canberra", "Rabat", "Quito"], "level": 2, "category": "Geografía"}, {"q": "¿Cuál es la capital de Marruecos?", "a": "Rabat", "hint": "Empieza por R y está junto al Atlántico.", "wrong": ["Quito", "Lisboa", "Canberra"], "level": 2, "category": "Geografía"}, {"q": "¿Qué capital sudamericana se alza a los pies del volcán Pichincha?", "a": "Quito", "hint": "Está en Ecuador.", "wrong": ["Lisboa", "Budapest", "Rabat"], "level": 0, "category": "Geografía"}, {"q": "¿Qué país alberga la ciudad de Petra?", "a": "Jordania", "hint": "Su capital es Amán.", "wrong": ["Marruecos", "Italia", "Japón"], "level": 2, "category": "Geografía"}, {"q": "¿En qué país se encuentra el monte Fuji?", "a": "Japón", "hint": "Es un archipiélago de Asia oriental.", "wrong": ["Italia", "Bolivia", "Jordania"], "level": 0, "category": "Geografía"}, {"q": "¿Qué país tiene forma de bota en el mapa de Europa?", "a": "Italia", "hint": "Incluye Sicilia.", "wrong": ["Marruecos", "Bolivia", "Jordania"], "level": 0, "category": "Geografía"}, {"q": "¿En qué país se encuentra el salar de Uyuni?", "a": "Bolivia", "hint": "Comparte el Titicaca con Perú.", "wrong": ["Jordania", "Marruecos", "Italia"], "level": 0, "category": "Geografía"}, {"q": "¿En qué país está la ciudad de Marrakech?", "a": "Marruecos", "hint": "Está en el noroeste africano.", "wrong": ["Italia", "Jordania", "Japón"], "level": 1, "category": "Geografía"}, {"q": "¿Qué río atraviesa París?", "a": "Sena", "hint": "Pasa junto a Notre Dame.", "wrong": ["Danubio", "Tíber", "Nilo"], "level": 1, "category": "Geografía"}, {"q": "¿Qué río atraviesa Londres?", "a": "Támesis", "hint": "Pasa por debajo del Tower Bridge.", "wrong": ["Danubio", "Nilo", "Tíber"], "level": 1, "category": "Geografía"}, {"q": "¿Qué río atraviesa El Cairo?", "a": "Nilo", "hint": "Desemboca en el Mediterráneo.", "wrong": ["Támesis", "Danubio", "Sena"], "level": 0, "category": "Geografía"}, {"q": "¿Qué río atraviesa Roma?", "a": "Tíber", "hint": "Según la leyenda, allí encontraron a Rómulo y Remo.", "wrong": ["Sena", "Danubio", "Támesis"], "level": 2, "category": "Geografía"}, {"q": "¿Qué río desemboca en el mar Negro tras pasar por Viena?", "a": "Danubio", "hint": "Un vals lo describe como azul.", "wrong": ["Támesis", "Tíber", "Nilo"], "level": 2, "category": "Geografía"}, {"q": "¿Qué cordillera recorre el oeste de Sudamérica?", "a": "Andes", "hint": "Incluye el Aconcagua.", "wrong": ["Alpes", "Pirineos", "Urales"], "level": 0, "category": "Geografía"}, {"q": "¿Qué cordillera contiene el Everest?", "a": "Himalaya", "hint": "Se extiende por Nepal.", "wrong": ["Alpes", "Urales", "Pirineos"], "level": 0, "category": "Geografía"}, {"q": "¿Qué montañas separan España y Francia?", "a": "Pirineos", "hint": "Andorra está entre ellas.", "wrong": ["Himalaya", "Urales", "Andes"], "level": 1, "category": "Geografía"}, {"q": "¿Qué cordillera europea incluye el monte Cervino?", "a": "Alpes", "hint": "Es famosa por el esquí en Suiza.", "wrong": ["Pirineos", "Urales", "Andes"], "level": 1, "category": "Geografía"}, {"q": "¿Qué montes se usan como frontera convencional entre Europa y Asia en Rusia?", "a": "Urales", "hint": "Su nombre empieza con U.", "wrong": ["Pirineos", "Alpes", "Andes"], "level": 2, "category": "Geografía"}, {"q": "¿Qué isla al sur de la India tiene como ciudad principal a Colombo?", "a": "Sri Lanka", "hint": "Antes se llamaba Ceilán.", "wrong": ["Groenlandia", "Islandia", "Sicilia"], "level": 2, "category": "Geografía"}, {"q": "¿Qué isla africana es famosa por sus lémures?", "a": "Madagascar", "hint": "Está frente a Mozambique.", "wrong": ["Islandia", "Sri Lanka", "Sicilia"], "level": 1, "category": "Geografía"}, {"q": "¿Cuál es la isla más grande del mundo, excluyendo continentes?", "a": "Groenlandia", "hint": "Gran parte está cubierta de hielo.", "wrong": ["Sicilia", "Islandia", "Madagascar"], "level": 1, "category": "Geografía"}, {"q": "¿Qué isla europea tiene como capital Reikiavik?", "a": "Islandia", "hint": "Es conocida por sus géiseres.", "wrong": ["Sri Lanka", "Madagascar", "Sicilia"], "level": 2, "category": "Geografía"}, {"q": "¿Qué isla italiana está justo frente a la punta de la bota?", "a": "Sicilia", "hint": "Allí está el Etna.", "wrong": ["Islandia", "Sri Lanka", "Groenlandia"], "level": 2, "category": "Geografía"}, {"q": "¿En qué año cayó el Muro de Berlín?", "a": "1989", "hint": "Fue el último año de los ochenta.", "wrong": ["1821", "1789", "1896"], "level": 2, "category": "Historia"}, {"q": "¿En qué año llegó el ser humano a la Luna por primera vez?", "a": "1969", "hint": "Fue durante la misión Apolo 11, a finales de los sesenta.", "wrong": ["1989", "1896", "1821"], "level": 1, "category": "Historia"}, {"q": "¿En qué año comenzó la Revolución francesa?", "a": "1789", "hint": "Un siglo antes de inaugurarse la torre Eiffel.", "wrong": ["1896", "1821", "1969"], "level": 2, "category": "Historia"}, {"q": "¿En qué año se proclamó la independencia del Perú en Lima?", "a": "1821", "hint": "El bicentenario fue en 2021.", "wrong": ["1789", "1896", "1989"], "level": 0, "category": "Historia"}, {"q": "¿En qué año se celebraron los primeros Juegos Olímpicos modernos?", "a": "1896", "hint": "Fue cuatro años antes de 1900.", "wrong": ["1989", "1969", "1821"], "level": 2, "category": "Historia"}, {"q": "¿Quién fue el primer emperador romano?", "a": "Augusto", "hint": "Antes fue conocido como Octavio.", "wrong": ["Alejandro Magno", "Luis XIV", "Napoleón Bonaparte"], "level": 2, "category": "Historia"}, {"q": "¿Qué líder macedonio fue alumno de Aristóteles?", "a": "Alejandro Magno", "hint": "Fundó Alejandría en Egipto.", "wrong": ["Aníbal", "Luis XIV", "Napoleón Bonaparte"], "level": 1, "category": "Historia"}, {"q": "¿Qué general cartaginés cruzó los Alpes con elefantes?", "a": "Aníbal", "hint": "Su apellido era Barca.", "wrong": ["Napoleón Bonaparte", "Augusto", "Luis XIV"], "level": 2, "category": "Historia"}, {"q": "¿Qué gobernante francés fue exiliado a Santa Elena?", "a": "Napoleón Bonaparte", "hint": "Fue derrotado en Waterloo.", "wrong": ["Aníbal", "Alejandro Magno", "Luis XIV"], "level": 0, "category": "Historia"}, {"q": "¿Qué rey de Francia fue conocido como el Rey Sol?", "a": "Luis XIV", "hint": "Hizo de Versalles su corte.", "wrong": ["Alejandro Magno", "Napoleón Bonaparte", "Aníbal"], "level": 2, "category": "Historia"}, {"q": "¿Qué civilización construyó Chichén Itzá?", "a": "Maya", "hint": "Se desarrolló en la península de Yucatán.", "wrong": ["Sumeria", "Romana", "Egipcia"], "level": 1, "category": "Historia"}, {"q": "¿Qué pueblo fundó Tenochtitlan?", "a": "Mexica", "hint": "También se conoce como azteca.", "wrong": ["Maya", "Romana", "Egipcia"], "level": 2, "category": "Historia"}, {"q": "¿Qué civilización levantó las pirámides de Guiza?", "a": "Egipcia", "hint": "Sus reyes eran faraones.", "wrong": ["Sumeria", "Romana", "Maya"], "level": 0, "category": "Historia"}, {"q": "¿Qué civilización construyó el Coliseo?", "a": "Romana", "hint": "Usaba el latín.", "wrong": ["Egipcia", "Mexica", "Sumeria"], "level": 0, "category": "Historia"}, {"q": "¿Qué cultura mesopotámica desarrolló la escritura cuneiforme más antigua?", "a": "Sumeria", "hint": "Entre sus ciudades estaba Uruk.", "wrong": ["Egipcia", "Romana", "Mexica"], "level": 2, "category": "Historia"}, {"q": "¿Quién fue la primera mujer en recibir un Nobel?", "a": "Marie Curie", "hint": "Investigó el radio y el polonio.", "wrong": ["Valentina Tereshkova", "Amelia Earhart", "Victoria"], "level": 1, "category": "Historia"}, {"q": "¿Quién fue la primera mujer en viajar al espacio?", "a": "Valentina Tereshkova", "hint": "Viajó en la Vostok 6.", "wrong": ["Marie Curie", "Amelia Earhart", "Cleopatra"], "level": 2, "category": "Historia"}, {"q": "¿Qué aviadora cruzó sola el Atlántico en 1932?", "a": "Amelia Earhart", "hint": "Su nombre de pila empieza por A.", "wrong": ["Marie Curie", "Victoria", "Valentina Tereshkova"], "level": 2, "category": "Historia"}, {"q": "¿Qué reina británica dio nombre a una época del siglo XIX?", "a": "Victoria", "hint": "Su nombre también significa triunfo.", "wrong": ["Cleopatra", "Valentina Tereshkova", "Amelia Earhart"], "level": 2, "category": "Historia"}, {"q": "¿Qué reina de Egipto se alió con Marco Antonio?", "a": "Cleopatra", "hint": "Fue la séptima soberana de su nombre.", "wrong": ["Amelia Earhart", "Victoria", "Valentina Tereshkova"], "level": 0, "category": "Historia"}, {"q": "¿Qué ciudad quedó sepultada por el Vesubio junto con Herculano?", "a": "Pompeya", "hint": "Su nombre comienza con P.", "wrong": ["Filadelfia", "París", "Cusco"], "level": 1, "category": "Historia"}, {"q": "¿En qué ciudad se firmó la Declaración de Independencia de Estados Unidos en 1776?", "a": "Filadelfia", "hint": "Allí se conserva la Campana de la Libertad.", "wrong": ["Pompeya", "Constantinopla", "París"], "level": 2, "category": "Historia"}, {"q": "¿Qué ciudad fue la capital del Imperio bizantino durante la mayor parte de su historia?", "a": "Constantinopla", "hint": "Hoy es Estambul.", "wrong": ["Cusco", "Filadelfia", "París"], "level": 2, "category": "Historia"}, {"q": "¿En qué ciudad se construyó la torre Eiffel para la exposición de 1889?", "a": "París", "hint": "La atraviesa el Sena.", "wrong": ["Filadelfia", "Cusco", "Pompeya"], "level": 0, "category": "Historia"}, {"q": "¿Qué ciudad fue la capital del Imperio inca?", "a": "Cusco", "hint": "Allí se encuentra el Coricancha.", "wrong": ["Constantinopla", "Filadelfia", "París"], "level": 0, "category": "Historia"}, {"q": "¿Qué mamífero es capaz de volar activamente con alas propias?", "a": "Murciélago", "hint": "Muchas especies usan ecolocalización.", "wrong": ["Guepardo", "Jirafa", "Ornitorrinco"], "level": 0, "category": "Animales"}, {"q": "¿Qué mamífero australiano tiene pico de pato y pone huevos?", "a": "Ornitorrinco", "hint": "Sus patas son palmeadas.", "wrong": ["Murciélago", "Guepardo", "Koala"], "level": 2, "category": "Animales"}, {"q": "¿Cuál es el animal terrestre más alto?", "a": "Jirafa", "hint": "Tiene el cuello muy largo.", "wrong": ["Guepardo", "Koala", "Murciélago"], "level": 0, "category": "Animales"}, {"q": "¿Qué felino terrestre alcanza la mayor velocidad en carreras cortas?", "a": "Guepardo", "hint": "Tiene dos líneas oscuras bajo los ojos.", "wrong": ["Jirafa", "Murciélago", "Ornitorrinco"], "level": 0, "category": "Animales"}, {"q": "¿Qué marsupial se alimenta principalmente de hojas de eucalipto?", "a": "Koala", "hint": "Vive en árboles australianos.", "wrong": ["Ornitorrinco", "Jirafa", "Guepardo"], "level": 0, "category": "Animales"}, {"q": "¿Qué ave puede volar hacia atrás de manera sostenida?", "a": "Colibrí", "hint": "Se alimenta de néctar.", "wrong": ["Avestruz", "Búho", "Pingüino"], "level": 1, "category": "Animales"}, {"q": "¿Cuál es el ave viva de mayor tamaño?", "a": "Avestruz", "hint": "Corre por las llanuras africanas.", "wrong": ["Flamenco", "Búho", "Colibrí"], "level": 0, "category": "Animales"}, {"q": "¿Qué ave antártica tiene una especie llamada emperador?", "a": "Pingüino", "hint": "Usa sus alas para nadar.", "wrong": ["Búho", "Colibrí", "Flamenco"], "level": 0, "category": "Animales"}, {"q": "¿Qué ave rosa filtra su alimento con un pico curvado?", "a": "Flamenco", "hint": "A menudo descansa sobre una pata.", "wrong": ["Pingüino", "Búho", "Colibrí"], "level": 0, "category": "Animales"}, {"q": "¿Qué ave nocturna con discos faciales tiene una especie llamada real con penachos en la cabeza?", "a": "Búho", "hint": "Se asocia con la sabiduría.", "wrong": ["Flamenco", "Avestruz", "Colibrí"], "level": 0, "category": "Animales"}, {"q": "¿Qué animal marino tiene ocho brazos y tres corazones?", "a": "Pulpo", "hint": "Puede expulsar tinta.", "wrong": ["Caballito de mar", "Tiburón ballena", "Narval"], "level": 0, "category": "Animales"}, {"q": "¿Qué pez con cabeza de perfil equino tiene machos que incuban los huevos en una bolsa?", "a": "Caballito de mar", "hint": "Su cabeza recuerda a un equino.", "wrong": ["Narval", "Tiburón ballena", "Pulpo"], "level": 2, "category": "Animales"}, {"q": "¿Qué roedor semiacuático es conocido por construir diques en ríos?", "a": "Castor", "hint": "Tiene una cola plana.", "wrong": ["Narval", "Caballito de mar", "Pulpo"], "level": 1, "category": "Animales"}, {"q": "¿Qué cetáceo ártico tiene un largo colmillo en espiral?", "a": "Narval", "hint": "Lo apodan unicornio del mar.", "wrong": ["Castor", "Tiburón ballena", "Pulpo"], "level": 2, "category": "Animales"}, {"q": "¿Qué pez enorme se alimenta por filtración y tiene manchas blancas?", "a": "Tiburón ballena", "hint": "Es el pez más grande del mundo.", "wrong": ["Narval", "Caballito de mar", "Castor"], "level": 2, "category": "Animales"}, {"q": "¿Qué insecto fabrica miel en colmenas?", "a": "Abeja", "hint": "Transporta polen entre flores.", "wrong": ["Luciérnaga", "Hormiga", "Mantis religiosa"], "level": 0, "category": "Animales"}, {"q": "¿Qué insecto empieza su vida de larva como oruga y suele tener alas coloridas cubiertas de escamas?", "a": "Mariposa", "hint": "Pasa por una crisálida.", "wrong": ["Mantis religiosa", "Hormiga", "Luciérnaga"], "level": 0, "category": "Animales"}, {"q": "¿Qué insecto puede levantar muchas veces su peso y vive en un hormiguero?", "a": "Hormiga", "hint": "Forma largas filas para transportar comida.", "wrong": ["Abeja", "Mariposa", "Luciérnaga"], "level": 0, "category": "Animales"}, {"q": "¿Qué insecto tiene patas delanteras plegadas como si rezara?", "a": "Mantis religiosa", "hint": "Su nombre alude a esa postura.", "wrong": ["Mariposa", "Abeja", "Luciérnaga"], "level": 1, "category": "Animales"}, {"q": "¿Qué insecto produce destellos de luz en el abdomen?", "a": "Luciérnaga", "hint": "Su brillo se aprecia de noche.", "wrong": ["Mantis religiosa", "Hormiga", "Abeja"], "level": 0, "category": "Animales"}, {"q": "¿Qué reptil tiene ojos que pueden moverse de forma independiente y lengua proyectable?", "a": "Camaleón", "hint": "Puede cambiar de color.", "wrong": ["Ajolote", "Dragón de Komodo", "Tortuga"], "level": 0, "category": "Animales"}, {"q": "¿Qué anfibio mexicano conserva branquias externas de adulto?", "a": "Ajolote", "hint": "Es originario de Xochimilco.", "wrong": ["Dragón de Komodo", "Rana", "Tortuga"], "level": 2, "category": "Animales"}, {"q": "¿Qué reptil tiene un caparazón unido a su columna vertebral?", "a": "Tortuga", "hint": "La de Galápagos puede ser gigante.", "wrong": ["Ajolote", "Camaleón", "Rana"], "level": 0, "category": "Animales"}, {"q": "¿Cuál es el lagarto vivo de mayor tamaño?", "a": "Dragón de Komodo", "hint": "Habita en islas de Indonesia.", "wrong": ["Camaleón", "Rana", "Tortuga"], "level": 2, "category": "Animales"}, {"q": "¿Qué anfibio suele saltar y comienza su vida acuática como renacuajo, con piel lisa y patas largas?", "a": "Rana", "hint": "Croa junto a los estanques.", "wrong": ["Camaleón", "Tortuga", "Dragón de Komodo"], "level": 0, "category": "Animales"}, {"q": "¿Qué legumbre es la base del hummus tradicional?", "a": "Garbanzo", "hint": "También se utiliza para preparar falafel.", "wrong": ["Maíz", "Papa", "Palta"], "level": 1, "category": "Gastronomía"}, {"q": "¿Qué fruto es la base del guacamole?", "a": "Palta", "hint": "También se llama aguacate.", "wrong": ["Garbanzo", "Arroz", "Maíz"], "level": 0, "category": "Gastronomía"}, {"q": "¿Qué cereal se utiliza en un risotto clásico?", "a": "Arroz", "hint": "Arborio es una de sus variedades.", "wrong": ["Palta", "Papa", "Maíz"], "level": 0, "category": "Gastronomía"}, {"q": "¿Qué tubérculo es la base de los ñoquis italianos más comunes?", "a": "Papa", "hint": "Es originario de los Andes.", "wrong": ["Palta", "Arroz", "Garbanzo"], "level": 0, "category": "Gastronomía"}, {"q": "¿Qué grano se muele para elaborar tortillas mexicanas tradicionales nixtamalizadas?", "a": "Maíz", "hint": "Crece en mazorcas.", "wrong": ["Papa", "Garbanzo", "Arroz"], "level": 0, "category": "Gastronomía"}, {"q": "¿De qué país procede la paella valenciana?", "a": "España", "hint": "Valencia está en su costa mediterránea.", "wrong": ["Tailandia", "Italia", "Corea del Sur"], "level": 0, "category": "Gastronomía"}, {"q": "¿En qué país se originó la pizza napolitana?", "a": "Italia", "hint": "Nápoles está en el sur de este país.", "wrong": ["Perú", "España", "Corea del Sur"], "level": 0, "category": "Gastronomía"}, {"q": "¿Qué país es conocido por el kimchi de col fermentada y el bibimbap?", "a": "Corea del Sur", "hint": "Su capital es Seúl.", "wrong": ["Italia", "España", "Tailandia"], "level": 2, "category": "Gastronomía"}, {"q": "¿De qué país es típico el pad thai?", "a": "Tailandia", "hint": "Su capital es Bangkok.", "wrong": ["España", "Perú", "Corea del Sur"], "level": 2, "category": "Gastronomía"}, {"q": "¿En qué país nació el ceviche al estilo limeño?", "a": "Perú", "hint": "Su capital es Lima.", "wrong": ["Corea del Sur", "España", "Tailandia"], "level": 0, "category": "Gastronomía"}, {"q": "¿Qué especia obtenida de estigmas de flores da color a la paella tradicional?", "a": "Azafrán", "hint": "También se llama oro rojo.", "wrong": ["Cúrcuma", "Anís estrellado", "Canela"], "level": 2, "category": "Gastronomía"}, {"q": "¿Qué hierba aromática da su color al pesto genovés clásico?", "a": "Albahaca", "hint": "También acompaña al tomate y la mozzarella.", "wrong": ["Azafrán", "Canela", "Cúrcuma"], "level": 1, "category": "Gastronomía"}, {"q": "¿Qué especia se obtiene de la corteza de un árbol y se vende en ramas enrolladas?", "a": "Canela", "hint": "Aromatiza el arroz con leche.", "wrong": ["Anís estrellado", "Cúrcuma", "Albahaca"], "level": 0, "category": "Gastronomía"}, {"q": "¿Qué especia tiene forma de pequeña estrella de ocho puntas y sabor anisado?", "a": "Anís estrellado", "hint": "Su nombre describe su forma.", "wrong": ["Azafrán", "Albahaca", "Canela"], "level": 2, "category": "Gastronomía"}, {"q": "¿Qué rizoma de pulpa naranja aporta color amarillo al curry?", "a": "Cúrcuma", "hint": "Su pigmento se llama curcumina.", "wrong": ["Azafrán", "Anís estrellado", "Canela"], "level": 2, "category": "Gastronomía"}, {"q": "¿Qué postre italiano lleva mascarpone y bizcochos empapados en café?", "a": "Tiramisú", "hint": "Suele cubrirse con cacao en polvo.", "wrong": ["Suspiro a la limeña", "Mazamorra morada", "Picarones"], "level": 1, "category": "Gastronomía"}, {"q": "¿Qué postre peruano lleva una base de manjar de yemas coronada con merengue?", "a": "Suspiro a la limeña", "hint": "Su nombre evoca una exhalación.", "wrong": ["Tiramisú", "Crème brûlée", "Mazamorra morada"], "level": 1, "category": "Gastronomía"}, {"q": "¿Qué postre francés consiste en una crema con una capa crujiente de azúcar quemada?", "a": "Crème brûlée", "hint": "Su nombre significa crema quemada en francés.", "wrong": ["Tiramisú", "Picarones", "Suspiro a la limeña"], "level": 2, "category": "Gastronomía"}, {"q": "¿Qué dulce peruano consiste en aros fritos de zapallo y camote con miel de chancaca?", "a": "Picarones", "hint": "Su forma recuerda a una dona.", "wrong": ["Crème brûlée", "Tiramisú", "Suspiro a la limeña"], "level": 0, "category": "Gastronomía"}, {"q": "¿Qué postre peruano se prepara con maíz morado y se sirve junto al arroz con leche en un combinado?", "a": "Mazamorra morada", "hint": "Tiene el mismo color que la chicha morada.", "wrong": ["Tiramisú", "Suspiro a la limeña", "Crème brûlée"], "level": 0, "category": "Gastronomía"}, {"q": "¿Qué técnica consiste en cocinar un alimento con el vapor del agua sin sumergirlo?", "a": "Cocción al vapor", "hint": "Puede hacerse en una cesta de bambú.", "wrong": ["Fermentación", "Baño María", "Gratinado"], "level": 1, "category": "Gastronomía"}, {"q": "¿Cómo se llama cocinar alimentos sumergidos en aceite caliente?", "a": "Fritura", "hint": "Se usa para hacer papas crujientes.", "wrong": ["Baño María", "Gratinado", "Cocción al vapor"], "level": 0, "category": "Gastronomía"}, {"q": "¿Qué técnica consiste en dorar la superficie de un plato con calor superior?", "a": "Gratinado", "hint": "Se usa para crear una costra de queso.", "wrong": ["Baño María", "Fritura", "Cocción al vapor"], "level": 2, "category": "Gastronomía"}, {"q": "¿Cómo se llama la técnica de cocinar un recipiente dentro de otro con agua caliente?", "a": "Baño María", "hint": "Es habitual al preparar flan.", "wrong": ["Fritura", "Gratinado", "Cocción al vapor"], "level": 2, "category": "Gastronomía"}, {"q": "¿Qué proceso permite que la levadura haga crecer la masa de pan?", "a": "Fermentación", "hint": "Se produce dióxido de carbono.", "wrong": ["Baño María", "Cocción al vapor", "Gratinado"], "level": 1, "category": "Gastronomía"}, {"q": "¿Cómo se llama el cómic japonés?", "a": "Manga", "wrong": ["Manhwa", "Cómic franco-belga", "Webtoon"], "hint": "Empieza por M y tiene 5 caracteres.", "level": 0, "category": "Anime"}, {"q": "¿Qué país es la cuna del anime?", "a": "Japón", "wrong": ["Corea del Sur", "China", "India"], "hint": "Empieza por J y tiene 5 caracteres.", "level": 0, "category": "Anime"}, {"q": "¿Qué es un seiyū?", "a": "Actor de voz", "wrong": ["Guionista", "Dibujante", "Productor"], "hint": "Empieza por A y tiene 12 caracteres.", "level": 0, "category": "Anime"}, {"q": "¿Qué término designa la canción de apertura de un anime?", "a": "Opening", "wrong": ["Ending", "OVA", "Omake"], "hint": "Empieza por O y tiene 7 caracteres.", "level": 0, "category": "Anime"}, {"q": "¿Qué estudio produjo El viaje de Chihiro?", "a": "Studio Ghibli", "wrong": ["Madhouse", "Bones", "Trigger"], "hint": "Empieza por S y tiene 13 caracteres.", "level": 1, "category": "Anime"}, {"q": "¿Qué significa el género mecha?", "a": "Robots y máquinas", "wrong": ["Deportes", "Cocina", "Misterio"], "hint": "Empieza por R y tiene 17 caracteres.", "level": 1, "category": "Anime"}, {"q": "¿Qué significa isekai en español?", "a": "Otro mundo", "wrong": ["Vida cotidiana", "Futuro", "Héroe"], "hint": "Empieza por O y tiene 10 caracteres.", "level": 1, "category": "Anime"}, {"q": "¿Qué director creó la película Your Name?", "a": "Makoto Shinkai", "wrong": ["Mamoru Hosoda", "Satoshi Kon", "Isao Takahata"], "hint": "Empieza por M y tiene 14 caracteres.", "level": 1, "category": "Anime"}, {"q": "¿Qué es un episodio de relleno en una adaptación?", "a": "Contenido añadido a la historia original", "wrong": ["El capítulo final", "Un avance", "Un doblaje"], "hint": "Empieza por C y tiene 40 caracteres.", "level": 2, "category": "Anime"}, {"q": "¿Qué término japonés describe la animación de movimiento muy elaborado?", "a": "Sakuga", "wrong": ["Shōjo", "Josei", "Omake"], "hint": "Empieza por S y tiene 6 caracteres.", "level": 2, "category": "Anime"}, {"q": "¿Cuántos jugadores tiene cada equipo en cancha al comenzar un partido reglamentario completo?", "a": "11", "wrong": ["9", "10", "12"], "hint": "Empieza por 1 y tiene 2 caracteres.", "level": 0, "category": "Fútbol"}, {"q": "¿Cuántos minutos dura el tiempo reglamentario de un partido adulto sin añadidos?", "a": "90", "wrong": ["60", "80", "100"], "hint": "Empieza por 9 y tiene 2 caracteres.", "level": 0, "category": "Fútbol"}, {"q": "¿Qué tarjeta indica expulsión?", "a": "Roja", "wrong": ["Verde", "Amarilla", "Azul"], "hint": "Empieza por R y tiene 4 caracteres.", "level": 0, "category": "Fútbol"}, {"q": "¿A cuántos metros del arco está el punto penal?", "a": "11", "wrong": ["10", "12", "9"], "hint": "Empieza por 1 y tiene 2 caracteres.", "level": 0, "category": "Fútbol"}, {"q": "¿Qué país ganó el Mundial masculino de 2022?", "a": "Argentina", "wrong": ["Francia", "Brasil", "Alemania"], "hint": "Empieza por A y tiene 9 caracteres.", "level": 1, "category": "Fútbol"}, {"q": "¿Qué selección ganó el primer Mundial masculino en 1930?", "a": "Uruguay", "wrong": ["Brasil", "Argentina", "Italia"], "hint": "Empieza por U y tiene 7 caracteres.", "level": 1, "category": "Fútbol"}, {"q": "¿Qué jugador peruano es apodado el Depredador?", "a": "Paolo Guerrero", "wrong": ["Claudio Pizarro", "Jefferson Farfán", "Teófilo Cubillas"], "hint": "Empieza por P y tiene 14 caracteres.", "level": 1, "category": "Fútbol"}, {"q": "¿Qué selección ganó la Eurocopa masculina de 2016?", "a": "Portugal", "wrong": ["España", "Italia", "Alemania"], "hint": "Empieza por P y tiene 8 caracteres.", "level": 1, "category": "Fútbol"}, {"q": "¿Qué club ganó la primera Copa Libertadores en 1960?", "a": "Peñarol", "wrong": ["Boca Juniors", "Santos", "Olimpia"], "hint": "Empieza por P y tiene 7 caracteres.", "level": 2, "category": "Fútbol"}, {"q": "¿Quién marcó el gol de la final del Mundial masculino de 2010?", "a": "Andrés Iniesta", "wrong": ["David Villa", "Xavi", "Fernando Torres"], "hint": "Empieza por A y tiene 14 caracteres.", "level": 2, "category": "Fútbol"}, {"q": "¿Qué significa el emoji de un corazón en muchas redes sociales?", "a": "Me gusta", "wrong": ["Bloquear", "Silenciar", "Descargar"], "hint": "Empieza por M y tiene 8 caracteres.", "level": 0, "category": "Internet"}, {"q": "¿Qué símbolo se usa para iniciar un hashtag?", "a": "#", "wrong": ["@", "&", "%"], "hint": "Empieza por # y tiene 1 caracteres.", "level": 0, "category": "Internet"}, {"q": "¿Qué es un meme de internet?", "a": "Una idea que se comparte y transforma", "wrong": ["Un antivirus", "Una conexión", "Un dominio"], "hint": "Empieza por U y tiene 37 caracteres.", "level": 0, "category": "Internet"}, {"q": "¿Cómo se llama una emisión de video en directo?", "a": "Streaming en vivo", "wrong": ["Pódcast grabado", "Blog", "Foro"], "hint": "Empieza por S y tiene 17 caracteres.", "level": 0, "category": "Internet"}, {"q": "¿Qué significan las siglas DM en redes sociales?", "a": "Mensaje directo", "wrong": ["Dato móvil", "Descarga manual", "Dominio mayor"], "hint": "Empieza por M y tiene 15 caracteres.", "level": 1, "category": "Internet"}, {"q": "¿Qué formato de imagen animada tiene tres letras y comienza por G?", "a": "GIF", "wrong": ["PNG", "JPG", "SVG"], "hint": "Empieza por G y tiene 3 caracteres.", "level": 1, "category": "Internet"}, {"q": "¿En qué año se publicó el primer video de YouTube?", "a": "2005", "wrong": ["2003", "2007", "2009"], "hint": "Empieza por 2 y tiene 4 caracteres.", "level": 1, "category": "Internet"}, {"q": "¿Cómo se tituló el primer video de YouTube?", "a": "Me at the zoo", "wrong": ["Hello world", "My first video", "Welcome"], "hint": "Empieza por M y tiene 13 caracteres.", "level": 1, "category": "Internet"}, {"q": "¿Qué significa AMA en una entrevista abierta en Reddit?", "a": "Ask Me Anything", "wrong": ["All My Answers", "A Media App", "Another Music Album"], "hint": "Empieza por A y tiene 15 caracteres.", "level": 2, "category": "Internet"}, {"q": "¿Qué término describe una broma que redirige a un videoclip de Rick Astley?", "a": "Rickroll", "wrong": ["Clickwrap", "Baitcast", "Doomscrolling"], "hint": "Empieza por R y tiene 8 caracteres.", "level": 2, "category": "Internet"}, {"image": "🇵🇪", "q": "¿A qué país pertenece esta bandera?", "a": "Perú", "wrong": ["Japón", "Brasil", "Canadá"], "hint": "Tiene 4 letras.", "level": 0, "kind": "bandera", "category": "Visuales"}, {"image": "🇯🇵", "q": "¿A qué país pertenece esta bandera?", "a": "Japón", "wrong": ["Perú", "Brasil", "Canadá"], "hint": "Tiene 5 letras.", "level": 1, "kind": "bandera", "category": "Visuales"}, {"image": "🇧🇷", "q": "¿A qué país pertenece esta bandera?", "a": "Brasil", "wrong": ["Perú", "Japón", "Canadá"], "hint": "Tiene 6 letras.", "level": 2, "kind": "bandera", "category": "Visuales"}, {"image": "🇨🇦", "q": "¿A qué país pertenece esta bandera?", "a": "Canadá", "wrong": ["Perú", "Japón", "Brasil"], "hint": "Tiene 6 letras.", "level": 0, "kind": "bandera", "category": "Visuales"}, {"image": "🇺🇾", "q": "¿A qué país pertenece esta bandera?", "a": "Uruguay", "wrong": ["Perú", "Japón", "Brasil"], "hint": "Tiene 7 letras.", "level": 1, "kind": "bandera", "category": "Visuales"}, {"image": "🇰🇷", "q": "¿A qué país pertenece esta bandera?", "a": "Corea del Sur", "wrong": ["Perú", "Japón", "Brasil"], "hint": "Tiene 13 letras.", "level": 2, "kind": "bandera", "category": "Visuales"}, {"image": "🇬🇷", "q": "¿A qué país pertenece esta bandera?", "a": "Grecia", "wrong": ["Perú", "Japón", "Brasil"], "hint": "Tiene 6 letras.", "level": 0, "kind": "bandera", "category": "Visuales"}, {"image": "🇿🇦", "q": "¿A qué país pertenece esta bandera?", "a": "Sudáfrica", "wrong": ["Perú", "Japón", "Brasil"], "hint": "Tiene 9 letras.", "level": 1, "kind": "bandera", "category": "Visuales"}, {"image": "🇳🇵", "q": "¿A qué país pertenece esta bandera?", "a": "Nepal", "wrong": ["Perú", "Japón", "Brasil"], "hint": "Tiene 5 letras.", "level": 2, "kind": "bandera", "category": "Visuales"}, {"image": "🇧🇹", "q": "¿A qué país pertenece esta bandera?", "a": "Bután", "wrong": ["Perú", "Japón", "Brasil"], "hint": "Tiene 5 letras.", "level": 0, "kind": "bandera", "category": "Visuales"}, {"image": "♞", "q": "¿Qué pieza de ajedrez muestra esta silueta?", "a": "Caballo", "wrong": ["Torre", "Alfil", "Reina"], "hint": "Tiene 7 letras.", "level": 1, "kind": "ajedrez", "category": "Visuales"}, {"image": "♜", "q": "¿Qué pieza de ajedrez muestra esta silueta?", "a": "Torre", "wrong": ["Caballo", "Alfil", "Reina"], "hint": "Tiene 5 letras.", "level": 2, "kind": "ajedrez", "category": "Visuales"}, {"image": "♝", "q": "¿Qué pieza de ajedrez muestra esta silueta?", "a": "Alfil", "wrong": ["Caballo", "Torre", "Reina"], "hint": "Tiene 5 letras.", "level": 0, "kind": "ajedrez", "category": "Visuales"}, {"image": "♛", "q": "¿Qué pieza de ajedrez muestra esta silueta?", "a": "Reina", "wrong": ["Caballo", "Torre", "Alfil"], "hint": "Tiene 5 letras.", "level": 1, "kind": "ajedrez", "category": "Visuales"}, {"image": "♚", "q": "¿Qué pieza de ajedrez muestra esta silueta?", "a": "Rey", "wrong": ["Caballo", "Torre", "Alfil"], "hint": "Tiene 3 letras.", "level": 2, "kind": "ajedrez", "category": "Visuales"}, {"image": "♟", "q": "¿Qué pieza de ajedrez muestra esta silueta?", "a": "Peón", "wrong": ["Caballo", "Torre", "Alfil"], "hint": "Tiene 4 letras.", "level": 0, "kind": "ajedrez", "category": "Visuales"}, {"image": "logo", "q": "¿Qué representa este símbolo?", "a": "Pulso", "wrong": ["Reciclaje", "Paz", "Radiactividad"], "hint": "Tiene 5 letras.", "level": 1, "kind": "símbolo", "category": "Visuales"}, {"image": "♻", "q": "¿Qué representa este símbolo?", "a": "Reciclaje", "wrong": ["Pulso", "Paz", "Radiactividad"], "hint": "Tiene 9 letras.", "level": 2, "kind": "símbolo", "category": "Visuales"}, {"image": "☮", "q": "¿Qué representa este símbolo?", "a": "Paz", "wrong": ["Pulso", "Reciclaje", "Radiactividad"], "hint": "Tiene 3 letras.", "level": 0, "kind": "símbolo", "category": "Visuales"}, {"image": "☢", "q": "¿Qué representa este símbolo?", "a": "Radiactividad", "wrong": ["Pulso", "Reciclaje", "Paz"], "hint": "Tiene 13 letras.", "level": 1, "kind": "símbolo", "category": "Visuales"}, {"image": "☣", "q": "¿Qué representa este símbolo?", "a": "Riesgo biológico", "wrong": ["Pulso", "Reciclaje", "Paz"], "hint": "Tiene 16 letras.", "level": 2, "kind": "símbolo", "category": "Visuales"}, {"q": "¿Qué representa este logotipo?", "a": "Olas", "wrong": ["Montaña", "Cometa", "Ancla"], "image": "badge0", "level": 0, "hint": "Empieza por O", "kind": "símbolo", "category": "Visuales"}, {"q": "¿Qué representa este logotipo?", "a": "Montaña", "wrong": ["Olas", "Cometa", "Ancla"], "image": "badge1", "level": 0, "hint": "Empieza por M", "kind": "símbolo", "category": "Visuales"}, {"q": "¿Qué representa este logotipo?", "a": "Cometa", "wrong": ["Olas", "Montaña", "Ancla"], "image": "badge2", "level": 0, "hint": "Empieza por C", "kind": "símbolo", "category": "Visuales"}, {"q": "¿Qué representa este logotipo?", "a": "Ancla", "wrong": ["Olas", "Montaña", "Cometa"], "image": "badge3", "level": 0, "hint": "Empieza por A", "kind": "símbolo", "category": "Visuales"}, {"level": 0, "q": "En la fila con triángulo y paraguas, ¿qué figura está a la izquierda?", "image": "grid:● ▲ ☂", "a": "Círculo", "wrong": ["Triángulo", "Paraguas", "Corazón"], "hint": "Mira solo el símbolo situado a la izquierda.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada círculo vale 12, ¿cuánto vale la otra figura?", "image": "grid:● + ▲ = 20", "a": "8", "wrong": ["10", "7", "9"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 2.", "image": "grid:2 · 4 · 8 · 14 · ?", "a": "22", "wrong": ["20", "24", "18"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con cuadrado y notas musicales, ¿qué figura está a la izquierda?", "image": "grid:▲ ■ ♫", "a": "Triángulo", "wrong": ["Cuadrado", "Notas musicales", "Sol"], "hint": "Mira solo el símbolo situado a la izquierda.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada triángulo vale 13, ¿cuánto vale la otra figura?", "image": "grid:▲ + ■ = 15", "a": "2", "wrong": ["4", "1", "3"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 3.", "image": "grid:3 · 6 · 12 · 21 · ?", "a": "33", "wrong": ["30", "36", "27"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con rombo y flor, ¿qué figura está a la izquierda?", "image": "grid:■ ◆ ✿", "a": "Cuadrado", "wrong": ["Rombo", "Flor", "Paraguas"], "hint": "Mira solo el símbolo situado a la izquierda.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada cuadrado vale 14, ¿cuánto vale la otra figura?", "image": "grid:■ + ◆ = 23", "a": "9", "wrong": ["11", "8", "10"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 4.", "image": "grid:4 · 8 · 16 · 28 · ?", "a": "44", "wrong": ["40", "48", "36"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con estrella y luna, ¿qué figura está a la izquierda?", "image": "grid:◆ ★ ☾", "a": "Rombo", "wrong": ["Estrella", "Luna", "Notas musicales"], "hint": "Mira solo el símbolo situado a la izquierda.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada rombo vale 15, ¿cuánto vale la otra figura?", "image": "grid:◆ + ★ = 18", "a": "3", "wrong": ["5", "2", "4"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 5.", "image": "grid:5 · 10 · 20 · 35 · ?", "a": "55", "wrong": ["50", "60", "45"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con corazón y cruz, ¿qué figura está a la izquierda?", "image": "grid:★ ♥ ✚", "a": "Estrella", "wrong": ["Corazón", "Cruz", "Flor"], "hint": "Mira solo el símbolo situado a la izquierda.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada estrella vale 16, ¿cuánto vale la otra figura?", "image": "grid:★ + ♥ = 26", "a": "10", "wrong": ["12", "9", "11"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 6.", "image": "grid:6 · 12 · 24 · 42 · ?", "a": "66", "wrong": ["60", "72", "54"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con sol y círculo, ¿qué figura está a la izquierda?", "image": "grid:♥ ☀ ●", "a": "Corazón", "wrong": ["Sol", "Círculo", "Luna"], "hint": "Mira solo el símbolo situado a la izquierda.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada corazón vale 17, ¿cuánto vale la otra figura?", "image": "grid:♥ + ☀ = 21", "a": "4", "wrong": ["6", "3", "5"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 7.", "image": "grid:7 · 14 · 28 · 49 · ?", "a": "77", "wrong": ["70", "84", "63"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con paraguas y triángulo, ¿qué figura está a la izquierda?", "image": "grid:☀ ☂ ▲", "a": "Sol", "wrong": ["Paraguas", "Triángulo", "Cruz"], "hint": "Mira solo el símbolo situado a la izquierda.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada sol vale 18, ¿cuánto vale la otra figura?", "image": "grid:☀ + ☂ = 29", "a": "11", "wrong": ["13", "10", "12"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 8.", "image": "grid:8 · 16 · 32 · 56 · ?", "a": "88", "wrong": ["80", "96", "72"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con notas musicales y cuadrado, ¿qué figura está a la izquierda?", "image": "grid:☂ ♫ ■", "a": "Paraguas", "wrong": ["Notas musicales", "Cuadrado", "Círculo"], "hint": "Mira solo el símbolo situado a la izquierda.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada paraguas vale 19, ¿cuánto vale la otra figura?", "image": "grid:☂ + ♫ = 24", "a": "5", "wrong": ["7", "4", "6"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 9.", "image": "grid:9 · 11 · 15 · 21 · ?", "a": "29", "wrong": ["27", "31", "25"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con flor y rombo, ¿qué figura está a la izquierda?", "image": "grid:♫ ✿ ◆", "a": "Notas musicales", "wrong": ["Flor", "Rombo", "Triángulo"], "hint": "Mira solo el símbolo situado a la izquierda.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada notas musicales vale 20, ¿cuánto vale la otra figura?", "image": "grid:♫ + ✿ = 32", "a": "12", "wrong": ["14", "11", "13"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 10.", "image": "grid:10 · 13 · 19 · 28 · ?", "a": "40", "wrong": ["37", "43", "34"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con luna y estrella, ¿qué figura está a la izquierda?", "image": "grid:✿ ☾ ★", "a": "Flor", "wrong": ["Luna", "Estrella", "Cuadrado"], "hint": "Mira solo el símbolo situado a la izquierda.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada flor vale 21, ¿cuánto vale la otra figura?", "image": "grid:✿ + ☾ = 27", "a": "6", "wrong": ["8", "5", "7"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 11.", "image": "grid:11 · 15 · 23 · 35 · ?", "a": "51", "wrong": ["47", "55", "43"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con cruz y corazón, ¿qué figura está a la izquierda?", "image": "grid:☾ ✚ ♥", "a": "Luna", "wrong": ["Cruz", "Corazón", "Rombo"], "hint": "Mira solo el símbolo situado a la izquierda.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada luna vale 22, ¿cuánto vale la otra figura?", "image": "grid:☾ + ✚ = 35", "a": "13", "wrong": ["15", "12", "14"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 12.", "image": "grid:12 · 17 · 27 · 42 · ?", "a": "62", "wrong": ["57", "67", "52"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con círculo y sol, ¿qué figura está a la izquierda?", "image": "grid:✚ ● ☀", "a": "Cruz", "wrong": ["Círculo", "Sol", "Estrella"], "hint": "Mira solo el símbolo situado a la izquierda.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada cruz vale 23, ¿cuánto vale la otra figura?", "image": "grid:✚ + ● = 30", "a": "7", "wrong": ["9", "6", "8"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 13.", "image": "grid:13 · 19 · 31 · 49 · ?", "a": "73", "wrong": ["67", "79", "61"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con paraguas y círculo, ¿qué figura está en el centro?", "image": "grid:● ■ ☂", "a": "Cuadrado", "wrong": ["Círculo", "Paraguas", "Corazón"], "hint": "Mira solo el símbolo situado en el centro.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada círculo vale 24, ¿cuánto vale la otra figura?", "image": "grid:● + ■ = 38", "a": "14", "wrong": ["16", "13", "15"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 14.", "image": "grid:14 · 21 · 35 · 56 · ?", "a": "84", "wrong": ["77", "91", "70"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con notas musicales y triángulo, ¿qué figura está en el centro?", "image": "grid:▲ ◆ ♫", "a": "Rombo", "wrong": ["Triángulo", "Notas musicales", "Sol"], "hint": "Mira solo el símbolo situado en el centro.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada triángulo vale 25, ¿cuánto vale la otra figura?", "image": "grid:▲ + ◆ = 33", "a": "8", "wrong": ["10", "7", "9"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 15.", "image": "grid:15 · 23 · 39 · 63 · ?", "a": "95", "wrong": ["87", "103", "79"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con flor y cuadrado, ¿qué figura está en el centro?", "image": "grid:■ ★ ✿", "a": "Estrella", "wrong": ["Cuadrado", "Flor", "Paraguas"], "hint": "Mira solo el símbolo situado en el centro.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada cuadrado vale 26, ¿cuánto vale la otra figura?", "image": "grid:■ + ★ = 28", "a": "2", "wrong": ["4", "1", "3"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 16.", "image": "grid:16 · 18 · 22 · 28 · ?", "a": "36", "wrong": ["34", "38", "32"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con luna y rombo, ¿qué figura está en el centro?", "image": "grid:◆ ♥ ☾", "a": "Corazón", "wrong": ["Rombo", "Luna", "Notas musicales"], "hint": "Mira solo el símbolo situado en el centro.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada rombo vale 27, ¿cuánto vale la otra figura?", "image": "grid:◆ + ♥ = 36", "a": "9", "wrong": ["11", "8", "10"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 17.", "image": "grid:17 · 20 · 26 · 35 · ?", "a": "47", "wrong": ["44", "50", "41"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con cruz y estrella, ¿qué figura está en el centro?", "image": "grid:★ ☀ ✚", "a": "Sol", "wrong": ["Estrella", "Cruz", "Flor"], "hint": "Mira solo el símbolo situado en el centro.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada estrella vale 28, ¿cuánto vale la otra figura?", "image": "grid:★ + ☀ = 31", "a": "3", "wrong": ["5", "2", "4"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 18.", "image": "grid:18 · 22 · 30 · 42 · ?", "a": "58", "wrong": ["54", "62", "50"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con círculo y corazón, ¿qué figura está en el centro?", "image": "grid:♥ ☂ ●", "a": "Paraguas", "wrong": ["Corazón", "Círculo", "Luna"], "hint": "Mira solo el símbolo situado en el centro.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada corazón vale 29, ¿cuánto vale la otra figura?", "image": "grid:♥ + ☂ = 39", "a": "10", "wrong": ["12", "9", "11"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 19.", "image": "grid:19 · 24 · 34 · 49 · ?", "a": "69", "wrong": ["64", "74", "59"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con triángulo y sol, ¿qué figura está en el centro?", "image": "grid:☀ ♫ ▲", "a": "Notas musicales", "wrong": ["Sol", "Triángulo", "Cruz"], "hint": "Mira solo el símbolo situado en el centro.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada sol vale 30, ¿cuánto vale la otra figura?", "image": "grid:☀ + ♫ = 34", "a": "4", "wrong": ["6", "3", "5"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 20.", "image": "grid:20 · 26 · 38 · 56 · ?", "a": "80", "wrong": ["74", "86", "68"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con cuadrado y paraguas, ¿qué figura está en el centro?", "image": "grid:☂ ✿ ■", "a": "Flor", "wrong": ["Paraguas", "Cuadrado", "Círculo"], "hint": "Mira solo el símbolo situado en el centro.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada paraguas vale 31, ¿cuánto vale la otra figura?", "image": "grid:☂ + ✿ = 42", "a": "11", "wrong": ["13", "10", "12"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 21.", "image": "grid:21 · 28 · 42 · 63 · ?", "a": "91", "wrong": ["84", "98", "77"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con rombo y notas musicales, ¿qué figura está en el centro?", "image": "grid:♫ ☾ ◆", "a": "Luna", "wrong": ["Notas musicales", "Rombo", "Triángulo"], "hint": "Mira solo el símbolo situado en el centro.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada notas musicales vale 32, ¿cuánto vale la otra figura?", "image": "grid:♫ + ☾ = 37", "a": "5", "wrong": ["7", "4", "6"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 22.", "image": "grid:22 · 30 · 46 · 70 · ?", "a": "102", "wrong": ["94", "110", "86"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con estrella y flor, ¿qué figura está en el centro?", "image": "grid:✿ ✚ ★", "a": "Cruz", "wrong": ["Flor", "Estrella", "Cuadrado"], "hint": "Mira solo el símbolo situado en el centro.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada flor vale 33, ¿cuánto vale la otra figura?", "image": "grid:✿ + ✚ = 45", "a": "12", "wrong": ["14", "11", "13"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 23.", "image": "grid:23 · 25 · 29 · 35 · ?", "a": "43", "wrong": ["41", "45", "39"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con corazón y luna, ¿qué figura está en el centro?", "image": "grid:☾ ● ♥", "a": "Círculo", "wrong": ["Luna", "Corazón", "Rombo"], "hint": "Mira solo el símbolo situado en el centro.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada luna vale 34, ¿cuánto vale la otra figura?", "image": "grid:☾ + ● = 40", "a": "6", "wrong": ["8", "5", "7"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 24.", "image": "grid:24 · 27 · 33 · 42 · ?", "a": "54", "wrong": ["51", "57", "48"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con sol y cruz, ¿qué figura está en el centro?", "image": "grid:✚ ▲ ☀", "a": "Triángulo", "wrong": ["Cruz", "Sol", "Estrella"], "hint": "Mira solo el símbolo situado en el centro.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada cruz vale 35, ¿cuánto vale la otra figura?", "image": "grid:✚ + ▲ = 48", "a": "13", "wrong": ["15", "12", "14"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 25.", "image": "grid:25 · 29 · 37 · 49 · ?", "a": "65", "wrong": ["61", "69", "57"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con círculo y rombo, ¿qué figura está a la derecha?", "image": "grid:● ◆ ☂", "a": "Paraguas", "wrong": ["Círculo", "Rombo", "Corazón"], "hint": "Mira solo el símbolo situado a la derecha.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada círculo vale 36, ¿cuánto vale la otra figura?", "image": "grid:● + ◆ = 43", "a": "7", "wrong": ["9", "6", "8"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 26.", "image": "grid:26 · 31 · 41 · 56 · ?", "a": "76", "wrong": ["71", "81", "66"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con triángulo y estrella, ¿qué figura está a la derecha?", "image": "grid:▲ ★ ♫", "a": "Notas musicales", "wrong": ["Triángulo", "Estrella", "Sol"], "hint": "Mira solo el símbolo situado a la derecha.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada triángulo vale 37, ¿cuánto vale la otra figura?", "image": "grid:▲ + ★ = 51", "a": "14", "wrong": ["16", "13", "15"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 27.", "image": "grid:27 · 33 · 45 · 63 · ?", "a": "87", "wrong": ["81", "93", "75"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con cuadrado y corazón, ¿qué figura está a la derecha?", "image": "grid:■ ♥ ✿", "a": "Flor", "wrong": ["Cuadrado", "Corazón", "Paraguas"], "hint": "Mira solo el símbolo situado a la derecha.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada cuadrado vale 38, ¿cuánto vale la otra figura?", "image": "grid:■ + ♥ = 46", "a": "8", "wrong": ["10", "7", "9"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 28.", "image": "grid:28 · 35 · 49 · 70 · ?", "a": "98", "wrong": ["91", "105", "84"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con rombo y sol, ¿qué figura está a la derecha?", "image": "grid:◆ ☀ ☾", "a": "Luna", "wrong": ["Rombo", "Sol", "Notas musicales"], "hint": "Mira solo el símbolo situado a la derecha.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada rombo vale 39, ¿cuánto vale la otra figura?", "image": "grid:◆ + ☀ = 41", "a": "2", "wrong": ["4", "1", "3"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 29.", "image": "grid:29 · 37 · 53 · 77 · ?", "a": "109", "wrong": ["101", "117", "93"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con estrella y paraguas, ¿qué figura está a la derecha?", "image": "grid:★ ☂ ✚", "a": "Cruz", "wrong": ["Estrella", "Paraguas", "Flor"], "hint": "Mira solo el símbolo situado a la derecha.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada estrella vale 40, ¿cuánto vale la otra figura?", "image": "grid:★ + ☂ = 49", "a": "9", "wrong": ["11", "8", "10"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 30.", "image": "grid:30 · 32 · 36 · 42 · ?", "a": "50", "wrong": ["48", "52", "46"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con corazón y notas musicales, ¿qué figura está a la derecha?", "image": "grid:♥ ♫ ●", "a": "Círculo", "wrong": ["Corazón", "Notas musicales", "Luna"], "hint": "Mira solo el símbolo situado a la derecha.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada corazón vale 41, ¿cuánto vale la otra figura?", "image": "grid:♥ + ♫ = 44", "a": "3", "wrong": ["5", "2", "4"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 31.", "image": "grid:31 · 34 · 40 · 49 · ?", "a": "61", "wrong": ["58", "64", "55"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con sol y flor, ¿qué figura está a la derecha?", "image": "grid:☀ ✿ ▲", "a": "Triángulo", "wrong": ["Sol", "Flor", "Cruz"], "hint": "Mira solo el símbolo situado a la derecha.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada sol vale 42, ¿cuánto vale la otra figura?", "image": "grid:☀ + ✿ = 52", "a": "10", "wrong": ["12", "9", "11"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 32.", "image": "grid:32 · 36 · 44 · 56 · ?", "a": "72", "wrong": ["68", "76", "64"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con paraguas y luna, ¿qué figura está a la derecha?", "image": "grid:☂ ☾ ■", "a": "Cuadrado", "wrong": ["Paraguas", "Luna", "Círculo"], "hint": "Mira solo el símbolo situado a la derecha.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada paraguas vale 43, ¿cuánto vale la otra figura?", "image": "grid:☂ + ☾ = 47", "a": "4", "wrong": ["6", "3", "5"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 33.", "image": "grid:33 · 38 · 48 · 63 · ?", "a": "83", "wrong": ["78", "88", "73"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con notas musicales y cruz, ¿qué figura está a la derecha?", "image": "grid:♫ ✚ ◆", "a": "Rombo", "wrong": ["Notas musicales", "Cruz", "Triángulo"], "hint": "Mira solo el símbolo situado a la derecha.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada notas musicales vale 44, ¿cuánto vale la otra figura?", "image": "grid:♫ + ✚ = 55", "a": "11", "wrong": ["13", "10", "12"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 34.", "image": "grid:34 · 40 · 52 · 70 · ?", "a": "94", "wrong": ["88", "100", "82"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con flor y círculo, ¿qué figura está a la derecha?", "image": "grid:✿ ● ★", "a": "Estrella", "wrong": ["Flor", "Círculo", "Cuadrado"], "hint": "Mira solo el símbolo situado a la derecha.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada flor vale 45, ¿cuánto vale la otra figura?", "image": "grid:✿ + ● = 50", "a": "5", "wrong": ["7", "4", "6"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 35.", "image": "grid:35 · 42 · 56 · 77 · ?", "a": "105", "wrong": ["98", "112", "91"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con luna y triángulo, ¿qué figura está a la derecha?", "image": "grid:☾ ▲ ♥", "a": "Corazón", "wrong": ["Luna", "Triángulo", "Rombo"], "hint": "Mira solo el símbolo situado a la derecha.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada luna vale 46, ¿cuánto vale la otra figura?", "image": "grid:☾ + ▲ = 58", "a": "12", "wrong": ["14", "11", "13"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 36.", "image": "grid:36 · 44 · 60 · 84 · ?", "a": "116", "wrong": ["108", "124", "100"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "En la fila con cruz y cuadrado, ¿qué figura está a la derecha?", "image": "grid:✚ ■ ☀", "a": "Sol", "wrong": ["Cruz", "Cuadrado", "Estrella"], "hint": "Mira solo el símbolo situado a la derecha.", "kind": "figuras", "category": "Visuales"}, {"level": 1, "q": "Si cada cruz vale 47, ¿cuánto vale la otra figura?", "image": "grid:✚ + ■ = 53", "a": "6", "wrong": ["8", "5", "7"], "hint": "Resta el valor de la primera figura al total.", "kind": "ecuación", "category": "Visuales"}, {"level": 2, "q": "Completa la serie de saltos crecientes que parte de 37.", "image": "grid:37 · 39 · 43 · 49 · ?", "a": "57", "wrong": ["55", "59", "53"], "hint": "Cada salto aumenta en la misma cantidad.", "kind": "serie", "category": "Visuales"}, {"level": 0, "q": "Tablero ●: ¿hacia dónde apunta la flecha de la primera columna en la fila 1?", "image": "grid:↑  ←  ↓\n←  ↓  →\n↓  →  ↑", "a": "Arriba", "wrong": ["Derecha", "Abajo", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 1, columna 1 en sentido horario 90°. ¿Adónde apunta?", "image": "grid:↑  ←  ↓\n←  ↓  →\n↓  →  ↑", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 7 y la segunda 5, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 7\n● + ▲ = 5", "a": "3", "wrong": ["5", "2", "4"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ▲: ¿hacia dónde apunta la flecha de la primera columna en la fila 1?", "image": "grid:→  ↑  ←\n↑  ←  ↓\n←  ↓  →", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 1, columna 1 en sentido horario 180°. ¿Adónde apunta?", "image": "grid:→  ↑  ←\n↑  ←  ↓\n←  ↓  →", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 10 y la segunda 7, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 10\n● + ▲ = 7", "a": "4", "wrong": ["6", "3", "5"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ■: ¿hacia dónde apunta la flecha de la primera columna en la fila 1?", "image": "grid:↓  →  ↑\n→  ↑  ←\n↑  ←  ↓", "a": "Abajo", "wrong": ["Arriba", "Derecha", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 1, columna 1 en sentido horario 270°. ¿Adónde apunta?", "image": "grid:↓  →  ↑\n→  ↑  ←\n↑  ←  ↓", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 13 y la segunda 9, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 13\n● + ▲ = 9", "a": "5", "wrong": ["7", "4", "6"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ★: ¿hacia dónde apunta la flecha de la primera columna en la fila 1?", "image": "grid:←  ↓  →\n↓  →  ↑\n→  ↑  ←", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 1, columna 1 en sentido horario 450°. ¿Adónde apunta?", "image": "grid:←  ↓  →\n↓  →  ↑\n→  ↑  ←", "a": "Arriba", "wrong": ["Derecha", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 16 y la segunda 11, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 16\n● + ▲ = 11", "a": "6", "wrong": ["8", "5", "7"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ●: ¿hacia dónde apunta la flecha de la segunda columna en la fila 1?", "image": "grid:→  ↑  ←\n↑  ←  ↓\n←  ↓  →", "a": "Arriba", "wrong": ["Derecha", "Abajo", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 1, columna 2 en sentido horario 90°. ¿Adónde apunta?", "image": "grid:→  ↑  ←\n↑  ←  ↓\n←  ↓  →", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 19 y la segunda 13, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 19\n● + ▲ = 13", "a": "7", "wrong": ["9", "6", "8"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ▲: ¿hacia dónde apunta la flecha de la segunda columna en la fila 1?", "image": "grid:↓  →  ↑\n→  ↑  ←\n↑  ←  ↓", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 1, columna 2 en sentido horario 180°. ¿Adónde apunta?", "image": "grid:↓  →  ↑\n→  ↑  ←\n↑  ←  ↓", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 22 y la segunda 15, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 22\n● + ▲ = 15", "a": "8", "wrong": ["10", "7", "9"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ■: ¿hacia dónde apunta la flecha de la segunda columna en la fila 1?", "image": "grid:←  ↓  →\n↓  →  ↑\n→  ↑  ←", "a": "Abajo", "wrong": ["Arriba", "Derecha", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 1, columna 2 en sentido horario 270°. ¿Adónde apunta?", "image": "grid:←  ↓  →\n↓  →  ↑\n→  ↑  ←", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 25 y la segunda 17, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 25\n● + ▲ = 17", "a": "9", "wrong": ["11", "8", "10"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ★: ¿hacia dónde apunta la flecha de la segunda columna en la fila 1?", "image": "grid:↑  ←  ↓\n←  ↓  →\n↓  →  ↑", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 1, columna 2 en sentido horario 450°. ¿Adónde apunta?", "image": "grid:↑  ←  ↓\n←  ↓  →\n↓  →  ↑", "a": "Arriba", "wrong": ["Derecha", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 21 y la segunda 12, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 21\n● + ▲ = 12", "a": "3", "wrong": ["5", "2", "4"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ●: ¿hacia dónde apunta la flecha de la tercera columna en la fila 1?", "image": "grid:↓  →  ↑\n→  ↑  ←\n↑  ←  ↓", "a": "Arriba", "wrong": ["Derecha", "Abajo", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 1, columna 3 en sentido horario 90°. ¿Adónde apunta?", "image": "grid:↓  →  ↑\n→  ↑  ←\n↑  ←  ↓", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 24 y la segunda 14, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 24\n● + ▲ = 14", "a": "4", "wrong": ["6", "3", "5"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ▲: ¿hacia dónde apunta la flecha de la tercera columna en la fila 1?", "image": "grid:←  ↓  →\n↓  →  ↑\n→  ↑  ←", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 1, columna 3 en sentido horario 180°. ¿Adónde apunta?", "image": "grid:←  ↓  →\n↓  →  ↑\n→  ↑  ←", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 27 y la segunda 16, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 27\n● + ▲ = 16", "a": "5", "wrong": ["7", "4", "6"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ■: ¿hacia dónde apunta la flecha de la tercera columna en la fila 1?", "image": "grid:↑  ←  ↓\n←  ↓  →\n↓  →  ↑", "a": "Abajo", "wrong": ["Arriba", "Derecha", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 1, columna 3 en sentido horario 270°. ¿Adónde apunta?", "image": "grid:↑  ←  ↓\n←  ↓  →\n↓  →  ↑", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 30 y la segunda 18, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 30\n● + ▲ = 18", "a": "6", "wrong": ["8", "5", "7"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ★: ¿hacia dónde apunta la flecha de la tercera columna en la fila 1?", "image": "grid:→  ↑  ←\n↑  ←  ↓\n←  ↓  →", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 1, columna 3 en sentido horario 450°. ¿Adónde apunta?", "image": "grid:→  ↑  ←\n↑  ←  ↓\n←  ↓  →", "a": "Arriba", "wrong": ["Derecha", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 33 y la segunda 20, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 33\n● + ▲ = 20", "a": "7", "wrong": ["9", "6", "8"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ●: ¿hacia dónde apunta la flecha de la primera columna en la fila 2?", "image": "grid:←  ↓  →\n↓  →  ↑\n→  ↑  ←", "a": "Abajo", "wrong": ["Arriba", "Derecha", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 2, columna 1 en sentido horario 90°. ¿Adónde apunta?", "image": "grid:←  ↓  →\n↓  →  ↑\n→  ↑  ←", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 36 y la segunda 22, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 36\n● + ▲ = 22", "a": "8", "wrong": ["10", "7", "9"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ▲: ¿hacia dónde apunta la flecha de la primera columna en la fila 2?", "image": "grid:↑  ←  ↓\n←  ↓  →\n↓  →  ↑", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 2, columna 1 en sentido horario 180°. ¿Adónde apunta?", "image": "grid:↑  ←  ↓\n←  ↓  →\n↓  →  ↑", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 39 y la segunda 24, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 39\n● + ▲ = 24", "a": "9", "wrong": ["11", "8", "10"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ■: ¿hacia dónde apunta la flecha de la primera columna en la fila 2?", "image": "grid:→  ↑  ←\n↑  ←  ↓\n←  ↓  →", "a": "Arriba", "wrong": ["Derecha", "Abajo", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 2, columna 1 en sentido horario 270°. ¿Adónde apunta?", "image": "grid:→  ↑  ←\n↑  ←  ↓\n←  ↓  →", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 35 y la segunda 19, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 35\n● + ▲ = 19", "a": "3", "wrong": ["5", "2", "4"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ★: ¿hacia dónde apunta la flecha de la primera columna en la fila 2?", "image": "grid:↓  →  ↑\n→  ↑  ←\n↑  ←  ↓", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 2, columna 1 en sentido horario 450°. ¿Adónde apunta?", "image": "grid:↓  →  ↑\n→  ↑  ←\n↑  ←  ↓", "a": "Abajo", "wrong": ["Arriba", "Derecha", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 38 y la segunda 21, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 38\n● + ▲ = 21", "a": "4", "wrong": ["6", "3", "5"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ●: ¿hacia dónde apunta la flecha de la segunda columna en la fila 2?", "image": "grid:↑  ←  ↓\n←  ↓  →\n↓  →  ↑", "a": "Abajo", "wrong": ["Arriba", "Derecha", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 2, columna 2 en sentido horario 90°. ¿Adónde apunta?", "image": "grid:↑  ←  ↓\n←  ↓  →\n↓  →  ↑", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 41 y la segunda 23, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 41\n● + ▲ = 23", "a": "5", "wrong": ["7", "4", "6"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ▲: ¿hacia dónde apunta la flecha de la segunda columna en la fila 2?", "image": "grid:→  ↑  ←\n↑  ←  ↓\n←  ↓  →", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 2, columna 2 en sentido horario 180°. ¿Adónde apunta?", "image": "grid:→  ↑  ←\n↑  ←  ↓\n←  ↓  →", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 44 y la segunda 25, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 44\n● + ▲ = 25", "a": "6", "wrong": ["8", "5", "7"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ■: ¿hacia dónde apunta la flecha de la segunda columna en la fila 2?", "image": "grid:↓  →  ↑\n→  ↑  ←\n↑  ←  ↓", "a": "Arriba", "wrong": ["Derecha", "Abajo", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 2, columna 2 en sentido horario 270°. ¿Adónde apunta?", "image": "grid:↓  →  ↑\n→  ↑  ←\n↑  ←  ↓", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 47 y la segunda 27, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 47\n● + ▲ = 27", "a": "7", "wrong": ["9", "6", "8"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ★: ¿hacia dónde apunta la flecha de la segunda columna en la fila 2?", "image": "grid:←  ↓  →\n↓  →  ↑\n→  ↑  ←", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 2, columna 2 en sentido horario 450°. ¿Adónde apunta?", "image": "grid:←  ↓  →\n↓  →  ↑\n→  ↑  ←", "a": "Abajo", "wrong": ["Arriba", "Derecha", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 50 y la segunda 29, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 50\n● + ▲ = 29", "a": "8", "wrong": ["10", "7", "9"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ●: ¿hacia dónde apunta la flecha de la tercera columna en la fila 2?", "image": "grid:→  ↑  ←\n↑  ←  ↓\n←  ↓  →", "a": "Abajo", "wrong": ["Arriba", "Derecha", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 2, columna 3 en sentido horario 90°. ¿Adónde apunta?", "image": "grid:→  ↑  ←\n↑  ←  ↓\n←  ↓  →", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 53 y la segunda 31, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 53\n● + ▲ = 31", "a": "9", "wrong": ["11", "8", "10"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ▲: ¿hacia dónde apunta la flecha de la tercera columna en la fila 2?", "image": "grid:↓  →  ↑\n→  ↑  ←\n↑  ←  ↓", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 2, columna 3 en sentido horario 180°. ¿Adónde apunta?", "image": "grid:↓  →  ↑\n→  ↑  ←\n↑  ←  ↓", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 49 y la segunda 26, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 49\n● + ▲ = 26", "a": "3", "wrong": ["5", "2", "4"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ■: ¿hacia dónde apunta la flecha de la tercera columna en la fila 2?", "image": "grid:←  ↓  →\n↓  →  ↑\n→  ↑  ←", "a": "Arriba", "wrong": ["Derecha", "Abajo", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 2, columna 3 en sentido horario 270°. ¿Adónde apunta?", "image": "grid:←  ↓  →\n↓  →  ↑\n→  ↑  ←", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 52 y la segunda 28, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 52\n● + ▲ = 28", "a": "4", "wrong": ["6", "3", "5"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ★: ¿hacia dónde apunta la flecha de la tercera columna en la fila 2?", "image": "grid:↑  ←  ↓\n←  ↓  →\n↓  →  ↑", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 2, columna 3 en sentido horario 450°. ¿Adónde apunta?", "image": "grid:↑  ←  ↓\n←  ↓  →\n↓  →  ↑", "a": "Abajo", "wrong": ["Arriba", "Derecha", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 55 y la segunda 30, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 55\n● + ▲ = 30", "a": "5", "wrong": ["7", "4", "6"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ●: ¿hacia dónde apunta la flecha de la primera columna en la fila 3?", "image": "grid:↓  →  ↑\n→  ↑  ←\n↑  ←  ↓", "a": "Arriba", "wrong": ["Derecha", "Abajo", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 3, columna 1 en sentido horario 90°. ¿Adónde apunta?", "image": "grid:↓  →  ↑\n→  ↑  ←\n↑  ←  ↓", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 58 y la segunda 32, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 58\n● + ▲ = 32", "a": "6", "wrong": ["8", "5", "7"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ▲: ¿hacia dónde apunta la flecha de la primera columna en la fila 3?", "image": "grid:←  ↓  →\n↓  →  ↑\n→  ↑  ←", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 3, columna 1 en sentido horario 180°. ¿Adónde apunta?", "image": "grid:←  ↓  →\n↓  →  ↑\n→  ↑  ←", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 61 y la segunda 34, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 61\n● + ▲ = 34", "a": "7", "wrong": ["9", "6", "8"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ■: ¿hacia dónde apunta la flecha de la primera columna en la fila 3?", "image": "grid:↑  ←  ↓\n←  ↓  →\n↓  →  ↑", "a": "Abajo", "wrong": ["Arriba", "Derecha", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 3, columna 1 en sentido horario 270°. ¿Adónde apunta?", "image": "grid:↑  ←  ↓\n←  ↓  →\n↓  →  ↑", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 64 y la segunda 36, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 64\n● + ▲ = 36", "a": "8", "wrong": ["10", "7", "9"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ★: ¿hacia dónde apunta la flecha de la primera columna en la fila 3?", "image": "grid:→  ↑  ←\n↑  ←  ↓\n←  ↓  →", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 3, columna 1 en sentido horario 450°. ¿Adónde apunta?", "image": "grid:→  ↑  ←\n↑  ←  ↓\n←  ↓  →", "a": "Arriba", "wrong": ["Derecha", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 67 y la segunda 38, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 67\n● + ▲ = 38", "a": "9", "wrong": ["11", "8", "10"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ●: ¿hacia dónde apunta la flecha de la segunda columna en la fila 3?", "image": "grid:←  ↓  →\n↓  →  ↑\n→  ↑  ←", "a": "Arriba", "wrong": ["Derecha", "Abajo", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 3, columna 2 en sentido horario 90°. ¿Adónde apunta?", "image": "grid:←  ↓  →\n↓  →  ↑\n→  ↑  ←", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 63 y la segunda 33, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 63\n● + ▲ = 33", "a": "3", "wrong": ["5", "2", "4"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ▲: ¿hacia dónde apunta la flecha de la segunda columna en la fila 3?", "image": "grid:↑  ←  ↓\n←  ↓  →\n↓  →  ↑", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 3, columna 2 en sentido horario 180°. ¿Adónde apunta?", "image": "grid:↑  ←  ↓\n←  ↓  →\n↓  →  ↑", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 66 y la segunda 35, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 66\n● + ▲ = 35", "a": "4", "wrong": ["6", "3", "5"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ■: ¿hacia dónde apunta la flecha de la segunda columna en la fila 3?", "image": "grid:→  ↑  ←\n↑  ←  ↓\n←  ↓  →", "a": "Abajo", "wrong": ["Arriba", "Derecha", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 3, columna 2 en sentido horario 270°. ¿Adónde apunta?", "image": "grid:→  ↑  ←\n↑  ←  ↓\n←  ↓  →", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 69 y la segunda 37, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 69\n● + ▲ = 37", "a": "5", "wrong": ["7", "4", "6"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ★: ¿hacia dónde apunta la flecha de la segunda columna en la fila 3?", "image": "grid:↓  →  ↑\n→  ↑  ←\n↑  ←  ↓", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 3, columna 2 en sentido horario 450°. ¿Adónde apunta?", "image": "grid:↓  →  ↑\n→  ↑  ←\n↑  ←  ↓", "a": "Arriba", "wrong": ["Derecha", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 72 y la segunda 39, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 72\n● + ▲ = 39", "a": "6", "wrong": ["8", "5", "7"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ●: ¿hacia dónde apunta la flecha de la tercera columna en la fila 3?", "image": "grid:↑  ←  ↓\n←  ↓  →\n↓  →  ↑", "a": "Arriba", "wrong": ["Derecha", "Abajo", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 3, columna 3 en sentido horario 90°. ¿Adónde apunta?", "image": "grid:↑  ←  ↓\n←  ↓  →\n↓  →  ↑", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 75 y la segunda 41, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 75\n● + ▲ = 41", "a": "7", "wrong": ["9", "6", "8"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ▲: ¿hacia dónde apunta la flecha de la tercera columna en la fila 3?", "image": "grid:→  ↑  ←\n↑  ←  ↓\n←  ↓  →", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 3, columna 3 en sentido horario 180°. ¿Adónde apunta?", "image": "grid:→  ↑  ←\n↑  ←  ↓\n←  ↓  →", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 78 y la segunda 43, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 78\n● + ▲ = 43", "a": "8", "wrong": ["10", "7", "9"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ■: ¿hacia dónde apunta la flecha de la tercera columna en la fila 3?", "image": "grid:↓  →  ↑\n→  ↑  ←\n↑  ←  ↓", "a": "Abajo", "wrong": ["Arriba", "Derecha", "Izquierda"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 3, columna 3 en sentido horario 270°. ¿Adónde apunta?", "image": "grid:↓  →  ↑\n→  ↑  ←\n↑  ←  ↓", "a": "Derecha", "wrong": ["Arriba", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 81 y la segunda 45, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 81\n● + ▲ = 45", "a": "9", "wrong": ["11", "8", "10"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "Tablero ★: ¿hacia dónde apunta la flecha de la tercera columna en la fila 3?", "image": "grid:←  ↓  →\n↓  →  ↑\n→  ↑  ←", "a": "Izquierda", "wrong": ["Arriba", "Derecha", "Abajo"], "hint": "Cuenta desde arriba y desde la izquierda.", "kind": "dirección", "category": "Visuales"}, {"level": 1, "q": "Gira la flecha de fila 3, columna 3 en sentido horario 450°. ¿Adónde apunta?", "image": "grid:←  ↓  →\n↓  →  ↑\n→  ↑  ←", "a": "Arriba", "wrong": ["Derecha", "Abajo", "Izquierda"], "hint": "Cuenta un cuarto de vuelta por cada 90°.", "kind": "giro", "category": "Visuales"}, {"level": 2, "q": "Si la primera suma vale 77 y la segunda 40, ¿cuánto vale el triángulo?", "image": "grid:● + ● + ▲ = 77\n● + ▲ = 40", "a": "3", "wrong": ["5", "2", "4"], "hint": "Resta la segunda ecuación a la primera para hallar el círculo.", "kind": "sistema", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 3 desde 2?", "image": "grid:2 + ? = 3", "a": "1", "wrong": ["2", "3", "0"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 2?", "image": "grid:2 · 4 · 8 · ?", "a": "16", "wrong": ["12", "14", "18"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 2.", "image": "grid:2   1   2\n3   3   9\n4   5   ?", "a": "20", "wrong": ["10", "16", "15"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 11 desde 3?", "image": "grid:3 + ? = 11", "a": "8", "wrong": ["9", "10", "7"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 3?", "image": "grid:3 · 6 · 12 · ?", "a": "24", "wrong": ["18", "21", "27"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 3.", "image": "grid:3   8   24\n4   10   40\n5   12   ?", "a": "60", "wrong": ["36", "55", "48"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 19 desde 4?", "image": "grid:4 + ? = 19", "a": "15", "wrong": ["16", "17", "14"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 4?", "image": "grid:4 · 8 · 16 · ?", "a": "32", "wrong": ["24", "28", "36"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 4.", "image": "grid:4   15   60\n5   17   85\n6   19   ?", "a": "114", "wrong": ["76", "108", "95"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 10 desde 5?", "image": "grid:5 + ? = 10", "a": "5", "wrong": ["6", "7", "4"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 5?", "image": "grid:5 · 10 · 20 · ?", "a": "40", "wrong": ["30", "35", "45"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 5.", "image": "grid:5   5   25\n6   7   42\n7   9   ?", "a": "63", "wrong": ["45", "56", "54"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 18 desde 6?", "image": "grid:6 + ? = 18", "a": "12", "wrong": ["13", "14", "11"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 6?", "image": "grid:6 · 12 · 24 · ?", "a": "48", "wrong": ["36", "42", "54"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 6.", "image": "grid:6   12   72\n7   14   98\n8   16   ?", "a": "128", "wrong": ["96", "120", "112"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 9 desde 7?", "image": "grid:7 + ? = 9", "a": "2", "wrong": ["3", "4", "1"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 7?", "image": "grid:7 · 14 · 28 · ?", "a": "56", "wrong": ["42", "49", "63"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 7.", "image": "grid:7   2   14\n8   4   32\n9   6   ?", "a": "54", "wrong": ["42", "45", "48"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 17 desde 8?", "image": "grid:8 + ? = 17", "a": "9", "wrong": ["10", "11", "8"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 8?", "image": "grid:8 · 16 · 32 · ?", "a": "64", "wrong": ["48", "56", "72"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 8.", "image": "grid:8   9   72\n9   11   99\n10   13   ?", "a": "130", "wrong": ["104", "120", "117"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 25 desde 9?", "image": "grid:9 + ? = 25", "a": "16", "wrong": ["17", "18", "15"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 9?", "image": "grid:9 · 18 · 36 · ?", "a": "72", "wrong": ["54", "63", "81"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 9.", "image": "grid:9   16   144\n10   18   180\n11   20   ?", "a": "220", "wrong": ["180", "209", "200"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 16 desde 10?", "image": "grid:10 + ? = 16", "a": "6", "wrong": ["7", "8", "5"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 10?", "image": "grid:10 · 20 · 40 · ?", "a": "80", "wrong": ["60", "70", "90"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 10.", "image": "grid:10   6   60\n11   8   88\n12   10   ?", "a": "120", "wrong": ["100", "108", "110"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 24 desde 11?", "image": "grid:11 + ? = 24", "a": "13", "wrong": ["14", "15", "12"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 11?", "image": "grid:11 · 22 · 44 · ?", "a": "88", "wrong": ["66", "77", "99"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 11.", "image": "grid:11   13   143\n12   15   180\n13   17   ?", "a": "221", "wrong": ["187", "208", "204"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 15 desde 12?", "image": "grid:12 + ? = 15", "a": "3", "wrong": ["4", "5", "2"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 12?", "image": "grid:12 · 24 · 48 · ?", "a": "96", "wrong": ["72", "84", "108"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 12.", "image": "grid:12   3   36\n13   5   65\n14   7   ?", "a": "98", "wrong": ["84", "91", "99"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 23 desde 13?", "image": "grid:13 + ? = 23", "a": "10", "wrong": ["11", "12", "9"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 13?", "image": "grid:13 · 26 · 52 · ?", "a": "104", "wrong": ["78", "91", "117"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 13.", "image": "grid:13   10   130\n14   12   168\n15   14   ?", "a": "210", "wrong": ["182", "195", "196"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 31 desde 14?", "image": "grid:14 + ? = 31", "a": "17", "wrong": ["18", "19", "16"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 14?", "image": "grid:14 · 28 · 56 · ?", "a": "112", "wrong": ["84", "98", "126"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 14.", "image": "grid:14   17   238\n15   19   285\n16   21   ?", "a": "336", "wrong": ["294", "320", "315"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 22 desde 15?", "image": "grid:15 + ? = 22", "a": "7", "wrong": ["8", "9", "6"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 15?", "image": "grid:15 · 30 · 60 · ?", "a": "120", "wrong": ["90", "105", "135"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 15.", "image": "grid:15   7   105\n16   9   144\n17   11   ?", "a": "187", "wrong": ["165", "170", "176"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 30 desde 16?", "image": "grid:16 + ? = 30", "a": "14", "wrong": ["15", "16", "13"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 16?", "image": "grid:16 · 32 · 64 · ?", "a": "128", "wrong": ["96", "112", "144"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 16.", "image": "grid:16   14   224\n17   16   272\n18   18   ?", "a": "324", "wrong": ["288", "306", "325"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 21 desde 17?", "image": "grid:17 + ? = 21", "a": "4", "wrong": ["5", "6", "3"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 17?", "image": "grid:17 · 34 · 68 · ?", "a": "136", "wrong": ["102", "119", "153"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 17.", "image": "grid:17   4   68\n18   6   108\n19   8   ?", "a": "152", "wrong": ["136", "133", "144"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 29 desde 18?", "image": "grid:18 + ? = 29", "a": "11", "wrong": ["12", "13", "10"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 18?", "image": "grid:18 · 36 · 72 · ?", "a": "144", "wrong": ["108", "126", "162"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 18.", "image": "grid:18   11   198\n19   13   247\n20   15   ?", "a": "300", "wrong": ["270", "280", "285"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 20 desde 19?", "image": "grid:19 + ? = 20", "a": "1", "wrong": ["2", "3", "0"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 19?", "image": "grid:19 · 38 · 76 · ?", "a": "152", "wrong": ["114", "133", "171"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 19.", "image": "grid:19   1   19\n20   3   60\n21   5   ?", "a": "105", "wrong": ["95", "84", "100"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 28 desde 20?", "image": "grid:20 + ? = 28", "a": "8", "wrong": ["9", "10", "7"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 20?", "image": "grid:20 · 40 · 80 · ?", "a": "160", "wrong": ["120", "140", "180"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 20.", "image": "grid:20   8   160\n21   10   210\n22   12   ?", "a": "264", "wrong": ["240", "242", "252"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 36 desde 21?", "image": "grid:21 + ? = 36", "a": "15", "wrong": ["16", "17", "14"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 21?", "image": "grid:21 · 42 · 84 · ?", "a": "168", "wrong": ["126", "147", "189"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 21.", "image": "grid:21   15   315\n22   17   374\n23   19   ?", "a": "437", "wrong": ["399", "414", "418"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 27 desde 22?", "image": "grid:22 + ? = 27", "a": "5", "wrong": ["6", "7", "4"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 22?", "image": "grid:22 · 44 · 88 · ?", "a": "176", "wrong": ["132", "154", "198"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 22.", "image": "grid:22   5   110\n23   7   161\n24   9   ?", "a": "216", "wrong": ["198", "192", "207"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 35 desde 23?", "image": "grid:23 + ? = 35", "a": "12", "wrong": ["13", "14", "11"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 23?", "image": "grid:23 · 46 · 92 · ?", "a": "184", "wrong": ["138", "161", "207"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 23.", "image": "grid:23   12   276\n24   14   336\n25   16   ?", "a": "400", "wrong": ["368", "375", "384"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 26 desde 24?", "image": "grid:24 + ? = 26", "a": "2", "wrong": ["3", "4", "1"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 24?", "image": "grid:24 · 48 · 96 · ?", "a": "192", "wrong": ["144", "168", "216"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 24.", "image": "grid:24   2   48\n25   4   100\n26   6   ?", "a": "156", "wrong": ["144", "130", "150"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 34 desde 25?", "image": "grid:25 + ? = 34", "a": "9", "wrong": ["10", "11", "8"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 25?", "image": "grid:25 · 50 · 100 · ?", "a": "200", "wrong": ["150", "175", "225"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 25.", "image": "grid:25   9   225\n26   11   286\n27   13   ?", "a": "351", "wrong": ["325", "324", "338"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 42 desde 26?", "image": "grid:26 + ? = 42", "a": "16", "wrong": ["17", "18", "15"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 26?", "image": "grid:26 · 52 · 104 · ?", "a": "208", "wrong": ["156", "182", "234"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 26.", "image": "grid:26   16   416\n27   18   486\n28   20   ?", "a": "560", "wrong": ["520", "532", "540"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 33 desde 27?", "image": "grid:27 + ? = 33", "a": "6", "wrong": ["7", "8", "5"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 27?", "image": "grid:27 · 54 · 108 · ?", "a": "216", "wrong": ["162", "189", "243"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 27.", "image": "grid:27   6   162\n28   8   224\n29   10   ?", "a": "290", "wrong": ["270", "261", "280"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 41 desde 28?", "image": "grid:28 + ? = 41", "a": "13", "wrong": ["14", "15", "12"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 28?", "image": "grid:28 · 56 · 112 · ?", "a": "224", "wrong": ["168", "196", "252"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 28.", "image": "grid:28   13   364\n29   15   435\n30   17   ?", "a": "510", "wrong": ["476", "480", "493"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 32 desde 29?", "image": "grid:29 + ? = 32", "a": "3", "wrong": ["4", "5", "2"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 29?", "image": "grid:29 · 58 · 116 · ?", "a": "232", "wrong": ["174", "203", "261"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 29.", "image": "grid:29   3   87\n30   5   150\n31   7   ?", "a": "217", "wrong": ["203", "186", "210"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 40 desde 30?", "image": "grid:30 + ? = 40", "a": "10", "wrong": ["11", "12", "9"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 30?", "image": "grid:30 · 60 · 120 · ?", "a": "240", "wrong": ["180", "210", "270"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 30.", "image": "grid:30   10   300\n31   12   372\n32   14   ?", "a": "448", "wrong": ["420", "416", "434"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 48 desde 31?", "image": "grid:31 + ? = 48", "a": "17", "wrong": ["18", "19", "16"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 31?", "image": "grid:31 · 62 · 124 · ?", "a": "248", "wrong": ["186", "217", "279"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 31.", "image": "grid:31   17   527\n32   19   608\n33   21   ?", "a": "693", "wrong": ["651", "660", "672"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 39 desde 32?", "image": "grid:32 + ? = 39", "a": "7", "wrong": ["8", "9", "6"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 32?", "image": "grid:32 · 64 · 128 · ?", "a": "256", "wrong": ["192", "224", "288"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 32.", "image": "grid:32   7   224\n33   9   297\n34   11   ?", "a": "374", "wrong": ["352", "340", "363"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 47 desde 33?", "image": "grid:33 + ? = 47", "a": "14", "wrong": ["15", "16", "13"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 33?", "image": "grid:33 · 66 · 132 · ?", "a": "264", "wrong": ["198", "231", "297"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 33.", "image": "grid:33   14   462\n34   16   544\n35   18   ?", "a": "630", "wrong": ["594", "595", "612"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 38 desde 34?", "image": "grid:34 + ? = 38", "a": "4", "wrong": ["5", "6", "3"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 34?", "image": "grid:34 · 68 · 136 · ?", "a": "272", "wrong": ["204", "238", "306"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 34.", "image": "grid:34   4   136\n35   6   210\n36   8   ?", "a": "288", "wrong": ["272", "252", "280"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 46 desde 35?", "image": "grid:35 + ? = 46", "a": "11", "wrong": ["12", "13", "10"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 35?", "image": "grid:35 · 70 · 140 · ?", "a": "280", "wrong": ["210", "245", "315"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 35.", "image": "grid:35   11   385\n36   13   468\n37   15   ?", "a": "555", "wrong": ["525", "518", "540"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 37 desde 36?", "image": "grid:36 + ? = 37", "a": "1", "wrong": ["2", "3", "0"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 36?", "image": "grid:36 · 72 · 144 · ?", "a": "288", "wrong": ["216", "252", "324"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 36.", "image": "grid:36   1   36\n37   3   111\n38   5   ?", "a": "190", "wrong": ["180", "152", "185"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}, {"level": 0, "q": "¿Qué número falta para llegar a 45 desde 37?", "image": "grid:37 + ? = 45", "a": "8", "wrong": ["9", "10", "7"], "hint": "Busca la diferencia entre los números.", "kind": "suma", "category": "Visuales"}, {"level": 1, "q": "¿Qué número sigue al duplicar cada término desde 37?", "image": "grid:37 · 74 · 148 · ?", "a": "296", "wrong": ["222", "259", "333"], "hint": "Suma el último número consigo mismo.", "kind": "dobles", "category": "Visuales"}, {"level": 2, "q": "Completa el patrón de productos de la tabla que empieza por 37.", "image": "grid:37   8   296\n38   10   380\n39   12   ?", "a": "468", "wrong": ["444", "429", "456"], "hint": "Multiplica las dos primeras columnas de cada fila.", "kind": "productos", "category": "Visuales"}]});

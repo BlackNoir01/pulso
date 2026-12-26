@@ -62,7 +62,7 @@ class Party extends Game {
  if(['team','cut','life'].includes(r.mode)&&b.players.filter(p=>p.online).length<2)fail('Se necesitan dos jugadores conectados')
  const all=this.list()
  if(!all.length)fail('Selecciona otra categoría o dificultad')
- this.cards=deck(all,{category:exports.defaults.category,rounds:all.length}).sort((a,b)=>Number(this.seen.has(a.q))-Number(this.seen.has(b.q))).slice(0,r.rounds)
+ this.cards=variedDeck(deck(all,{category:exports.defaults.category,rounds:all.length}),r.rounds,this.seen)
  if(this.cards.some(c=>this.seen.has(c.q)))all.forEach(c=>this.seen.delete(c.q))
  r.rounds=this.cards.length
  this.gold=r.golden?1+Math.floor(Math.random()*Math.max(1,r.rounds-(r.doubleLast?1:0))):0

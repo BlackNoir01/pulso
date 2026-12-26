@@ -48,7 +48,7 @@ function modify(room,g,user,m,host,t){
  return true}
  if(a==='name'&&p&&b.stage==='lobby'){const name=clean(m.name,18);if(name&&!b.players.some(x=>x.id!==p.id&&x.name===name))p.name=name;return}
  if(a==='report'&&['result','judge','read','open'].includes(b.stage)&&b.round&&turn&&(host||b.stage==='result')){
- const q=g.card.q;if(!room.reports.some(x=>x.q===q))room.reports.unshift({q,reason:clean(m.reason,90),by:p?.name||'Anfitrión'})
+ const q=g.card.q;if(!room.reports.some(x=>x.q===q))room.reports.unshift({q,prompt:g.card.prompt,reason:clean(m.reason,90),by:p?.name||'Anfitrión'})
  room.reports=room.reports.slice(0,35);return}
  if(!host){
  if(!p||!turn||b.paused!==undefined)return

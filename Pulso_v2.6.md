@@ -1,5 +1,43 @@
 # Pulso v2.6 · Build 260
 
+## Variedad por categoría · caché pulso-2.6-3
+
+Las 5.605 fichas base se conservan en [15 archivos editables](src/questions/README.md).
+El anfitrión mezcla la baraja y prioriza las fichas sin ver. Entre las siguientes
+16 de la misma prioridad busca separar temas, respuestas y tipos de pregunta.
+Escoge una presentación teniendo en cuenta hasta seis rondas recientes.
+Las opciones y la pista se adaptan a la solución mostrada. Las exclusiones
+y el historial siguen usando el enunciado base. Una variante no aumenta el
+contador. Las preguntas personalizadas conservan su texto.
+
+Se añadieron rasgos de animales, referencias a canciones y pistas de argumentos
+literarios. La redacción toma como referencia las [pistas de QBWiki](https://www.qbwiki.com/wiki/Clue)
+y la [guía de Berkeley](https://www.ocf.berkeley.edu/~quizbowl/qb-writing.html).
+
+### Pruebas de variedad
+
+Se compararon los enunciados, imágenes y respuestas base con la v2.6 publicada.
+No faltó ninguna ficha. Se probaron 100 rondas para cada uno de los 45 filtros
+y el respeto del historial y las exclusiones en los tres temas de referencia.
+
+Con `node test.mjs --variedad` se simularon diez partidas de 100 rondas por
+dificultad en cada uno de estos tres temas. Se contó cuántas veces dos preguntas
+seguidas empezaron con las mismas dos palabras, de 2.970 pares por categoría.
+
+| Categoría | Barajado simple | Con variantes |
+| --- | ---: | ---: |
+| Animales | 2.596 | 4 |
+| Música | 2.181 | 2 |
+| Cultura general | 1.799 | 6 |
+
+Se mide la repetición del inicio. La variedad temática y la dificultad percibida
+requieren valoración de jugadores. Puede haber repeticiones cuando queden pocas
+fichas o se restrinja mucho el filtro.
+
+En Edge se actualizó desde la caché publicada 2.6-2. Sin conexión, a 320 px,
+se recorrieron 100 preguntas de dificultad media en cada uno de los tres temas,
+con pista y cuatro alternativas, sin preguntas duplicadas ni desborde horizontal.
+
 La revisión usa UI UX Pro Max y los criterios del
 proyecto. Conserva los colores de Pulso, las fuentes locales y el pulsador.
 No añade dependencias al navegador.
@@ -47,7 +85,7 @@ Estas comprobaciones no certifican conformidad completa con WCAG 2.2.
 ## Ampliación del banco · caché pulso-2.6-2
 
 El banco pasa de 330 a 5.605 preguntas. La compilación incorpora las tablas y
-plantillas de `src/catalog.js`. El módulo de juego las expande una sola vez.
+plantillas de `src/questions/` a través de `src/catalog.js`. El módulo de juego las expande una sola vez.
 Los modos locales y en línea leen el mismo banco, sin consultas externas.
 Las cifras corresponden al banco de fábrica antes de excluir preguntas.
 

@@ -540,6 +540,8 @@ class Room {
     }
     fail(reason) {
         this.terminal = true;
+        this.board = undefined;
+        this.busy = false;
         this.connected = false;
         this.failures = [];
         this.stop();

@@ -5,7 +5,7 @@ const source=readFileSync('docs/assets/pulso10.js','utf8')
 {
  const code=source.slice(source.indexOf('function ConnectionView('),source.indexOf('function SignalWarning('))
  const view=new Function('jsx_runtime_1','react_1','ice_ts_1','connection_ts_1','lucide_react_1','ServiceCheck','needsBrowserHelp',code+';return ConnectionView')(
-  {jsx:(tag,props)=>({tag,...props})},{useState:()=>[false],useEffect:()=>{}},{build:260},
+  {jsx:(tag,props)=>({tag,...props})},{useState:()=>[false],useEffect:()=>{}},{build:261},
   {stages:['Señalización','Anfitrión','Enlace directo','Entrada']},{},()=>{},()=>false)
  const r={failures:[],trace:{},busy:true}
  const render=()=>JSON.stringify(view({r}))
@@ -61,8 +61,8 @@ const source=readFileSync('docs/assets/pulso10.js','utf8')
    assert.equal(needsBrowserHelp({error:{code,phase}}),expected)
  }
  assert.doesNotMatch(source,/Simular bloqueo|Simular anfitrión|Probar conexión sin entrar/)
- assert.match(source,/exports.build = 260;/)
- console.log('OK: v2.6 mobile store links and WebRTC error filters')
+ assert.match(source,/exports.build = 261;/)
+ console.log('OK: v2.61 mobile store links and WebRTC error filters')
 }
 const bank=JSON.parse(source.split('"./questions.json":').pop().slice(0,-3))
 let time=100000,host,peers,code
@@ -72,6 +72,41 @@ function load(name,output){
  new Function('exports','require','performance','location',data)(output,k=>({'./game.ts':game,'./questions.json':bank,'./connection.ts':{Trace:class{}},'./ice.ts':{prepareAnswer(){}}})[k],{now:()=>time},{protocol:'https:',hash:''})
 }
 load('game',game);load('net',net)
+{
+ const scan=source.slice(source.indexOf('function roomFromQR('),source.indexOf('function ScanRoom('))
+ const parse=new Function('valid',scan+';return roomFromQR')(s=>/^[A-Z2-9]{6}$/.test(s))
+ const base='https://blacknoir01.github.io/pulso/'
+ assert.equal(parse(base+'?sala=ABC234&v=261',base),'ABC234')
+ for(const link of ['https://example.org/?sala=ABC234',base+'?sala=X',base+'?sala=ABC234#tv',base+'?sala=ABC234&sala=ABC234','ABC234'])
+  assert.equal(parse(link,base),'')
+}
+if (process.argv.includes('--variedad')) {
+ // Comparación reproducible contra el barajado simple de las mismas fichas.
+ const original=Math.random
+ let seed=42604
+ Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
+ function repeated(texts){
+  const starts=texts.map(x=>x.toLowerCase().split(/\s+/).slice(0,2).join(' '))
+  return starts.filter((s,i)=>s===starts[i-1]).length
+ }
+ try {
+  for(const cat of new Set(bank.map(c=>c.category))){
+   for(const level of [0,1,2]){
+    let before=0, after=0
+    for(let i=0;i<10;i++){
+     const rules=game.rules({cats:[cat],level,rounds:100})
+     const g=new game.Party({b:{rules,players:[{online:true}]}})
+     g.begin(0)
+     const simple=game.deck(g.list(),{category:cat,rounds:100})
+     before+=repeated(simple.map(x=>x.q))
+     after+=repeated(g.cards.map(x=>x.prompt||x.q))
+    }
+    console.log(cat,level,before,'→',after)
+    assert(after<before/2)
+   }
+  }
+ } finally {Math.random=original}
+}
 {
  const categories=new Set(bank.map(c=>c.category))
  assert.equal(categories.size,15)
@@ -98,9 +133,25 @@ load('game',game);load('net',net)
   for(let i=1;i<=100;i++){
    g.advance(i*1000)
    assert.equal(g.b.round,i)
+   const c=g.card
+   assert.equal(g.b.question,c.prompt||c.q)
+   assert.equal(g.b.answer,c.a)
+   assert(g.seen.has(c.q))
+   assert.doesNotMatch(g.b.question,/undefined|NaN|\{lista\}|#inicial/)
+   assert(c.hint && c.wrong.length===3)
+   assert.equal(new Set([c.a,...c.wrong].map(x=>x.trim().toLowerCase())).size,4)
    seen.add(JSON.stringify([g.b.question,g.b.picture]))
   }
   assert.equal(seen.size,100)
+  if(['Animales','Cultura general','Música'].includes(cat)){
+   const kinds=new Set(g.cards.map(c=>c.kind))
+   assert(kinds.size>=4,cat+' '+level)
+   const first=g.cards.find(c=>c.prompt)
+   assert(first)
+   const replay=new game.Party({b:{rules,players:g.b.players},blockedQ:[first.q],seen:[g.cards[99].q]})
+   replay.begin(0)
+   assert(!replay.cards.some(c=>c.q===first.q||c.q===g.cards[99].q))
+  }
  }
  console.log('OK:',bank.length,'preguntas, 45 combinaciones de 100 rondas únicas')
 }
@@ -135,7 +186,10 @@ load('game',game);load('net',net)
    channel.emit('open')
    assert.equal(sent,1)
    assert.equal(joining.trace.phase,3)
-   console.log('OK: direct channel greeting')
+   channel.emit('data',{type:'bye',reason:'El anfitrión cerró la sala.'})
+   assert(joining.terminal && joining.stopped && !joining.connected)
+   assert.equal(joining.board,undefined)
+   console.log('OK: direct channel greeting and room closure')
  } finally { joining.stop() }
  const room = new client.Room(game.defaults,()=>{},'','',{})
  try {
