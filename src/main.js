@@ -286,8 +286,9 @@ function Fullscreen(){
             await fn.call(el,current()?undefined:{navigationUI:"hide"});setFull(current());
         }catch{showError(true)}
     }
-    if(!full&&(navigator.standalone||matchMedia('(display-mode: fullscreen)').matches||
-        (matchMedia('(display-mode: standalone)').matches&&!document.fullscreenEnabled)))return null;
+    // El modo del manifiesto puede reservar la franja de la cámara en Android.
+    // La API de pantalla completa necesita una pulsación explícita.
+    if(!full&&!document.fullscreenEnabled&&!document.webkitFullscreenEnabled)return null;
     const label=full?'Salir de pantalla completa':'Pantalla completa';
     return h(jsx_runtime_1.Fragment,{children:[
         h('button',{className:'icon','aria-label':label,title:label,onClick:toggle,children:h('svg',{viewBox:'0 0 24 24',width:21,height:21,fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',children:h('path',{d:full?'M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6':'M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6'})})}),
@@ -387,7 +388,7 @@ function App() {
         if (b?.stage === 'result')
             tone(b.winner ? 1120 : 240, .28);
     }, [b?.stage, b?.active,b?.preparing,b?.gate]);
-    return (0, jsx_runtime_1.jsxs)("div", { className: "app", children: [(0, jsx_runtime_1.jsxs)("header", { children: [(0, jsx_runtime_1.jsxs)("div", { className: "brand", children: [(0, jsx_runtime_1.jsx)("img", { src: "./bolt.svg", alt: "" }), "Pulso",jsx_runtime_1.jsx("span",{className:"versionTag",children:"v2.64"})] }), (0, jsx_runtime_1.jsxs)("div", { className: "tools", children: [jsx_runtime_1.jsx(Fullscreen,{}), r && (0, jsx_runtime_1.jsx)("strong", { className: "roomcode", children: r.code }), (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": sound ? 'Silenciar' : 'Activar sonido', onClick: () => { unlock(); (0, net_ts_1.save)('sound', sound ? 'off' : 'on'); mute(!sound); if (!sound)
+    return (0, jsx_runtime_1.jsxs)("div", { className: "app", children: [(0, jsx_runtime_1.jsxs)("header", { children: [(0, jsx_runtime_1.jsxs)("div", { className: "brand", children: [(0, jsx_runtime_1.jsx)("img", { src: "./bolt.svg", alt: "" }), "Pulso",jsx_runtime_1.jsx("span",{className:"versionTag",children:"v2.65"})] }), (0, jsx_runtime_1.jsxs)("div", { className: "tools", children: [jsx_runtime_1.jsx(Fullscreen,{}), r && (0, jsx_runtime_1.jsx)("strong", { className: "roomcode", children: r.code }), (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": sound ? 'Silenciar' : 'Activar sonido', onClick: () => { unlock(); (0, net_ts_1.save)('sound', sound ? 'off' : 'on'); mute(!sound); if (!sound)
                                     tone(700); }, children: sound ? (0, jsx_runtime_1.jsx)(lucide_react_1.Volume2, {}) : (0, jsx_runtime_1.jsx)(lucide_react_1.VolumeX, {}) }), (0, jsx_runtime_1.jsxs)("button", { className: "help", "aria-label": "C\u00F3mo jugar", onClick: () => show('help'), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.CircleHelp, {}), (0, jsx_runtime_1.jsx)("span", { children: "C\u00F3mo jugar" })] }), r && (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": "Salir de la sala", onClick: () => r.connected ? show('leave') : leave(), children: (0, jsx_runtime_1.jsx)(lucide_react_1.LogOut, {}) })] })] }), notice&&H('div',{className:'endNotice',children:[
         H('span',{role:'status',children:notice}),
         H('button',{type:'button',className:'icon','aria-label':'Cerrar aviso',onClick:()=>setNotice(''),children:H(lucide_react_1.X,{})})

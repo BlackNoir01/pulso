@@ -1,6 +1,6 @@
 # Pulso v2.61
 
-El banco conserva 5.605 fichas. Para editar una categoría, sigue la [guía del banco](src/questions/README.md). La baraja intercala temas, respuestas y formas de preguntar. Puede pedir identificar una obra por su argumento, comparar fechas o deducir una dirección. Las exclusiones y el historial siguen asociados a la ficha original.
+El banco conserva 5.605 fichas. Para editar una categoría, sigue la [guía del banco](../../src/questions/README.md). La baraja intercala temas, respuestas y formas de preguntar. Puede pedir identificar una obra por su argumento, comparar fechas o deducir una dirección. Las exclusiones y el historial siguen asociados a la ficha original.
 
 ## Entrar y salir
 

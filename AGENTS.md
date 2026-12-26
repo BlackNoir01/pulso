@@ -24,53 +24,15 @@ disponible, indícalo y aplica los criterios siguientes.
 
 ## Estado de referencia
 
-- v2.64, build 264. El manifiesto de client solicita fullscreen. Detecta
-  también ese modo en src/offline.js y conserva el botón manual si la PWA
-  abre en standalone y admite la API. En src/theme.css el código queda a
-  la izquierda y los controles a la derecha con zonas seguras. Mantén el
-  tamaño explícito de .tvInvite svg para evitar que vuelva a medir 21 px.
-  El QR de TV es para espectadores y se abre con la cámara del dispositivo.
-  En src/panel.js comparte tileColor entre las opciones y su resumen.
-  Se probó en Edge la actualización desde v2.63. Con datos de prueba se
-  verificaron los colores, la cabecera con márgenes simulados y la lectura
-  del QR con jsQR en cuatro tamaños. Falta validar las barras del sistema
-  en el S24 y la lectura con cámara física. No se midió el rendimiento en móvil.
-
-- v2.63, build 263, commit `58b7f2d` en `origin/main` y `origin/Update`.
-  GitHub Pages publicó la versión y los nueve archivos verificados coincidieron
-  con la compilación local. Ver `Pulso_v2.63.md`. La pantalla de TV está en
-  `src/tv.js`. Tras recibir un tablero, cuatro errores consecutivos
-  `peer-unavailable` terminan la sesión del participante. No interpretar
-  el paso a segundo plano o un timeout como cierre definitivo.
-  El aviso de salida dura 6,5 segundos y se puede cerrar con la X. El marcador
-  de TV rota grupos de seis cada ocho segundos. Los iconos de configuración
-  siguen las selecciones en `src/panel.js`. La PWA oculta pantalla completa
-  en modo independiente y respeta las zonas seguras en `src/theme.css`.
-  Pasaron las pruebas de Node y de Edge con recarga y cierre del anfitrión.
-  Se simularon los márgenes de pantalla. Falta probar en móviles y TV físicos.
-
-- v2.62, build 262, commit `b37801f` en ambas ramas. Con nombre, leer el QR
-  entra directamente. Sin nombre se conserva el código y se admite Intro.
-  En Edge se verificaron ambos casos con cámara simulada, la actualización
-  desde v2.61, la partida y el cierre de sala. Pasaron las pruebas de Node.
-
-- v2.61, build 261, commit `6debb4a` en `origin/main` y `origin/Update`.
-  Consulta `Pulso_v2.61.md`. El lector de `src/scanner.js` usa la cámara solo
-  para leer el QR localmente con jsQR. Conserva el ingreso manual.
-  Un aviso de cierre explícito devuelve al inicio. Preserva los reintentos
-  ante un corte de red. Prueba la variedad con `node test.mjs --variedad`.
-
-- v2.6 publicada el 26 de diciembre de 2026, build 260, commit `c00f721` en
-  `origin/main` y `origin/Update`. Se verificaron ocho archivos en Pages.
-  Edita la vista de espera en `src/connection-view.js` y los estilos compartidos
-  en `src/theme.css`, que se carga después de los estilos locales. Consulta
-  `Pulso_v2.6.md` para las comprobaciones y limitaciones.
-
-- Como referencia anterior se publicó **v2.52**, build **252**, commit
-  `c3db7d7` en `origin/main` y `origin/Update`. Se comprobó que los ocho
-  archivos revisados en Pages coincidían con la compilación local.
-  La etiqueta de restauración `v2.42` apunta a `d448219`. Comprueba ambas
-  ramas antes de integrar cambios y verifica Pages por separado.
+- **v2.65, build 265.** Lee el [historial](guia/versiones/README.md) para
+  consultar versiones anteriores. Las notas se guardan en guia/versiones,
+  fuera de docs, que únicamente contiene la web generada.
+- El manifiesto solicita fullscreen. Mantén el botón de la API cuando esté
+  disponible, incluso en la PWA. Respeta las zonas seguras de la cámara.
+  Conserva el QR de TV adaptable y los colores compartidos de tileColor.
+- El anfitrión mantiene la sesión. Tras recibir un tablero, cuatro errores
+  consecutivos peer-unavailable terminan la sesión del participante. No
+  interpretes la suspensión de la pestaña como un cierre de sala.
 - [Repositorio](https://github.com/BlackNoir01/pulso) y [juego](https://blacknoir01.github.io/pulso/).
 - El usuario prefiere cambios menores de versión para mejoras pequeñas,
   soluciones gratuitas y una interfaz sencilla en móviles. Respeta la versión
@@ -97,13 +59,13 @@ Compartir Wi-Fi no elimina la dependencia de Internet para la señalización.
   Revisa los delimitadores que usa el compilador antes de modificarla.
 - `docs/` es la distribución generada para GitHub Pages. Edita las fuentes
   y regenera la distribución. El Worker de `src/server.js` es histórico.
-  `Pulso_v2.2.md` documenta una versión anterior.
+  `guia/versiones/Pulso_v2.2.md` documenta una versión anterior.
 
 ## Avances de v2.5 a v2.52
 
 - **v2.5** incorporó la PWA instalable, los iconos y el aviso de actualización.
-  La actualización espera a que se cierren las ventanas del juego. Consulta
-  `Pulso_v2.5.md` para la PWA y `Pulso_v2.51.md` para la activación actual de TURN.
+  Desde v2.65 se activa sin cerrar las ventanas. Consulta
+  `guia/versiones/Pulso_v2.5.md` para la PWA y `guia/versiones/Pulso_v2.51.md` para la activación actual de TURN.
 - **v2.51** activó Cloudflare TURN. En Automático se prioriza la conexión
   directa y cada jugador puede pasar a TURN por separado. Competitivo solo
   admite conexión directa. Compatibilidad exige TURN y comprueba la emisión
@@ -115,7 +77,7 @@ Compartir Wi-Fi no elimina la dependencia de Internet para la señalización.
 - La compensación de regreso se fija al abrir con muestras recientes tomadas
   por el anfitrión. Se reduce con la variación del ping. El límite inicial es
   50 ms. Se admiten 0, 25, 50 y 100 ms y se respetan valores previos de 15 y
-  30 ms. Conserva las preferencias guardadas. Consulta `Pulso_v2.52.md`,
+  30 ms. Conserva las preferencias guardadas. Consulta `guia/versiones/Pulso_v2.52.md`,
   `src/relay.js`, `src/net.js` y `src/cloud.js`.
 - Se verificaron en Edge la actualización desde v2.51, ambos modos locales
   sin red y una partida pública con TURN real, retardo artificial y empate
@@ -180,9 +142,16 @@ sin conexión». Desconecta la red y vuelve a abrir la misma dirección en el
 mismo navegador. Comprueba ambos modos y sus ajustes. La caché conserva
 los recursos del juego. La partida en curso se pierde al recargar.
 
+Desde v2.65, src/sw.js activa la caché nueva tras descargar los recursos
+y verificar las referencias al JS en ambos HTML. src/offline.js consulta la
+versión del controlador. build.py inserta el identificador de caché en el JS.
+Nunca fuerces una recarga en una partida. Prueba dos pestañas, la actualización
+manual desde el inicio y una recarga sin red. Actualiza también src/scanner.js
+cuando cambie la URL de jsQR.
+
 Al modificar recursos web, incrementa la versión de caché en `src/sw.js`
-(actualmente `pulso-2.64-1`). Sincroniza las URL de JS y CSS de ese archivo
-con `client/index.html` (actualmente `?v=2641`). El compilador copia el
+(actualmente `pulso-2.65-1`). Sincroniza las URL de JS y CSS de ese archivo
+con `client/index.html` (actualmente `?v=2651`). El compilador copia el
 service worker a `docs/sw.js`. Comprueba también la actualización desde
 un navegador que ya tenga la versión anterior en caché.
 

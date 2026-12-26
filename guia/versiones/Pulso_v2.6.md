@@ -2,7 +2,7 @@
 
 ## Variedad por categoría · caché pulso-2.6-3
 
-Las 5.605 fichas base se conservan en [15 archivos editables](src/questions/README.md).
+Las 5.605 fichas base se conservan en [15 archivos editables](../../src/questions/README.md).
 El anfitrión mezcla la baraja y prioriza las fichas sin ver. Entre las siguientes
 16 de la misma prioridad busca separar temas, respuestas y tipos de pregunta.
 Escoge una presentación teniendo en cuenta hasta seis rondas recientes.

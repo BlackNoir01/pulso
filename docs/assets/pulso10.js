@@ -452,11 +452,11 @@ function summary(entry) {
     ].join('\n');
 }
 function report(entries, role, service) {
-    return ['Pulso · Conexión v2.64' + ' · ' + role, browserLabel(navigator.userAgent),
+    return ['Pulso · Conexión v2.65' + ' · ' + role, browserLabel(navigator.userAgent),
         'Servicio ' + service + ' · ' + new Date().toISOString(), ...entries.map(summary)].join('\n');
 }
 function hostVersion(remote) {
-    return remote ? 'Anfitrión v' + (remote===264?'2.64':remote===263?'2.63':remote===262?'2.62':remote===261?'2.61':remote===260?'2.6':remote===252?'2.52':remote===251?'2.51':remote===250?'2.5':remote===243?'2.43':remote===242?'2.42':remote===241?'2.41':remote===231?'2.31':remote===24?'2.4':remote===23?'2.3':remote===22?'2.2':remote===21?'2.1':remote===17?'1.17':remote===16?'1.16':remote===15?'1.15':remote===14?'1.14':remote===13?'1.13':remote===12?'1.12':remote===11?'1.11':remote===10?'1.10':remote) + (remote === ice_ts_1.build ? ' · Misma versión' : ' · Versiones distintas') : 'Versión del anfitrión sin confirmar';
+    return remote ? 'Anfitrión v' + (remote===265?'2.65':remote===264?'2.64':remote===263?'2.63':remote===262?'2.62':remote===261?'2.61':remote===260?'2.6':remote===252?'2.52':remote===251?'2.51':remote===250?'2.5':remote===243?'2.43':remote===242?'2.42':remote===241?'2.41':remote===231?'2.31':remote===24?'2.4':remote===23?'2.3':remote===22?'2.2':remote===21?'2.1':remote===17?'1.17':remote===16?'1.16':remote===15?'1.15':remote===14?'1.14':remote===13?'1.13':remote===12?'1.12':remote===11?'1.11':remote===10?'1.10':remote) + (remote === ice_ts_1.build ? ' · Misma versión' : ' · Versiones distintas') : 'Versión del anfitrión sin confirmar';
 }
 function selectedRoute(stats) {
     let id, chosen;
@@ -513,7 +513,7 @@ function LinkDetails({ r }) {
     const [text, setText] = (0, react_1.useState)('');
     const t = r.trace;
     return (0, jsx_runtime_1.jsxs)("details", { className: "linkDetails", onToggle: e => { if (e.currentTarget.open)
-            setText((0, connection_ts_1.connectedReport)(t, r.service)); }, children: [(0, jsx_runtime_1.jsxs)("summary", { children: ["Detalles de conexi\u00F3n \u00B7 v2.64"] }), (0, jsx_runtime_1.jsx)("p", { children: (0, connection_ts_1.hostVersion)(t.hostBuild) }), (0, jsx_runtime_1.jsx)("p", { children: t.mode === 'inverso' ? 'Enlace iniciado por el anfitrión' : t.mode === 'LAN' ? 'Enlace local' : 'Enlace iniciado por el jugador' }), text && (0, jsx_runtime_1.jsx)(CopyReport, { value: text })] });
+            setText((0, connection_ts_1.connectedReport)(t, r.service)); }, children: [(0, jsx_runtime_1.jsxs)("summary", { children: ["Detalles de conexi\u00F3n \u00B7 v2.65"] }), (0, jsx_runtime_1.jsx)("p", { children: (0, connection_ts_1.hostVersion)(t.hostBuild) }), (0, jsx_runtime_1.jsx)("p", { children: t.mode === 'inverso' ? 'Enlace iniciado por el anfitrión' : t.mode === 'LAN' ? 'Enlace local' : 'Enlace iniciado por el jugador' }), text && (0, jsx_runtime_1.jsx)(CopyReport, { value: text })] });
 }
 function ServiceCheck({ room, auto = false }) {
     const [results, save] = (0, react_1.useState)([]);
@@ -625,7 +625,7 @@ function ConnectionView({ r, leave }) {
         last && h('details',{className:'linkDetails',children:[
             h('summary',{children:'Detalles técnicos'}),
             technical && h('p',{children:last.error.title+'. '+last.error.help}),
-            h('small',{children:'Intento '+r.attempt+' · '+last.error.code+' · Pulso v2.64'+
+            h('small',{children:'Intento '+r.attempt+' · '+last.error.code+' · Pulso v2.65'+
                 (r.trace.answer?' · '+connection_ts_1.hostVersion(r.trace.hostBuild):'')}),
             h('div',{className:'stages','aria-label':'Último intento fallido',
                 children:connection_ts_1.stages.slice(0,r.host?1:r.probe?3:4).map((label,i)=>
@@ -1775,7 +1775,7 @@ exports.routes = routes;
 exports.describe = describe;
 exports.summarizePairs = summarizePairs;
 exports.google = 'stun:stun.l.google.com:19302';
-exports.build = 264;
+exports.build = 265;
 const alternate = 'stun:stun.cloudflare.com:3478';
 function readBuild(version) {
     return typeof version === 'number' && Number.isInteger(version) && version > 0 && version < 10000 ? version : undefined;
@@ -2355,22 +2355,64 @@ class LocalParty extends game_ts_1.Party {
         super.assign(now)
     }
 }
-if ('serviceWorker' in navigator && location.protocol!=='file:')
-    navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
-        const check=()=>{
-            if(reg.waiting&&navigator.serviceWorker.controller){
-                updateReady=true
-                window.dispatchEvent(new Event('pulso-install'))
-            }
+let registration,checking=false,updateStatus='',updateReady=false
+const notifyInstall=()=>window.dispatchEvent(new Event('pulso-install'))
+function checkVersion(){
+    navigator.serviceWorker.controller?.postMessage('pulso-version')
+}
+async function checkUpdate(){
+    if(!registration||checking)return
+    checking=true
+    updateStatus='Buscando actualizaciones…'
+    notifyInstall()
+    try{
+        if(!navigator.onLine)throw new Error()
+        await registration.update()
+        if(!updateReady)updateStatus=registration.installing?'Descargando actualización…':'No hay cambios disponibles.'
+        checkVersion()
+    }catch{
+        updateStatus='No se pudo comprobar la versión. Inténtalo con conexión.'
+    }finally{
+        checking=false
+        notifyInstall()
+    }
+}
+if ('serviceWorker' in navigator && location.protocol!=='file:'){
+    const workers=navigator.serviceWorker
+    workers.addEventListener('controllerchange',checkVersion)
+    workers.addEventListener('message',e=>{
+        if(e.source!==workers.controller||!e.data?.pulsoVersion)return
+        updateReady=e.data.pulsoVersion!=='pulso-2.65-1'
+        if(updateReady)updateStatus='Nueva versión lista.'
+        else if(!checking&&!registration?.installing&&updateStatus==='Descargando actualización…')updateStatus=''
+        notifyInstall()
+    })
+    workers.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+        registration=reg
+        const watch=()=>{
+            const worker=reg.installing
+            if(!worker)return
+            worker.addEventListener('statechange',()=>{
+                if(worker.state==='redundant'){
+                    updateStatus='Actualización incompleta. Vuelve a buscar en unos minutos.'
+                    notifyInstall()
+                }
+            })
         }
-        check()
-        reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',check))
-        document.addEventListener('visibilitychange',()=>{
-            if(!document.hidden)reg.update().catch(()=>{})
-        })
+        watch()
+        reg.addEventListener('updatefound',watch)
+        checkVersion()
+        notifyInstall()
+        const resume=()=>{
+            if(!document.hidden&&!updateReady&&!reg.installing&&!checking)
+                reg.update().catch(()=>{})
+        }
+        document.addEventListener('visibilitychange',resume)
+        window.addEventListener('online',resume)
     }).catch(()=>{})
+}
 
-let installEvent,updateReady=false,installed=navigator.standalone||matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches
+let installEvent,installed=navigator.standalone||matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches
 window.addEventListener('beforeinstallprompt',e=>{
     e.preventDefault()
     installEvent=e
@@ -2385,11 +2427,15 @@ function InstallPulso(){
     const [help,setHelp]=R.useState(false)
     R.useEffect(()=>{
         window.addEventListener('pulso-install',refresh)
+        refresh()
         return ()=>window.removeEventListener('pulso-install',refresh)
     },[])
     const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
     return H('div',{className:'installPulso',children:[
-        updateReady&&H('small',{role:'status',children:'Nueva versión disponible. Al terminar, cierra todas las ventanas de Pulso y vuelve a abrirlo.'}),
+        updateStatus&&H('small',{role:'status',children:updateStatus}),
+        registration&&H('button',{type:'button',className:updateReady?'primary':'plain',disabled:checking,
+            onClick:updateReady?()=>location.reload():checkUpdate,
+            children:updateReady?'Actualizar ahora':'Buscar actualizaciones'}),
         !installed&&H('button',{type:'button',className:'plain',onClick:async()=>{
             if(!installEvent)return setHelp(!help)
             const prompt=installEvent
@@ -2617,7 +2663,7 @@ function ScanRoom({close,found}) {
                 if(done)return stop()
                 stream.getVideoTracks()[0].onended=()=>error()
                 player.srcObject=stream
-                await Promise.all([player.play(),import('./jsQR.js?v=2641')])
+                await Promise.all([player.play(),import('./jsQR.js?v=2651')])
                 if(done)return
                 const canvas=document.createElement('canvas')
                 canvas.width=canvas.height=480
@@ -2945,8 +2991,9 @@ function Fullscreen(){
             await fn.call(el,current()?undefined:{navigationUI:"hide"});setFull(current());
         }catch{showError(true)}
     }
-    if(!full&&(navigator.standalone||matchMedia('(display-mode: fullscreen)').matches||
-        (matchMedia('(display-mode: standalone)').matches&&!document.fullscreenEnabled)))return null;
+    // El modo del manifiesto puede reservar la franja de la cámara en Android.
+    // La API de pantalla completa necesita una pulsación explícita.
+    if(!full&&!document.fullscreenEnabled&&!document.webkitFullscreenEnabled)return null;
     const label=full?'Salir de pantalla completa':'Pantalla completa';
     return h(jsx_runtime_1.Fragment,{children:[
         h('button',{className:'icon','aria-label':label,title:label,onClick:toggle,children:h('svg',{viewBox:'0 0 24 24',width:21,height:21,fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',children:h('path',{d:full?'M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6':'M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6'})})}),
@@ -3046,7 +3093,7 @@ function App() {
         if (b?.stage === 'result')
             tone(b.winner ? 1120 : 240, .28);
     }, [b?.stage, b?.active,b?.preparing,b?.gate]);
-    return (0, jsx_runtime_1.jsxs)("div", { className: "app", children: [(0, jsx_runtime_1.jsxs)("header", { children: [(0, jsx_runtime_1.jsxs)("div", { className: "brand", children: [(0, jsx_runtime_1.jsx)("img", { src: "./bolt.svg", alt: "" }), "Pulso",jsx_runtime_1.jsx("span",{className:"versionTag",children:"v2.64"})] }), (0, jsx_runtime_1.jsxs)("div", { className: "tools", children: [jsx_runtime_1.jsx(Fullscreen,{}), r && (0, jsx_runtime_1.jsx)("strong", { className: "roomcode", children: r.code }), (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": sound ? 'Silenciar' : 'Activar sonido', onClick: () => { unlock(); (0, net_ts_1.save)('sound', sound ? 'off' : 'on'); mute(!sound); if (!sound)
+    return (0, jsx_runtime_1.jsxs)("div", { className: "app", children: [(0, jsx_runtime_1.jsxs)("header", { children: [(0, jsx_runtime_1.jsxs)("div", { className: "brand", children: [(0, jsx_runtime_1.jsx)("img", { src: "./bolt.svg", alt: "" }), "Pulso",jsx_runtime_1.jsx("span",{className:"versionTag",children:"v2.65"})] }), (0, jsx_runtime_1.jsxs)("div", { className: "tools", children: [jsx_runtime_1.jsx(Fullscreen,{}), r && (0, jsx_runtime_1.jsx)("strong", { className: "roomcode", children: r.code }), (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": sound ? 'Silenciar' : 'Activar sonido', onClick: () => { unlock(); (0, net_ts_1.save)('sound', sound ? 'off' : 'on'); mute(!sound); if (!sound)
                                     tone(700); }, children: sound ? (0, jsx_runtime_1.jsx)(lucide_react_1.Volume2, {}) : (0, jsx_runtime_1.jsx)(lucide_react_1.VolumeX, {}) }), (0, jsx_runtime_1.jsxs)("button", { className: "help", "aria-label": "C\u00F3mo jugar", onClick: () => show('help'), children: [(0, jsx_runtime_1.jsx)(lucide_react_1.CircleHelp, {}), (0, jsx_runtime_1.jsx)("span", { children: "C\u00F3mo jugar" })] }), r && (0, jsx_runtime_1.jsx)("button", { className: "icon", "aria-label": "Salir de la sala", onClick: () => r.connected ? show('leave') : leave(), children: (0, jsx_runtime_1.jsx)(lucide_react_1.LogOut, {}) })] })] }), notice&&H('div',{className:'endNotice',children:[
         H('span',{role:'status',children:notice}),
         H('button',{type:'button',className:'icon','aria-label':'Cerrar aviso',onClick:()=>setNotice(''),children:H(lucide_react_1.X,{})})

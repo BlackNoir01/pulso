@@ -1,6 +1,7 @@
 from pathlib import Path as P
 import json,base64,shutil
 src=lambda f:P('src/'+f).read_text(encoding='utf8')
+cache_version=next(line for line in src('sw.js').splitlines() if line.startswith('const version=')).split("'")[1]
 s=P('client/assets/pulso10.js').read_text(encoding='utf8')
 i=s.index('function ConnectionView({ r, leave })')
 s=s[:i]+src('connection-view.js')+'\n'+s[s.index('function SignalWarning(',i):]
@@ -12,8 +13,8 @@ i=s.index('const categories = [game_ts_1.defaults.category');j=s.index('const di
 s=s[:i]+src('extra.js')+"""
 const teamName=['Coral','Turquesa']
 
-"""+src('cloud.js')+'\n'+src('tv.js')+'\n'+src('panel.js')+'\n'+src('offline.js')+'\n'+src('scanner.js')+'\n'+src('main.js')+'\n'+s[j:]
-s=s.replace('exports.build = 17;', 'exports.build = 264;').replace("remote===17?", "remote===264?'2.64':remote===263?'2.63':remote===262?'2.62':remote===261?'2.61':remote===260?'2.6':remote===252?'2.52':remote===251?'2.51':remote===250?'2.5':remote===243?'2.43':remote===242?'2.42':remote===241?'2.41':remote===231?'2.31':remote===24?'2.4':remote===23?'2.3':remote===22?'2.2':remote===21?'2.1':remote===17?").replace('v1.17','v2.64')
+"""+src('cloud.js')+'\n'+src('tv.js')+'\n'+src('panel.js')+'\n'+src('offline.js').replace('__PULSO_CACHE__',cache_version)+'\n'+src('scanner.js')+'\n'+src('main.js')+'\n'+s[j:]
+s=s.replace('exports.build = 17;', 'exports.build = 265;').replace("remote===17?", "remote===265?'2.65':remote===264?'2.64':remote===263?'2.63':remote===262?'2.62':remote===261?'2.61':remote===260?'2.6':remote===252?'2.52':remote===251?'2.51':remote===250?'2.5':remote===243?'2.43':remote===242?'2.42':remote===241?'2.41':remote===231?'2.31':remote===24?'2.4':remote===23?'2.3':remote===22?'2.2':remote===21?'2.1':remote===17?").replace('v1.17','v2.65')
 bank,groups=[],[]
 files=sorted(P('src/questions').glob('*.json'))
 categories=[json.loads(file.read_text(encoding='utf8')) for file in files]

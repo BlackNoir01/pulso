@@ -20,22 +20,64 @@ class LocalParty extends game_ts_1.Party {
         super.assign(now)
     }
 }
-if ('serviceWorker' in navigator && location.protocol!=='file:')
-    navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
-        const check=()=>{
-            if(reg.waiting&&navigator.serviceWorker.controller){
-                updateReady=true
-                window.dispatchEvent(new Event('pulso-install'))
-            }
+let registration,checking=false,updateStatus='',updateReady=false
+const notifyInstall=()=>window.dispatchEvent(new Event('pulso-install'))
+function checkVersion(){
+    navigator.serviceWorker.controller?.postMessage('pulso-version')
+}
+async function checkUpdate(){
+    if(!registration||checking)return
+    checking=true
+    updateStatus='Buscando actualizaciones…'
+    notifyInstall()
+    try{
+        if(!navigator.onLine)throw new Error()
+        await registration.update()
+        if(!updateReady)updateStatus=registration.installing?'Descargando actualización…':'No hay cambios disponibles.'
+        checkVersion()
+    }catch{
+        updateStatus='No se pudo comprobar la versión. Inténtalo con conexión.'
+    }finally{
+        checking=false
+        notifyInstall()
+    }
+}
+if ('serviceWorker' in navigator && location.protocol!=='file:'){
+    const workers=navigator.serviceWorker
+    workers.addEventListener('controllerchange',checkVersion)
+    workers.addEventListener('message',e=>{
+        if(e.source!==workers.controller||!e.data?.pulsoVersion)return
+        updateReady=e.data.pulsoVersion!=='__PULSO_CACHE__'
+        if(updateReady)updateStatus='Nueva versión lista.'
+        else if(!checking&&!registration?.installing&&updateStatus==='Descargando actualización…')updateStatus=''
+        notifyInstall()
+    })
+    workers.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+        registration=reg
+        const watch=()=>{
+            const worker=reg.installing
+            if(!worker)return
+            worker.addEventListener('statechange',()=>{
+                if(worker.state==='redundant'){
+                    updateStatus='Actualización incompleta. Vuelve a buscar en unos minutos.'
+                    notifyInstall()
+                }
+            })
         }
-        check()
-        reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',check))
-        document.addEventListener('visibilitychange',()=>{
-            if(!document.hidden)reg.update().catch(()=>{})
-        })
+        watch()
+        reg.addEventListener('updatefound',watch)
+        checkVersion()
+        notifyInstall()
+        const resume=()=>{
+            if(!document.hidden&&!updateReady&&!reg.installing&&!checking)
+                reg.update().catch(()=>{})
+        }
+        document.addEventListener('visibilitychange',resume)
+        window.addEventListener('online',resume)
     }).catch(()=>{})
+}
 
-let installEvent,updateReady=false,installed=navigator.standalone||matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches
+let installEvent,installed=navigator.standalone||matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches
 window.addEventListener('beforeinstallprompt',e=>{
     e.preventDefault()
     installEvent=e
@@ -50,11 +92,15 @@ function InstallPulso(){
     const [help,setHelp]=R.useState(false)
     R.useEffect(()=>{
         window.addEventListener('pulso-install',refresh)
+        refresh()
         return ()=>window.removeEventListener('pulso-install',refresh)
     },[])
     const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
     return H('div',{className:'installPulso',children:[
-        updateReady&&H('small',{role:'status',children:'Nueva versión disponible. Al terminar, cierra todas las ventanas de Pulso y vuelve a abrirlo.'}),
+        updateStatus&&H('small',{role:'status',children:updateStatus}),
+        registration&&H('button',{type:'button',className:updateReady?'primary':'plain',disabled:checking,
+            onClick:updateReady?()=>location.reload():checkUpdate,
+            children:updateReady?'Actualizar ahora':'Buscar actualizaciones'}),
         !installed&&H('button',{type:'button',className:'plain',onClick:async()=>{
             if(!installEvent)return setHelp(!help)
             const prompt=installEvent
