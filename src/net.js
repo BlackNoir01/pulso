@@ -57,6 +57,7 @@ class Room {
     id = '';
     status = '';
     terminal = false;
+    missingHost = 0;
     connected = false;
     offset = 0;
     synced = false;
@@ -512,6 +513,11 @@ class Room {
         }
         this.failures = [...this.failures.slice(-2), entry];
         const ongoing = this.host ? this.connected : !!this.board;
+        // Solo la ausencia confirmada por señalización cuenta. Recargar puede liberar el ID brevemente.
+        if (!this.host && ongoing) {
+            this.missingHost = type === 'peer-unavailable' ? this.missingHost + 1 : 0;
+            if (this.missingHost >= 4) return this.fail('La sala ya no está disponible. El anfitrión se desconectó.');
+        }
         if (!this.host) {
             this.connected = false;
             this.synced = false;
@@ -590,6 +596,7 @@ class Room {
             this.offset=this.nextOffset;
             this.nextOffset=undefined;
         }
+        this.missingHost = 0;
         this.board = m.board;
         this.id = m.id;
         this.connected = true;

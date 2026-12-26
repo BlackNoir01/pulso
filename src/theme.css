@@ -114,3 +114,59 @@ dialog .fold,dialog .summary{background:#17132f;border:1px solid #584d78}
   .app *,.app *::before,.app *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .connectingTrack:before{width:100%;background:repeating-linear-gradient(120deg,#ffe16c 0 10px,#af7516 10px 20px)}
 }
+
+/* Márgenes físicos en ambas orientaciones, también fuera de la PWA. */
+.app{
+  --edge:clamp(10px,3vw,40px);
+  padding-left:max(var(--edge),calc(env(safe-area-inset-left,0px) + 10px));
+  padding-right:max(var(--edge),calc(env(safe-area-inset-right,0px) + 10px));
+  padding-bottom:max(12px,calc(env(safe-area-inset-bottom,0px) + 8px))
+}
+.app header{padding-top:max(14px,calc(env(safe-area-inset-top,0px) + 8px));flex-wrap:wrap}
+.app header .tools{margin-left:auto;flex-wrap:wrap}
+.app .endNotice{position:fixed;z-index:20;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);width:min(450px,90vw);display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 8px 30px #09051699;font-weight:800}
+.endNotice button.icon{flex:none;width:44px;height:44px}
+
+.app:has(.tvBoard) header{width:100%;max-width:none}
+.tvBoard{display:grid;flex:1;width:100%;margin:0 auto;gap:clamp(8px,1.5vmin,24px);
+  grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+  grid-template-rows:auto 1fr;grid-template-areas:"status time" "stage scores";
+  font-size:clamp(1rem,2.6vmin,3rem);line-height:1.2;overflow-wrap:anywhere}
+.tvBoard .card{padding:clamp(10px,2.4vmin,42px);min-width:0}
+.tvStage{grid-area:stage;display:flex;flex-direction:column}
+.tvMeta,.tvScores h2,.tvTime,.tvRow{display:flex;align-items:center;justify-content:space-between;gap:.5em}
+.tvMeta,.tvTime span,.tvScores small{color:var(--soft);font-weight:800}
+.tvMeta span{flex:none}
+.tvPrompt,.tvStatus{display:flex;align-items:center;justify-content:center;text-align:center}
+.tvPrompt{flex:1;flex-direction:column;gap:2vmin;padding-block:2vmin}
+.tvBoard h2{margin:0;font-size:1.25em}
+.tvPrompt h2{font-size:clamp(1.5rem,5vmin,6rem)}
+.tvPrompt .visual2,.tvPrompt .puzzleGrid{margin:0;flex-basis:auto;max-width:100%}
+.tvPrompt .puzzleGrid{font-size:clamp(1rem,3vmin,4rem)}
+.tvCode,.tvAnswer,.tvRow strong{color:var(--gold)}
+.tvCode{font-size:3em;letter-spacing:.07em}
+.tvAnswer{font-size:1.5em}
+.tvBoard .tvStatus{grid-area:status;font-weight:900;font-size:1.45em;color:var(--focus);background:linear-gradient(120deg,#223957,#232044)}
+.tvTime{grid-area:time}
+.tvTime strong{font-size:1.14em;text-align:right}
+.tvTime .clock2{font-size:1.9em;line-height:1}
+.tvScores{grid-area:scores}
+.tvScores h2{margin-bottom:.5em}
+.tvScores small{font-size:.7em}
+.tvRow{border-top:1px solid var(--line);padding:.5em 0;font-weight:800}
+.tvRow .face2{width:1.85em;height:1.85em;font-size:1em;flex:none}
+.tvRow strong{margin-left:auto;flex:none}
+.tvRow.turn{color:var(--focus)}
+@media(orientation:portrait),(max-width:560px){
+  .tvBoard{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;grid-template-areas:"status time" "stage stage" "scores scores"}
+  .tvTime{flex-direction:column;justify-content:center}
+  .tvBoard .tvStatus{font-size:1.15em}
+}
+@media(orientation:landscape) and (max-height:560px){
+  .app:has(.tvBoard) header{padding-block:calc(env(safe-area-inset-top,0px) + 3px) 4px}
+  .tvBoard{font-size:.875rem}
+  .tvRow{padding:.15em 0}
+  .tvRow .face2{width:1.35em;height:1.35em}
+  .tvBoard .card{padding:7px 10px}
+  .tvPrompt h2{font-size:clamp(1.05rem,4.8vmin,1.5rem)}
+}

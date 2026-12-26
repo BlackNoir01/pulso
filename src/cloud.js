@@ -129,17 +129,17 @@ function Report({r}){
  const [sent,set]=R.useState(false)
  return button(sent?'Reporte enviado':'Reportar pregunta',async()=>{const reason=prompt('¿Qué está mal o resulta ambiguo?');if(reason?.trim())set(await r.call('report',{reason}))},'plain',{disabled:sent})
 }
-function Clock2({r,until}){
+function Clock2({r,until,paused}){
  const [,paint]=R.useState(0);R.useEffect(()=>{const id=setInterval(()=>paint(n=>n+1),150);return()=>clearInterval(id)},[])
- const s=Math.max(0,Math.ceil((until-r.time)/1000))
+ const s=Math.max(0,Math.ceil((until-(paused??r.time))/1000))
  return H('strong',{className:'clock2',children:s>59?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s+' s'})
 }
 function Scene({r,b}){
  const me=b.players.find(p=>p.id===r.id)
- const bet=b.stage==='bet',count=b.stage==='count',steal=b.stage==='steal',tv=b.tv
+ const bet=b.stage==='bet',count=b.stage==='count',steal=b.stage==='steal'
  const blocked=!me||me.out||me.bench
- return H('main',{className:'room narrow '+(tv?'tv2':''),children:H('section',{className:'card center stack',children:[
- label(tv?'Pulso · TV':b.spectator?'Espectador':me?.out?'Eliminado':b.mode),
+ return H('main',{className:'room narrow',children:H('section',{className:'card center stack',children:[
+ label(b.spectator?'Espectador':me?.out?'Eliminado':b.mode),
  H('h2',{children:count?'¡Prepárate!':bet?'Apuesta tus puntos':steal?'¡Oportunidad de robo!':b.stage==='lobby'?'Sala de espera':b.question||'Escucha la pregunta'}),
  b.picture&&H(Picture,{pic:b.picture}),b.deadline>0&&H(Clock2,{r,until:b.deadline}),
  bet&&!blocked&&H('div',{className:'choices',children:Array.from({length:Math.min(3,Math.max(0,b.balance))+1},(_,i)=>button(i+' pts',()=>r.call('bet',{value:i}),'',{'aria-pressed':b.stake===i}))}),
@@ -148,8 +148,8 @@ function Scene({r,b}){
  b.active&&H('h2',{children:'Responde '+b.players.find(p=>p.id===b.active)?.name}),
  b.stage==='result'&&H('p',{children:b.note+' · '+b.answer}),
  b.stage==='open'&&H('strong',{children:'¡Pulsadores abiertos!'}),
- tv&&b.teams&&H('strong',{children:b.teams.map(x=>x.name+' '+x.score).join(' · ')}),tv&&H(Players,{r,b}),r.host&&b.canUndo&&button('Deshacer decisión',()=>r.call('undo')),
- b.spectator&&!tv&&H('small',{children:'Estás viendo la partida. Podrás jugar cuando el anfitrión vuelva a la sala de espera.'})
+ r.host&&b.canUndo&&button('Deshacer decisión',()=>r.call('undo')),
+ b.spectator&&H('small',{children:'Estás viendo la partida. Podrás jugar cuando el anfitrión vuelva a la sala de espera.'})
  ]})})
 }
 function Picture({pic}){if(pic.startsWith('grid:'))return H('div',{className:'puzzleGrid',children:pic.slice(5)});if(pic.startsWith('badge'))return H('svg',{className:'visual2',viewBox:'0 0 70 70',children:H('path',{d:badges2[+pic.slice(5)][1],fill:'none',stroke:'currentColor',strokeWidth:5,strokeLinecap:'round',strokeLinejoin:'round'})});return pic==='logo'?H('img',{className:'visual2',src:'./bolt.svg',alt:'Logotipo'}):H('div',{className:'visual2',children:pic})}

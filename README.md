@@ -1,4 +1,6 @@
-# Pulso v2.62
+# Pulso v2.63
+
+La [v2.63](Pulso_v2.63.md) separa pregunta, estado, reloj y marcador en TV. En la aplicación instalada, los botones respetan las zonas seguras de la pantalla. Al cerrar la ventana del anfitrión, los jugadores disponen de un margen de reconexión antes de volver al inicio.
 
 En **Unirme a una sala**, escribe tu nombre o usa el que tienes guardado. Pulsa **Escanear QR** para entrar directamente. Si escaneas primero, el código se conserva y puedes escribir tu nombre y pulsar Intro. También puedes ingresar el código manualmente. El lector procesa la imagen en tu dispositivo. Cuando el anfitrión pulsa **Cerrar sala**, los jugadores conectados vuelven al inicio. Consulta [los cambios y pruebas de la v2.61](Pulso_v2.61.md).
 
