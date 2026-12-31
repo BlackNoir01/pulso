@@ -1,393 +1,187 @@
-// Una fila conserva siempre su q original. Las alternativas cambian la
-// pregunta visible, la solución y los comodines juntos solo en la partida.
-function pickOne(items) {
-    return items[Math.floor(Math.random()*items.length)]
-}
-function shuffled(items) {
-    const copy = items.slice()
-    for (let i=copy.length-1;i>0;i--) {
-        const j = Math.floor(Math.random()*(i+1))
-        ;[copy[i],copy[j]] = [copy[j],copy[i]]
+// Cada versión se puede contestar de oído. Las opciones nunca se interpolan
+// en la pregunta. Ambas redacciones de una ficha piden la misma respuesta.
+function oralQuestion(id,row,col,i,q) {
+    const [name,x,y,z,detail,extra,clue]=row
+    const title='«'+name+'»'
+    const text=(prompt,alternate,hint)=>({prompt,alternate,hint})
+    const place=n=>'Piensa en '+n+'.'
+    // Alterna años y décadas sin pedir restas entre dos acontecimientos.
+    function date(year,verb,subject,exact,other) {
+        if(i%3!==1 || +year<1000)return text(exact,other)
+        const decade=Math.floor(+year/10)*10
+        const pool=[-30,-20,-10,0,10,20].map(n=>String(decade+n)).filter(n=>+n<=2020)
+        return {prompt:'¿En qué década '+verb+' '+subject+'?',alternate:subject+'. ¿En qué década '+verb+'?',
+            a:String(decade),pool,kind:'década',hint:'El año está entre '+(decade-6-i%4)+' y '+(decade+7+i%3)+'.'}
     }
-    return copy
+    switch(id){
+    case 'manga':
+    case 'goles':return text(y||q)
+    case 'fauna': {
+        const animal=name.split(' o ')[0]
+        if(col===1){
+            if(i%3===0 && !/mamífero|ave |reptil|anfibio|pez |arácnido|insecto/i.test(detail)){
+                return {prompt:detail+'. ¿A qué grupo zoológico pertenece?',alternate:'¿A qué grupo pertenece este animal? '+detail+'.',hint:'Es el '+animal+'.',kind:'clasificación por rasgos'}
+            }
+            const hints={Mamíferos:'Las crías se alimentan de leche.',Aves:'Tienen plumas.',Reptiles:'Su piel está cubierta de escamas secas.',Anfibios:'Su piel suele ser húmeda y permeable.',Insectos:'De adultos tienen seis patas.',Arácnidos:'Tienen cuatro pares de patas.',Peces:'Respiran por branquias y tienen aletas.'}
+            return text('¿A qué grupo zoológico pertenece esta especie: '+animal+'?', '¿A qué grupo de animales pertenece esta especie? '+animal+'.',hints[x])
+        }
+        if(col===2){
+            const hints={América:'El Amazonas recorre parte de ese continente.',África:'En ese continente está el Sahara.',Asia:'Allí se encuentra el Himalaya.',Europa:'En ese continente están los Alpes.',Oceanía:'Incluye Nueva Zelanda.',Antártida:'Allí se encuentra el polo sur.'}
+            const hint=/áfrica|asia|am[eé]rica|europa|oceanía|antárt/i.test(detail)?hints[y]:detail+'.'
+            const prompt='¿En qué continente vive de forma nativa esta especie: '+animal+'?'
+            if(i%2===0)return {...text('Hábitat de «'+animal+'». ¿En qué continente es una especie nativa?',prompt,hint),kind:'hábitat'}
+            return text(prompt,'¿De qué continente es originaria la especie «'+animal+'»?',hint)
+        }
+        // El nombre científico sirve como pista, no como exigencia de memoria.
+        return {...text(detail+'. ¿De qué animal se trata?', 'Identifica la especie por este rasgo: '+detail+'.',z.toLowerCase().includes(animal)?'Pertenece al grupo de los '+x.toLowerCase()+'.':'Su nombre científico es '+z+'.'),target:0,kind:i%2?'rasgos':'especie'}
+    }
+    case 'cine':
+    case 'anime':
+    case 'juegos': {
+        const game=id==='juegos', film=id==='cine'
+        const type=game?'videojuego':film?'película':'serie de anime'
+        if(col===1){
+            if(game)return text('En '+title+', ¿'+extra[1].toLowerCase()+extra.slice(2),null,detail&&!detail.includes(x)?detail:'El juego salió en '+z+'.')
+            if(name==='Amélie')return {prompt:'¿Qué película francesa sigue a una camarera de Montmartre que cambia la vida de sus vecinos?',target:0,hint:'La protagoniza Audrey Tautou.',kind:'trama'}
+            if(detail && detail.length<96 && !detail.includes(name))return {...text(detail+' ¿Qué '+type+' es?',null,'Aparece '+x+'.'),target:0,kind:'trama'}
+            return {...text('¿En qué '+type+' de '+z+' aparece '+x+'?', 'Estreno de '+z+' con '+x.replace(/\.$/,'')+'. ¿Qué '+type+' es?',(film?'Dirección: ':'Estudio de animación: ')+y+'.'),target:0,kind:'personaje'}
+        }
+        if(col===2){
+            const partner={'Matrix':'Lilly Wachowski','El rey león (animación tradicional)':'Rob Minkoff','Sin lugar para los débiles':'Joel Coen','Avengers: Infinity War':'Joe Russo','Avengers: Endgame':'Joe Russo','Capitán América: El soldado del invierno':'Joe Russo','Intouchables':'Éric Toledano','Ciudad de Dios':'Kátia Lund','Sin City':'Robert Rodriguez'}[name]
+            if(partner)return text('¿Quién codirigió '+title+' con '+partner+'?',null,'Se estrenó en '+z+'.')
+            const action=game?'Qué estudio o creador desarrolló':film?'Quién dirigió':'Qué estudio animó la primera entrega de'
+            return text('¿'+action+' '+title+'?', 'En '+z+' salió '+title+'. ¿'+action+' '+(game?'el juego':film?'la película':'la serie')+'?')
+        }
+        const event=game?'se lanzó':film?'se estrenó':'empezó a emitirse en Japón'
+        return date(z,event,title,'¿En qué año '+event+' '+title+'?',title+'. ¿En qué año '+event+' por primera vez?')
+    }
+    case 'historia': {
+        const event=clue||name
+        if(col===1)return text('¿En qué continente ocurrió '+event+'?', 'En '+z+' tuvo lugar '+event+'. ¿En qué continente?',detail?'Hoy ese lugar pertenece a '+detail+'.':undefined)
+        if(col===2)return text(extra,null,extra.includes(z)?undefined:'El año clave es '+z+'.')
+        return text('¿En qué año tuvo lugar '+event+'?', 'Fecha de '+event+'. ¿Cuál fue el año?')
+    }
+    case 'platos': {
+        if(col===1)return text(detail.replace(' en la receta de ',' en '),null,'Es una preparación de '+y+'.')
+        if(col===2){
+            const key=/^(sopa paraguaya|tortilla española|feijoada brasileña|ropa vieja cubana|pastel de choclo chileno|gulash húngaro|ensalada griega tradicional|musaca griega|pastela marroquí de pollo|harira marroquí|shiro etíope)/.test(name)
+            if(key)return text('¿De qué cocina es este plato: '+z+'?',null,'Uno de sus ingredientes es '+x.toLowerCase()+'.')
+            return text('¿Con qué país o región se asocia '+title+'?', '¿A qué tradición culinaria pertenece '+title+'?', 'Se prepara con '+x.toLowerCase()+'.')
+        }
+        return text('En '+y+' te sirven '+z+'. ¿Qué plato es?', 'Cocina de '+y+'. ¿Cómo se llama esta preparación: '+z+'?',z.includes(x.toLowerCase())?undefined:'Lleva '+x.toLowerCase()+'.')
+    }
+    case 'libros':
+        if(col===1)return text('¿En qué idioma se escribió '+title+' originalmente?',title+' es una obra de '+y+'. ¿En qué idioma se escribió?')
+        if(col===2)return text('¿Quién escribió '+title+'?', '¿De quién es la obra '+title+'?',detail&&!detail.includes(y)?detail:undefined)
+        return date(z,'se publicó',title,q,title+'. ¿En qué año se publicó por primera vez?')
+    case 'nobel':return text(q,name+' ganó el Nobel de Literatura. ¿En qué año?')
+    case 'moneda':return text(q,'Si viajas a '+name+', ¿cuál es la moneda oficial?')
+    case 'oficios':return text('¿Qué oficio consiste en '+name+'?', '¿Cómo se llama quien se dedica a '+name+'?')
+    case 'artistas':
+        if(col===1){
+            const hint='Su repertorio incluye «'+detail+'».'
+            if(i%2)return {...text('¿Dónde nació '+name+'? Indica el país o territorio.',name+' grabó «'+detail+'». ¿En qué país o territorio nació?',questionHint(x,i)),kind:'canción'}
+            return text(q,name+' nació en '+z+'. ¿En qué país o territorio?',hint)
+        }
+        if(col===0)return text(q,'¿Quién grabó «'+y+'» y la canción «'+detail+'»?', 'Nació en '+x+' en '+z+'.')
+        return date(z,'nació',name,'¿En qué año nació '+name+'?',name+' nació en '+x+'. ¿En qué año?')
+    case 'discos':
+        if(col===1)return text(q,'En '+y+' salió el disco «'+name+'». ¿Quién lo publicó?')
+        return date(y,'salió','el disco '+title+' de '+x,q,'¿Cuándo publicó '+x+' el álbum '+title+'? Indica el año.')
+    case 'medallas': {
+        const event=detail.replace(' (hombres)',' en categoría masculina').replace(' (mujeres)',' en categoría femenina')
+        const sport=x.toLowerCase()
+        if(col===1)return text(clue+' ¿En qué deporte ganó oro olímpico '+z+' en '+name+'?', 'Oro en '+extra+' '+name+': '+z+'. '+clue+' ¿Qué deporte practicó?', 'Representó a '+y+'.')
+        if(col===2)return text('¿Qué delegación representó '+z+' en '+extra+' '+name+'?','En los Juegos de '+name+', ¿qué delegación ganó un oro gracias a '+z+'?','Su disciplina fue '+sport+'.')
+        return text(extra+' '+name+', '+sport+'. ¿Quién ganó el oro en '+event+'?', '¿Quién ganó en '+event+'? Prueba de '+sport+' en '+extra+' '+name+'.', 'Representó a '+y+'.')
+    }
+    case 'mundiales':
+        if(col===1)return text(q,'¿Quién se coronó campeón mundial de fútbol masculino en '+name+'?', 'El seleccionador era '+z+'.')
+        if(col===2)return text(q,'En el Mundial masculino de '+name+', ¿quién quedó segundo?',x?'El campeón fue '+x+'.':undefined)
+        return text(q,'¿Qué técnico ganó el Mundial de fútbol masculino en '+name+'?',x?'La selección ganadora fue '+x+'.':undefined)
+    case 'champions':
+        if(col===1)return text(q,'Final de la Champions masculina de '+name+'. ¿Quién venció al '+y+'?', 'Se disputó en '+z+'.')
+        if(col===2)return text(q,'¿A quién venció el '+x+' en la final de Champions masculina de '+name+'?', 'La sede fue '+z+'.')
+        return text(q,'¿Dónde se jugó la final de Champions masculina de '+name+'? Indica la ciudad.', 'Ganó el '+x+'.')
+    case 'futbolistas':
+        if(col===1)return text('¿Para qué selección absoluta jugó '+name+'?',name+' jugó al fútbol internacional. ¿A qué país representó?', 'Nació en '+z+'.')
+        if(col===2 && name==='Luka Modrić')return text('¿De qué club croata fichó el Tottenham a Luka Modrić en 2008?',null,'Tiene su sede en la capital del país.')
+        if(col===2)return text('¿Con qué club debutó '+name+' en primera división en su país natal?',null,'Fue en '+x+'.')
+        return text(q,'¿Cuál es la ciudad natal de '+name+'?', 'Representó a '+x+'.')
+    case 'clubes':
+        if(col===1)return text(q,'¿A qué país pertenece el club '+name+'?',y&&!y.includes(x)?'Su sede está en '+y+'.':undefined)
+        if(col===2)return text(q,'¿Cuál es la ciudad sede del '+name+'?',place(x))
+        return date(z,'se fundó','el club '+name,q,'¿Cuál fue el año de fundación del '+name+'?')
+    case 'libertadores':return text(q,'¿Quién levantó la Copa Libertadores de '+name+'?')
+    case 'capitales':
+        if(col===1)return text('¿En qué continente está la capital de '+name+'?', 'Para visitar la capital de '+name+', ¿a qué continente viajarías?', 'Su capital es '+y+'.')
+        if(name==='Túnez')return text('¿Qué capital norteafricana está junto a las ruinas de Cartago?',null,'La ciudad comparte nombre con su país.')
+        return text(q,'¿Cómo se llama la capital de '+name+'?',place(x))
+    case 'provincias': {
+        if(col===1)return text(q,'La provincia de '+name+' incluye el distrito de '+y+'. ¿En qué departamento está?',departmentHint(x))
+        return text(q,'¿Qué provincia del departamento de '+x+' incluye al distrito de '+y+'?')
+    }
+    case 'lugares':return text(q,'Viajas a '+name+'. ¿En qué departamento del Perú estás?',departmentHint(x))
+    case 'personajes':return text('¿En qué actividad destacó '+name+' en el Perú?',name+' es una figura del Perú. ¿En qué campo destacó?')
+    case 'elementos': {
+        const element=x||y
+        if(col===3 && detail)return {prompt:detail,hint:extra,target:x?1:2,kind:'propiedades'}
+        if(col===3)return text('¿Qué número atómico corresponde al elemento '+element.toLowerCase()+'?',q,'Su símbolo químico es '+name+'.')
+        return text(q,'En la tabla periódica, ¿qué elemento tiene el símbolo '+name+'?', 'Su número atómico es '+z+'.')
+    }
+    case 'cuerpo':return text(q,'En el cuerpo humano, ¿qué parte '+name+'?')
+    case 'fenomenos':return text(q,'¿Qué fenómeno ocurre cuando '+name+'?')
+    case 'disciplinas':return text(q,'¿Cómo se llama la ciencia que estudia '+name+'?')
+    case 'unidades':return text(q,'En el SI, ¿qué unidad se usa para medir '+name+'?')
+    case 'instrumentos':return text(q,'¿Con qué aparato se mide '+name+'?')
+    case 'dominios':
+        if(col===1)return text(q,'¿Qué país usa la terminación .'+name+' en internet?',y.includes(x)?'Se encuentra en América.':'Su capital es '+y+'.')
+        return text(q,'¿Cuál es la capital del país que usa el dominio .'+name+'?',place(x))
+    case 'servicios':{
+        const feature={Reddit:'organizar debates en comunidades y usar votos positivos y negativos',TED:'sus charlas breves sobre tecnología, entretenimiento y diseño','Disney+':'reunir las sagas de Pixar, Marvel y Star Wars'}[x]||name
+        return text('¿Qué plataforma reconoces por '+feature+'?', 'Identifica la aplicación por '+feature+'.')
+    }
+    case 'acciones':return text(q,'¿Qué opción elegirías para '+name+'?')
+    case 'terminos':return text('En internet, ¿qué término describe '+name+'?', '¿Qué nombre recibe este concepto en internet: '+name+'?')
+    case 'siglas':return text(q,'¿Con qué sigla se identifica '+name+'?',/^(B2B|P2P)$/.test(x)?'Se usa un número para representar la palabra inglesa «to».':undefined)
+    case 'http':{
+        const status={200:'que la petición tuvo éxito',301:'el traslado permanente a otra URL sin exigir que se conserve el método',403:'que se prohíbe el acceso aunque se entiende la solicitud',404:'que no se encontró la página',500:'un error interno del servidor',503:'que el servicio no está disponible'}
+        return text('¿Qué código HTTP indica '+status[x]+'?',null,'El mensaje es «'+name+'».')
+    }
+    case 'extensiones':{
+        const file={'.iso':'una imagen de disco óptico con el nombre de una organización de estándares','.epub':'un libro electrónico abierto de texto reajustable del IDPF','.webp':'el formato de imagen de Google basado en VP8'}[x]||name
+        return text('¿Qué extensión identifica '+file+'?', 'En un archivo de este tipo, ¿qué extensión esperas ver? '+file+'.')
+    }
+    case 'montañas':return text(q,'¿A qué país viajarías para conocer '+name+'?')
+    case 'rios':return text(q,'En la ciudad de '+name+', ¿qué río encontrarías?')
+    case 'iso':return text(q,'En la lista ISO de países, ¿qué país representa '+name+'?')
+    default:return {prompt:q}
+    }
 }
 
-function visualChoices(card) {
-    const forms=[card]
-    if(!card.image?.startsWith('grid:'))return forms
-    const numbers=card.image.match(/\d+/g)?.map(Number)||[]
-    const [x,y,z]=numbers
-    const alternate=(kind,prompt,a,wrong,hint)=>{
-        forms.push({...card,kind,prompt,a:String(a),wrong:wrong.map(String),hint})
+function departmentHint(name) {
+    const landmarks={
+        Amazonas:'la fortaleza de Kuélap',Áncash:'el nevado Huascarán',Apurímac:'la ciudad de Abancay',
+        Arequipa:'el volcán Misti',Ayacucho:'la Pampa de Quinua',Cajamarca:'el Cuarto del Rescate',
+        Cusco:'la fortaleza de Sacsayhuamán',Huancavelica:'la histórica mina de Santa Bárbara',
+        Huánuco:'la ciudad de Tingo María',Ica:'el oasis de la Huacachina',Junín:'la ciudad de Huancayo',
+        'La Libertad':'la ciudad de Trujillo',Lambayeque:'la ciudad de Chiclayo',Lima:'la ciudad de Caral',
+        Loreto:'la ciudad de Iquitos','Madre de Dios':'la ciudad de Puerto Maldonado',Moquegua:'el puerto de Ilo',
+        Pasco:'el bosque de piedras de Huayllay',Piura:'la playa de Máncora',Puno:'las islas de los uros del Titicaca',
+        'San Martín':'la ciudad de Moyobamba',Tacna:'el Alto de la Alianza',Tumbes:'el balneario de Zorritos',
+        Ucayali:'la ciudad de Pucallpa'
     }
-    const arithmetic=(prompt,n,hint)=>alternate('cálculo',prompt,n,[n+1,n+2,n-1],hint)
-    switch(card.kind){
-    case 'suma':
-        arithmetic('Si duplicas el número que falta para llegar a '+y+', ¿qué resultado obtienes?',2*Number(card.a),'Resuelve la suma y luego multiplica por dos.')
-        break
-    case 'dobles':
-        arithmetic('La serie empieza en '+x+' y se duplica. ¿Qué término vendría justo después del signo de interrogación?',Number(card.a)*2,'Duplica dos veces el último valor visible.')
-        break
-    case 'serie':
-        arithmetic('En esta serie que empieza por '+x+', ¿cuánto crece el tamaño del salto en cada paso?',z-2*y+x,'Compara el segundo salto con el primero.')
-        break
-    case 'productos':
-        arithmetic('La tabla empieza por '+x+'. ¿Qué resultado daría multiplicar los dos primeros números de la última fila y sumar uno?',Number(card.a)+1,'Calcula el producto antes de sumar.')
-        break
-    case 'sistema':
-        arithmetic('Las sumas dan '+x+' y '+y+'. ¿Cuánto vale el círculo?',x-y,'Resta la segunda igualdad a la primera.')
-        break
-    case 'ecuación':
-        arithmetic('Las dos figuras suman '+x+'. Si la primera vale '+(x-Number(card.a))+', ¿cuánto valen dos de la segunda?',2*Number(card.a),'Despeja la segunda figura y duplica su valor.')
-        break
-    case 'dirección':
-    case 'giro': {
-        const compass=['Arriba','Derecha','Abajo','Izquierda']
-        const opposite=compass[(compass.indexOf(card.a)+2)%4]
-        alternate('opuesta',card.q+' Da la dirección contraria.',opposite,compass.filter(v=>v!==opposite),'Gira el resultado media vuelta.')
-        break
-    }
-    }
-    return forms
+    if(landmarks[name])return 'Allí está '+landmarks[name]+'.'
 }
 
 function presentations(card) {
-    const data = questionData.get(card)
-    if (!data) return card.category==='Visuales'?visualChoices(card):[card]
-    const {group,row,answer} = data
-    const {id,rows} = group
-    const [name,first,second,third,fourth] = row
-    const base = { ...card, kind:id+'-'+answer }
-    const forms = [base]
-
-    function add(kind,prompt,col,options,tip) {
-        const a = typeof col==='number' ? row[col] : col
-        if (!a || !prompt || prompt.includes('undefined')) return
-        const pool = options || rows.map(r=>r[col])
-        const wrong = shuffled([...new Set(pool.filter(x=>x && x!==a))]).slice(0,3)
-        if (wrong.length!==3) return
-        if (prompt.includes('{lista}')) {
-            const [x,y,z,w]=shuffled([a,...wrong])
-            prompt=prompt.replace('{lista}',x+', '+y+', '+z+' o '+w)
-        }
-        if (prompt.length>160) return
-        forms.push({...card,kind,prompt,a,wrong,hint:tip || questionHint(a,Math.floor(Math.random()*6))})
-    }
-
-    // Una pista inversa abierta solo se ofrece si identifica una única fila.
-    function reverse(col,prompt,target=0) {
-        if (row[col] && rows.filter(r=>r[col]===row[col]).length===1)
-            add('inversa',prompt,target)
-    }
-
-    // Cada opción es un dato de otra fila de la misma tabla.
-    function identify(col,label,subject=0) {
-        const key = row[col], correct = row[subject]
-        if (!key || !correct) return
-        const valid = rows.filter(r=>r[col] && r[subject] && r[col]!==key)
-        const distractors = shuffled([...new Set(valid.map(r=>r[subject]))]).slice(0,3)
-        if (distractors.length!==3 || distractors.includes(correct)) return
-        add('selección',label+'{lista}?',subject,distractors)
-    }
-
-    function shared(col,label,subject=0) {
-        const same = rows.filter(r=>r!==row && r[col]===row[col] && r[subject]!==row[subject])
-        if (!same.length || !row[col]) return
-        const other = pickOne(same)
-        add('coincidencia',label(row[subject],other[subject]),col)
-        // Tres comparten una propiedad; el cuarto es la respuesta.
-        if (!group.odd?.[col]) return
-        const different = pickOne(rows.filter(r=>r[col] && r[col]!==row[col]))
-        if (!different) return
-        const trio = rows.filter(r=>r[col]===different[col]).map(r=>r[subject])
-        const options = shuffled([...new Set(trio)]).slice(0,3)
-        if (options.length!==3 || options.includes(row[subject])) return
-        const list = shuffled([...options,row[subject]]).join(', ')
-        add('intruso',group.odd[col]+' '+list+'.',subject,options)
-    }
-
-    function dates(col,event,subject=0) {
-        const year = +row[col]
-        if (!year) return
-        const candidates = rows.filter(r=>r[subject] && r[subject]!==row[subject] &&
-            +r[col]>0 && Math.abs(year-r[col])>=2)
-        if (candidates.length<3) return
-        const peer = pickOne(candidates)
-        const delta = Math.abs(year-peer[col])
-        const gap = [delta+2,delta+1,delta>1?delta-1:delta+3].map(String)
-        const pair = shuffled([row[subject],peer[subject]])
-        add('intervalo','¿Cuántos años separan '+event+' de «'+pair[0]+'» y '+event+' de «'+pair[1]+'»?',String(delta),gap)
-        const decade = Math.floor(year/10)*10
-        add('década','¿En qué década tuvo lugar '+event+' de «'+row[subject]+'»?',String(decade),
-            [decade-20,decade-10,decade+10].map(String),'La respuesta es el año en el que empieza la década.')
-        const before = candidates.filter(r=>+r[col]<year)
-        const after = candidates.filter(r=>+r[col]>year)
-        const early = after.length>=3 && (before.length<3 || Math.random()<.5)
-        const others = shuffled(early?after:before).slice(0,3).map(r=>r[subject])
-        if (others.length!==3) return
-        const verb = {'el nacimiento':'nació','el estreno':'se estrenó','el lanzamiento':'salió',
-            'la publicación':'se publicó','la fundación':'se fundó','el Nobel de Literatura':'recibió el Nobel de Literatura'}[event]
-        const who = ['el nacimiento','el Nobel de Literatura'].includes(event)?'Quién':'Cuál'
-        add('cronología','¿'+who+' '+verb+(early?' primero':' en último lugar')+'? ¿{lista}?',subject,others)
-    }
-
-    switch(id) {
-    case 'fauna':
-        if (answer===1) {
-            shared(1,(x,y)=>'¿A qué grupo zoológico pertenecen estos dos animales? '+x+' y '+y+'.')
-            identify(1,'Grupo de '+first.toLowerCase()+'. ¿Qué animal pertenece a él? ¿')
-        }
-        if (answer===2) {
-            shared(2,(x,y)=>'¿En qué continente viven de forma nativa estas dos especies? '+x+' y '+y+'.')
-            identify(2,'Un viaje por '+second+'. ¿Cuál de estos animales es nativo de allí? ¿')
-        }
-        if (answer!==3) {
-            add('rasgos',fourth+'. ¿Qué animal es?',0,null,'Su nombre científico es '+third+'.')
-            const giveaway = /african|am[eé]ric|asi[aá]|oceanía|antárti|europ/i.test(fourth)
-            if (answer===1 || !giveaway) add('hábitat',fourth+'. '+(answer===2?'¿En qué continente vive de forma nativa?':'¿A qué grupo zoológico pertenece?'),answer,null,'Se trata de '+name+'.')
-        } else {
-            reverse(3,'¿Qué animal se conoce en zoología como '+third+'?')
-            add('rasgos',fourth+'. ¿Cuál es su nombre científico?',3,null,'Se trata de '+name+'.')
-            const [genus,species]=third.split(' ')
-            const parts=rows.map(r=>r[3].split(' '))
-            add('género','En la clasificación de «'+name+'», ¿qué género completa «___ '+species+'»?',genus,parts.map(p=>p[0]))
-            add('especie','Completa el nombre científico de «'+name+'». '+genus+' ___',species,parts.map(p=>p[1]))
-        }
-        break
-    case 'artistas':
-        if (answer===1) {
-            add('intérprete','¿Quién hizo popular «'+fourth+'»? Nació en '+first+' en '+third+'.',0)
-            shared(1,(x,y)=>'¿Qué país o territorio de nacimiento comparten '+x+' y '+y+'?')
-            identify(1,'Nació en '+first+'. ¿Quién fue? ¿')
-            add('canción','«'+fourth+'» es parte del repertorio de '+name+'. ¿En qué país o territorio nació?',1)
-        }
-        if (answer===0) {
-            add('pistas','Nació en '+first+' en '+third+' y grabó «'+fourth+'». ¿Quién es?',0)
-            reverse(2,'El disco «'+second+'» y la canción «'+fourth+'» tienen un intérprete en común. ¿Quién?',0)
-            add('canción','¿Qué canción hizo popular '+name+'? ¿{lista}?',4)
-        }
-        if (answer===3) {
-            dates(3,'el nacimiento')
-            add('biografía','Nació en '+first+' en '+third+' e interpretó «'+fourth+'». ¿De quién se trata?',0)
-        }
-        break
-    case 'libros':
-        if (answer===1) {
-            add('biblioteca','El libro es «'+name+'». ¿Qué nombre va en la portada como autor o autora?',2)
-            shared(1,(x,y)=>'¿En qué idioma se escribieron tanto «'+x+'» como «'+y+'»?')
-            identify(1,'¿Qué obra se escribió originalmente en '+first.toLowerCase()+'? ¿')
-        }
-        if (answer===2) {
-            shared(2,(x,y)=>'¿Qué persona escribió tanto «'+x+'» como «'+y+'»?')
-            identify(2,'En la biblioteca de '+second+', ¿qué título es de su autoría? ¿')
-            add('pistas',fourth+' ¿Quién escribió esta obra?',2,null,'El título es «'+name+'».')
-        }
-        if (answer!==3) add('argumento',fourth+' ¿De qué obra se trata?',0,null,'Autoría de '+second+'.')
-        else {
-            dates(3,'la publicación')
-            add('literatura',fourth+' Se publicó en '+third+'. ¿Quién lo escribió?',2)
-        }
-        break
-    case 'discos':
-        if (answer===1) {
-            shared(1,(x,y)=>'«'+x+'» y «'+y+'» son discos del mismo artista o banda. ¿Cuál?')
-            identify(1,'¿Qué álbum publicó '+first+'? ¿')
-            add('pistas','¿Quién publicó «'+name+'»? Salió en '+second+' y el nombre del artista o grupo empieza por '+first[0]+'.',1)
-        } else dates(2,'el lanzamiento')
-        break
-    case 'moneda':
-        identify(1,'Si pagas en '+first.toLowerCase()+', ¿en qué país estás? ¿')
-        break
-    case 'cine':
-    case 'juegos':
-    case 'anime': {
-        const type = {cine:'película',juegos:'videojuego',anime:'serie'}[id]
-        if (fourth) {
-            add('trama',fourth+' ¿Qué '+type+' es?',0,null,'En el reparto aparece '+first+'.')
-            if(answer===3) add('fecha',fourth+' ¿De qué año es esta producción?',3,null,'El título es «'+name+'».')
-        }
-        const label = '¿En qué '+type
-        const action = {cine:'dirigió',juegos:'desarrolló',anime:'animó al inicio'}[id]
-        if (answer===1) {
-            identify(1,label+' aparece '+first+'? ¿')
-            add('pistas','La producción es «'+name+'» y el año es '+third+'. ¿Qué personaje o dúo aparece? ¿{lista}?',1)
-            identify(2,'En los créditos de '+second+', ¿qué '+type+' encontrarías? ¿')
-        }
-        if (answer===2) {
-            shared(2,(x,y)=>'¿Quién '+action+' tanto «'+x+'» como «'+y+'»?')
-            identify(2,'¿Qué '+type+' '+action+' '+second+'? ¿')
-            add('créditos','Año '+third+'. El título es «'+name+'» y en él aparece '+first+'. ¿Quién lo '+action+'?',2)
-        }
-        if (answer===3) {
-            dates(3,id==='juegos'?'el lanzamiento':'el estreno')
-            add('créditos','En '+third+' se estrenó «'+name+'». ¿Quién '+action+' esta producción?',2)
-        }
-        else add('identidad',first+' aparece en una producción de '+second+' de '+third+'. ¿Cuál es el título?',0)
-        break
-    }
-    case 'historia':
-        if (fourth && !name.includes(fourth) && !/peruan|franc[eé]s|estadounidense|español|mexican|independencia/.test(name) && answer!==3)
-            add('mapa','¿En qué país actual se sitúa '+name+'?',4,null,'El continente es '+first+'.')
-        if (answer===1) {
-            const labels=['Antes de 1500','De 1500 a 1799','De 1800 a 1899','Desde 1900']
-            const era=labels[+third<1500?0:+third<1800?1:+third<1900?2:3]
-            add('período','Ubica '+name+' en el tiempo. ¿{lista}?',era,labels,second?'Se relaciona con '+second+'.':undefined)
-            const later=rows.filter(r=>+r[3]>+third+50 && r[0].length<32)
-            const earlier=rows.filter(r=>+r[3]<+third-50 && r[0].length<32)
-            const oldest=later.length>earlier.length
-            add('orden',oldest?'¿Qué ocurrió primero? ¿{lista}?':'¿Cuál ocurrió más recientemente? ¿{lista}?',0,(oldest?later:earlier).map(r=>r[0]))
-        }
-        if (second) {
-            const short = rows.filter(r=>r[0].length<43 && r[2] && r[2]!==second)
-            add('protagonista','¿Con qué figura se relaciona '+name+'? ¿{lista}?',2,rows.filter(r=>Math.abs(+r[3]-third)>80).map(r=>r[2]))
-            if (name.length<48) add('suceso','¿Qué hecho se asocia con '+second+' en '+third+'? ¿{lista}?',0,short.filter(r=>r[3]!==third).map(r=>r[0]))
-        }
-        if (answer===1) {
-            shared(1,(x,y)=>'¿En qué continente ocurrieron '+x+' y '+y+'?')
-            if (second) add('pistas','En '+third+', '+second+' fue protagonista de este hecho. ¿Dónde ocurrió '+name+'? Da el continente.',1)
-        }
-        if (answer===2) {
-            const century=Math.ceil(+third/100)
-            add('siglo','En '+first+' tuvo lugar '+name+'. ¿A qué siglo corresponde?',String(century),[century+1,century-1,century-2].map(String))
-            const decade=Math.floor(+third/10)*10
-            add('época','¿En qué década se sitúa '+name+'?',String(decade),[decade+10,decade-20,decade-10].map(String))
-        }
-        if (answer===3) {
-            const century=year=>String(Math.ceil(+year/100))
-            add('siglo','¿En qué siglo ocurrió '+name+'?',century(third),rows.map(r=>century(r[3])))
-            const peer=pickOne(rows.filter(r=>r[3]!==third))
-            if (second) add('año','En '+first+', '+second+' fue una figura clave en '+name+'. ¿En qué año fue?',3)
-            const gap=Math.abs(+peer[3]-third)
-            add('intervalo','¿Cuántos años separan '+name+' y '+peer[0]+'?',String(gap),[gap+1,gap+5,gap+10].map(String))
-        }
-        break
-    case 'capitales':
-        if (answer===1) {
-            shared(1,(x,y)=>'¿En qué continente están las capitales de '+x+' y '+y+'?')
-            add('ciudad','Si aterrizas en '+second+', ¿en qué continente estás?',1,null,'Es la capital de '+name+'.')
-            identify(1,'¿Qué país tiene su capital en '+first+'? ¿')
-        } else {
-            reverse(2,'¿De qué país es capital '+second+'?')
-            add('destino','Buscas un vuelo a la capital de '+name+'. ¿Qué destino eliges? ¿{lista}?',2)
-            add('ruta','Si sales de '+second+' rumbo a otra capital de '+first+', ¿de qué país partes?',0)
-        }
-        break
-    case 'provincias':
-        if (answer===1) {
-            shared(1,(x,y)=>'¿Qué departamento peruano comparten las provincias de '+x+' y '+y+'?')
-            identify(1,'¿Cuál de estas provincias queda en '+first+'? ¿')
-            add('distrito','El distrito de '+second+' pertenece a la provincia de '+name+'. ¿En qué departamento estás?',1)
-        } else {
-            reverse(0,'Provincia de '+name+', departamento de '+first+'. ¿Qué distrito de la lista pertenece a esta provincia? ¿{lista}?',2)
-            add('distrito','Un viaje por '+first+' te lleva al distrito de '+second+'. ¿Qué provincia debes buscar en el mapa?',0)
-        }
-        break
-    case 'medallas':
-        add('sede','¿Qué ciudad fue sede de los Juegos de '+name+' en los que '+third+' ganó el oro en '+first.toLowerCase()+'?',5)
-        if (answer===1) {
-            shared(1,(x,y)=>'¿Qué deporte dio un oro olímpico tanto a '+x+' como a '+y+'?',3)
-            identify(1,'¿Quién ganó oro olímpico en '+first.toLowerCase()+'? ¿',3)
-        }
-        if (answer===2) {
-            shared(2,(x,y)=>'¿Qué delegación olímpica tienen en común '+x+' y '+y+'?',3)
-            identify(2,'¿Quién subió a lo más alto del podio por '+second+'? ¿',3)
-        }
-        if (answer===3) {
-            add('selección','¿Quién ganó en '+name+' la prueba de '+fourth+' de '+first.toLowerCase()+'? ¿{lista}?',3)
-            add('pistas','Representó a '+second+' en '+name+' y ganó el oro en '+fourth+' de '+first.toLowerCase()+'. ¿Quién fue?',3)
-        } else {
-            const events = rows.filter(r=>r[1]===first && r[4].includes(fourth.split('(')[1]))
-            if (rows.filter(r=>r[0]===name&&r[1]===first).length>1)
-                add('prueba','En '+name+', '+third+' ganó el oro en '+first.toLowerCase()+'. ¿En qué prueba? ¿{lista}?',4,events.map(r=>r[4]))
-        }
-        break
-    case 'elementos': {
-        const element=first||second
-        if (answer===3) {
-            add('inversa','Un átomo tiene '+third+' protones. ¿De qué elemento se trata?',element,rows.map(r=>r[1]||r[2]))
-            add('electrones','¿Cuántos electrones tiene un átomo neutro de '+element.toLowerCase()+'?',3)
-            add('símbolo','¿Qué símbolo corresponde al elemento de número atómico '+third+'?',0)
-        } else {
-            add('inversa','¿Cómo se escribe el símbolo químico de '+element.toLowerCase()+'?',0)
-            add('pistas','Tiene '+third+' protones y su símbolo es '+name+'. ¿Qué elemento es?',answer)
-        }
-        break
-    }
-    case 'platos':
-        if (answer===2) {
-            shared(2,(x,y)=>'¿Qué tradición culinaria comparten «'+x+'» y «'+y+'»?')
-            identify(2,'¿Qué plato se asocia con la cocina de '+second+'? ¿')
-        }
-        if (answer===1) {
-            add('mercado','Vas al mercado para hacer '+name+'. ¿Cuál de estos ingredientes de inicial '+first[0]+' buscas? ¿{lista}?',1,rows.filter(r=>r[1][0]!==first[0]).map(r=>r[1]))
-            identify(2,'¿Qué plato es típico de la cocina de '+second+'? ¿')
-        }
-        if (answer===0) {
-            add('origen','El menú ofrece '+third+'. ¿A qué tradición culinaria pertenece este plato?',2,null,'El plato es '+name+'.')
-            add('ingrediente','En '+second+' te sirven '+name+'. ¿Qué ingrediente de inicial '+first[0]+' lleva?',1)
-            add('carta','La carta dice «'+name+'». ¿Qué descripción le corresponde? ¿{lista}?',3)
-        }
-        else add('descripción','En '+second+' te ofrecen '+third+'. ¿Qué preparación es?',0)
-        break
-    case 'nobel':
-        dates(1,'el Nobel de Literatura')
-        reverse(1,'¿Quién recibió el Nobel de Literatura en '+first+'?')
-        break
-    case 'dominios':
-        if (answer===1) reverse(1,'¿Qué dos letras identifican el dominio territorial de '+first+'?')
-        else reverse(2,'¿Qué dos letras usa el dominio del país cuya capital es '+second+'?')
-        break
-    case 'instrumentos': reverse(1,'¿Qué se mide con un '+first.toLowerCase()+'? ¿{lista}?');break
-    case 'unidades': reverse(1,'En el SI, ¿qué magnitud se expresa en '+first.toLowerCase()+'?');break
-    case 'disciplinas': reverse(1,'¿Qué estudia la '+first.toLowerCase()+'?');break
-    case 'celulas': reverse(1,'¿Qué función cumple esta estructura celular? '+first+'. ¿{lista}?');break
-    case 'cuerpo': reverse(1,'Hablamos de esta parte del cuerpo humano, «'+first.toLowerCase()+'». ¿Qué función cumple? ¿{lista}?');break
-    case 'fenomenos': reverse(1,'¿Qué sucede cuando se produce este fenómeno, «'+first.toLowerCase()+'»? ¿{lista}?');break
-    case 'oficios': reverse(1,'Tu oficio es «'+first.toLowerCase()+'». ¿Qué tarea te corresponde? ¿{lista}?');break
-    case 'extensiones': reverse(1,'Un archivo termina en '+first+'. ¿Qué formato indica? ¿{lista}?');break
-    case 'siglas': reverse(1,'En internet, ¿qué significa '+first+'? ¿{lista}?');break
-    case 'html': reverse(1,'En una página web, ¿para qué sirve la etiqueta <'+first+'>? ¿{lista}?');break
-    case 'servicios': reverse(1,'¿Por qué se conoce a '+first+'? ¿{lista}?');break
-    case 'acciones': reverse(1,'Seleccionas «'+first+'». ¿Qué puedes hacer? ¿{lista}?');break
-    case 'terminos': reverse(1,'¿Qué describe el término «'+first+'»? ¿{lista}?');break
-    case 'iso':reverse(1,'¿Qué código ISO de tres letras identifica a '+first+'?');break
-    case 'http':
-        reverse(1,'¿Cuál es el nombre en inglés del estado HTTP '+first+'?')
-        add('clase','¿Con qué cifra empieza el código HTTP para «'+name+'»?',first[0],['1','2','3','4','5'])
-        break
-    case 'montañas':
-        identify(1,'¿Qué lugar está en '+first+'? ¿')
-        break
-    case 'rios':
-        identify(1,'¿Por dónde pasa el río '+first+'? ¿')
-        break
-    case 'mundiales':
-    case 'champions':
-        if(id==='mundiales'){
-            add('anfitrión','¿Qué país o países organizaron el Mundial masculino de '+name+'?',4)
-            if(first) add('edición','¿En qué año fue campeón mundial '+first+' con '+third+' como entrenador? ¿{lista}?',0,rows.filter(r=>r[1]!==first||r[3]!==third).map(r=>r[0]))
-        }
-        if (answer===1 && second) add('final','En la edición de '+name+' '+second+' quedó en segundo lugar. ¿Quién ganó '+(id==='mundiales'?'el Mundial masculino':'la Champions masculina')+'?',1)
-        if (answer===2 && first) add('final','¿Qué equipo quedó segundo detrás de '+first+' en '+(id==='mundiales'?'el Mundial masculino':'la Champions masculina')+' de '+name+'?',2)
-        if (first && second && answer===3) add('final','En '+name+', '+first+' terminó por delante de '+second+'. '+(id==='mundiales'?'¿Quién dirigía al campeón mundial?':'¿En qué ciudad se disputó la final de Champions?'),3)
-        break
-    case 'clubes':
-        if (answer===2) shared(2,(x,y)=>'¿Qué ciudad comparten '+x+' y '+y+' como sede?')
-        if (answer===1) shared(1,(x,y)=>'¿De qué país son tanto '+x+' como '+y+'?')
-        if (answer===3) dates(3,'la fundación')
-        else identify(answer,'¿Qué club tiene sede en '+row[answer]+'? ¿')
-        break
-    case 'futbolistas':
-        if (answer===3) shared(3,(x,y)=>'¿En qué ciudad nacieron '+x+' y '+y+'?')
-        if (answer===1) shared(1,(x,y)=>'¿Qué selección representaron '+x+' y '+y+'?')
-        identify(answer,answer===1?'¿Quién jugó para la selección de '+first+'? ¿':answer===2?'¿Quién debutó en primera con '+second+'? ¿':'¿Quién nació en '+third+'? ¿')
-        break
-    case 'personajes':identify(1,'¿Quién se hizo célebre en el Perú por esta actividad: '+first+'? ¿');break
-    case 'lugares':identify(1,'Estás en '+first+'. ¿Qué sitio puedes visitar en ese departamento? ¿');break
-    case 'libertadores':identify(1,'¿En qué edición ganó la Copa Libertadores '+first+'? ¿');break
-    }
-    return forms
+    const data=questionData.get(card)
+    if(!data)return [card]
+    const alternate=data.alternate
+    if(!alternate||alternate===card.prompt||alternate.length>120)return [card]
+    return [card,{...card,prompt:alternate,kind:card.kind+'-contexto'}]
 }
+
 
 // Partimos de la baraja mezclada y priorizamos siempre las fichas no vistas.
 // Solo miramos unas pocas posiciones próximas, nunca toda la partida por ronda.
@@ -404,6 +198,8 @@ function variedDeck(pool,count,seen) {
             const topic=data?.row
             const family=data?data.group.id+'-'+data.answer:candidate.kind
             let score=0
+            const first=(candidate.prompt||candidate.q).toLowerCase().split(/\s+/).slice(0,2).join(' ')
+            if(first===recent[0]?.start)score+=12
             for(let k=0;k<recent.length;k++) {
                 const prev=recent[k]
                 if(topic && topic===prev.topic) score+=40-k

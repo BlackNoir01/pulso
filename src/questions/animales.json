@@ -26,12 +26,11 @@
     {"q": "¿Qué anfibio mexicano conserva branquias externas de adulto?", "a": "Ajolote", "hint": "Es originario de Xochimilco.", "wrong": ["Dragón de Komodo", "Rana", "Tortuga"], "level": 2},
     {"q": "¿Qué reptil tiene un caparazón unido a su columna vertebral?", "a": "Tortuga", "hint": "La de Galápagos puede ser gigante.", "wrong": ["Ajolote", "Camaleón", "Rana"], "level": 0},
     {"q": "¿Cuál es el lagarto vivo de mayor tamaño?", "a": "Dragón de Komodo", "hint": "Habita en islas de Indonesia.", "wrong": ["Camaleón", "Rana", "Tortuga"], "level": 2},
-    {"q": "¿Qué anfibio suele saltar y comienza su vida acuática como renacuajo, con piel lisa y patas largas?", "a": "Rana", "hint": "Croa junto a los estanques.", "wrong": ["Camaleón", "Tortuga", "Dragón de Komodo"], "level": 0}
+    {"q": "¿Qué anfibio suele saltar y comienza su vida acuática como renacuajo, con piel lisa y patas largas?", "a": "Rana", "hint": "Croa junto a los estanques.", "wrong": ["Camaleón", "Tortuga", "Dragón de Komodo"], "level": 0, "prompt": "¿Qué anfibio de piel lisa y patas largas empieza su vida como renacuajo?"}
   ],
   "groups": [
     {
       "id": "fauna",
-      "odd": {"1": "¿Qué animal no pertenece al mismo grupo zoológico que los otros tres?", "2": "Tres son nativos del mismo continente. ¿Cuál es la excepción?"},
       "patterns": [
         {"level": 0, "ask": "¿A qué grupo pertenece este animal: #?", "answer": 1},
         {"level": 1, "ask": "¿En qué región del mundo vive de forma nativa este animal: #?", "answer": 2},
@@ -49,7 +48,7 @@
         ["guepardo", "Mamíferos", "", "Acinonyx jubatus", "El animal terrestre más veloz, con líneas negras bajo los ojos"],
         ["lince ibérico", "Mamíferos", "Europa", "Lynx pardinus", "Felino de orejas con pinceles que caza conejos en España y Portugal"],
         ["gato andino", "Mamíferos", "América", "Leopardus jacobita", "Felino de la puna que caza vizcachas"],
-        ["lobo gris", "Mamíferos", "", "Canis lupus", "Cánido que aúlla en manada, de nombre Canis lupus"],
+        ["lobo gris", "Mamíferos", "", "Canis lupus", "Cánido salvaje que aúlla en manada y dio origen al perro doméstico"],
         ["zorro fénec", "Mamíferos", "", "Vulpes zerda", "Zorro del Sahara con orejas enormes"],
         ["aguará guazú", "Mamíferos", "América", "Chrysocyon brachyurus", "Cánido sudamericano de largas patas llamado lobo de crin"],
         ["licaón", "Mamíferos", "África", "Lycaon pictus", "Perro salvaje africano de pelaje manchado y orejas redondeadas"],
@@ -84,8 +83,8 @@
         ["chinchilla de cola larga", "Mamíferos", "América", "Chinchilla lanigera", "Roedor chileno de pelaje denso que se baña en polvo"],
         ["castor canadiense", "Mamíferos", "América", "Castor canadensis", "Roedor norteamericano que construye diques"],
         ["oso hormiguero gigante", "Mamíferos", "América", "Myrmecophaga tridactyla", "Mamífero de hocico tubular también llamado yurumí"],
-        ["gorila occidental", "Mamíferos", "África", "Gorilla gorilla", "Gran simio cuyo nombre científico repite dos veces Gorilla"],
-        ["chimpancé común", "Mamíferos", "África", "Pan troglodytes", "Simio africano llamado Pan troglodytes que pesca termitas con ramitas"],
+        ["gorila occidental", "Mamíferos", "África", "Gorilla gorilla", "Gran simio de África occidental cuya subespecie del río Cross vive junto a Camerún"],
+        ["chimpancé común", "Mamíferos", "África", "Pan troglodytes", "Simio africano que pesca termitas con ramitas y es pariente del bonobo"],
         ["bonobo", "Mamíferos", "África", "Pan paniscus", "Simio del sur del río Congo antes llamado chimpancé pigmeo"],
         ["orangután de Borneo", "Mamíferos", "Asia", "Pongo pygmaeus", "Gran simio rojizo de la isla que comparten Brunéi, Indonesia y Malasia"],
         ["mono narigudo", "Mamíferos", "Asia", "Nasalis larvatus", "Primate de Borneo cuyo macho tiene una enorme nariz colgante"],
@@ -109,7 +108,7 @@
         ["cacatúa galah", "Aves", "Oceanía", "Eolophus roseicapilla", "Cacatúa australiana de pecho rosa y alas grises"],
         ["periquito australiano", "Aves", "Oceanía", "Melopsittacus undulatus", "Pequeño loro australiano de plumaje ondulado, popular como mascota"],
         ["guacamayo escarlata", "Aves", "América", "Ara macao", "Guacamayo rojo con franjas amarillas y azules"],
-        ["guacamayo azul y amarillo", "Aves", "América", "Ara ararauna", "Guacamayo de dorso azul y pecho amarillo"],
+        ["guacamayo azul y amarillo", "Aves", "América", "Ara ararauna", "Gran loro tropical de dorso color cielo y pecho color oro"],
         ["loro gris", "Aves", "África", "Psittacus erithacus", "Loro africano también llamado yaco"],
         ["tucán toco", "Aves", "América", "Ramphastos toco", "Tucán de gran pico naranja con una mancha negra"],
         ["quetzal resplandeciente", "Aves", "América", "Pharomachrus mocinno", "Ave de largas plumas verdes de la bandera de Guatemala"],
@@ -147,7 +146,7 @@
         ["rana de ojos rojos", "Anfibios", "América", "Agalychnis callidryas", "Rana arborícola centroamericana de ojos escarlata y patas anaranjadas"],
         ["sapo de caña", "Anfibios", "América", "Rhinella marina", "Sapo americano introducido en Australia para combatir escarabajos"],
         ["paiche", "Peces", "América", "Arapaima gigas", "Enorme pez amazónico también llamado arapaima"],
-        ["piraña de vientre rojo", "Peces", "América", "Pygocentrus nattereri", "Piraña amazónica de vientre rojizo"],
+        ["piraña de vientre rojo", "Peces", "América", "Pygocentrus nattereri", "Pez amazónico de dientes afilados y abdomen rojizo"],
         ["pez luchador de Siam", "Peces", "Asia", "Betta splendens", "Pez territorial también llamado betta"],
         ["pez cebra", "Peces", "Asia", "Danio rerio", "Pez de franjas horizontales usado para estudiar embriones transparentes"],
         ["hormiga bala", "Insectos", "América", "Paraponera clavata", "Hormiga cuya picadura se compara con un disparo"],

@@ -6,7 +6,7 @@
     {"q": "¿Qué banda británica cantó Bohemian Rhapsody?", "a": "Queen", "wrong": ["The Beatles", "Pink Floyd", "The Who"], "hint": "Su vocalista fue Freddie Mercury.", "level": 1},
     {"q": "¿De qué país es Shakira?", "a": "Colombia", "wrong": ["Ecuador", "Venezuela", "México"], "hint": "Nació en Barranquilla.", "level": 0},
     {"q": "¿Qué instrumento tiene teclas blancas, negras y pedales y puede ser de cola?", "a": "El piano", "wrong": ["El órgano", "El acordeón", "El clavecín"], "hint": "Sus martillos golpean cuerdas.", "level": 0},
-    {"q": "¿Cuál es la primera nota de la escala de do mayor?", "a": "Do", "wrong": ["Re", "Mi", "Sol"], "hint": "En la notación anglosajona es C.", "level": 0},
+    {"q": "¿Cuál es la primera nota de la escala de do mayor?", "a": "Do", "wrong": ["Re", "Mi", "Sol"], "hint": "Va justo antes de re en la escala natural ascendente.", "level": 0, "prompt": "¿Qué nota corresponde a la letra C en la notación musical anglosajona?"},
     {"q": "¿Qué cantante era conocido como el Rey del Pop?", "a": "Michael Jackson", "wrong": ["Prince", "Elvis Presley", "George Michael"], "hint": "Popularizó el paso moonwalk.", "level": 0},
     {"q": "¿De qué ciudad inglesa surgieron los Beatles?", "a": "Liverpool", "wrong": ["Londres", "Mánchester", "Birmingham"], "hint": "Es una ciudad portuaria junto al río Mersey.", "level": 2},
     {"q": "¿Qué cantante puertorriqueño lanzó el álbum Un verano sin ti?", "a": "Bad Bunny", "wrong": ["Ozuna", "Rauw Alejandro", "Daddy Yankee"], "hint": "Su nombre artístico hace referencia a un conejo.", "level": 1},
@@ -17,7 +17,7 @@
     {"q": "¿Qué grupo surcoreano lanzó el sencillo Dynamite en 2020?", "a": "BTS", "wrong": ["EXO", "BLACKPINK", "Stray Kids"], "hint": "Tiene siete miembros y su nombre se abrevia en tres letras.", "level": 0},
     {"q": "¿Quién compuso la Novena Sinfonía que incluye el Himno a la alegría?", "a": "Beethoven", "wrong": ["Mozart", "Bach", "Haydn"], "hint": "Compuso Para Elisa.", "level": 2},
     {"q": "¿Qué género musical se asocia con Bob Marley?", "a": "Reggae", "wrong": ["Ska", "Calipso", "Salsa"], "hint": "Es un ritmo jamaicano con acentos a contratiempo.", "level": 1},
-    {"q": "¿Cuántas líneas tiene un pentagrama?", "a": "5", "hint": "El prefijo también aparece en pentágono.", "wrong": ["4", "6", "8"], "level": 0},
+    {"q": "¿Cuántas líneas tiene un pentagrama?", "a": "Cinco", "hint": "El prefijo también aparece en pentágono.", "wrong": ["Cuatro", "Seis", "Ocho"], "level": 0},
     {"q": "¿Qué instrumento tiene teclas y un fuelle que se abre y se cierra?", "a": "Acordeón", "hint": "Es habitual en el vallenato.", "wrong": ["Órgano", "Clavecín", "Xilófono"], "level": 1},
     {"q": "¿De qué país es la banda Soda Stereo?", "a": "Argentina", "hint": "Se formó en Buenos Aires.", "wrong": ["Chile", "México", "Uruguay"], "level": 0},
     {"q": "¿Qué compositor escribió Las cuatro estaciones?", "a": "Antonio Vivaldi", "hint": "Era un violinista veneciano.", "wrong": ["Mozart", "Bach", "Chopin"], "level": 2},
@@ -113,7 +113,6 @@
     },
     {
       "id": "artistas",
-      "odd": {"1": "Tres nacieron en el mismo país o territorio. ¿Quién nació en otro?"},
       "patterns": [
         {"level": 0, "ask": "¿En qué país o territorio nació #?", "answer": 1},
         {"level": 1, "ask": "¿Qué artista grabó el álbum «#2»?", "answer": 0, "requires": 2},

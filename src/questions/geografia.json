@@ -5,7 +5,7 @@
     {"q": "¿Cuál es la capital de Australia?", "a": "Canberra", "hint": "Está entre Sídney y Melbourne.", "wrong": ["Budapest", "Rabat", "Lisboa"], "level": 2},
     {"q": "¿Qué ciudad portuguesa está junto a la desembocadura del Tajo?", "a": "Lisboa", "hint": "Tiene una torre llamada Belém.", "wrong": ["Rabat", "Quito", "Budapest"], "level": 0},
     {"q": "¿Qué capital europea está dividida en Buda y Pest por el Danubio?", "a": "Budapest", "hint": "Las dos mitades forman su nombre.", "wrong": ["Canberra", "Rabat", "Quito"], "level": 2},
-    {"q": "¿Cuál es la capital de Marruecos?", "a": "Rabat", "hint": "Empieza por R y está junto al Atlántico.", "wrong": ["Quito", "Lisboa", "Canberra"], "level": 2},
+    {"q": "¿Cuál es la capital de Marruecos?", "a": "Rabat", "hint": "Está en la costa atlántica, frente a Salé.", "wrong": ["Quito", "Lisboa", "Canberra"], "level": 2},
     {"q": "¿Qué capital sudamericana se alza a los pies del volcán Pichincha?", "a": "Quito", "hint": "Está en Ecuador.", "wrong": ["Lisboa", "Budapest", "Rabat"], "level": 0},
     {"q": "¿Qué país alberga la ciudad de Petra?", "a": "Jordania", "hint": "Su capital es Amán.", "wrong": ["Marruecos", "Italia", "Japón"], "level": 2},
     {"q": "¿En qué país se encuentra el monte Fuji?", "a": "Japón", "hint": "Es un archipiélago de Asia oriental.", "wrong": ["Italia", "Bolivia", "Jordania"], "level": 0},
@@ -31,7 +31,6 @@
   "groups": [
     {
       "id": "capitales",
-      "odd": {"1": "¿Qué país tiene la capital en otro continente que las demás?"},
       "patterns": [
         {"level": 0, "ask": "¿En qué continente se encuentra la capital de #?", "answer": 1},
         {"level": 1, "ask": "¿Qué ciudad es la capital de #?", "answer": 2}

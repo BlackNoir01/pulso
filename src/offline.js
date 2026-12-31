@@ -77,7 +77,12 @@ if ('serviceWorker' in navigator && location.protocol!=='file:'){
     }).catch(()=>{})
 }
 
-let installEvent,installed=navigator.standalone||matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches
+// El modo de arranque pertenece a esta ventana. Instalar desde una pestaña
+// o entrar manualmente en pantalla completa no la convierte en una PWA.
+const appWindow = navigator.standalone === true ||
+    matchMedia('(display-mode: standalone), (display-mode: minimal-ui), (display-mode: window-controls-overlay)').matches ||
+    (matchMedia('(display-mode: fullscreen)').matches && !document.fullscreenElement && !document.webkitFullscreenElement)
+let installEvent,installed=appWindow
 window.addEventListener('beforeinstallprompt',e=>{
     e.preventDefault()
     installEvent=e
@@ -111,8 +116,8 @@ function InstallPulso(){
     ]})
 }
 
-function LocalAnswer({answer,quick=false}) {
-    const [visible,toggle]=R.useState(quick)
+function LocalAnswer({answer}) {
+    const [visible,toggle]=R.useState(false)
     const label=visible?'Ocultar respuesta':'Mostrar respuesta'
     const icon=H('svg',{viewBox:'0 0 24 24',width:24,height:24,fill:'none',stroke:'currentColor',
         strokeWidth:2,strokeLinecap:'round','aria-hidden':true,children:[
@@ -161,7 +166,7 @@ function Offline({exit}) {
         },200)
         return ()=>clearInterval(timer)
     },[game])
-    R.useEffect(()=>{window.scrollTo(0,0)},[b?.round,b?.stage,b?.active])
+    R.useEffect(()=>{window.scrollTo(0,0)},[b?.round,b?.stage,b?.active,b?.selecting])
     function start(single) {
         unlock()
         const input=config(single?'quick':'players')
@@ -169,7 +174,7 @@ function Offline({exit}) {
         if(!available(input))return warn('Sin preguntas. Revisa las categorías y la dificultad.')
         const rules=game_ts_1.rules({...input,rounds:free?400:input.rounds,tie:0,penalty:0,steal:false,
             decider:!single&&input.decider!==false})
-        const players=(single?['Anfitrión']:names).map((name,i)=>({name,id:'p'+i,online:true}))
+        const players=(single?[{name:'Anfitrión'}]:names).map((profile,i)=>({...profile,id:'p'+i,online:true}))
         const g=new LocalParty({b:{rules,players},blockedQ:stored('blocked',[])})
         const t=Date.now()
         g.begin(t)
@@ -197,14 +202,14 @@ function Offline({exit}) {
         title('Jugar sin conexión'),note('Un teléfono para toda la partida.'),
         el('section',[
             el('div',[
-                primary('Pregunta rápida',()=>start(true)),
+                primary([H(lucide_react_1.Zap,{}),'Pregunta rápida'],()=>start(true)),
                 button(H(lucide_react_1.SlidersHorizontal,{'aria-hidden':true}),()=>configure('quick'),'quickSettings',
                     {'aria-label':'Configurar pregunta rápida',title:'Configurar pregunta rápida'})
             ],{className:'quickActions'}),
-            note('Toca el ojo para ocultar la respuesta. Sin marcador.'),
+            note('Toca el ojo para mostrar la respuesta. Sin marcador.'),
             note(summary('quick')),error&&note(error)
         ],{className:'quickMode','aria-label':'Pregunta rápida'}),
-        btn('Con participantes',()=>setMode('players'),'participants'),
+        btn([H(lucide_react_1.Users,{}),'Con participantes'],()=>setMode('players'),'participants'),
         note('Elige quién pulsó primero y califica cada respuesta.'),
         
         el('p',ready?'Disponible sin internet en este navegador.':'Espera a que termine la descarga antes de desconectarte.',{className:'cacheNote',role:'status'}),
@@ -213,17 +218,22 @@ function Offline({exit}) {
     function add(e){
         e.preventDefault()
         const name=draft.trim()
-        if(!name||names.some(n=>n.toLowerCase()===name.toLowerCase()))return warn('Usa un nombre diferente.')
-        roster([...names,name]);edit('');warn('')
+        if(!name||names.some(n=>n.name.toLowerCase()===name.toLowerCase()))return warn('Usa un nombre diferente.')
+        if(names.length>=32)return
+        const pool=game_ts_1.avatars.flatMap(face=>game_ts_1.colors.map(color=>({face,color})))
+            .filter(a=>!names.some(n=>n.face===a.face&&n.color===a.color))
+        const fresh=pool.filter(a=>!names.some(n=>n.face===a.face))
+        const choices=fresh.length?fresh:pool
+        roster([...names,{name,...choices[Math.floor(Math.random()*choices.length)]}]);edit('');warn('')
         e.currentTarget.elements[0].focus()
     }
     if(!game)return page(panel(title('Participantes · '+names.length+'/32'),
-        el('form',[H('input',{placeholder:'Nombre',maxLength:18,value:draft,onChange:e=>edit(e.target.value)}),
+        el('form',[H('input',{'aria-label':'Nombre del participante',placeholder:'Nombre',maxLength:18,value:draft,onChange:e=>edit(e.target.value)}),
             el('button','Añadir',{disabled:!draft.trim()||names.length>=32})],{onSubmit:add,className:'localRow'}),
-        error&&note(error),row(...names.map(n=>btn(n+' ×',()=>roster(names.filter(x=>x!==n))))),
+        error&&note(error),row(...names.map(n=>button([H(Face,{p:n}),el('span',n.name),H(lucide_react_1.X,{'aria-hidden':true})],()=>roster(names.filter(x=>x!==n)),'profileKey',{'aria-label':'Quitar a '+n.name}))),
         note(summary('players')),
-        settings.players.mode==='team'&&teamName.map((n,i)=>note(n+' · '+names.filter((_,j)=>j%2===i).join(', '))),
-        btn('Configurar partida',()=>configure('players'),'join'),
+        settings.players.mode==='team'&&teamName.map((n,i)=>note(n+' · '+names.filter((_,j)=>j%2===i).map(p=>p.name).join(', '))),
+        btn([H(lucide_react_1.SlidersHorizontal,{}),'Configurar partida'],()=>configure('players'),'join'),
         btn('Empezar partida',()=>start(false),'primary',names.length<2),
         names.length<2&&note('Añade al menos dos participantes.'),btn('Volver',back,'plain')))
     const action=fn=>()=>{
@@ -238,12 +248,20 @@ function Offline({exit}) {
         const members=b.players.filter(p=>p.team===i)
         return {name:name+' · '+members.map(p=>p.name).join(', '),score:members.reduce((v,p)=>v+p.score,0)}
     }):[...b.players]
-    const scores=!quick&&panel(title(final?'Resultado final':'Posiciones'),
-        ...standings.sort((a,c)=>(c.out||1e6)-(a.out||1e6)||c.score-a.score).map(p=>
-            el('div',[p.name+(p.out?' · Fuera':life?' · ♥ '+p.lives:''),el('strong',p.score+' pts')],{className:'row'})))
-    const answer=H(LocalAnswer,{answer:b.answer,quick},b.turn)
-    if(final)return page(quick?panel(title('Fin de partida'),note(b.round+' preguntas'),el('h2',b.question,{className:'question'}),answer):scores,
-        primary(quick?'Jugar otra vez':'Revancha',()=>start(quick)),btn(quick?'Volver': 'Editar participantes',quick?back:()=>play(null)),btn('Volver al inicio',exit))
+    const sorted=standings.sort((a,c)=>(c.out||1e6)-(a.out||1e6)||c.score-a.score)
+    const scores=!quick&&el('section',[!final&&title('Puntuaciones'),
+        ...sorted.map(p=>el('div',[
+            el('span',1+sorted.findIndex(x=>x.score===p.score&&x.out===p.out),{className:'avatar',style:{background:p.color||'var(--gold)',color:'#201533'}}),
+            el('strong',[p.face&&p.face+' ',p.name,p.out?' · Fuera':life?' · ♥ '+p.lives:''],{className:'grow'}),
+            el('strong',p.score+' pts',{className:'score'})
+        ],{className:'player'+(activePlayer(p)?' leading':'')}))],{className:'localScores'+(final?'':' card')})
+    function activePlayer(p){return b.active&&p.id===b.active}
+    const answer=H(LocalAnswer,{answer:b.answer},b.turn)
+    if(final&&!quick)return H(FinalPodium,{b,host:true,local:[
+        el('details',[el('summary','Resultados de todos'),scores],{className:'stats'}),primary('Revancha',()=>start(false)),btn('Editar participantes',()=>play(null)),btn('Volver al inicio',exit,'plain')
+    ]})
+    if(final)return page(panel(title('Fin de partida'),note(b.round+' preguntas'),el('h2',b.question,{className:'question'}),answer),
+        primary('Jugar otra vez',()=>start(true)),btn('Volver',back),btn('Volver al inicio',exit,'plain'))
     const next=action(t=>{
         if(quick)game.used.clear()
         game.advance(t)
@@ -254,30 +272,39 @@ function Offline({exit}) {
     })
     const nextLabel=quick&&!free&&b.round===b.rules.rounds?'Terminar':'Siguiente pregunta'
     const total=game.limit?Math.max(0,Math.ceil((game.limit-(b.paused??now))/1000)):0
-    const left=Math.max(0,Math.ceil((b.deadline-(b.paused??now))/1000))
     const calling=b.answerLeft!==undefined
     const active=game.player(b.active)
-    const controls=b.stage==='read'?
+    const reading=b.stage==='read'
+    if(b.selecting)return page(el('section',[
+        el('div','Tiempo en pausa · '+Math.ceil((b.deadline-b.paused)/1000)+' s',{className:'eyebrow'}),
+        title(quick?'Elige un comodín':'Comodín para '+active.name),
+        !quick&&el('p','Con ayuda, el acierto vale 1 punto.'),
+        H(AidPicker,{usable:game.options(b.active),select:kind=>action(t=>game.resolveAid(kind,t))})
+    ],{className:'card stack center'}))
+    const aid=!result&&!reading&&!calling&&!!active&&!!game.options(b.active).length&&
+        btn([symbol22('aids'),'Comodín'],action(t=>game.chooseAid(b.active,t)),'wildcard')
+    const controls=reading?
         [title(b.done.length?'¿Quién sigue?':'¿Quién pulsó primero?'),
-         row(...b.players.filter(p=>game.eligible(p)).map(p=>primary(p.name+(team?' · '+teamName[p.team]:''),action(t=>game.select(p.id,t)))))]:result?
-        quick?[note('Tiempo agotado'),primary(nextLabel,next)]:[note(b.winner?game.player(b.winner).name+' · +'+b.points+' pts':b.note),
+         row(...b.players.filter(p=>game.eligible(p)).map(p=>btn([H(Face,{p}),p.name+(team?' · '+teamName[p.team]:'')],action(t=>game.select(p.id,t)),'profileKey')))]:result?
+        quick?[note('Tiempo agotado'),primary(nextLabel,next)]:[
+         b.winner?title([H(Face,{p:game.player(b.winner)}),game.player(b.winner).name+' · +'+b.points+' pts']):note(b.note),
          primary(b.duel?'Finalizar':b.round===b.rules.rounds?'Ver resultados':'Siguiente pregunta',next)]:
-        [!quick&&title(active.name),
-         el('strong',(calling?'Llamada · ':'')+left+' s',{className:'localClock'}),
+        [!quick&&el('div',calling?'Llamada en curso':'Turno de responder',{className:'eyebrow'}),
+         !quick&&title([H(Face,{p:active}),active.name]),
          b.help&&note([game_ts_1.aids[b.help.kind],...b.help.values].join(' · ')),
-         b.selecting?row(...game.options(b.active).map(k=>btn(game_ts_1.aids[k],action(t=>game.resolveAid(k,t)))),btn('Cancelar',action(t=>game.resolveAid(null,t)))):
-         [btn(paused?'Continuar':'Pausar',action(t=>game.pause(t))),
-          !paused&&!calling&&(quick?
-            [primary(nextLabel,next),!!game.options(b.active).length&&btn('Comodín',action(t=>game.chooseAid(b.active,t)),'join')]:
-            [row(primary('Correcto',action(t=>game.correct(t))),btn('Incorrecto',action(t=>game.pass(t)))),
-             !!game.options(b.active).length&&btn('Comodín',action(t=>game.chooseAid(b.active,t)),'join')])]]
-    return page(panel(el('p',(b.duel?'Desempate':'Pregunta '+b.round+(free?'':' de '+b.rules.rounds))+' · '+b.category,{className:'roundLabel'}),
+         paused?primary('Continuar',action(t=>game.pause(t))):
+         [aid,!calling&&(quick?primary(nextLabel,next):H(Verdict,{b,g:game,pass:action(t=>game.pass(t)),correct:action(t=>game.correct(t))}))]]
+    return page(panel(el('div',[el('span',b.duel?'Desempate':'Ronda '+b.round+(free?'':' de '+b.rules.rounds)),el('span',b.category)],{className:'row meta'}),
+        !reading&&!result&&H(RoundTimer,{b,now:b.paused??now}),
         b.banner&&!b.duel&&title(b.banner),
         !!game.limit&&note('Partida · '+Math.floor(total/60)+':'+String(total%60).padStart(2,'0')),
         b.picture&&H(Picture,{pic:b.picture}),
         el('h2',b.question,{className:'question'}),
         answer,
         ...controls,
-        !quick&&!paused&&!result&&btn('Cerrar pregunta',action(()=>game.finish('Sin aciertos')),'plain')),
+        !paused&&!result&&el('div',[
+            !quick&&btn([roundIcon('M5 5l10 7-10 7z M19 5v14'),'Omitir'],action(()=>game.finish('Sin aciertos')),'skipAction'),
+            !reading&&btn([roundIcon('M8 5v14 M16 5v14'),'Pausar'],action(t=>game.pause(t)),'pauseAction')
+        ],{className:'roundTools'})),
         scores,btn('Salir',()=>{if(quick||confirm('¿Salir y borrar los puntos?'))back()},'plain'))
 }

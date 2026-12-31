@@ -128,9 +128,9 @@ function Reports({r,b}){
  ...b.reports.map(x=>H('div',{children:[H('b',{children:x.prompt||x.q}),H('p',{children:x.by+' · '+x.reason}),button('Excluir en próximas salas',()=>{saveLocal('blocked',JSON.stringify([...new Set([...stored('blocked',[]),x.q])]));r.call('dismiss',{q:x.q})}),button('Descartar',()=>r.call('dismiss',{q:x.q}),'plain')]},x.q)),
  button('Restablecer preguntas excluidas',e=>{saveLocal('blocked','[]');e.currentTarget.textContent='Restablecidas'},'plain')])
 }
-function Report({r}){
+function Report({r,compact=false}){
  const [sent,set]=R.useState(false)
- return button(sent?'Reporte enviado':'Reportar pregunta',async()=>{const reason=prompt('¿Qué está mal o resulta ambiguo?');if(reason?.trim())set(await r.call('report',{reason}))},'plain',{disabled:sent})
+ return button(compact?[H(lucide_react_1.Flag,{'aria-hidden':true}),sent?'Enviado':'Reportar']:sent?'Reporte enviado':'Reportar pregunta',async()=>{const reason=prompt('¿Qué está mal o resulta ambiguo?');if(reason?.trim())set(await r.call('report',{reason}))},compact?'reportAction':'plain',{disabled:sent})
 }
 function Clock2({r,until,paused}){
  const [,paint]=R.useState(0);R.useEffect(()=>{const id=setInterval(()=>paint(n=>n+1),150);return()=>clearInterval(id)},[])
@@ -155,7 +155,14 @@ function Scene({r,b}){
  b.spectator&&H('small',{children:'Estás viendo la partida. Podrás jugar cuando el anfitrión vuelva a la sala de espera.'})
  ]})})
 }
-function Picture({pic}){if(pic.startsWith('grid:'))return H('div',{className:'puzzleGrid',children:pic.slice(5)});if(pic.startsWith('badge'))return H('svg',{className:'visual2',viewBox:'0 0 70 70',children:H('path',{d:badges2[+pic.slice(5)][1],fill:'none',stroke:'currentColor',strokeWidth:5,strokeLinecap:'round',strokeLinejoin:'round'})});return pic==='logo'?H('img',{className:'visual2',src:'./bolt.svg',alt:'Logotipo'}):H('div',{className:'visual2',children:pic})}
+function Picture({pic}){
+ if(pic.startsWith('flag:')){
+  const index=Number(pic.slice(5))
+  return H('div',{className:'visual2 countryFlag',role:'img','aria-label':'Bandera nacional',style:{
+   backgroundPosition:(index%10)*100/9+'% '+Math.floor(index/10)*10+'%'
+  }})
+ }
+ if(pic.startsWith('grid:'))return H('div',{className:'puzzleGrid',children:pic.slice(5)});if(pic.startsWith('badge'))return H('svg',{className:'visual2',viewBox:'0 0 70 70',children:H('path',{d:badges2[+pic.slice(5)][1],fill:'none',stroke:'currentColor',strokeWidth:5,strokeLinecap:'round',strokeLinejoin:'round'})});return pic==='logo'?H('img',{className:'visual2',src:'./bolt.svg',alt:'Logotipo'}):H('div',{className:'visual2',children:pic})}
 function Info2({r,b}){
  const me=b.players.find(p=>p.id===r.id)
  return H('div',{className:'info2',children:[b.banner&&H('strong',{children:b.banner}),b.limit>0&&H(Clock2,{r,until:b.limit}),

@@ -2,16 +2,16 @@
   "category": "Anime",
   "order": 11,
   "questions": [
-    {"q": "¿Cómo se llama el cómic japonés?", "a": "Manga", "wrong": ["Manhwa", "Cómic franco-belga", "Webtoon"], "hint": "Empieza por M y tiene 5 caracteres.", "level": 0},
-    {"q": "¿Qué país es la cuna del anime?", "a": "Japón", "wrong": ["Corea del Sur", "China", "India"], "hint": "Empieza por J y tiene 5 caracteres.", "level": 0},
-    {"q": "¿Qué es un seiyū?", "a": "Actor de voz", "wrong": ["Guionista", "Dibujante", "Productor"], "hint": "Empieza por A y tiene 12 caracteres.", "level": 0},
-    {"q": "¿Qué término designa la canción de apertura de un anime?", "a": "Opening", "wrong": ["Ending", "OVA", "Omake"], "hint": "Empieza por O y tiene 7 caracteres.", "level": 0},
-    {"q": "¿Qué estudio produjo El viaje de Chihiro?", "a": "Studio Ghibli", "wrong": ["Madhouse", "Bones", "Trigger"], "hint": "Empieza por S y tiene 13 caracteres.", "level": 1},
-    {"q": "¿Qué significa el género mecha?", "a": "Robots y máquinas", "wrong": ["Deportes", "Cocina", "Misterio"], "hint": "Empieza por R y tiene 17 caracteres.", "level": 1},
-    {"q": "¿Qué significa isekai en español?", "a": "Otro mundo", "wrong": ["Vida cotidiana", "Futuro", "Héroe"], "hint": "Empieza por O y tiene 10 caracteres.", "level": 1},
-    {"q": "¿Qué director creó la película Your Name?", "a": "Makoto Shinkai", "wrong": ["Mamoru Hosoda", "Satoshi Kon", "Isao Takahata"], "hint": "Empieza por M y tiene 14 caracteres.", "level": 1},
-    {"q": "¿Qué es un episodio de relleno en una adaptación?", "a": "Contenido añadido a la historia original", "wrong": ["El capítulo final", "Un avance", "Un doblaje"], "hint": "Empieza por C y tiene 40 caracteres.", "level": 2},
-    {"q": "¿Qué término japonés describe la animación de movimiento muy elaborado?", "a": "Sakuga", "wrong": ["Shōjo", "Josei", "Omake"], "hint": "Empieza por S y tiene 6 caracteres.", "level": 2}
+    {"q": "¿Cómo se llama el cómic japonés?", "a": "Manga", "wrong": ["Manhwa", "Cómic franco-belga", "Webtoon"], "hint": "Se lee tradicionalmente de derecha a izquierda.", "level": 0},
+    {"q": "¿Qué país es la cuna del anime?", "a": "Japón", "wrong": ["Corea del Sur", "China", "India"], "hint": "Su capital es Tokio.", "level": 0},
+    {"q": "¿Qué es un seiyū?", "a": "Actor de voz", "wrong": ["Guionista", "Dibujante", "Productor"], "hint": "Da vida a los personajes detrás del micrófono.", "level": 0},
+    {"q": "¿Qué término designa la canción de apertura de un anime?", "a": "Opening", "wrong": ["Ending", "OVA", "Omake"], "hint": "Es lo opuesto al ending.", "level": 0},
+    {"q": "¿Qué estudio produjo El viaje de Chihiro?", "a": "Studio Ghibli", "wrong": ["Madhouse", "Bones", "Trigger"], "hint": "El estudio también produjo Mi vecino Totoro.", "level": 1},
+    {"q": "¿Qué significa el género mecha?", "a": "Mecha", "wrong": ["Isekai", "Spokon", "Mahō shōjo"], "hint": "Piensa en los pilotos de Gundam.", "level": 1, "prompt": "¿Qué género de anime gira en torno a robots gigantes pilotados?"},
+    {"q": "¿Qué significa isekai en español?", "a": "Otro mundo", "wrong": ["Vida cotidiana", "Futuro", "Héroe"], "hint": "El protagonista suele ser transportado a una realidad distinta.", "level": 1},
+    {"q": "¿Qué director creó la película Your Name?", "a": "Makoto Shinkai", "wrong": ["Mamoru Hosoda", "Satoshi Kon", "Isao Takahata"], "hint": "También dirigió Suzume.", "level": 1},
+    {"q": "¿Qué es un episodio de relleno en una adaptación?", "a": "Relleno", "wrong": ["Piloto", "Final", "Avance"], "hint": "También se usa la palabra inglesa filler.", "level": 2, "prompt": "¿Cómo se llama un episodio de anime que no avanza la trama del manga original?"},
+    {"q": "¿Qué término japonés describe la animación de movimiento muy elaborado?", "a": "Sakuga", "wrong": ["Shōjo", "Josei", "Omake"], "hint": "Se usa para destacar secuencias de animación especialmente fluidas.", "level": 2}
   ],
   "groups": [
     {
@@ -128,23 +128,23 @@
       "patterns": [
         {"level": 2, "ask": "¿#?", "answer": 1}
       ],
-      "columns": ["referencia", "respuesta"],
+      "columns": ["referencia", "respuesta", "pregunta breve"],
       "rows": [
-        ["Cómo se llama la espada espiritual de Ichigo en Bleach", "Zangetsu"],
-        ["Cómo se llama la nave de los cazarrecompensas de Spike Spiegel", "Bebop"],
-        ["Cuál es el apellido de la familia que cría a Killua en Hunter × Hunter", "Zoldyck"],
-        ["Qué nombre recibe el sistema de evaluación social en Psycho-Pass", "Sibyl"],
-        ["Cómo se llama la organización que dirige Gendo Ikari en Evangelion", "NERV"],
-        ["Cuál es el nombre del cuaderno que deja caer Ryuk al mundo humano", "Death Note"],
-        ["Qué nombre tiene la isla natal de Usopp en One Piece", "Isla Gecko"],
-        ["Qué título de alquimista estatal tiene Roy Mustang", "Alquimista de Fuego"],
-        ["Cómo se llama la técnica de Minato para teletransportarse con marcas", "Hiraishin"],
-        ["Cuál es el nombre del primer opening de Neon Genesis Evangelion en inglés", "A Cruel Angel’s Thesis"],
-        ["Cómo se llama la escuela a la que asiste Hinata en Haikyuu al comenzar la secundaria superior", "Karasuno"],
-        ["Qué nombre recibe la ciudad amurallada del distrito donde crece Eren Jaeger", "Shiganshina"],
-        ["Cuál es el nombre del café donde trabaja Kaneki al principio de Tokyo Ghoul", "Anteiku"],
-        ["Qué sobrenombre recibe el laboratorio de Okabe en Steins;Gate", "Laboratorio de Artefactos del Futuro"],
-        ["Cómo se llama el castillo flotante donde transcurre el primer arco de Sword Art Online", "Aincrad"]
+        ["Cómo se llama la espada espiritual de Ichigo en Bleach", "Zangetsu", ""],
+        ["Cómo se llama la nave de los cazarrecompensas de Spike Spiegel", "Bebop", ""],
+        ["Cuál es el apellido de la familia que cría a Killua en Hunter × Hunter", "Zoldyck", ""],
+        ["Qué nombre recibe el sistema de evaluación social en Psycho-Pass", "Sibyl", ""],
+        ["Cómo se llama la organización que dirige Gendo Ikari en Evangelion", "NERV", ""],
+        ["Cuál es el nombre del cuaderno que deja caer Ryuk al mundo humano", "Death Note", ""],
+        ["Qué nombre tiene la isla natal de Usopp en One Piece", "Isla Gecko", ""],
+        ["Qué título de alquimista estatal tiene Roy Mustang", "Alquimista de Fuego", ""],
+        ["Cómo se llama la técnica de Minato para teletransportarse con marcas", "Hiraishin", ""],
+        ["Cuál es el nombre del primer opening de Neon Genesis Evangelion en inglés", "A Cruel Angel’s Thesis", ""],
+        ["Cómo se llama la escuela a la que asiste Hinata en Haikyuu al comenzar la secundaria superior", "Karasuno", "¿A qué equipo escolar se une Hinata en Haikyuu?"],
+        ["Qué nombre recibe la ciudad amurallada del distrito donde crece Eren Jaeger", "Shiganshina", "¿Cómo se llama el distrito natal de Eren en Attack on Titan?"],
+        ["Cuál es el nombre del café donde trabaja Kaneki al principio de Tokyo Ghoul", "Anteiku", ""],
+        ["Qué sobrenombre recibe el laboratorio de Okabe en Steins;Gate", "Laboratorio de Artefactos del Futuro", ""],
+        ["Cómo se llama el castillo flotante donde transcurre el primer arco de Sword Art Online", "Aincrad", ""]
       ]
     }
   ]

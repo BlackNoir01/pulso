@@ -22,7 +22,7 @@
     {"q": "¿Qué idioma se habla mayoritariamente en Austria?", "a": "Alemán", "hint": "También se habla en Berlín.", "wrong": ["Francés", "Italiano", "Húngaro"], "level": 1},
     {"q": "¿Qué artista pintó La noche estrellada?", "a": "Vincent van Gogh", "hint": "También pintó girasoles.", "wrong": ["Pablo Picasso", "Claude Monet", "Salvador Dalí"], "level": 1},
     {"q": "¿Cuántos lados tiene un dodecágono?", "a": "12", "hint": "Son tantos como meses del año.", "wrong": ["10", "14", "20"], "level": 0},
-    {"q": "¿Quién escribió Frankenstein?", "a": "Mary Shelley", "hint": "Era hija de Mary Wollstonecraft.", "wrong": ["Jane Austen", "Virginia Woolf", "Agatha Christie"], "level": 2},
+    {"q": "¿Quién escribió Frankenstein?", "a": "Mary Shelley", "hint": "También escribió Frankenstein.", "wrong": ["Jane Austen", "Virginia Woolf", "Agatha Christie"], "level": 2, "prompt": "¿Qué escritora inglesa publicó la novela posapocalíptica «El último hombre» en 1826?"},
     {"q": "¿Qué metal da nombre a las bodas de 25 años?", "a": "Plata", "hint": "Su símbolo es Ag.", "wrong": ["Oro", "Cobre", "Platino"], "level": 1},
     {"q": "¿Qué letra griega sigue a alfa?", "a": "Beta", "hint": "También nombra una versión de prueba.", "wrong": ["Gamma", "Delta", "Omega"], "level": 1},
     {"q": "¿Qué disciplina estudia las monedas y medallas?", "a": "Numismática", "hint": "Su nombre empieza por N.", "wrong": ["Filatelia", "Heráldica", "Paleografía"], "level": 2},
@@ -80,7 +80,6 @@
     },
     {
       "id": "libros",
-      "odd": {"1": "Tres obras se escribieron en un mismo idioma. ¿Cuál es la excepción?"},
       "patterns": [
         {"level": 0, "ask": "¿En qué idioma se escribió originalmente «#»?", "answer": 1},
         {"level": 1, "ask": "¿Quién escribió «#»?", "answer": 2},

@@ -3,9 +3,28 @@ import {EventEmitter} from 'node:events'
 import assert from 'node:assert/strict'
 const source=readFileSync('docs/assets/pulso10.js','utf8')
 {
+ const manifest=JSON.parse(readFileSync('docs/manifest.webmanifest','utf8'))
+ const html=readFileSync('docs/index.html','utf8')
+ assert.equal(manifest.display,'fullscreen')
+ assert.match(html,/viewport-fit=cover/)
+ assert.match(html,/apple-mobile-web-app-status-bar-style" content="black-translucent"/)
+ const launch=source.slice(source.indexOf('const appWindow ='),source.indexOf('let installEvent,installed='))
+ const check=new Function('navigator','matchMedia','document',launch+';return appWindow')
+ const mode=m=>query=>({matches:query.includes('(display-mode: '+m+')')})
+ for(const display of ['fullscreen','standalone','minimal-ui','window-controls-overlay']){
+  assert.equal(check({},mode(display),{}),true,display)
+ }
+ assert.equal(check({standalone:true},mode('browser'),{}),true)
+ assert.equal(check({},mode('browser'),{}),false)
+ assert.equal(check({},mode('fullscreen'),{fullscreenElement:{}}),false)
+ assert.equal(check({},mode('fullscreen'),{webkitFullscreenElement:{}}),false)
+ assert.match(source,/!appWindow && jsx_runtime_1.jsx\(Fullscreen,/)
+ console.log('OK: pantalla completa de la PWA y control manual del navegador')
+}
+{
  const code=source.slice(source.indexOf('function ConnectionView('),source.indexOf('function SignalWarning('))
  const view=new Function('jsx_runtime_1','react_1','ice_ts_1','connection_ts_1','lucide_react_1','ServiceCheck','needsBrowserHelp',code+';return ConnectionView')(
-  {jsx:(tag,props)=>({tag,...props})},{useState:()=>[false],useEffect:()=>{}},{build:265},
+  {jsx:(tag,props)=>({tag,...props})},{useState:()=>[false],useEffect:()=>{}},{build:270},
   {stages:['Señalización','Anfitrión','Enlace directo','Entrada']},{},()=>{},()=>false)
  const r={failures:[],trace:{},busy:true}
  const render=()=>JSON.stringify(view({r}))
@@ -25,7 +44,7 @@ const source=readFileSync('docs/assets/pulso10.js','utf8')
  let visible
  const R={useState:initial=>[visible??initial,value=>{visible=value}]}
  const LocalAnswer=new Function('R','H',code+';return LocalAnswer')(R,(tag,props)=>props)
- assert.equal(LocalAnswer({answer:'Perú',quick:true}).children[1]['aria-label'],'Ocultar respuesta')
+ assert.equal(LocalAnswer({answer:'Perú',quick:true}).children[1]['aria-label'],'Mostrar respuesta')
  const render=()=>LocalAnswer({answer:'Perú'})
  assert.doesNotMatch(JSON.stringify(render()),/Perú/)
  assert.equal(render().children[1]['aria-label'],'Mostrar respuesta')
@@ -61,15 +80,15 @@ const source=readFileSync('docs/assets/pulso10.js','utf8')
    assert.equal(needsBrowserHelp({error:{code,phase}}),expected)
  }
  assert.doesNotMatch(source,/Simular bloqueo|Simular anfitrión|Probar conexión sin entrar/)
- assert.match(source,/exports.build = 265;/)
- console.log('OK: v2.65 mobile store links and WebRTC error filters')
+ assert.match(source,/exports.build = 270;/)
+ console.log('OK: v2.7 mobile store links and WebRTC error filters')
 }
 const bank=JSON.parse(source.split('"./questions.json":').pop().slice(0,-3))
 let time=100000,host,peers,code
 const game={},net={}
 function load(name,output){
  const data=source.split('modules["./'+name+'.ts"]=(exports,require)=>{')[1].split('\n};\nmodules[')[0]
- new Function('exports','require','performance','location',data)(output,k=>({'./game.ts':game,'./questions.json':bank,'./connection.ts':{Trace:class{}},'./ice.ts':{prepareAnswer(){}}})[k],{now:()=>time},{protocol:'https:',hash:''})
+ new Function('exports','require','performance','location',data+(name==='game'?'\nexports.presentations=presentations':''))(output,k=>({'./game.ts':game,'./questions.json':bank,'./connection.ts':{Trace:class{}},'./ice.ts':{prepareAnswer(){}}})[k],{now:()=>time},{protocol:'https:',hash:''})
 }
 load('game',game);load('net',net)
 {
@@ -79,6 +98,56 @@ load('game',game);load('net',net)
  assert.equal(parse(base+'?sala=ABC234&v=265',base),'ABC234')
  for(const link of ['https://example.org/?sala=ABC234',base+'?sala=X',base+'?sala=ABC234#tv',base+'?sala=ABC234&sala=ABC234','ABC234'])
   assert.equal(parse(link,base),'')
+}
+// Recorre todas las redacciones, incluidas las que no salen en una partida.
+{
+ const clean=s=>' '+s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,' ').trim()+' '
+ const seen=new Set(),flags=new Set()
+ const g=new game.Party({b:{rules:game.rules({}),players:[{id:'p',online:true}]}})
+ Object.assign(g.b,{stage:'judge',active:'p',round:1,deadline:10000,turn:'sample'})
+ const words=[]
+ for(const card of bank){
+  const answers=card.a.split(' o ')
+  const first=answers[0].replace(/^(la|el|un|una) /i,'').replace(/[^0-9a-záéíóúüñ]/gi,'')
+  assert(first.length>=2,'Primera letra revelaría la solución de '+card.q)
+  g.cards=[card]
+  g.used.clear()
+  for(const kind of ['choices','hint','letter']){
+   g.b.help=undefined
+   assert(g.use('p','sample',kind,1),card.q)
+   const values=g.b.help.values
+   if(kind==='choices')assert.deepEqual([...values].sort(),[answers[0],...card.wrong].sort(),card.q)
+   if(kind==='hint')assert.deepEqual(values,[card.hint],card.q)
+   if(kind==='letter')assert(values[0].startsWith(first[0].toUpperCase()+' · '+first.length+' '),card.q)
+  }
+  assert.doesNotMatch(card.image||'',/^grid:/)
+  if(card.image?.startsWith('flag:'))flags.add(card.image)
+  for(const form of game.presentations(card)){
+   const prompt=form.prompt||form.q
+   const body=clean(prompt), hint=clean(form.hint)
+   const key=JSON.stringify([body,form.image])
+   assert(!seen.has(key),'Pregunta repetida: '+prompt)
+   seen.add(key)
+   assert.equal(form.q,card.q)
+   assert.equal(form.a,card.a)
+   words.push(prompt.split(/\s+/).length)
+   assert(prompt.length<=120 && words.at(-1)<=24,prompt)
+   assert.doesNotMatch(prompt,/undefined|\bNaN\b|\{lista\}|#inicial|[←↑→↓↔↕]|empieza por |elige entre /)
+   assert.doesNotMatch(form.hint,/^empieza por /i)
+   const options=[answers[0],...form.wrong].map(clean)
+   assert.equal(new Set(options).size,4,prompt)
+   assert(options.filter(x=>body.includes(x)).length<2,'Alternativas visibles: '+prompt)
+   for(const answer of answers){
+    const term=clean(answer.replace(/^(la|el|los|las|un|una) /i,''))
+    assert(!body.includes(term),'Solución en el enunciado: '+prompt)
+    assert(!hint.includes(term),'Solución en la pista: '+form.hint)
+   }
+  }
+ }
+ assert.deepEqual([...flags].sort(),Array.from({length:106},(_,i)=>'flag:'+i).sort())
+ assert(readFileSync('docs/sw.js','utf8').includes('./assets/flags.webp'))
+ words.sort((a,b)=>a-b)
+ console.log('OK:',words.length,'redacciones, mediana',words[Math.floor(words.length/2)],'palabras, p95',words[Math.ceil(words.length*.95)-1],'y máximo',words.at(-1))
 }
 if (process.argv.includes('--variedad')) {
  // Comparación reproducible contra el barajado simple de las mismas fichas.
@@ -157,6 +226,7 @@ if (process.argv.includes('--variedad')) {
 }
 // Exercise the real client connection path before replacing init for gameplay tests.
 {
+ assert.doesNotMatch(source,/pulsoBuild:\s*exports\.build,\s*pulsoPolicy/)
  const channel = new EventEmitter()
  let sent = 0
  channel.send = () => sent++
@@ -191,6 +261,19 @@ if (process.argv.includes('--variedad')) {
    assert.equal(joining.board,undefined)
    console.log('OK: direct channel greeting and room closure')
  } finally { joining.stop() }
+ for(const policy of ['relay','direct']){
+   const guest=new client.Room(game.defaults,()=>{},'ABC123','Test',{})
+   try {
+     guest.conn=channel
+     guest.relay=policy==='direct'
+     let retries=0
+     guest.init=()=>{retries++}
+     guest.receive(channel,{type:'route',policy})
+     assert.equal(guest.policy,policy)
+     assert.equal(retries,1)
+     assert.equal(guest.conn,undefined)
+   } finally {guest.stop()}
+ }
  const room = new client.Room(game.defaults,()=>{},'','',{})
  try {
    const original=room.code, p=room.peer

@@ -44,14 +44,7 @@ dialog:has(.tiles21) h2,dialog:has(.edit21) h2{font-size:clamp(1.1rem,5.2vw,1.42
 .t4 strong,.t5 strong{font-size:2rem;color:var(--accent);line-height:1.2}
 .t6 .tileFace,.t7 .tileFace,.toolBtn{flex-direction:row;min-height:54px;padding:8px 6px;gap:7px}
 .t6 svg,.t7 svg,.toolBtn svg{width:20px;height:20px;flex:none}
-button.ask21{position:absolute;right:1px;top:1px;padding:0;min-height:36px;width:36px;height:36px;border:none;background:transparent;box-shadow:none;color:#eeeaff;font-size:.93rem}
-.ask21:after{content:'';position:absolute;inset:7px;border:1px solid #ffffff70;border-radius:50%}
-.tiles21>.tip21{grid-column:1/-1}
-.tip21,.helper21 p{font-size:.95rem;padding:10px;text-align:left}
 .count21{text-align:center;color:#d8d3f3}
-.edit21 .ask21,.helper21 .ask21{top:17px;right:64px}
-dialog:has(.edit21) h2,dialog:has(.helper21) h2{max-width:calc(100% - 84px)}
-.helper21:has([aria-expanded=false]){height:0;margin-bottom:-14px}
 .options21 button{min-height:48px;font-size:.98rem;padding:10px 5px;white-space:normal}
 .options21 [aria-pressed=true],.toolBody .palette [aria-pressed=true]{border-color:#ffdc44;color:#ffdf65;background:#4f3d38;box-shadow:inset 0 0 0 1px #ffdc44}
 .single21{grid-template-columns:1fr}

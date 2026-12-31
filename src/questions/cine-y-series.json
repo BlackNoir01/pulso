@@ -4,13 +4,13 @@
   "questions": [
     {"q": "¿Cómo se llama el vaquero de Toy Story?", "a": "Woody", "wrong": ["Jessie", "Buzz", "Andy"], "hint": "Es el sheriff del grupo.", "level": 0},
     {"q": "¿En qué ciudad ficticia viven Los Simpson?", "a": "Springfield", "wrong": ["Shelbyville", "Quahog", "South Park"], "hint": "El pueblo vecino es Shelbyville.", "level": 0},
-    {"q": "¿Cómo se llama el ogro verde que vive en un pantano y tiene un amigo burro?", "a": "Shrek", "wrong": ["Fiona", "Farquaad", "Burro"], "hint": "Su nombre también es el título de la película.", "level": 0},
+    {"q": "¿Cómo se llama el ogro verde que vive en un pantano y tiene un amigo burro?", "a": "Shrek", "wrong": ["Fiona", "Farquaad", "Fergus"], "hint": "Su nombre también es el título de la película.", "level": 0},
     {"q": "¿Qué superhéroe protege Ciudad Gótica?", "a": "Batman", "wrong": ["Superman", "Flash", "Aquaman"], "hint": "Su símbolo es un murciélago.", "level": 0},
     {"q": "¿En qué película de Pixar los sentimientos de Riley son protagonistas?", "a": "Intensamente o Del revés", "wrong": ["Elementos", "Soul", "Red"], "hint": "Alegría está al mando de la consola.", "level": 0},
     {"q": "¿Quién es el hermano de Luigi en la película de los hermanos fontaneros?", "a": "Mario", "wrong": ["Toad", "Wario", "Yoshi"], "hint": "Lleva una gorra roja.", "level": 0},
     {"q": "¿Qué personaje de Star Wars es el padre de Luke Skywalker?", "a": "Darth Vader o Anakin Skywalker", "wrong": ["Obi-Wan Kenobi", "Han Solo", "Palpatine"], "hint": "Lleva una máscara negra y respira de forma muy particular.", "level": 1},
     {"q": "¿En qué colegio de magia estudia Harry Potter?", "a": "Hogwarts", "wrong": ["Beauxbatons", "Durmstrang", "Ilvermorny"], "hint": "Una de sus casas es Gryffindor.", "level": 0},
-    {"q": "¿Qué animal es Simba en El rey león?", "a": "Un león", "wrong": ["Un tigre", "Un leopardo", "Un guepardo"], "hint": "Los machos suelen tener melena.", "level": 0},
+    {"q": "¿Qué animal es Simba en El rey león?", "a": "Un león", "wrong": ["Un tigre", "Un leopardo", "Un guepardo"], "hint": "Los machos suelen tener melena.", "level": 0, "prompt": "¿Qué animal es Simba, el hijo de Mufasa y Sarabi?"},
     {"q": "¿Qué director dirigió Titanic y Avatar?", "a": "James Cameron", "wrong": ["Steven Spielberg", "Ridley Scott", "Christopher Nolan"], "hint": "También dirigió Terminator 2.", "level": 2},
     {"q": "¿Cómo se llama el muñeco de nieve de Frozen?", "a": "Olaf", "wrong": ["Sven", "Kristoff", "Hans"], "hint": "Le encantan los abrazos cálidos.", "level": 0},
     {"q": "¿En qué serie aparece el personaje de Walter White?", "a": "Breaking Bad", "wrong": ["The Wire", "Ozark", "Los Soprano"], "hint": "Su título usa símbolos de la tabla periódica.", "level": 1},
@@ -26,7 +26,7 @@
     {"q": "¿Qué película de Pixar transcurre en una fábrica de sustos?", "a": "Monsters, Inc.", "hint": "Sus protagonistas son Mike y Sulley.", "wrong": ["Cars", "Ratatouille", "Up"], "level": 0},
     {"q": "¿Qué actor interpretó a Neo en Matrix?", "a": "Keanu Reeves", "hint": "También interpretó a John Wick.", "wrong": ["Tom Cruise", "Will Smith", "Hugh Jackman"], "level": 1},
     {"q": "¿De qué país es la película Parásitos de Bong Joon-ho?", "a": "Corea del Sur", "hint": "Su capital es Seúl.", "wrong": ["China", "Japón", "Tailandia"], "level": 2},
-    {"q": "¿Qué animal es Remy en Ratatouille?", "a": "Rata", "hint": "Es un roedor de cola larga.", "wrong": ["Conejo", "Gato", "Ardilla"], "level": 0}
+    {"q": "¿Qué animal es Remy en Ratatouille?", "a": "Rata", "hint": "Es un roedor de cola larga.", "wrong": ["Conejo", "Gato", "Ardilla"], "level": 0, "prompt": "¿Qué animal es Remy, el chef de Pixar que cocina en París?"}
   ],
   "groups": [
     {

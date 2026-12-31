@@ -211,23 +211,6 @@ class Room {
                     this.again('webrtc');
                     return;
                 }
-                // The ANSWER is delivered before ICE completes, even if admission fails.
-                p.socket.on('message', (msg) => {
-                    if (valid() && msg.type === 'ANSWER' && msg.src === c.peer && msg.payload?.connectionId === c.connectionId) {
-                        trace.hostBuild = (0, ice_ts_1.readBuild)(msg.payload.pulsoBuild);
-                        const policy=msg.payload.pulsoPolicy;
-                        if(['direct','relay','auto'].includes(policy)){
-                            this.policy=policy;
-                            if(this.busy&&((policy==='relay'&&!relay)||(policy==='direct'&&relay))){
-                                clearTimeout(this.watchdog);
-                                clearInterval(this.inspect);
-                                this.busy=false;
-                                this.conn=undefined;
-                                this.init();
-                            }
-                        }
-                    }
-                });
                 const active = new Map();
                 let started = 0, extended = false;
                 const waiting = () => valid() && this.busy && this.conn === c && !trace.channel;
@@ -368,9 +351,13 @@ class Room {
                 return c.close();
             }
             const policy=p.pulsoPolicy(), relayed=c.metadata?.pulsoIce==='TURN';
-            // The first ANSWER advertises policy even before a data channel can open.
+            // PeerJS requires a standard ANSWER. Redirect over the data channel
+            // without admitting a player on a route forbidden by the host.
             if((policy==='relay'&&!relayed)||(policy==='direct'&&relayed)){
-                c.on('open',()=>c.close());
+                c.on('open',()=>{
+                    send(c,{type:'route',policy});
+                    setTimeout(()=>c.close(),500);
+                });
                 setTimeout(()=>c.close(),16000);
                 return;
             }
@@ -557,6 +544,17 @@ class Room {
         if (!m)
             return;
         this.last = now();
+        if (m.type === 'route') {
+            if (this.busy && c===this.conn && !this.host &&
+                (m.policy==='relay'&&!this.relay || m.policy==='direct'&&this.relay)) {
+                this.policy=m.policy;
+                clearTimeout(this.watchdog);
+                clearInterval(this.inspect);
+                this.conn=undefined;
+                this.init();
+            }
+            return;
+        }
         if (m.type === 'ping') {
             send(c, { type: 'pong', sent: m.sent, at: this.last });
             return;
@@ -597,6 +595,8 @@ class Room {
             this.nextOffset=undefined;
         }
         this.missingHost = 0;
+        if (m.build && this.trace) this.trace.hostBuild=ice_ts_1.readBuild(m.build);
+        if (['direct','relay','auto'].includes(m.board.rules?.network)) this.policy=m.board.rules.network;
         this.board = m.board;
         this.id = m.id;
         this.connected = true;
@@ -778,7 +778,7 @@ class Room {
             link.delayed=setTimeout(()=>this.sendBoard(link),Math.ceil(remaining))
             return
         }
-        send(c,{type:'state',board:game_ts_1.stateFor(this.game,{id},false,tv,this.room),id})
+        send(c,{type:'state',build:ice_ts_1.build,board:game_ts_1.stateFor(this.game,{id},false,tv,this.room),id})
     }
     command(m){return send(this.conn,{...m,type:'command'})}
     kick(id) {

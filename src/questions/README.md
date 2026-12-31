@@ -12,7 +12,7 @@ Usa 0 para Fácil, 1 para Media y 2 para Difícil. Por ejemplo, en Música
 ```json
 {
   "level": 0,
-  "q": "Con una mano se pisan las cuerdas y con la otra se mueve el arco. ¿Qué instrumento se apoya entre el hombro y la barbilla y es más agudo que la viola?",
+  "q": "¿Qué instrumento de arco se apoya en el hombro y es más agudo que la viola?",
   "a": "Violín",
   "wrong": ["Violonchelo", "Contrabajo", "Viola"],
   "hint": "La cuerda más aguda suele afinarse en mi.",
@@ -35,14 +35,25 @@ columnas, ya que una fila alimenta varias preguntas y sus variantes.
 Cada elemento de `patterns` indica la dificultad (`level`), el texto base
 (`ask`) y la columna de la respuesta (`answer`). Las columnas empiezan en 0.
 `#` y `#0` indican la primera, `#1` la segunda y así sucesivamente.
-`#inicial` muestra la primera letra de la solución. `requires` condiciona la
-pregunta a que haya un dato en la columna indicada. Cambiar el texto base
-puede afectar al historial y a las exclusiones que usan ese texto como clave.
+En algunas claves antiguas aparece `#inicial`. Se conserva para el historial.
+No lo uses en una pregunta nueva. `requires` condiciona la pregunta a que
+haya un dato en la columna indicada. Cambiar el texto de `ask` puede afectar
+al historial y a las exclusiones. Para cambiar solo la redacción de una
+ficha individual, conserva `q` y añade `prompt`.
 
-Los formatos derivados viven en [variety.js](../variety.js). Antes de añadir
-una fila, comprueba que también sea válida al preguntar en sentido inverso,
-al comparar fechas o al buscar elementos en común. Corrige las pistas de la
-misma fila si cambias un dato relacionado.
+[El catálogo](../catalog.js) genera la clave estable y los distractores.
+En [variety.js](../variety.js), `oralQuestion` prepara la pregunta visible,
+la posible segunda redacción y la pista. Si cambia la columna de respuesta,
+`target` indica de qué columna salen la solución y los distractores.
+`presentations` enumera todas las formas que pueden salir en una partida.
+
+## Criterios para jugar con reloj
+
+- Lee el texto en voz alta. Pide un solo dato y especifica la obra, el lugar o la fecha que lo hacen inequívoco. Procura usar 16 palabras o menos. Las pruebas admiten hasta 24 palabras y 120 caracteres.
+- Evita enumerar opciones, dar iniciales, pedir cálculos entre datos o depender de la posición de símbolos en una cuadrícula. Reserva los distractores para «4 alternativas».
+- Prueba la pista y la primera letra por separado. La pista debe aportar otro dato. Una respuesta de un solo carácter queda expuesta con el comodín de inicial.
+- En Visuales, las claves `flag:0` a `flag:105` apuntan a un atlas de 10 columnas y 11 filas, de izquierda a derecha. Cada celda mide 160 × 120 píxeles. Conserva los índices al editar una bandera y actualiza la caché si tocas el atlas.
+- Consulta los [ejemplos y las referencias de la revisión](../../guia/versiones/Pulso_v2.7_preguntas.md).
 
 ## Comprobar cambios
 

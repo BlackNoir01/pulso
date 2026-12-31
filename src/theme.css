@@ -9,7 +9,7 @@
   --inset:clamp(16px,4vw,28px);
 }
 .app{background:radial-gradient(ellipse at 26% 35%,#402079,transparent 58%),linear-gradient(145deg,#20103f,#100d24 75%)}
-.app header{padding-block:max(16px,env(safe-area-inset-top)) 12px}
+.app header{padding-bottom:12px}
 .app .brand .versionTag{position:static;display:inline-block;margin:0 0 0 4px;font:800 .75rem/1.4 'Nunito Sans Variable',sans-serif;color:#d6c9fb;text-transform:none}
 .app header .tools{gap:8px}
 .app header button.icon{width:44px;height:44px;min-height:44px;background:#21193c99;border-color:#ffffff40}
@@ -70,10 +70,8 @@
 .app .localGame .quickActions{gap:10px}
 .localGame .quickActions .primary{margin:0 0 4px}
 .localGame .quickActions .quickSettings{margin-bottom:4px}
-.app dialog button.ask21{height:38px;min-height:38px;width:38px}
 .app dialog .tiles21 .tileFace{height:auto;min-height:100%;padding:22px 6px 12px}
 .app dialog .tiles21{grid-auto-rows:minmax(112px,auto)}
-.app dialog .tiles21 .tip21{min-height:0;align-self:center}
 .app dialog .tiles21 .tileFace strong{font-size:1.05rem;line-height:1.2}
 .app dialog .tiles21 :is(.t4,.t5) strong{font-size:1.35rem}
 .app dialog .tiles21 .tileFace span{text-wrap:balance}
@@ -115,14 +113,29 @@ dialog .fold,dialog .summary{background:#17132f;border:1px solid #584d78}
   .connectingTrack:before{width:100%;background:repeating-linear-gradient(120deg,#ffe16c 0 10px,#af7516 10px 20px)}
 }
 
-/* Márgenes físicos en ambas orientaciones, también fuera de la PWA. */
-.app{
-  --edge:clamp(10px,3vw,40px);
-  padding-left:max(var(--edge),calc(env(safe-area-inset-left,0px) + 10px));
-  padding-right:max(var(--edge),calc(env(safe-area-inset-right,0px) + 10px));
-  padding-bottom:max(12px,calc(env(safe-area-inset-bottom,0px) + 8px))
+/* El fondo llega al borde. Los controles se mantienen dentro de la zona útil. */
+:root{
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-right:env(safe-area-inset-right,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
+  background-color:#241244;
+  scroll-padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)
 }
-.app header{padding-top:max(14px,calc(env(safe-area-inset-top,0px) + 8px));flex-wrap:wrap}
+.app{
+  --top-gap:max(14px,calc(var(--safe-top) + 8px));
+  --edge:clamp(10px,3vw,40px);
+  padding-left:max(var(--edge),calc(var(--safe-left) + 10px));
+  padding-right:max(var(--edge),calc(var(--safe-right) + 10px));
+  padding-bottom:max(12px,calc(var(--safe-bottom) + 8px))
+}
+.app header{padding-top:var(--top-gap);flex-wrap:wrap}
+/* Un diálogo modal se centra en la ventana, fuera del flujo de .app. */
+.app dialog[open]{
+  inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  max-width:calc(100vw - var(--safe-left) - var(--safe-right) - 20px);
+  max-height:min(92dvh,calc(100dvh - var(--safe-top) - var(--safe-bottom) - 20px))
+}
 .app header .tools{margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
 .app header .roomcode{order:-1;margin-right:auto}
 .app header .tools button.icon{flex:none;width:44px;height:44px}
@@ -133,7 +146,7 @@ dialog .fold,dialog .summary{background:#17132f;border:1px solid #584d78}
 @media(prefers-reduced-motion:no-preference){
   .app .tileFace svg{transition:color .18s ease}
 }
-.app .endNotice{position:fixed;z-index:20;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);width:min(450px,90vw);display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 8px 30px #09051699;font-weight:800}
+.app .endNotice{position:fixed;z-index:20;top:calc(var(--safe-top) + 10px);left:var(--safe-left);right:var(--safe-right);margin-inline:auto;width:min(450px,90vw,calc(100vw - var(--safe-left) - var(--safe-right) - 20px));display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 8px 30px #09051699;font-weight:800}
 .endNotice button.icon{flex:none;width:44px;height:44px}
 
 .app:has(.tvBoard) header{width:100%;max-width:none}
@@ -172,10 +185,254 @@ dialog .fold,dialog .summary{background:#17132f;border:1px solid #584d78}
   .tvBoard .tvStatus{font-size:1.15em}
 }
 @media(orientation:landscape) and (max-height:560px){
-  .app:has(.tvBoard) header{padding-block:calc(env(safe-area-inset-top,0px) + 3px) 4px}
+  .app:has(.tvBoard) header{padding-block:calc(var(--safe-top) + 6px) 4px}
   .tvBoard{font-size:.875rem}
   .tvRow{padding:.15em 0}
   .tvRow .face2{width:1.35em;height:1.35em}
   .tvBoard .card{padding:7px 10px}
   .tvPrompt h2{font-size:clamp(1.05rem,4.8vmin,1.5rem)}
 }
+
+.room button.hostBuzz {
+  width:clamp(144px,22dvh,176px);aspect-ratio:1;flex:none;align-self:center;
+  margin:2px auto 18px;padding:12px;border-radius:50%;flex-direction:column;
+  gap:4px;line-height:1.1;font-size:1.06rem;font-weight:900;
+  color:#26183c;background:radial-gradient(ellipse at 40% 10%,#fff491,#ffcf25 75%);
+  border:4px solid #ffea83;box-shadow:0 8px #c77812,0 11px 0 5px #110c24;
+}
+.room .hostBuzz svg {width:36px;height:36px}
+.room button.hostBuzz:active {transform:translateY(5px);box-shadow:0 3px #c77812,0 6px 0 5px #110c24}
+:is(.room,.localGame) .roundTools,:is(.room,.localGame) .verdict {
+  width:100%;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;
+}
+:is(.room,.localGame) .roundTools button,:is(.room,.localGame) .verdict button {
+  min-width:0;width:100%;padding:8px 2px;gap:4px;min-height:48px;
+  font-size:clamp(.82rem,3.9vw,1rem);border-radius:14px;
+}
+:is(.room,.localGame) .verdict .wrong {background:#ff818b;color:#400c20;border-color:#ffa3aa}
+:is(.room,.localGame) .verdict svg,:is(.room,.localGame) .roundTools svg {width:20px;height:20px;flex:none}
+:is(.room,.localGame) .roundTools button {flex-direction:column;font-size:.85rem;line-height:1.2}
+:is(.room,.localGame) .skipAction {background:#263353;color:#bfdeff;border-color:#5677a3}
+:is(.room,.localGame) .reportAction {background:#392757;color:#e3ccff;border-color:#805aa9}
+:is(.room,.localGame) .pauseAction {background:#423048;color:#ffe29a;border-color:#a47a52}
+
+/* Teclas de juego. El borde inferior permanece fijo al pulsar. */
+.app {
+  --key-gold:#ffce32; --key-violet:#7136ca; --key-night:#1b1034;
+  --key-ice:#58dcff; --key-mint:#4be7aa; --key-red:#ff7184;
+}
+.app :is(.setup,.localGame,.room) .join,.app .localGame .participants,.app :is(.room,.localGame) .wildcard {
+  --face:var(--key-violet);--rim:#c59aff;--base:#40157e;--ink:white;
+}
+.app .setup .localEntry {
+  --face:var(--key-ice);--rim:#bdf7ff;--base:#14749f;
+}
+.app :is(.room,.localGame) .verdict .good {
+  --face:var(--key-mint);--rim:#b2ffe3;--base:#10825f;
+}
+.app :is(.room,.localGame) .verdict .wrong {
+  --face:var(--key-red);--rim:#ffc1c7;--base:#af264d;
+}
+.app :is(.room,.localGame) .skipAction {--face:#304f86;--rim:#759ee7;--base:#152758}
+.app :is(.room,.localGame) .reportAction {--face:#583686;--rim:#ae81eb;--base:#301657}
+.app :is(.room,.localGame) .pauseAction {--face:#674057;--rim:#dc9593;--base:#391933}
+.app :is(.room,.localGame) .roundTools button {--ink:white;--depth:4px}
+.app :is(.room,.localGame) .pauseAction svg {color:#ffdb72}
+.app :is(.room,.localGame) .skipAction svg {color:#91eaff}
+.app :is(.room,.localGame) .reportAction svg {color:#efceff}
+
+.app :is(.setup,.localGame,.room,dialog,.connection) button:is(.primary,.join,.localEntry,.participants,.wildcard,.wrong,.skipAction,.pauseAction,.reportAction),
+.app :is(.room,.localGame) .verdict button.good {
+  --drop:var(--depth,6px);
+  background:linear-gradient(115deg,transparent 10%,#ffffff16 10% 14%,transparent 14% 17%,#ffffff0d 17% 19%,transparent 19%),
+    linear-gradient(#ffffff24,transparent 52%,#00000009 53%),var(--face,var(--key-gold));
+  border:2px solid var(--rim,#fff293);border-radius:16px;
+  color:var(--ink,var(--key-night));font-weight:1000;
+  box-shadow:inset 0 2px #ffffff45,inset 0 -3px #14042a18,
+    0 var(--drop) var(--base,#cc7611),0 calc(var(--drop) + 3px) 0 2px #100922;
+  transition:transform 80ms ease-out,box-shadow 80ms ease-out;
+  touch-action:manipulation;
+  &:enabled:active {--drop:1px;transform:translateY(calc(var(--depth,6px) - 1px));filter:brightness(.96)}
+  @media(prefers-reduced-motion:reduce){
+    &, &:enabled:active {transition:none;transform:none}
+  }
+  &:disabled {filter:saturate(.35);box-shadow:none}
+}
+.app .setup .card>button:is(.primary,.join,.localEntry) {
+  min-height:62px;padding:7px 14px;gap:12px;margin-bottom:8px;
+  font:italic 900 clamp(1.2rem,5.9vw,1.55rem)/1.08 var(--display);text-transform:uppercase;
+}
+.app .setup .card>button:is(.primary,.join,.localEntry) svg {
+  width:40px;height:40px;padding:7px;border-radius:12px;color:inherit;
+  background:#16093520;box-shadow:inset 0 2px #15062a36,0 1px #fff5;stroke-width:2.6;
+}
+.app :is(.room,.localGame) .roundTools {margin-block:4px 7px}
+.app :is(.room,.localGame) .verdict {margin-block:10px 7px}
+.app :is(.room,.localGame) .verdict svg {stroke-width:3.3}
+.app .room button.hostBuzz {
+  position:relative;
+  font:italic 900 1.36rem/.98 var(--display);text-transform:uppercase;
+  background:radial-gradient(ellipse at 45% 0,#fff391,#ffd835 56%,#ffab18);
+  box-shadow:inset 0 5px #fff9,inset 0 -7px #e784184d,0 8px #bd5c0a,
+    0 12px 0 6px #120923,0 12px 0 8px #765696;
+}
+.app .room .hostBuzz svg {fill:currentColor;width:40px;height:40px}
+.app .room button.hostBuzz:active {box-shadow:inset 0 5px #d4842340,0 3px #bd5c0a,0 7px 0 6px #120923,0 7px 0 8px #765696}
+@media(prefers-reduced-motion:reduce){
+  .app .room button.hostBuzz:enabled:active {transform:none;transition:none}
+}
+
+
+/* Lobby, ronda, herramientas, TV y resultados */
+.app {
+  --key-panel:linear-gradient(#463368,#332650);
+  --key-edge:#886cb8;
+  --key-shadow:inset 0 2px #ffffff16,0 3px #140d29;
+}
+.app :is(.card, dialog, .endNotice) {border-color:#75609b;box-shadow:inset 0 2px #ffffff10,0 5px #100922}
+.app :is(.summary,.fold,.stats,.ownFinish,.myPosition,.tvAnswer,.award2) {
+  border:1px solid #655387;border-radius:14px;background:#1c1534;padding:12px;
+}
+.app :is(.toolBtn,.scanButton,.quickSettings,.icon),
+.app :is(.room,.localGame,.connection,.setup,dialog) button:is(:not([class]),[class=""]),
+.app .aidgrid button:not(.primary) {
+  background:var(--key-panel);border:1px solid var(--key-edge);
+  box-shadow:var(--key-shadow);color:#fff;
+}
+.app :is(.toolBtn,.scanButton,.quickSettings,.aidgrid button,.tileFace) {border-radius:15px}
+.app .toolBtn svg,.app .scanButton svg {color:#ffe16f}
+.app :is(.tileFace,.toolBtn,.quickSettings,.icon,.scanButton,.aidgrid button):enabled:active {
+  transform:translateY(2px);box-shadow:inset 0 2px #10092280;
+}
+.app :is(.palette,.options21) button[aria-pressed=true] {outline:2px solid var(--gold);outline-offset:-3px}
+.app button.plain:not(.icon) {color:#ded4fb;font-weight:850}
+.app :is(.room,.localGame,.connection,.setup,dialog) button.plain:not(.icon) {
+  background:#241b40;border:1px solid #645085;border-radius:14px;padding-inline:12px;
+}
+.app .bigcode {font-family:var(--display);font-style:italic;text-shadow:0 3px #9d4718}
+.app :is(.roster,.standings,.localScores) .player {
+  border:1px solid #534471;background:#201837;border-radius:14px;
+  margin-top:7px;padding:8px;gap:8px;
+}
+.app :is(.roster,.standings,.localScores) .player.leading {border-color:#ffda56;background:#392949}
+.app :is(.face2,.avatar) {box-shadow:inset 0 2px #ffffff66,0 2px #110a26;flex:none}
+.app .revealPodium .revealed {border:2px solid #aa8ce1;background:#483475;box-shadow:0 4px #160e2a}
+.app .revealPodium .revealed[data-place="2"] {background:#d7dcf6;border-color:#f3f6ff;color:#211835}
+.app .revealPodium .revealed[data-place="3"] {background:#f3ad79;border-color:#ffcf97;color:#301a32}
+.app .revealPodium .revealed[data-place="1"] {border-color:#fff39d}
+.app .revealPodium .face2 {white-space:normal}
+.app .tvBoard .tvRow {border-radius:12px}
+@media(prefers-reduced-motion:reduce){
+  .app button:enabled:active {transform:none!important}
+  .app .confetti2 {display:none}
+}
+.app .localGame .card:has(>.question) {text-align:center;gap:12px}
+.app .localGame .meta {justify-content:space-between;gap:10px;color:var(--soft);font-weight:800}
+.app .localGame .localAnswer {text-align:left;padding:8px 12px}
+.app .localGame .localAnswer h2 {font-size:1.12rem;margin:0}
+.app .localGame .localAnswer small {font-size:.75rem}
+.app .localGame button.profileKey {
+  background:var(--key-panel);border:1px solid var(--key-edge);border-radius:15px;
+  box-shadow:var(--key-shadow);padding:8px;min-height:54px;gap:5px;line-height:1.2;
+}
+.app .profileKey .face2 {margin:0;width:32px;height:32px;font-size:21px}
+.app .profileKey:enabled:active {transform:translateY(2px);box-shadow:none}
+.app .localScores {width:100%;text-align:left}
+.app .localScores .player {display:flex;align-items:center}
+.app .localScores .grow {flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.app .localScores .score {white-space:nowrap;color:var(--gold)}
+.app .localGame .wildcard {margin-bottom:4px}
+.app .localGame .card>.row.meta {border:0;padding:0}
+.app .localGame .roundTools button:only-child {flex-direction:row;gap:8px;min-height:46px}
+.app .localGame .localAnswer button {background:#225251;border-color:#65b4ab}
+.app .localGame .quickActions .primary {margin-bottom:7px}
+.app .localGame button.participants {font-size:1.28rem}
+.app .localGame .profileKey svg {width:16px;height:16px;flex:none;color:#ffacb8}
+.app .localGame .profileKey span:not(.face2) {min-width:0;overflow-wrap:anywhere}
+.app .localGame .quickActions button,.app .localGame .participants {min-height:56px}
+.app .localGame .quickActions .primary,.app .localGame .participants {
+  font:italic 900 1.28rem/1.1 var(--display);text-transform:uppercase
+}
+.app .localGame .quickActions svg {flex:none}
+
+.app .localGame .localScores .player .avatar {width:28px;height:28px;font-size:.9rem}
+.app .localGame .card:has(>.question) h2:not(.question,.localAnswer h2) {font-size:1.5rem}
+.app .localGame .localAnswer button:active {box-shadow:inset 0 3px #0e2a31}
+.app .palette button {min-height:44px}
+.app .room .toolBtn,.app .room button.join {min-height:52px}
+.app .room button.join {margin-bottom:5px}
+.app .room .stats summary {min-height:44px;align-content:center}
+.app .room .stats {width:100%;padding-block:6px}
+.app .room .stats .localScores {padding-bottom:8px}
+.app .localGame .quickActions .primary svg {width:20px}
+@media(max-width:350px){
+  .app .localGame .quickActions .primary {font-size:1.1rem;gap:4px}
+  .app .localGame button.profileKey {padding-inline:5px}
+}
+
+.app .localGame .localRow .profileKey {
+  flex:1 1 max-content;min-width:min(110px,100%);max-width:100%;
+}
+.app .profileKey[aria-label] span:not(.face2) {flex:1;text-align:left}
+.app .room .revealPodium b:has(.face2) {display:flex;align-items:center;min-width:0;text-align:left}
+.app .room .revealPodium .face2 {flex-shrink:0}
+.app .localGame .localRow:empty {display:none}
+
+/* Ilustraciones de los ajustes compartidos */
+.app .tileFace .tileArt,.app .wildcard .tileArt {
+  display:block;flex:none;width:clamp(42px,6.4dvh,54px);aspect-ratio:1;
+  background:url('./settings-3d.webp') no-repeat;background-size:800% 600%;
+  filter:drop-shadow(0 3px 2px #0b062570);
+}
+.app dialog .tiles21 .tileFace,.app dialog .options21 .tileFace,.app .aidgrid.picker button.tileFace {
+  gap:4px;padding:9px 6px 10px;height:auto;min-height:100%;
+  background:radial-gradient(ellipse at 50% 18%,color-mix(in srgb,var(--accent) 25%,transparent),transparent 73%),
+    linear-gradient(#382b55,#211b3a);
+  border:1px solid color-mix(in srgb,var(--accent) 42%,#403454);
+  box-shadow:inset 0 2px #ffffff18,inset 0 -3px #110c252e,0 3px #100922;
+}
+.app dialog .options21 .tileFace {min-height:98px;height:100%}
+.app dialog .options21 .tileFace:has(.number22) {min-height:64px}
+.app dialog .tileFace[aria-pressed=true] {
+  border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold),0 3px #100922;
+}
+.app dialog .tileFace:enabled:active {box-shadow:inset 0 3px #10092280}
+.app dialog .tiles21 .tileFace span {color:#e3dcfb;line-height:1.15}
+@media(max-height:720px){
+  .app dialog .tiles21 {grid-auto-rows:minmax(98px,auto)}
+  .app dialog .tiles21 .tileFace {padding-block:6px;gap:3px}
+  .app dialog .tiles21 .tileArt {width:38px}
+}
+
+.app dialog .tiles21>.tile21:last-child:nth-child(odd) {grid-column:1/-1}
+.app dialog .tiles21>.tile21:last-child:nth-child(odd) .tileFace {
+  display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;
+  align-content:center;column-gap:14px;justify-items:start
+}
+.app dialog .tiles21>.tile21:last-child:nth-child(odd) .tileArt {grid-row:1/3}
+
+.app .wildcard .tileArt {width:30px}
+.app .aidgrid.picker {gap:12px;grid-auto-rows:1fr;margin:2px auto 6px}
+.app .aidgrid.picker button.tileFace {
+  min-width:0;min-height:132px;padding:10px 6px;gap:6px;color:white;
+}
+.app .picker .tileFace strong {font-size:clamp(.94rem,4vw,1.1rem);text-wrap:balance}
+.app .picker .tileFace small {font-size:.82rem;line-height:1.22;color:var(--accent);font-weight:800;text-wrap:balance}
+.app .aidgrid.picker button.tileFace:disabled {
+  background:#262039;color:#c9c1d9;border-color:#584f70;box-shadow:none;
+}
+.app .picker button:disabled small {color:#c9c1d9}
+.app .picker button:disabled .tileArt {filter:grayscale(1);opacity:.55}
+.app .aidgrid.picker button.tileFace:enabled:active {box-shadow:inset 0 3px #10092280}
+@media(max-height:600px){
+  .app .aidgrid.picker button.tileFace {min-height:106px;gap:4px}
+  .app .picker .tileArt {width:34px}
+}
+
+.app .visual2.countryFlag {
+  flex:none;width:clamp(92px,16dvh,144px);height:auto;aspect-ratio:4/3;
+  background:url('./flags.webp') no-repeat;background-size:1000% 1100%;
+  box-shadow:0 0 0 1px #fff6,0 3px 8px #10092288;border-radius:4px
+}
+.app .visual2:not(svg,img,.countryFlag) {font-size:clamp(30px,10vw,60px);height:auto;line-height:1.3;text-align:center}
+.app .tvPrompt .countryFlag {width:min(28vw,26dvh)}

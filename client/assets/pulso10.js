@@ -1050,8 +1050,6 @@ function enableGroupedIce(peer) {
     socket.send = (msg) => {
         if (!['OFFER', 'ANSWER', 'CANDIDATE'].includes(msg.type) || !msg.payload?.connectionId)
             return send(msg);
-        if (msg.type === 'ANSWER')
-            msg = { ...msg, payload: { ...msg.payload, pulsoBuild: exports.build, pulsoPolicy: peer.pulsoPolicy?.() } };
         const c = peer.getConnection(msg.dst, msg.payload.connectionId);
         const pc = c?.peerConnection;
         if (!pc || !['agrupado', 'LAN', 'inverso'].includes(c?.metadata?.pulsoIce) || sent.has(pc))
